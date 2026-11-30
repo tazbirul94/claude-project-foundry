@@ -6,3 +6,5 @@ VERIFIED: isolated CLI installer/merge/idempotency/profile selection/update/roll
 Fixture baseline: expected nonzero check.py because empty-list bug intentionally exists; captured separately and not counted as a framework regression. No model solved the fixture.
 
 UNVERIFIED/NOT_RUN: actual model-driven skills/agents and native hook dispatch, effective inherited user/managed settings, live MCP, external dependency/plugin setup, target stack builds, Linux/Windows execution, paid token/productivity benchmarks and semantic adversarial model tests. Local passing tests establish only covered behaviors. CI configuration exists but hosted execution is unverified. Publication/release withheld; version 0.1.0 is a local candidate.
+
+Final observed suite: **30 tests passed** on macOS ARM64/Python 3.14; static validator PASS; onboarding install/doctor/uninstall exit 0 and no residual files. Implementation revision: `1a63bbb37d1779face9695930d96ea9211f9eb98`. Intentional bug fixture baseline exited 1 as expected. Source staged whitespace check passed excluding preserved raw upstream evidence and original specifications.
