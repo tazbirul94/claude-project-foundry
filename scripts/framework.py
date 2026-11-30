@@ -2,7 +2,7 @@
 """Local-only framework installer and deterministic gates; Python standard library."""
 import argparse, base64, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
-VERSION = '0.2.0'
+VERSION = '0.3.0'
 SOURCE = Path(__file__).resolve().parents[1]
 MANIFEST = '.claude/framework-manifest.json'
 START, END = '<!-- cef:start -->', '<!-- cef:end -->'
@@ -20,6 +20,14 @@ def safe(root, rel):
   if item.is_symlink(): raise ValueError('symlink refused: '+str(item))
  if p.exists() and not p.is_file(): raise ValueError('not a regular file: '+str(p))
  return p
+
+def validate_settings_subset(data):
+ permissions=data.get('permissions',{})
+ if not isinstance(permissions,dict):raise ValueError('permissions must be an object')
+ if 'allow' in permissions and (not isinstance(permissions['allow'],list) or not all(isinstance(x,str) for x in permissions['allow'])):raise ValueError('permissions.allow must be a string array')
+ hooks=data.get('hooks',{})
+ if not isinstance(hooks,dict) or not all(isinstance(event,str) and isinstance(entries,list) and all(isinstance(entry,dict) for entry in entries) for event,entries in hooks.items()):raise ValueError('hooks must map event names to arrays of objects')
+ return data
 
 def atomic(p, data):
  p.parent.mkdir(parents=True, exist_ok=True)
@@ -46,6 +54,9 @@ def payload(profiles, hooks):
    if p.is_file() and '__pycache__' not in p.parts and not rel.startswith('.claude/framework/profiles/') and p.name not in ('template.json','config.json'):
     result[rel]=p.read_bytes()
  result['.claude/framework/framework.py']=Path(__file__).read_bytes()
+ project_source=SOURCE/'scripts/project.py'
+ if not project_source.is_file():raise ValueError('project helper missing from source distribution')
+ result['.claude/framework/project.py']=project_source.read_bytes()
  for name in profiles:
   p=SOURCE/'.claude/framework/profiles'/f'{name}.md'
   if not p.is_file(): raise ValueError('unknown profile: '+name)
@@ -71,7 +82,7 @@ def install(args):
  else: current=current+ ('\n\n' if current else '')+block+'\n'
  desired['CLAUDE.md']=current.encode()
  if args.hooks:
-  sp=safe(root,'.claude/settings.json'); settings=read_json(sp) if sp.exists() else {}
+  sp=safe(root,'.claude/settings.json'); settings=validate_settings_subset(read_json(sp)) if sp.exists() else {}
   entry={'matcher':'Read|Edit|Write','hooks':[{'type':'command','command':'python3 "$CLAUDE_PROJECT_DIR/.claude/framework/hooks/protect.py"','timeout':5}]}
   existing=settings.setdefault('hooks',{}).setdefault('PreToolUse',[])
   if entry not in existing: existing.append(entry)
@@ -137,7 +148,7 @@ def doctor(args):
  elif template.exists() and not mp.exists():
   metadata=read_json(template)
   if metadata.get('mode')!='project-template' or metadata.get('version')!=VERSION:issues.append('invalid template metadata')
-  required=['scripts/framework.py','.claude/framework/framework.py','.claude/framework/config.json','.claude/framework/policy.md','.claude/framework/templates/project/adr.md']
+  required=['scripts/project.py','.claude/framework/project.py','scripts/framework.py','.claude/framework/framework.py','.claude/framework/config.json','.claude/framework/policy.md','.claude/framework/templates/project/adr.md']
   required += [f'.claude/skills/{name}/SKILL.md' for name in ('eng-start','eng-architecture','eng-work','eng-onboard','eng-status','eng-audit')]
   required += [f'.claude/agents/{name}.md' for name in ('eng-planner','eng-reviewer')]
   required += [f'.claude/framework/workflows/{name}.md' for name in ('init','architecture','feature','fix','review','test')]
@@ -153,7 +164,8 @@ def doctor(args):
   c=read_json(config)
   local=safe(root,'.claude/framework.local.json')
   if local.exists(): validate_gates(read_json(local))
-  if c.get('version')!=VERSION or any(p not in PROFILES for p in c.get('profiles',[])):issues.append('invalid config')
+  selected=c.get('profiles')
+  if c.get('version')!=VERSION or not isinstance(selected,list) or not all(isinstance(p,str) and p in PROFILES for p in selected) or type(c.get('hooks')) is not bool:issues.append('invalid config')
  project=safe(root,'docs/project/config.json')
  if project.exists():
   selected=read_json(project).get('profiles',[])
@@ -163,8 +175,10 @@ def doctor(args):
  for rel in ('.claude/settings.json','.claude/settings.local.json','.mcp.json'):
   p=safe(root,rel)
   if p.exists():
-   data=read_json(p)
-   if rel.endswith('.mcp.json') and data.get('mcpServers'): issues.append('MCP connections require explicit live verification')
+   data=validate_settings_subset(read_json(p))
+   if rel.endswith('.mcp.json'):
+    if not isinstance(data.get('mcpServers',{}),dict):raise ValueError('mcpServers must be an object')
+    if data.get('mcpServers'):issues.append('MCP connections require explicit live verification')
    permissions=data.get('permissions',{})
    if permissions.get('defaultMode')=='bypassPermissions' or permissions.get('allow'):issues.append('review permission grants: '+rel)
    hooks=data.get('hooks',{})
@@ -216,5 +230,5 @@ def main():
  s=sub.add_parser('route');s.add_argument('intent',choices=['init','onboard','plan','design','feature','fix','review','test','security','refactor','release','status','doctor','architecture','migration','api','frontend','performance','upgrade','pr','incident','documentation','discovery']);s.add_argument('--risk',choices=['normal','high'],default='normal');s.add_argument('--small',action='store_true');s.set_defaults(func=route)
  args=p.parse_args()
  try:return args.func(args) or 0
- except (ValueError,OSError,KeyError,TypeError) as ex:print('ERROR: '+str(ex),file=sys.stderr);return 1
+ except (ValueError,OSError,KeyError,TypeError,subprocess.SubprocessError) as ex:print('ERROR: '+str(ex),file=sys.stderr);return 1
 if __name__=='__main__':sys.exit(main())

@@ -1,3 +1,12 @@
+# Current framework maintenance state — Claude Project Foundry
+Date: 2026-11-30. Version: 0.3.0 local candidate. Source base: 5945c04.
+User request: rename project and improve the clone-to-application workflow. Project folder is now claude-project-foundry; Git history and stable /eng-* skill entry points are preserved.
+Added: preview-first initializer from scoped JSON, exact-seed state ownership, explicit pending planning records, read-only structural project checker, aligned examples/skills, ordinary-failure restoration regressions and nested-settings diagnostics. Source guide is docs/framework/START-HERE.md; project setup contract is docs/project-setup.md.
+Validation: current results/evidence in reports/FOUNDRY-VALIDATION.md and reports/evidence/foundry-checks.json. No actual product has been initialized; root STATE/ROADMAP remain starter records. Keep framework maintenance state here, separate from application progress.
+Next action: supply an actual product description in Claude and use /eng-start. Further live model/credential/paid testing still needs approval; current checks cannot establish native semantic behavior, application readiness or token savings.
+
+## Previous template maintenance snapshot (0.2.0)
+
 # Framework template maintenance state
 Date: 2026-11-30. Version: 0.2.0 local candidate. Previous source revision e42fe14.
 Requirement: user clones this as the actual application workspace, describes product requirements, and invokes skills for architecture/principles/ADRs and implementation. Primary distribution is project template, not plugin or installer.

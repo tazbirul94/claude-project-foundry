@@ -1,3 +1,6 @@
+# Current validation — Claude Project Foundry 0.3.0
+Current renamed-project checks and limitations are in [FOUNDRY-VALIDATION.md](FOUNDRY-VALIDATION.md), with raw command evidence under reports/evidence/foundry-checks.json. Sections below preserve previous 0.2.0/0.1.0 results rather than claiming they cover this change.
+
 # Current validation — project template 0.2.0
 Primary use is now clone-and-prompt in the actual application repository. Current evidence: reports/evidence/template-checks.json and reports/PROJECT-TEMPLATE-VALIDATION.md. The former 0.1.0 installer-first results below are historical and do not establish native prompt behavior.
 

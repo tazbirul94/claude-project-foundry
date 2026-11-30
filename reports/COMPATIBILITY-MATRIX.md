@@ -18,3 +18,5 @@ Date: 2026-11-30. Source pins: evidence/upstream-lock.json; official documents: 
 | .NET/Angular and Go/Vue, optional stacks | profile guidance | no stack builds or API examples qualified |
 
 Template 0.2.0 delta: canonical root .claude contains six skills and two agents; five skills are model-invocation eligible and framework audit is explicit. Root helper and template doctor are locally tested; docs/project config selects profiles. Static metadata/native inventory do not prove actual model selection. See PROJECT-TEMPLATE-VALIDATION.md for current evidence; earlier four-skill counts are historical.
+
+Foundry 0.3.0 delta: project renamed locally while Git history and /eng-* names remain stable. New standard-library initializer/checker is tested in template and optional installed layouts on the same macOS/Python platform. Document structure is distinct from semantic/app acceptance. No native schemas/tool grants are added; live model and cross-platform qualification remain open.

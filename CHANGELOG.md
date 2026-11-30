@@ -1,4 +1,7 @@
 # Changelog
+## 0.3.0 — 2026-11-30
+Renamed to Claude Project Foundry (`claude-project-foundry`) while preserving Git history and stable /eng-* entry points. Added preview-first project initialization, exact-seed ownership, document-structure checks, compatible project metadata examples and stronger nested-settings diagnostics. No architecture, accepted ADR or application-success result is fabricated by initialization.
+
 ## 0.2.0 — 2026-11-30
 User-aligned project template: canonical root .claude skills/agents, requirement-driven eng-start and eng-architecture, model-selectable engineering skills, separate product/framework state and ADRs. Optional installer uses the same canonical files. Template diagnostics and regression coverage added. Plugin-first use is not implemented. Live model behavior remains unverified.
 

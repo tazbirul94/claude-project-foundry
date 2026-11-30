@@ -15,7 +15,7 @@ class FrameworkTests(unittest.TestCase):
   self.install();self.assertFalse((self.root/'.claude/settings.json').exists());self.assertFalse((self.root/'.mcp.json').exists());self.assertFalse(json.loads((self.root/'.claude/framework/config.json').read_text())['hooks'])
  def copy_template(self):
   shutil.copytree(ROOT/'.claude',self.root/'.claude',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-  (self.root/'scripts').mkdir();shutil.copyfile(ROOT/'scripts/framework.py',self.root/'scripts/framework.py')
+  (self.root/'scripts').mkdir();shutil.copyfile(ROOT/'scripts/framework.py',self.root/'scripts/framework.py');shutil.copyfile(ROOT/'scripts/project.py',self.root/'scripts/project.py')
  def test_template_doctor_and_helper(self):
   self.copy_template();self.cli('doctor')
   p=subprocess.run([sys.executable,str(self.root/'.claude/framework/framework.py'),'doctor','--target',str(self.root)],capture_output=True,text=True)
@@ -85,6 +85,12 @@ class FrameworkTests(unittest.TestCase):
    out=io.StringIO()
    with contextlib.redirect_stdout(out):fw.route(Namespace(intent=intent,risk=risk,small=small))
    self.assertEqual(json.loads(out.getvalue())['route'],expected)
+ def test_doctor_nested_settings_types(self):
+  self.install()
+  for value in ({'permissions':[]},{'permissions':{'allow':'Bash'}},{'hooks':[]},{'hooks':{'PreToolUse':[1]}},{'hooks':{'PreToolUse':'invalid'}}):
+   (self.root/'.claude/settings.json').write_text(json.dumps(value));p=self.cli('doctor',code=1);self.assertNotIn('Traceback',p.stderr)
+ def test_hook_install_refuses_invalid_existing_hook_types(self):
+  (self.root/'.claude').mkdir();(self.root/'.claude/settings.json').write_text('{"hooks":{"PreToolUse":{}}}');before=self.snapshot();self.cli('install','--hooks',code=1);self.assertEqual(before,self.snapshot())
  def test_doctor_wrong_json_type(self):
   self.install();(self.root/'.claude/settings.json').write_text('[]');self.cli('doctor',code=1)
  def test_doctor_integrity(self):

@@ -1,5 +1,7 @@
 {
+  "schema_version": 1,
+  "name": "Your application name",
+  "description": "Describe your actual users, problem, essential flows and constraints. This is an example, not an initialized product.",
   "profiles": [],
-  "stack": {},
-  "architecture_status": "proposed"
+  "stack": {}
 }
