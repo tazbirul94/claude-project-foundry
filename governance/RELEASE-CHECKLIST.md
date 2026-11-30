@@ -1,0 +1,11 @@
+# Release checklist
+- Record source revision, dirty state, tool versions and raw validation evidence.
+- Installer new/existing repositories, collision/merge/idempotency/update/rollback/uninstall tests pass.
+- Native inventory validation (not markdown-schema validation) passes on qualified Claude version.
+- Significant changes independently reviewed; findings revalidated.
+- No critical/high known unresolved release findings; missing coverage explicitly identified.
+- Approved real-session discovery/invocation/hook dispatch tests completed before claiming native runtime qualification.
+- Selected target-stack checks and cross-platform tests completed before claiming those capabilities.
+- Token benchmark approval and measured outcomes required before savings claims.
+- External install/auth/service approvals and source/license audits required before integration enablement.
+- Publish/tag/deploy only with user direction. Current artifact is a local candidate; no external release performed.

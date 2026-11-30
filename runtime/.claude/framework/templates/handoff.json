@@ -1,0 +1,20 @@
+{
+  "task_id": "",
+  "objective": "",
+  "status": "UNVERIFIED",
+  "source_revision": "",
+  "files_inspected": [],
+  "files_changed": [],
+  "decisions": [],
+  "verified_facts": [],
+  "assumptions": [],
+  "validation": [],
+  "risks": [],
+  "blockers": [],
+  "next_action": "",
+  "budgets": {
+    "delegation_depth": 0,
+    "review_rounds": 0,
+    "retries": 0
+  }
+}

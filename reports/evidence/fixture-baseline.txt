@@ -1,0 +1,13 @@
+{
+  "id": "fixture-baseline",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "check.py"
+  ],
+  "cwd": "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework/evaluation/fixtures/bugfix",
+  "expected_exit": 1,
+  "exit_code": 1,
+  "status": "PASS",
+  "stdout": "",
+  "stderr": "E..\n======================================================================\nERROR: test_empty (__main__.Contract.test_empty)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework/evaluation/fixtures/bugfix/check.py\", line 6, in test_empty\n    with self.assertRaises(ValueError): mean([])\n                                        ~~~~^^^^\n  File \"/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework/evaluation/fixtures/bugfix/calc.py\", line 3, in mean\n    return sum(values) / len(values)\n           ~~~~~~~~~~~~^~~~~~~~~~~~~\nZeroDivisionError: division by zero\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nFAILED (errors=1)\n"
+}

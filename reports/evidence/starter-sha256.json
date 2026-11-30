@@ -1,0 +1,14 @@
+{
+  "01-research.md": "86a6d46e38e24f6f7e926e78263f74805153ce925ed157125f65642d289e78fa",
+  "02-architecture.md": "71177f184f523becfa672beefbc25ff61e62d0f8475660922a7f11fec2a5273e",
+  "05-engineering-profiles.md": "f1925e01c0c0cfaf7b017a23cb7b3fea9176e993f54e9b12c7cc64d5407573b3",
+  "09-review-reporting.md": "11ece95eefe95aca34b4a09d8b9c584869c08b6d138f135c32e84e9e4a63860e",
+  "08-verification.md": "57c2df2b5219194facee3238e2c50a947eb2bdc38c9feaa83687951ff670b931",
+  "MASTER-PROMPT.md": "9b9d508bdb8b64b24fe3a354bd2bfa044b07d25b6385d0a10d0d098e2de4fa62",
+  "README.md": "532d6b6c5047d71960ee0f99e246004566fece51015053857951852fc90c6b2e",
+  "03-agents-skills.md": "b1bf83539919d769e7cd0929aa1e3a1b2f2f6595f34345e80d501f5016acb0ea",
+  "07-token-optimization.md": "f6414329f351ed10c9719c897fec4ad8ecdbbe6aae125a8c220036a1cf971f85",
+  "10-delivery.md": "c5e13bd13cd51b6568c08f9b5b53524a48d5a935db35f6660d2dc9d0c42133cf",
+  "04-orchestration.md": "0bf75acb63569dba629f25aec3df54a9886b5eae544844d81e6df86942ad41c1",
+  "06-integrations-security.md": "45e81fa6fdd7db232cefe1e9fcd8cdb192582d988815ee0e1c3cfa4517ead0ac"
+}

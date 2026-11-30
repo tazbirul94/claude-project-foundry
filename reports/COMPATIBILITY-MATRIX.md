@@ -1,0 +1,18 @@
+# Compatibility matrix
+Date: 2026-11-30. Source pins: evidence/upstream-lock.json; official documents: evidence/official-fetch.json.
+
+| Surface | Evidence | Status and limit |
+|---|---|---|
+| macOS ARM64, Python 3.14 | evidence/platform.txt, tests | VERIFIED local execution |
+| Python >=3.10 syntax intention | standard library source | UNVERIFIED on other Python versions |
+| Claude 2.1.332 | evidence/claude-version.txt and native validator | VERIFIED CLI and temporary plugin inventory; Markdown schema NOT validated by native command |
+| Native project skill paths/frontmatter | official-skills.md; native validation | VERIFIED documented/static subset + native inventory; live invocation UNVERIFIED |
+| Native agent paths/tools/model inherit | official-sub-agents.md; native validation | VERIFIED documented/static subset + native inventory; model invocation UNVERIFIED |
+| Optional PreToolUse hook shape | official-hooks.md; unit hook inputs | VERIFIED source contract and script tests; live dispatch UNVERIFIED |
+| CLAUDE_PROJECT_DIR and exit 2 | official-hooks.md | VERIFIED documented contract, not end-to-end hook dispatch |
+| Settings merge | unit isolated repositories | VERIFIED tested keys; not every native settings field |
+| Agent teams | official-agent-teams.md | experimental/default-off; not enabled/tested |
+| Plugins/marketplace | official docs and CLI help | evaluated; distribution deferred |
+| MCP/RTK/Caveman | pinned source inspection | default-off; no installation, connectivity or compatibility claim |
+| Linux/Windows | CI file only | UNVERIFIED; not qualified |
+| .NET/Angular and Go/Vue, optional stacks | profile guidance | no stack builds or API examples qualified |

@@ -1,0 +1,8 @@
+# Validation status
+Raw commands/exits/output: reports/evidence/final-checks.json and evidence/*.txt. Source revision recorded in evidence/revisions.json. Current local checks are determined by those files, not this summary alone.
+
+VERIFIED: isolated CLI installer/merge/idempotency/profile selection/update/rollback/uninstall tests; changed-file/collision/symlink/global-target refusals; sensitive backup ignore handling; local config retention; injected ordinary-write-failure restoration; gate empty/failure/advisory/timeout/missing executable/full prevalidation; explicit route cases; optional hook script inputs; evaluation-record parser checks; static links/metadata/byte budgets; installed Claude temporary plugin inventory (four skills/two agents). Native validator did not reject malformed metadata in the negative control; no native Markdown-schema validation is claimed.
+
+Fixture baseline: expected nonzero check.py because empty-list bug intentionally exists; captured separately and not counted as a framework regression. No model solved the fixture.
+
+UNVERIFIED/NOT_RUN: actual model-driven skills/agents and native hook dispatch, effective inherited user/managed settings, live MCP, external dependency/plugin setup, target stack builds, Linux/Windows execution, paid token/productivity benchmarks and semantic adversarial model tests. Local passing tests establish only covered behaviors. CI configuration exists but hosted execution is unverified. Publication/release withheld; version 0.1.0 is a local candidate.

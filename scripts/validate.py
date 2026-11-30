@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Deterministic source checks, not a substitute for native or semantic validation."""
+from pathlib import Path
+import hashlib,json,re,sys
+ROOT=Path(__file__).resolve().parents[1]
+def validate():
+ errors=[]; counts={};names=set()
+ for kind,pattern,allowed in [('skill','runtime/.claude/skills/*/SKILL.md',{'name','description','disable-model-invocation'}),('agent','runtime/.claude/agents/*.md',{'name','description','tools','model'})]:
+  paths=list(ROOT.glob(pattern));counts[kind]=len(paths)
+  for p in paths:
+   text=p.read_text();parts=text.split('---',2)
+   if len(parts)!=3 or parts[0].strip():errors.append(f'{p}: missing frontmatter');continue
+   fields={}
+   for line in parts[1].strip().splitlines():
+    if ':' not in line:errors.append(f'{p}: invalid supported metadata line');continue
+    key,value=line.split(':',1)
+    if key in fields:errors.append(f'{p}: duplicate key')
+    fields[key]=value.strip()
+   if set(fields)-allowed or not fields.get('name') or not fields.get('description'):errors.append(f'{p}: invalid supported metadata')
+   name=fields.get('name','')
+   if name in names:errors.append(f'{p}: duplicate name')
+   names.add(name)
+   if kind=='skill' and (fields.get('disable-model-invocation')!='true' or name!=p.parent.name):errors.append(f'{p}: skill contract')
+   if kind=='agent' and (fields.get('tools')!='Read, Grep, Glob' or fields.get('model')!='inherit' or name!=p.stem):errors.append(f'{p}: agent contract')
+   if len(text.encode())>4000:errors.append(f'{p}: context byte budget exceeded')
+ if len((ROOT/'templates/CLAUDE.md').read_bytes())>1800:errors.append('generated CLAUDE byte budget exceeded')
+ for p in ROOT.rglob('*.md'):
+  if '.git' in p.parts or 'evidence' in p.parts:continue
+  for url in re.findall(r'\[[^\]]+\]\(([^)]+)\)',p.read_text()):
+   if '://' in url or url.startswith('#'):continue
+   dest=p.parent/url.split('#')[0]
+   if not dest.exists():errors.append(f'{p.relative_to(ROOT)}: missing link {url}')
+ for p in list((ROOT/'runtime').rglob('*.json'))+list((ROOT/'integrations').rglob('*.json')):
+  try:json.loads(p.read_text())
+  except ValueError:errors.append(f'{p}: invalid JSON')
+ # This fixture is intentionally broken and must not be used as evidence of suite failure.
+ for name in ('init','onboard','feature','fix','refactor','architecture','migration','api','frontend','security','performance','upgrade','pr','release','incident','documentation'):
+  p=ROOT/f'runtime/.claude/framework/workflows/{name}.md'
+  if not p.exists():errors.append('missing workflow '+name)
+  elif any(term not in p.read_text() for term in ('Entry:','Artifacts:','Dependencies:','Gates:','Approval:','Recovery:','Completion:')):errors.append('incomplete workflow '+name)
+ print(json.dumps({'status':'FAILED' if errors else 'PASS','counts':counts,'errors':errors,'limits':'static supported-subset checks; native validator and semantic review separate'},indent=2))
+ return bool(errors)
+if __name__=='__main__':sys.exit(validate())

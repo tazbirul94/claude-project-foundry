@@ -1,0 +1,18 @@
+{
+  "id": "unit-tests",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "cwd": "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "status": "PASS",
+  "stdout": "",
+  "stderr": "test_acceptance_requires_evidence (test_evaluate.EvaluationTests.test_acceptance_requires_evidence) ... ok\ntest_duplicate_refused (test_evaluate.EvaluationTests.test_duplicate_refused) ... ok\ntest_fractional_counts (test_evaluate.EvaluationTests.test_fractional_counts) ... ok\ntest_invalid_provenance (test_evaluate.EvaluationTests.test_invalid_provenance) ... ok\ntest_mismatch_refused (test_evaluate.EvaluationTests.test_mismatch_refused) ... ok\ntest_missing_not_zero (test_evaluate.EvaluationTests.test_missing_not_zero) ... ok\ntest_nonfinite_metric_refused (test_evaluate.EvaluationTests.test_nonfinite_metric_refused) ... ok\ntest_unequal_tasks_refused (test_evaluate.EvaluationTests.test_unequal_tasks_refused) ... ok\ntest_backup_ignored_by_git (test_framework.FrameworkTests.test_backup_ignored_by_git) ... ok\ntest_collision_preflight (test_framework.FrameworkTests.test_collision_preflight) ... ok\ntest_disabled_integrations (test_framework.FrameworkTests.test_disabled_integrations) ... ok\ntest_doctor_integrity (test_framework.FrameworkTests.test_doctor_integrity) ... ok\ntest_doctor_wrong_json_type (test_framework.FrameworkTests.test_doctor_wrong_json_type) ... ok\ntest_dry_run_no_writes (test_framework.FrameworkTests.test_dry_run_no_writes) ... ok\ntest_gate_dry_plan (test_framework.FrameworkTests.test_gate_dry_plan) ... ok\ntest_gate_empty_blocks (test_framework.FrameworkTests.test_gate_empty_blocks) ... ok\ntest_gate_pass_fail_advisory_timeout_missing (test_framework.FrameworkTests.test_gate_pass_fail_advisory_timeout_missing) ... ok\ntest_gate_prevalidation_executes_nothing (test_framework.FrameworkTests.test_gate_prevalidation_executes_nothing) ... ok\ntest_global_refused (test_framework.FrameworkTests.test_global_refused) ... ok\ntest_hook_paths_and_malformed (test_framework.FrameworkTests.test_hook_paths_and_malformed) ... ok\ntest_local_configuration_survives (test_framework.FrameworkTests.test_local_configuration_survives) ... ok\ntest_malformed_block (test_framework.FrameworkTests.test_malformed_block) ... ok\ntest_merge_idempotency_rollback (test_framework.FrameworkTests.test_merge_idempotency_rollback) ... ok\ntest_ordinary_write_failure_restores_files (test_framework.FrameworkTests.test_ordinary_write_failure_restores_files) ... ok\ntest_owned_edit_blocks_all_writes (test_framework.FrameworkTests.test_owned_edit_blocks_all_writes) ... ok\ntest_remove_selection_and_hooks (test_framework.FrameworkTests.test_remove_selection_and_hooks) ... ok\ntest_routes (test_framework.FrameworkTests.test_routes) ... ok\ntest_strict_gate_schema (test_framework.FrameworkTests.test_strict_gate_schema) ... ok\ntest_symlink_refused (test_framework.FrameworkTests.test_symlink_refused) ... ok\ntest_update_preserves_selections (test_framework.FrameworkTests.test_update_preserves_selections) ... ok\n\n----------------------------------------------------------------------\nRan 30 tests in 2.722s\n\nOK\n"
+}

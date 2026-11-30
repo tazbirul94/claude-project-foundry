@@ -1,0 +1,9 @@
+# Persistent build state
+Date: 2026-11-30 (Europe/Berlin). Version: 0.1.0 local candidate.
+Source: parent starter had no Git repository. Files remain unchanged; SHA256 inventory in reports/evidence/starter-sha256.json. Implementation revision: see Git HEAD and reports/evidence/revisions.json generated during finalization; reports committed after the implementation snapshot may reference that source revision.
+Read: root starter modules 01/02 first, then 08/09 throughout and phase-specific 03–07/10. Original instructions/ path resolved to root module files; framework isolated in this child repository.
+Completed: core, native assets, installer, profiles, workflows, disabled integrations, local regression suite, research and architecture evidence. Independent review bounded to two rounds; high findings fixed and regression-tested; final residual fixes revalidated deterministically.
+Next action: run recorded validation commands if files change; for further qualification obtain approval before live Claude model calls/credential use or external installation. Resume from reports/VALIDATION-STATUS.md and IMPROVEMENT-BACKLOG.md; never reload all research into runtime.
+Blockers: model invocation would use credentials/possibly paid resources; no approval requested yet because local deliverables are the current concrete result. External installs unapproved and unnecessary for core. Linux/Windows, stack examples and live MCP unverified.
+Decisions: ADR 0001 native core, 0002 ownership, 0003 default-off integrations, 0004 two agents. Mutable gate config lives in ignored local file; managed changes refuse update/rollback. Update preserves omitted flags.
+Risks: advisory orchestration budgets, no crash/concurrent installer transaction, limited path hook, unauthenticated local manifest, not all effective native settings inspectable by doctor. Do not label production-ready or claim token savings.

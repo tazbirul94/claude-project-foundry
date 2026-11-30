@@ -1,0 +1,14 @@
+# Improvement backlog
+| ID | Priority | Status | Next action/evidence needed |
+|---|---|---|---|
+| B01 | high | unable to verify | obtain bounded model/credential approval; test actual skills/agents/hook dispatch |
+| B02 | medium | deferred | qualify .NET/Angular and Go/Vue on pinned real targets before executable stack examples |
+| B03 | medium | deferred | run Linux/Windows CI; resolve portability findings before support claims |
+| B04 | medium | deferred | consider lock and crash journal if concurrent/unattended installer use is required |
+| B05 | medium | deferred | inspect named upstream installer/lifecycle/licenses/advisories before opt-in integration approval |
+| B06 | medium | unable to verify | approved matched-arm benchmarks and adversarial semantic runs |
+| B07 | low | deferred | richer doctor schema/effective-settings checks without credential leakage |
+| B09 | medium | deferred | owner must choose distribution license before public publication; no open-source license granted here |
+| B08 | low | deferred | user-level wizard/plugin distribution only with justified need and approval |
+
+No critical/high known local regression finding remains unresolved; B01 is a qualification gate, not evidence that runtime is broken. No risk waiver presumed.
