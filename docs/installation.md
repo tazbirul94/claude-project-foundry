@@ -1,4 +1,6 @@
-# Installation and ownership
+# Optional installation and ownership
+The primary workflow is cloning the project template and running Claude in it; no installation command is needed. This document applies only to copying the framework into another existing repository. Root .claude assets are canonical; the source template marker is not copied. Do not run this installer into the template itself.
+
 The source distribution is a Git repository; no marketplace, package manager or external runtime dependency is needed. Use CLI flags for noninteractive and interactive-terminal use; there is no separate wizard. The default target is the current directory; prefer an explicit absolute path. Existing target directories only. Home, root, global Claude directories and symlink target ancestry are refused. No user-level installer exists.
 
 Managed payload: `.claude/agents/eng-*.md`, `.claude/skills/eng-*/SKILL.md`, `.claude/framework/`, marked CLAUDE.md block, ignore additions and optional merged settings. `.claude/framework/config.json` records selections and advisory limits, not editable project gates. User gates belong to `.claude/framework.local.json`; gate commands execute only with `--execute`. All installed payload paths and original bytes are in `.claude/framework-manifest.json`.

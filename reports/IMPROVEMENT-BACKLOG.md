@@ -12,3 +12,5 @@
 | B08 | low | deferred | user-level wizard/plugin distribution only with justified need and approval |
 
 No critical/high known local regression finding remains unresolved; B01 is a qualification gate, not evidence that runtime is broken. No risk waiver presumed.
+
+Template follow-up: run an approved isolated real Claude session with an actual product brief to observe eng-start selection, architecture/ADR quality and first-slice handoff. No actual product was described for implementation yet. GitHub hosting/template setting and distribution license are not configured. Installer remains optional rather than the primary onboarding route.

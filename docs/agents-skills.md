@@ -1,13 +1,14 @@
 # Capability registry
-| Capability | Owner | Invocation | Access |
+| Need | Owner | Explicit invocation | Automatic eligibility |
 |---|---|---|---|
-| Stack detection/check setup | eng-onboard skill | `/eng-onboard` | normal native permissions |
-| Task workflow | eng-work skill + main conversation | `/eng-work <intent> <objective>` | normal native permissions |
-| Resume | eng-status skill | `/eng-status` | no automatic model call from scripts |
-| Audit areas | eng-audit skill | `/eng-audit <area>` | no automatic installation |
-| Architecture trade-offs | eng-planner agent | ask Claude to use eng-planner | Read/Grep/Glob |
-| Independent review | eng-reviewer agent | ask Claude to use eng-reviewer | Read/Grep/Glob |
-| Stack implementation | main conversation + selected profile | eng-work | existing project boundaries |
-| Routing/checks | framework.py | route/gate/doctor | gate executes argv only with --execute |
+| New product requirements, initial decisions and first slice | eng-start skill | /eng-start <project description> | yes, product-start description |
+| Architecture, principles, consequential project ADRs | eng-architecture skill | /eng-architecture <question> | yes, material design request |
+| Features, fixes, refactoring and tests | eng-work skill + main conversation | /eng-work <intent> <objective> | yes, scoped engineering request |
+| Existing application onboarding | eng-onboard skill | /eng-onboard | yes, existing-code onboarding |
+| Project progress/resume | eng-status skill | /eng-status | yes, status/resume request |
+| Framework catalog audit | eng-audit skill | /eng-audit <area> | no, explicit only |
+| Substantial architecture alternatives | eng-planner agent | ask Claude to use eng-planner | description-based delegation, read-only |
+| Independent significant-change review | eng-reviewer agent | ask Claude to use eng-reviewer | description-based delegation, read-only |
 
-Backend/frontend/QA/security/platform/documentation work use profiles/workflows, not overlapping specialized agents. The reviewer cannot run tests: the main conversation supplies actual raw check evidence and reviewer identifies missing evidence. Read-only tool inventory limits offered tools but is not a filesystem sandbox. All skill invocation is explicit (`disable-model-invocation: true`). Native paths are inventory-enumerated; frontmatter is documentation/static-checked; semantic behavior still needs approved live evaluation.
+Project state: root STATE.md/ROADMAP.md and docs/project/. Framework history: docs/framework and reports. Profiles are guidance selected by actual project/stack; their presence does not load them all. The main conversation owns implementation; no competing domain agents are added.
+Five skills allow native model invocation (`disable-model-invocation: false`); audit remains explicit. Matching is eligible native behavior, not a guarantee of tool choice. Slash commands are the fallback. No extra tool grants are supplied. Agents have Read/Grep/Glob and inherit model; reviewer requests actual execution evidence from the main conversation. Native inventory enumeration and static/document checks do not establish live skill/agent invocation.

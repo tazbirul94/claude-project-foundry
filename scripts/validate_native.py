@@ -10,8 +10,8 @@ ROOT=Path(__file__).resolve().parents[1]
 def run():
  with tempfile.TemporaryDirectory() as td:
   p=Path(td).resolve()
-  for name in ('skills','agents'):shutil.copytree(ROOT/'runtime/.claude'/name,p/name)
-  (p/'.claude-plugin').mkdir();(p/'.claude-plugin/plugin.json').write_text(json.dumps({'name':'cef-validation-only','version':'0.1.0','author':{'name':'Local validation fixture'},'description':'Temporary inventory probe; never installed.'}))
+  for name in ('skills','agents'):shutil.copytree(ROOT/'.claude'/name,p/name)
+  (p/'.claude-plugin').mkdir();(p/'.claude-plugin/plugin.json').write_text(json.dumps({'name':'cef-validation-only','version':(ROOT/'VERSION').read_text().strip(),'author':{'name':'Local validation fixture'},'description':'Temporary inventory probe; never installed.'}))
   (p/'README.md').write_text((ROOT/'README.md').read_text())
   def probe():
    cmd=['claude','plugin','validate',str(p),'--strict','--json'];r=subprocess.run(cmd,capture_output=True,text=True,timeout=30)
@@ -22,5 +22,5 @@ def run():
   inventory=positive['output'].get('provides') or {}
   result={'positive':positive,'negative_control':negative,'limitation':'Native validator enumerates component paths but does not reject malformed skill metadata on tested CLI. Markdown fields are documentation-checked + restricted static-validator checked only. Live discovery/invocation remains UNVERIFIED.'}
   print(json.dumps(result,indent=2))
-  return int(positive['exit_code']!=0 or len(inventory.get('skills',[]))!=4 or len(inventory.get('agents',[]))!=2)
+  return int(positive['exit_code']!=0 or len(inventory.get('skills',[]))!=len(list((ROOT/'.claude/skills').glob('*/SKILL.md'))) or len(inventory.get('agents',[]))!=len(list((ROOT/'.claude/agents').glob('*.md'))))
 if __name__=='__main__':sys.exit(run())

@@ -1,46 +1,62 @@
-# Claude Code Engineering Framework
-A standalone project-local framework candidate, version 0.1.0. No public distribution license has been selected; owner choice is required before publication. Uses native Claude Code skills and agents with a standard-library Python installer and deterministic gates. It does not install an application stack or external orchestrator.
+# Claude Code Engineering Project Template
+Clone this repository and build your actual application inside it. The root `.claude/` contains native skills and agents, so there is no framework installer or plugin-loading step for normal use.
 
-## Quick start
-Requirements: Python 3.10+ (tested: 3.14), Git for version control, installed Claude Code (CLI validation tested: 2.1.332). Verified execution platform: macOS ARM64. Linux/Windows are unqualified; CI configuration is provided, not claimed executed.
-Run from this repository, with an existing target directory:
+## Start a project
+Once this repository is hosted on GitHub, create your own repository with **Use this template**, or clone your copy. From the resulting project directory:
 ```sh
-python3 scripts/framework.py install --target /absolute/path/to/project --profiles go-vue --dry-run
-python3 scripts/framework.py install --target /absolute/path/to/project --profiles go-vue
-python3 scripts/framework.py doctor --target /absolute/path/to/project
+claude
 ```
-For .NET/Angular select `dotnet-angular`. Omit profiles for a technology-agnostic core. Review all planned paths. Existing native files with conflicting ownership stop installation; CLAUDE.md receives a marked block and settings are merged only when hooks are selected. Backups and hashes live in a local ignored manifest.
-Start a fresh trusted Claude session in the target project. Invoke `/eng-onboard`, `/eng-work fix <objective>`, `/eng-status` or `/eng-audit security`. The two agents are requested in natural language: “Use eng-reviewer to review these files and test evidence.” Native component inventory was enumerated; frontmatter was documentation/static-checked; actual model-driven invocation requires an approved live session and remains unverified here.
+Then describe the product:
+```text
+/eng-start Build a booking platform for a small clinic using .NET and Angular.
+Define the requirements, choose an appropriate architecture and design principles,
+create only the necessary ADRs, then implement the first usable slice with tests.
+```
+You can also describe the project in normal language. Claude can select matching skills by their descriptions; explicit slash commands give you direct control if selection is missed. Native automatic selection is model behavior, not a guarantee or a background service.
 
-## Configure checks
-Create `.claude/framework.local.json` in the target (ignored, preserved on uninstall):
-```json
-{"gates":[{"name":"tests","argv":["python3","-m","unittest","discover","-s","tests"],"timeout":60,"blocking":true}]}
+`eng-start` inspects existing files, captures requirements and constraints, selects architecture and relevant profiles, records design principles and consequential ADRs, and creates the application roadmap/state. It continues with reversible implementation when your request includes building. Material unknowns and restricted actions still require clarification/approval. It does not impose microservices, DDD or CQRS on every project.
+
+## Work on the actual application
+```text
+Add authentication and appointment cancellation, following our architecture.
+Fix the failing authorization test.
+Review this feature for correctness and security.
+/eng-work feature Add appointment reminders
+/eng-status
 ```
-Use only commands inspected in your target project. From that project:
+Claude can use eng-work, eng-architecture, eng-onboard and eng-status according to the request. The main conversation implements; eng-planner supports substantial design choices and eng-reviewer independently reviews significant changes. Architecture is revisited only when requirements or boundaries warrant it. Only relevant stack guidance is loaded.
+
+| Path | Purpose |
+|---|---|
+| `CLAUDE.md` | Short application engineering instructions |
+| `.claude/skills/` | Native start, architecture, work, onboard, status and explicit audit skills |
+| `.claude/agents/` | Read-only planner and reviewer |
+| `.claude/framework/` | Shared policy, workflows, project-document templates and selective profile guidance |
+| `docs/project/` | Your project's brief, architecture, principles, profile selection and ADRs |
+| `STATE.md`, `ROADMAP.md` | Your application progress and next actions |
+| `docs/framework/`, `docs/framework/adr/`, `reports/` | Framework construction/validation history, separate from product decisions |
+| Application source | Created in a layout appropriate to your selected architecture |
+
+No product architecture or business code is preselected. `/eng-start` writes actual project decisions under `docs/project/`, not the framework's own ADRs. For existing code added to this template, use `/eng-onboard` to preserve and understand it first. Do not copy framework build-state evidence into application state.
+
+## Checks and boundaries
+The template requires installed Claude Code; helper scripts use Python 3.10+ (locally tested: Python 3.14, macOS ARM64, Claude 2.1.332).
+```sh
+python3 .claude/framework/framework.py doctor
+```
+Doctor checks template/local configuration; it does not prove that the application builds or that native skill selection occurred. Framework self-tests live in `tests/`; keep application checks distinct. Configure inspected application commands in ignored `.claude/framework.local.json`:
+```json
+{"gates":[{"name":"application-tests","argv":["your-reviewed-test-command"],"timeout":60,"blocking":true}]}
+```
 ```sh
 python3 .claude/framework/framework.py gate
 python3 .claude/framework/framework.py gate --execute
 ```
-`gate` plans without execution. `--execute` runs the reviewed commands with your user privileges. No gates returns exit 2, failing blocking checks return 1, all blocking checks passing returns 0. Advisory failures remain in output. Raw diagnostics are preserved on stdout/stderr. Do not place secrets in commands; do not commit local configuration.
+The first command plans; the second executes reviewed commands with your privileges. Empty gates block rather than imply success. Add the local file to ignore rules before writing sensitive configuration; never put credentials in it. Native permissions remain authoritative. External installs, global changes, credentials, paid services and destructive actions require approval. No hooks, external MCP servers or plugins are enabled by default.
 
-## Updates and removal
-```sh
-python3 scripts/framework.py update --target /absolute/path/to/project --dry-run
-python3 scripts/framework.py update --target /absolute/path/to/project
-python3 scripts/framework.py rollback --target /absolute/path/to/project --dry-run
-python3 scripts/framework.py uninstall --target /absolute/path/to/project
-```
-Update preserves selections when flags are omitted. `--profiles` with no values removes all selected profiles; `--no-hooks` removes the framework hook and restores original settings. Rollback and uninstall are aliases restoring pre-install file bytes; they do not roll back an upstream release. Modified managed files block the operation before writes. Export your edits, remove using the previous release, then reinstall and reapply reviewed changes; no force overwrite exists. Locally retained gate/task state keeps ignore protection after uninstall. Empty directories may remain. Keep the installation manifest: deleting it loses automatic restoration. See [installation](docs/installation.md).
+## Template updates and optional distribution
+Your application's commits belong to your repository. Review upstream template updates in a branch and merge deliberately; rerun framework and project checks. Do not reset your application to the template or overwrite your project decisions.
 
-## Optional hooks and integrations
-Add `--hooks` only after inspecting `runtime/.claude/framework/hooks/protect.py`; it merges an optional PreToolUse credential-path guard. The default adds no settings, grants no permissions and enables no MCP server or plugin. Hooks are not a sandbox and do not guard shell commands. External integrations and user-level installation require a separate reviewed approval; user-level installation is deliberately unsupported by this installer.
+The reversible installer is retained only for adding the framework to another existing repository; see [optional installation](docs/installation.md). No plugin distribution is currently implemented or needed for this template workflow. No GitHub remote, hosted template setting or public release has been created here.
 
-## Verification and limits
-```sh
-python3 -m unittest discover -s tests -v
-python3 scripts/validate.py
-python3 scripts/validate_native.py
-```
-Read [validation status](reports/VALIDATION-STATUS.md), [security audit](reports/SECURITY-AUDIT.md), [research](docs/research/competitive-analysis.md), [architecture](docs/architecture/README.md), [evaluation protocol](evaluation/README.md) and [state](STATE.md).
-No production-readiness, token-savings, stack-build or live MCP claims are made. Stack profiles are reviewed guidance, not qualified application templates. Model costs/availability and prompt behavior remain unmeasured.
+Read [template design](docs/framework/adr/0005-project-template.md), [skill registry](docs/agents-skills.md), [validation status](reports/VALIDATION-STATUS.md) and [security](docs/security.md). Live model-driven selection/execution, actual application builds, cross-platform qualification and token savings remain unverified. No public distribution license has been selected. This is a local template candidate, not a production-ready application.

@@ -16,3 +16,5 @@ Date: 2026-11-30. Source pins: evidence/upstream-lock.json; official documents: 
 | MCP/RTK/Caveman | pinned source inspection | default-off; no installation, connectivity or compatibility claim |
 | Linux/Windows | CI file only | UNVERIFIED; not qualified |
 | .NET/Angular and Go/Vue, optional stacks | profile guidance | no stack builds or API examples qualified |
+
+Template 0.2.0 delta: canonical root .claude contains six skills and two agents; five skills are model-invocation eligible and framework audit is explicit. Root helper and template doctor are locally tested; docs/project config selects profiles. Static metadata/native inventory do not prove actual model selection. See PROJECT-TEMPLATE-VALIDATION.md for current evidence; earlier four-skill counts are historical.

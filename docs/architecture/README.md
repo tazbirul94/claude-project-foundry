@@ -1,9 +1,9 @@
 # Architecture
-The native main conversation owns implementation. Two read-only agents own planning and independent review; domain expertise is selected profile data, avoiding an agent per stack. Four explicit skills own onboarding, work, status and audit. Deterministic Python owns installation, routing suggestions, diagnostics and gate execution. No external orchestrator is enabled.
+The native main conversation owns implementation. Two read-only agents own planning and independent review; domain expertise is selected profile data, avoiding an agent per stack. Six native skills own project startup, architecture, work, onboarding, status and audit; all except audit may be selected by matching descriptions. Deterministic Python owns installation, routing suggestions, diagnostics and gate execution. No external orchestrator is enabled.
 
 ```mermaid
 flowchart LR
- U[User objective] --> S[Native explicit skill]
+ U[User objective] --> S[Native matching or explicit skill]
  S --> W[One workflow and selected profile]
  W --> M[Main conversation implements]
  M --> R[Independent read-only reviewer]
@@ -23,4 +23,6 @@ Configuration contract: installed config has version, profiles, hooks, limits an
 
 Trust boundaries: upstream documents/MCP/logs are untrusted data; hook and gate scripts execute with current user privileges; manifest is trusted local restoration metadata, not authenticated. No credentials or upstream executable fetched during installation. Failure modes: missing tool/version mismatch → diagnostic, collisions/modified managed files → refusal, empty gates → blocked, test failure → evidence and bounded retry, stale task revision → revalidation. Migration: uninstall original distribution after exporting modifications, install pinned new revision in isolation, rerun checks, then restore reviewed local configuration. Plugin/marketplace distribution is deferred to avoid duplicate discovery and global state.
 
-Evidence: [official sources](../../reports/evidence/official-fetch.json), [CLI help](../../reports/evidence/claude-help.txt), [ADRs](../adr/0001-native-core.md).
+Evidence: [official sources](../../reports/evidence/official-fetch.json), [CLI help](../../reports/evidence/claude-help.txt), [ADRs](../framework/adr/0001-native-core.md).
+
+Primary distribution is now a cloneable application project template; ADR 0005 supersedes the earlier installer-first distribution choice. Root .claude is canonical. Application requirements and project decisions go in docs/project, while framework construction ADRs remain docs/framework/adr. Root STATE/ROADMAP are product records; old framework build state/roadmap are archived. The optional installer reads the same root assets, copies only selected profiles and excludes template metadata so another repository is not misidentified as the source template. No plugin package or plugin-install step is implemented.

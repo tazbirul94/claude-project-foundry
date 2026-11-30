@@ -1,5 +1,5 @@
 # doctor
-Entry: Installed framework.
+Entry: cloned project template or optionally installed framework.
 Steps and agents/skills: Run local doctor; inspect reported conflicts without auto-fixing. Main conversation implements; eng-reviewer reviews significant changes independently. Follow policy limits.
 Artifacts: diagnostic report; structured handoff with source revision and next action.
 Dependencies: actual repository manifests/contracts, selected profile, reviewed commands; no automatic installation.

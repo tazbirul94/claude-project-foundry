@@ -2,7 +2,7 @@
 """Local-only framework installer and deterministic gates; Python standard library."""
 import argparse, base64, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
-VERSION = '0.1.0'
+VERSION = '0.2.0'
 SOURCE = Path(__file__).resolve().parents[1]
 MANIFEST = '.claude/framework-manifest.json'
 START, END = '<!-- cef:start -->', '<!-- cef:end -->'
@@ -40,11 +40,14 @@ def target_path(raw):
 
 def payload(profiles, hooks):
  result={}
- for p in (SOURCE/'runtime').rglob('*'):
-  if p.is_file(): result[p.relative_to(SOURCE/'runtime').as_posix()]=p.read_bytes()
+ for folder in ('agents','skills','framework'):
+  for p in (SOURCE/'.claude'/folder).rglob('*'):
+   rel=p.relative_to(SOURCE).as_posix()
+   if p.is_file() and '__pycache__' not in p.parts and not rel.startswith('.claude/framework/profiles/') and p.name not in ('template.json','config.json'):
+    result[rel]=p.read_bytes()
  result['.claude/framework/framework.py']=Path(__file__).read_bytes()
  for name in profiles:
-  p=SOURCE/'profiles'/f'{name}.md'
+  p=SOURCE/'.claude/framework/profiles'/f'{name}.md'
   if not p.is_file(): raise ValueError('unknown profile: '+name)
   result[f'.claude/framework/profiles/{name}.md']=p.read_bytes()
  result['.claude/framework/config.json']=(json.dumps({'version':VERSION,'profiles':profiles,'hooks':hooks,'limits':{'delegation_depth':1,'review_rounds':2,'retries':1},'gates':[]},indent=2)+'\n').encode()
@@ -129,7 +132,17 @@ def uninstall(args):
 
 def doctor(args):
  root=target_path(args.target);issues=[];mp=safe(root,MANIFEST)
- if not mp.exists(): issues.append('framework not installed')
+ template=safe(root,'.claude/framework/template.json')
+ if not mp.exists() and not template.exists(): issues.append('framework not installed and project template missing')
+ elif template.exists() and not mp.exists():
+  metadata=read_json(template)
+  if metadata.get('mode')!='project-template' or metadata.get('version')!=VERSION:issues.append('invalid template metadata')
+  required=['scripts/framework.py','.claude/framework/framework.py','.claude/framework/config.json','.claude/framework/policy.md','.claude/framework/templates/project/adr.md']
+  required += [f'.claude/skills/{name}/SKILL.md' for name in ('eng-start','eng-architecture','eng-work','eng-onboard','eng-status','eng-audit')]
+  required += [f'.claude/agents/{name}.md' for name in ('eng-planner','eng-reviewer')]
+  required += [f'.claude/framework/workflows/{name}.md' for name in ('init','architecture','feature','fix','review','test')]
+  for rel in required:
+   if not safe(root,rel).exists():issues.append('missing template component: '+rel)
  else:
   m=read_json(mp)
   for rel,rec in m['files'].items():
@@ -141,6 +154,12 @@ def doctor(args):
   local=safe(root,'.claude/framework.local.json')
   if local.exists(): validate_gates(read_json(local))
   if c.get('version')!=VERSION or any(p not in PROFILES for p in c.get('profiles',[])):issues.append('invalid config')
+ project=safe(root,'docs/project/config.json')
+ if project.exists():
+  selected=read_json(project).get('profiles',[])
+  if not isinstance(selected,list) or not all(isinstance(p,str) and p in PROFILES for p in selected):raise ValueError('invalid project profiles')
+  for name in selected:
+   if not safe(root,f'.claude/framework/profiles/{name}.md').exists():issues.append('selected profile unavailable: '+name)
  for rel in ('.claude/settings.json','.claude/settings.local.json','.mcp.json'):
   p=safe(root,rel)
   if p.exists():
@@ -155,7 +174,7 @@ def doctor(args):
   v=subprocess.run([claude,'--version'],capture_output=True,text=True,timeout=10);print(v.stdout.strip())
   if not v.stdout.startswith('2.1.332 '):print('WARNING: version differs from tested CLI; revalidate native discovery')
  else: issues.append('claude unavailable')
- print(json.dumps({'status':'FAILED' if issues else 'VERIFIED_LOCAL','issues':issues,'live_mcp':'NOT_TESTED','model_invocation':'NOT_TESTED'},indent=2))
+ print(json.dumps({'status':'FAILED' if issues else 'VERIFIED_LOCAL','issues':issues,'live_mcp':'NOT_TESTED','model_invocation':'NOT_TESTED','mode':'project-template' if template.exists() and not mp.exists() else 'installed'},indent=2))
  return bool(issues)
 
 def route(args):

@@ -1,3 +1,7 @@
+# Current validation — project template 0.2.0
+Primary use is now clone-and-prompt in the actual application repository. Current evidence: reports/evidence/template-checks.json and reports/PROJECT-TEMPLATE-VALIDATION.md. The former 0.1.0 installer-first results below are historical and do not establish native prompt behavior.
+
+## Historical 0.1.0 validation
 # Validation status
 Raw commands/exits/output: reports/evidence/final-checks.json and evidence/*.txt. Source revision recorded in evidence/revisions.json. Current local checks are determined by those files, not this summary alone.
 

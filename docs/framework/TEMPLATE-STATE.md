@@ -1,0 +1,6 @@
+# Framework template maintenance state
+Date: 2026-11-30. Version: 0.2.0 local candidate. Previous source revision e42fe14.
+Requirement: user clones this as the actual application workspace, describes product requirements, and invokes skills for architecture/principles/ADRs and implementation. Primary distribution is project template, not plugin or installer.
+Implemented: canonical root .claude assets, eng-start/eng-architecture and native model-selectable work/onboard/status, root product STATE/ROADMAP, distinct framework vs project documentation, template diagnostics and optional installer compatibility.
+Validation: current commands/results in reports/evidence/template-checks.json; independent review bounded to two passes with findings in reports/REVIEW-SUMMARY.md. Native discovery/invocation remains unverified because no live model/credential invocation was authorized here. No actual product is initialized.
+Next action: supply an actual product description in a trusted Claude session and run /eng-start; for further framework qualification obtain approval before credential/paid live tests. Keep normal product tasks out of framework construction history. Do not mark an application complete from template self-tests.

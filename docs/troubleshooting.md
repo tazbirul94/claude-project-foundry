@@ -7,3 +7,7 @@
 - Missing MCP: default disabled is intentional. Doctor does not test connectivity. Review the integration catalog before approval.
 - Stale task evidence: compare revision and working tree, rerun relevant checks.
 - Interrupted installer: inspect manifest and Git diff; atomic individual writes do not guarantee crash-atomic multi-file installation.
+
+- Clone-and-prompt: start Claude at the repository root so root .claude skills/agents and CLAUDE.md are in native scope. There is no plugin-loading step. Use /eng-start explicitly if natural-language skill selection is missed.
+- NOT_STARTED state: supply the actual product description; framework construction history is deliberately not treated as application work.
+- No application tests yet: mark them NOT_CONFIGURED and validate the design milestone honestly; framework self-tests do not establish application correctness.

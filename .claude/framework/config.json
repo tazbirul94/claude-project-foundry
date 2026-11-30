@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "profiles": [],
+  "hooks": false,
+  "limits": {
+    "delegation_depth": 1,
+    "review_rounds": 2,
+    "retries": 1
+  },
+  "gates": []
+}

@@ -1,0 +1,4 @@
+# Your application decisions
+This directory belongs to the project you build from the template. `/eng-start` writes the project brief, architecture, design principles, selected stack/profiles and needed ADRs here after inspecting your description and existing files. No architecture has been chosen yet.
+
+Expected outputs: brief.md, architecture.md, principles.md, config.json and adr/NNNN-title.md. Root STATE.md and ROADMAP.md track your product. Do not copy the framework's own ADRs or build status as product decisions. Application source layout is selected from requirements; no business application is bundled.

@@ -1,4 +1,4 @@
-import contextlib, importlib.util, io, json, os, subprocess, sys, tempfile, unittest
+import contextlib, importlib.util, io, json, os, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
@@ -13,6 +13,22 @@ class FrameworkTests(unittest.TestCase):
  def snapshot(self):return {p.relative_to(self.root).as_posix():p.read_bytes() for p in self.root.rglob('*') if p.is_file()}
  def test_disabled_integrations(self):
   self.install();self.assertFalse((self.root/'.claude/settings.json').exists());self.assertFalse((self.root/'.mcp.json').exists());self.assertFalse(json.loads((self.root/'.claude/framework/config.json').read_text())['hooks'])
+ def copy_template(self):
+  shutil.copytree(ROOT/'.claude',self.root/'.claude',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+  (self.root/'scripts').mkdir();shutil.copyfile(ROOT/'scripts/framework.py',self.root/'scripts/framework.py')
+ def test_template_doctor_and_helper(self):
+  self.copy_template();self.cli('doctor')
+  p=subprocess.run([sys.executable,str(self.root/'.claude/framework/framework.py'),'doctor','--target',str(self.root)],capture_output=True,text=True)
+  self.assertEqual(p.returncode,0,p.stderr);self.assertIn('project-template',p.stdout)
+ def test_template_doctor_missing_components(self):
+  self.copy_template()
+  for rel in ('.claude/skills/eng-work/SKILL.md','.claude/skills/eng-architecture/SKILL.md','.claude/agents/eng-planner.md','.claude/framework/config.json','.claude/framework/policy.md'):
+   p=self.root/rel;data=p.read_bytes();p.unlink();self.cli('doctor',code=1);p.write_bytes(data)
+ def test_template_project_profile_validation(self):
+  self.copy_template();p=self.root/'docs/project/config.json';p.parent.mkdir(parents=True);p.write_text('{"profiles":["go-vue"]}');self.cli('doctor')
+  p.write_text('{"profiles":"go-vue"}');self.cli('doctor',code=1)
+ def test_installer_excludes_template_marker_and_unselected_profiles(self):
+  self.install('--profiles','go-vue');self.assertFalse((self.root/'.claude/framework/template.json').exists());self.assertEqual([p.stem for p in (self.root/'.claude/framework/profiles').glob('*.md')],['go-vue'])
  def test_dry_run_no_writes(self):
   self.install('--dry-run','--hooks');self.assertEqual(self.snapshot(),{})
  def test_merge_idempotency_rollback(self):
@@ -74,7 +90,7 @@ class FrameworkTests(unittest.TestCase):
  def test_doctor_integrity(self):
   self.install();self.cli('doctor');(self.root/'.claude/agents/eng-planner.md').unlink();self.cli('doctor',code=1)
  def test_hook_paths_and_malformed(self):
-  script=ROOT/'runtime/.claude/framework/hooks/protect.py'
+  script=ROOT/'.claude/framework/hooks/protect.py'
   for event,code in [({'tool_name':'Read','tool_input':{'file_path':'/project/.env'}},2),({'tool_name':'Write','tool_input':{'file_path':'/project/.env.example'}},0),({'tool_name':'Edit','tool_input':{'file_path':'/home/a/.ssh/key'}},2),({'tool_name':'Read','tool_input':{'file_path':'/project/code.py'}},0),({'tool_name':'Bash','tool_input':{'command':'cat .env'}},0),({'tool_name':'Read','tool_input':{}},2)]:
    p=subprocess.run([sys.executable,str(script)],input=json.dumps(event),text=True,capture_output=True,timeout=2);self.assertEqual(p.returncode,code,p.stderr)
   p=subprocess.run([sys.executable,str(script)],input='not JSON',text=True,capture_output=True,timeout=2);self.assertEqual(p.returncode,2)
