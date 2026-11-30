@@ -1,0 +1,43 @@
+{
+  "source_revision": "b562b34f5fd55aa95c1df9282409079f287915e6",
+  "checks": [
+    {
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--no-hardlinks",
+        "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpl6u_wgue/new-application"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpl6u_wgue/new-application/.claude/framework/framework.py",
+        "doctor",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpl6u_wgue/new-application"
+      ],
+      "exit_code": 0,
+      "stdout": "2.1.332 (Claude Code)\n{\n  \"status\": \"VERIFIED_LOCAL\",\n  \"issues\": [],\n  \"live_mcp\": \"NOT_TESTED\",\n  \"model_invocation\": \"NOT_TESTED\",\n  \"mode\": \"project-template\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpl6u_wgue/new-application",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "pass": true
+}
