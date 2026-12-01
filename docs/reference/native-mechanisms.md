@@ -10,7 +10,7 @@ Native instruction files in the launch-directory ancestry are assembled into con
 A path-scoped rule is optional Markdown with `paths` YAML frontmatter. Unscoped rules can add startup context. The template currently has no active rules directory: the example is outside native scope. Adapt its glob to actual application files and avoid contradicting the selected validation mode. The same [official memory/rules reference](https://code.claude.com/docs/en/memory#path-specific-rules) explains loading and supported metadata.
 
 ## Skills and legacy commands
-Native skills live at .claude/skills/name/SKILL.md. The frontmatter name identifies `/name`; a description supports model selection when not disabled. Detailed body text is used on invocation rather than copying all reference docs into startup. In this template, framework-audit disables model invocation; the other eight are eligible, not guaranteed to run automatically.
+Native skills live at .claude/skills/name/SKILL.md. The frontmatter name identifies `/name`; a description supports model selection when not disabled. Detailed body text is used on invocation rather than copying all reference docs into startup. In this template, framework-audit disables model invocation; the other thirteen are eligible, not guaranteed to run automatically.
 
 Legacy .claude/commands/*.md is another command mechanism; a local file does not automatically gain a `/project-name:` prefix. Plugin namespaces are a separate case. Foundry uses skills and does not duplicate them as legacy commands. Dynamic shell/context features can execute code and are not added to these skills. See [official skills documentation](https://code.claude.com/docs/en/skills).
 

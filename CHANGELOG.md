@@ -1,4 +1,7 @@
 # Changelog
+## Unreleased — four focused testing skills
+Added unit-testing, integration-testing, load-testing and performance-testing with distinct boundaries, version-aware existing-tool reuse, specific evidence templates, full manuals and selection guide. Load/performance execution requires explicit bounded scope; no runner is installed or traffic generated automatically.
+
 ## Unreleased — collaboration and conflict resolution
 Added resolve-conflicts skill, read-only Git conflict inventory, collaboration/resolution templates and full skill documentation. Handles active merge/rebase state, unmerged stages, shared state/ADR/configuration reconciliation and post-integration verification without remote actions or blanket side selection.
 

@@ -4,7 +4,7 @@ A Claude Code project template for building your application from a description,
 
 ## Understand the template
 
-Use the [short engineering workflow cheat sheet](docs/cheatsheets/engineering-workflow.md) for annotated agent/skill/hook recipes. Start with the [complete handbook](docs/README.md), [when-to-use-what guide](docs/when-to-use-what.md), [ten skill manuals](docs/reference/skills/README.md) and [component/agent references](docs/reference/native-mechanisms.md).
+Use the [short engineering workflow cheat sheet](docs/cheatsheets/engineering-workflow.md) for annotated agent/skill/hook recipes. Start with the [complete handbook](docs/README.md), [when-to-use-what guide](docs/when-to-use-what.md), [fourteen skill manuals](docs/reference/skills/README.md) and [component/agent references](docs/reference/native-mechanisms.md).
 
 ![Foundry project structure: native definitions, explicit helpers and inactive optional configuration](docs/assets/project-structure.svg)
 

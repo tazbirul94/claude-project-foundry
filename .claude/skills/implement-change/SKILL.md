@@ -12,3 +12,4 @@ Global changes, package installation, credentials, paid services, destructive op
 
 After significant slices use iteration-review for source-bound gates, security, claim evidence, MR findings and bounded review-pattern lessons.
 Use resolve-conflicts if concurrent work or Git conflicts block the task; do not overwrite another contributor’s changes.
+For focused testing, use unit-testing or integration-testing for behavior/boundaries, load-testing for bounded system traffic, and performance-testing for profiling/baseline comparisons; select only relevant skills.

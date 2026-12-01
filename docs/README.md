@@ -42,3 +42,5 @@ Framework maintenance/history stays under docs/framework and reports. Your appli
 See the [clone-to-review walkthrough](walkthroughs/bootstrap-example.md) for automatic project discovery, the requirements interview, runnable sample, iterative security/MR review, ADRs and evidence limits. The source template now registers two local hooks; historical default-off reports describe earlier revisions.
 
 For multiple contributors or concurrent sessions, use [/resolve-conflicts](reference/skills/resolve-conflicts.md) for branch/worktree coordination, ownership and verified local conflict resolution.
+
+Choose among unit-testing, integration-testing, load-testing and performance-testing using the [testing selection guide](testing-guide.md); each skill has a distinct boundary and evidence requirements.

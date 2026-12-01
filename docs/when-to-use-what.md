@@ -40,3 +40,5 @@ Continue already authorized reversible local work with verified facts and explic
 Use [/iteration-review](reference/skills/iteration-review.md) after significant slices or for local security/MR review, source-bound evidence, ADR impact and bounded checklist lessons.
 
 Use [/resolve-conflicts](reference/skills/resolve-conflicts.md) to plan concurrent work or handle merge/rebase conflicts. Separate task branches/worktrees, agree owners/interfaces and verify integrated behavior; a clean textual merge is insufficient.
+
+Choose among unit-testing, integration-testing, load-testing and performance-testing using the [testing selection guide](testing-guide.md); each skill has a distinct boundary and evidence requirements.

@@ -9,3 +9,5 @@ Source base: 594fe85. Date: 2026-12-01.
 Combined review follow-up (2026-12-01): explicit source-mapped review passes, compact reviewer package and reusable matrix implemented. Qualification evidence: reports/COMBINED-REVIEW-VALIDATION.md; live semantic review remains unverified.
 
 Collaboration follow-up (2026-12-01): resolve-conflicts, read-only Git operation/index inventory and coordination template implemented. Local Git fixture qualification is recorded in reports/COLLABORATION-VALIDATION.md; live resolution/remote hosting policies remain unverified.
+
+Testing follow-up (2026-12-01): four focused native testing skills, evidence templates and selection manual implemented. Qualification: reports/TESTING-SKILLS-VALIDATION.md. Actual application-stack and load/benchmark execution remain separate scoped tasks.

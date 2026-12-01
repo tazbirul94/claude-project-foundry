@@ -1,3 +1,6 @@
+## Focused testing skills update — 2026-12-01
+Current inventory, evidence and qualification limits: [TESTING-SKILLS-VALIDATION.md](TESTING-SKILLS-VALIDATION.md). Historical results below do not qualify live application testing or measured load/performance.
+
 ## Collaboration update — 2026-12-01
 Current scope and evidence: [COLLABORATION-VALIDATION.md](COLLABORATION-VALIDATION.md). Historical results below do not qualify the new skill or live semantic conflict resolution.
 

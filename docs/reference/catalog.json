@@ -69,6 +69,34 @@
       "guide": "docs/reference/skills/resolve-conflicts.md",
       "invocation": "/resolve-conflicts",
       "model_invocation": true
+    },
+    {
+      "name": "unit-testing",
+      "source": ".claude/skills/unit-testing/SKILL.md",
+      "guide": "docs/reference/skills/unit-testing.md",
+      "invocation": "/unit-testing",
+      "model_invocation": true
+    },
+    {
+      "name": "integration-testing",
+      "source": ".claude/skills/integration-testing/SKILL.md",
+      "guide": "docs/reference/skills/integration-testing.md",
+      "invocation": "/integration-testing",
+      "model_invocation": true
+    },
+    {
+      "name": "load-testing",
+      "source": ".claude/skills/load-testing/SKILL.md",
+      "guide": "docs/reference/skills/load-testing.md",
+      "invocation": "/load-testing",
+      "model_invocation": true
+    },
+    {
+      "name": "performance-testing",
+      "source": ".claude/skills/performance-testing/SKILL.md",
+      "guide": "docs/reference/skills/performance-testing.md",
+      "invocation": "/performance-testing",
+      "model_invocation": true
     }
   ],
   "agents": [
@@ -112,7 +140,8 @@
     "docs/skill-migration.md",
     "docs/cheatsheets/engineering-workflow.md",
     "docs/walkthroughs/bootstrap-example.md",
-    "docs/research/combined-review.md"
+    "docs/research/combined-review.md",
+    "docs/testing-guide.md"
   ],
   "assets": [
     "docs/assets/project-structure.svg",

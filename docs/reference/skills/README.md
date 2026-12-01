@@ -14,8 +14,12 @@ Each page is specific to the actual runtime implementation: purpose, use/non-use
 | [/project-status](project-status.md) | Resume or explain application progress from persisted project state and the actual source revision, without manufacturing progress. |
 | [/iteration-review](iteration-review.md) | Review iteration/local MR correctness, security, claim evidence, ADR impact and bounded checklist lessons. |
 | [/resolve-conflicts](resolve-conflicts.md) | Coordinate parallel repository work and resolve local conflicts with both intents and checks preserved. |
+| [/unit-testing](unit-testing.md) | Create, improve and execute isolated behavior/edge-case/regression tests. |
+| [/integration-testing](integration-testing.md) | Exercise real cooperation across a selected application boundary with isolated fixtures and explicit dependency evidence. |
+| [/load-testing](load-testing.md) | Evaluate system correctness and agreed latency/error goals under a bounded authorized traffic profile. |
+| [/performance-testing](performance-testing.md) | Create reproducible profiling/benchmark evidence and compare a candidate with a comparable baseline while preserving correctness. |
 | [/framework-audit](framework-audit.md) | Explicitly audit a selected Foundry area using inspected artifacts, source contracts and deterministic evidence. |
 
-Seven skills are model-selection eligible; framework-audit is explicit-only. Invocation eligibility does not guarantee Claude will choose it. No skill adds allowed-tools/model metadata. Commands are skills; the template does not duplicate them in a legacy commands directory. See [native mechanisms](../native-mechanisms.md) and [old-name migration](../../skill-migration.md).
+Thirteen skills are model-selection eligible; framework-audit is explicit-only. Invocation eligibility does not guarantee Claude will choose it. No skill adds allowed-tools/model metadata. Commands are skills; the template does not duplicate them in a legacy commands directory. See [native mechanisms](../native-mechanisms.md) and [old-name migration](../../skill-migration.md).
 
 Use [/iteration-review](iteration-review.md) after significant slices or for local security/MR review, source-bound evidence, ADR impact and bounded checklist lessons.
