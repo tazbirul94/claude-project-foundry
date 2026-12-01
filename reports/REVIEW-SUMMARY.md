@@ -1,3 +1,6 @@
+## Collaboration update — 2026-12-01
+Current scope and evidence: [COLLABORATION-VALIDATION.md](COLLABORATION-VALIDATION.md). Historical results below do not qualify the new skill or live semantic conflict resolution.
+
 ## Combined review update — 2026-12-01
 Current skill synthesis and limits: [COMBINED-REVIEW-VALIDATION.md](COMBINED-REVIEW-VALIDATION.md). Historical results below do not qualify live model behavior.
 

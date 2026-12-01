@@ -13,6 +13,7 @@ Each page is specific to the actual runtime implementation: purpose, use/non-use
 | [/codebase-onboarding](codebase-onboarding.md) | Understand an existing application, reconcile its actual architecture/stack/ownership, and propose relevant profiles and project checks without resetting it. |
 | [/project-status](project-status.md) | Resume or explain application progress from persisted project state and the actual source revision, without manufacturing progress. |
 | [/iteration-review](iteration-review.md) | Review iteration/local MR correctness, security, claim evidence, ADR impact and bounded checklist lessons. |
+| [/resolve-conflicts](resolve-conflicts.md) | Coordinate parallel repository work and resolve local conflicts with both intents and checks preserved. |
 | [/framework-audit](framework-audit.md) | Explicitly audit a selected Foundry area using inspected artifacts, source contracts and deterministic evidence. |
 
 Seven skills are model-selection eligible; framework-audit is explicit-only. Invocation eligibility does not guarantee Claude will choose it. No skill adds allowed-tools/model metadata. Commands are skills; the template does not duplicate them in a legacy commands directory. See [native mechanisms](../native-mechanisms.md) and [old-name migration](../../skill-migration.md).

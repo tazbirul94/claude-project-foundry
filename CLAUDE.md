@@ -10,3 +10,4 @@ Read .claude/framework/policy.md for engineering work; load only the relevant wo
 Helper: `python3 .claude/framework/framework.py doctor`; `gate` plans configured checks, `gate --execute` runs reviewed commands.
 Verify actual project behavior; framework self-tests do not prove the application works. Never invent passing checks.
 Ask before global changes, installs, paid services, credential use or destructive operations.
+Use resolve-conflicts for parallel-work planning and local Git conflict resolution; preserve unrelated work and verify integrated behavior.

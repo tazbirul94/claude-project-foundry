@@ -9,11 +9,12 @@
 | Existing application onboarding | codebase-onboarding skill | /codebase-onboarding | yes, existing-code onboarding |
 | Project progress/resume | project-status skill | /project-status | yes, status/resume request |
 | Iteration/local MR security, evidence and ADR review | iteration-review skill + eng-reviewer | /iteration-review <scope/base/criteria> | yes, scoped implementation/MR/security review |
+| Parallel work / local Git conflicts | resolve-conflicts skill | /resolve-conflicts <scope> | yes, collaboration/conflict request |
 | Framework catalog audit | framework-audit skill | /framework-audit <area> | no, explicit only |
 | Substantial architecture alternatives | eng-planner agent | ask Claude to use eng-planner | description-based delegation, read-only |
 | Independent significant-change review | eng-reviewer agent | ask Claude to use eng-reviewer | description-based delegation, read-only |
 
 Project state: root STATE.md/ROADMAP.md and docs/project/. Framework history: docs/framework and reports. Profiles are guidance selected by actual project/stack; their presence does not load them all. The main conversation owns implementation; no competing domain agents are added.
-Eight skills allow native model invocation (`disable-model-invocation: false`); audit remains explicit. Matching is eligible native behavior, not a guarantee of tool choice. Slash commands are the fallback. No extra tool grants are supplied. Agents have Read/Grep/Glob and inherit model; reviewer requests actual execution evidence from the main conversation. Native inventory enumeration and static/document checks do not establish live skill/agent invocation.
+Nine skills allow native model invocation (`disable-model-invocation: false`); audit remains explicit. Matching is eligible native behavior, not a guarantee of tool choice. Slash commands are the fallback. No extra tool grants are supplied. Agents have Read/Grep/Glob and inherit model; reviewer requests actual execution evidence from the main conversation. Native inventory enumeration and static/document checks do not establish live skill/agent invocation.
 
 The design questionnaire is canonical data under .claude/framework/design-options.json. Read-only design.py checks confirmations bound to values, conditional questions and pinned schema artifacts; it never claims semantic approval, installs dependencies or generates a backend without the native skill/main conversation. See design-interview.md and skill-migration.md.

@@ -7,3 +7,5 @@ Source base: 594fe85. Date: 2026-12-01.
 - Next: use an actual project brief, observe trusted native onboarding and choose relevant backend/integrations before qualification. No install or service activation is part of this phase.
 
 Combined review follow-up (2026-12-01): explicit source-mapped review passes, compact reviewer package and reusable matrix implemented. Qualification evidence: reports/COMBINED-REVIEW-VALIDATION.md; live semantic review remains unverified.
+
+Collaboration follow-up (2026-12-01): resolve-conflicts, read-only Git operation/index inventory and coordination template implemented. Local Git fixture qualification is recorded in reports/COLLABORATION-VALIDATION.md; live resolution/remote hosting policies remain unverified.

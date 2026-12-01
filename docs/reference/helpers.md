@@ -69,3 +69,9 @@ python3 .claude/framework/review.py run --execute
 python3 .claude/framework/review.py check --id slice-001
 ```
 The optional global `--target` precedes the subcommand. A Git working tree is required. Preview is default for prepare/run. `run --execute` executes only the fully prevalidated local gates and records a source/config-bound receipt. At least one passing blocking gate is required. Timeout/failure/source or config mutation fails; malformed config runs nothing. Check exit 2 means missing/stale/self-reported review evidence or blockers, exit 1 is an invalid operation, exit 0 means STRUCTURE_CHECKED only. See [the walkthrough](../walkthroughs/bootstrap-example.md) for exclusions, trust and semantic limits.
+
+## Collaboration inventory
+```sh
+python3 .claude/framework/collaboration.py status
+```
+Read-only local Git inventory: branch/head, operation, dirty flag, unmerged paths/stages and ready_for_new_integration. Global --target precedes status and must be a worktree root. Exit 0: no operation/conflict (dirty work may remain); 2: operation/conflict needs attention; 1: invalid Git/path/tool input. No remote freshness, semantic resolution or test claim. See [resolve-conflicts](skills/resolve-conflicts.md).

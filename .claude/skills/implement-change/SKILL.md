@@ -11,3 +11,4 @@ Update project ROADMAP.md/STATE.md and use `.claude/framework/templates/handoff.
 Global changes, package installation, credentials, paid services, destructive operations and publication require authorization. Stop at failed blocking checks or missing material contracts and report evidence rather than claiming completion.
 
 After significant slices use iteration-review for source-bound gates, security, claim evidence, MR findings and bounded review-pattern lessons.
+Use resolve-conflicts if concurrent work or Git conflicts block the task; do not overwrite another contributor’s changes.

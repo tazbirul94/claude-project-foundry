@@ -40,3 +40,5 @@ The native skill/agent definitions and deterministic tools exist. Local source t
 Framework maintenance/history stays under docs/framework and reports. Your application decisions belong under docs/project with root STATE.md/ROADMAP.md. Do not copy the framework's own ADRs or test results into product acceptance.
 
 See the [clone-to-review walkthrough](walkthroughs/bootstrap-example.md) for automatic project discovery, the requirements interview, runnable sample, iterative security/MR review, ADRs and evidence limits. The source template now registers two local hooks; historical default-off reports describe earlier revisions.
+
+For multiple contributors or concurrent sessions, use [/resolve-conflicts](reference/skills/resolve-conflicts.md) for branch/worktree coordination, ownership and verified local conflict resolution.

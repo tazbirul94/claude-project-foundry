@@ -60,7 +60,7 @@ def payload(profiles, hooks):
    if p.is_file() and '__pycache__' not in p.parts and not rel.startswith('.claude/framework/profiles/') and p.name not in ('template.json','config.json'):
     result[rel]=p.read_bytes()
  result['.claude/framework/framework.py']=Path(__file__).read_bytes()
- for helper in ('project','design','review'):
+ for helper in ('project','design','review','collaboration'):
   helper_source=SOURCE/f'scripts/{helper}.py'
   if not helper_source.is_file():raise ValueError(helper+' helper missing from source distribution')
   result[f'.claude/framework/{helper}.py']=helper_source.read_bytes()
@@ -155,8 +155,8 @@ def doctor(args):
  elif template.exists() and not mp.exists():
   metadata=read_json(template)
   if metadata.get('mode')!='project-template' or metadata.get('version')!=VERSION:issues.append('invalid template metadata')
-  required=['scripts/review.py','.claude/framework/review.py','.claude/framework/review-pattern.md','.claude/framework/hooks/session_start.py','scripts/design.py','.claude/framework/design.py','.claude/framework/design-options.json','.claude/framework/design-interview.md','.claude/framework/templates/project/design.example.json','scripts/project.py','.claude/framework/project.py','scripts/framework.py','.claude/framework/framework.py','.claude/framework/config.json','.claude/framework/policy.md','.claude/framework/templates/project/adr.md']
-  required += [f'.claude/skills/{name}/SKILL.md' for name in ('project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','iteration-review','framework-audit')]
+  required=['scripts/collaboration.py','.claude/framework/collaboration.py','.claude/framework/collaboration.md','scripts/review.py','.claude/framework/review.py','.claude/framework/review-pattern.md','.claude/framework/hooks/session_start.py','scripts/design.py','.claude/framework/design.py','.claude/framework/design-options.json','.claude/framework/design-interview.md','.claude/framework/templates/project/design.example.json','scripts/project.py','.claude/framework/project.py','scripts/framework.py','.claude/framework/framework.py','.claude/framework/config.json','.claude/framework/policy.md','.claude/framework/templates/project/adr.md']
+  required += [f'.claude/skills/{name}/SKILL.md' for name in ('project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','iteration-review','resolve-conflicts','framework-audit')]
   required += [f'.claude/agents/{name}.md' for name in ('eng-planner','eng-reviewer')]
   required += [f'.claude/framework/workflows/{name}.md' for name in ('init','architecture','feature','fix','review','test')]
   for rel in required:

@@ -1,3 +1,7 @@
+# Current maintenance — shared-repository collaboration
+Date: 2026-12-01. Source base: 868460c. Added resolve-conflicts, a read-only local Git inventory helper, coordination/resolution template and file-specific handling for code, generated files, lockfiles, migrations, ADRs, state and native settings. Ten skills now share the same two read-only agents. No remote or global action is enabled.
+Validation: 105 regression tests and static/docs/doctor/native-inventory checks passed locally. Next action: use the skill for an actual scoped collaboration plan/conflict. Evidence/report: reports/COLLABORATION-VALIDATION.md. Independent final review and live semantic resolution remain UNVERIFIED; the existing reviewer was previously unavailable due service usage limit. Root application STATE/ROADMAP remain untouched.
+
 # Current maintenance — role-neutral workflow guides
 Date: 2026-12-01. Source base: 5f71200. Renamed the cheat sheet, visual assets, renderer and navigation around engineering workflows for all template users. Regenerated and visually inspected both pages; handbook/static checks passed. Runtime definitions and actual product state are unchanged. Evidence: reports/evidence/engineering-workflow-rename.json. Next action: use the handbook and relevant skill for the actual project objective.
 

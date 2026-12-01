@@ -62,6 +62,13 @@
       "guide": "docs/reference/skills/iteration-review.md",
       "invocation": "/iteration-review",
       "model_invocation": true
+    },
+    {
+      "name": "resolve-conflicts",
+      "source": ".claude/skills/resolve-conflicts/SKILL.md",
+      "guide": "docs/reference/skills/resolve-conflicts.md",
+      "invocation": "/resolve-conflicts",
+      "model_invocation": true
     }
   ],
   "agents": [

@@ -10,12 +10,12 @@ The attached reference inspired the folder-to-responsibility diagram. It is not 
 ├── STATE.md / ROADMAP.md             your product progress and next actions
 ├── .claude/
 │   ├── settings.json                 SessionStart + narrow PreToolUse registration
-│   ├── skills/                       nine native SKILL.md directories
+│   ├── skills/                       ten native SKILL.md directories
 │   ├── agents/                       eng-planner.md, eng-reviewer.md
 │   └── framework/                    Foundry-specific; explicit reads/runs
 │       ├── policy.md
 │       ├── design-options.json / design-interview.md
-│       ├── framework.py / project.py / design.py / review.py   template helper entry points
+│       ├── framework.py / project.py / design.py / review.py / collaboration.py   template helper entry points
 │       ├── config.json / template.json
 │       ├── profiles/                 selective stack/domain guidance
 │       ├── workflows/                intent-specific steps

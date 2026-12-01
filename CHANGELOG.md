@@ -1,4 +1,7 @@
 # Changelog
+## Unreleased — collaboration and conflict resolution
+Added resolve-conflicts skill, read-only Git conflict inventory, collaboration/resolution templates and full skill documentation. Handles active merge/rebase state, unmerged stages, shared state/ADR/configuration reconciliation and post-integration verification without remote actions or blanket side selection.
+
 ## Unreleased — role-neutral engineering workflow guides
 Renamed the cheat sheet, visual assets and renderer around engineering workflows so the template is not framed around a single role. Updated links, titles and navigation; preserved historical raw execution evidence.
 
