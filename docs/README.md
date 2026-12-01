@@ -3,7 +3,7 @@ Start here to understand the template, choose the right mechanism and use every 
 
 ![Foundry project structure: native paths, explicit helpers, project records and optional features](assets/project-structure.svg)
 
-For a compact annotated reference, open the [two-page tech-lead cheat sheet](cheatsheets/tech-lead.md): handwritten-style notes beside exact agent, skill and hook snippets.
+For a compact annotated reference, open the [two-page engineering workflow cheat sheet](cheatsheets/engineering-workflow.md): handwritten-style notes beside exact agent, skill and hook snippets.
 
 ## Choose a reading path
 | You want to… | Read |

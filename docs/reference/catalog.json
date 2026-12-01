@@ -103,17 +103,17 @@
     "docs/troubleshooting.md",
     "docs/design-interview.md",
     "docs/skill-migration.md",
-    "docs/cheatsheets/tech-lead.md",
+    "docs/cheatsheets/engineering-workflow.md",
     "docs/walkthroughs/bootstrap-example.md",
     "docs/research/combined-review.md"
   ],
   "assets": [
     "docs/assets/project-structure.svg",
     "docs/assets/project-structure.png",
-    "docs/cheatsheets/tech-lead-workflow.svg",
-    "docs/cheatsheets/tech-lead-workflow.png",
-    "docs/cheatsheets/tech-lead-setup.svg",
-    "docs/cheatsheets/tech-lead-setup.png"
+    "docs/cheatsheets/engineering-workflow.svg",
+    "docs/cheatsheets/engineering-workflow.png",
+    "docs/cheatsheets/engineering-setup.svg",
+    "docs/cheatsheets/engineering-setup.png"
   ],
   "schema_version": 1,
   "examples": [

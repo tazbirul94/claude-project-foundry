@@ -1,11 +1,14 @@
 # Changelog
+## Unreleased — role-neutral engineering workflow guides
+Renamed the cheat sheet, visual assets and renderer around engineering workflows so the template is not framed around a single role. Updated links, titles and navigation; preserved historical raw execution evidence.
+
 ## Unreleased — combined review procedure (2026-12-01)
 Made GSD/Superpowers/Spec Kit/OpenSpec inspirations explicit in iteration-review: goal/specification coverage, separate quality/security pass, technical feedback validation, whole-branch MR risks, source mapping and reusable evidence matrix. Existing agent/helper/schema and two-round/three-lesson limits are reused; no upstream installation.
 
 ## 0.5.0 — 2026-12-01
 Source-template SessionStart guidance and narrow path guard are registered after workspace trust. Optional managed installs keep hooks opt-in and merge/rollback both entries. Added iteration-review skill, source/config-bound gate receipts, bounded evidence/lesson records, delivery-strategy interview question, isolated runnable sample, fresh ecosystem pins and bootstrap walkthrough. Older design records need a delivery_strategy answer. Semantic/live model and independent final review remain unverified.
 
-## Unreleased — annotated tech-lead cheat sheet (2026-12-01)
+## Unreleased — annotated engineering workflow cheat sheet (2026-12-01)
 Added two compact A4-ratio workflow/setup sheets with handwritten-style notes, precise reviewer/skill/hook examples, editable SVGs, PNGs, copy/paste Markdown and a reproducible native-render helper. Examples stay outside native activation paths and are linked from the handbook.
 
 ## Unreleased — documentation handbook (2026-12-01)

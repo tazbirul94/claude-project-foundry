@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1980" viewBox="0 0 1400 1980" role="img" aria-labelledby="title desc" xml:space="preserve">
-<title id="title">Claude Code tech-lead cheat sheet 1: Use Claude like a tech lead</title>
+<title id="title">Claude Code engineering workflow cheat sheet 1: Use Claude for engineering work</title>
 <desc id="desc">Concise technical reference with exact monospace snippets, handwritten-style notes and notebook lines. Examples are not activated by this document.</desc>
 <rect width="1400" height="1980" fill="#FAF9F4"/>
 
@@ -56,12 +56,12 @@
 <line x1="58" y1="1874" x2="1342" y2="1874" stroke="#E3E9EF" stroke-width="1"/>
 <line x1="58" y1="1908" x2="1342" y2="1908" stroke="#E3E9EF" stroke-width="1"/>
 <line x1="68" y1="170" x2="68" y2="1906" stroke="#E9C0BE" stroke-width="2"/>
-<text x="80" y="65" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#52667F">CLAUDE PROJECT FOUNDRY / TECH-LEAD FIELD NOTES</text>
-<text x="80" y="125" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" text-anchor="start" fill="#192D46">Use Claude like a tech lead</text>
+<text x="80" y="65" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#52667F">CLAUDE PROJECT FOUNDRY / ENGINEERING WORKFLOW FIELD NOTES</text>
+<text x="80" y="125" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" text-anchor="start" fill="#192D46">Use Claude for engineering work</text>
 <text x="80" y="164" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#52667F">Set scope. Pick the right mechanism. Require evidence before the next slice.</text>
 <text x="1320" y="65" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="end" fill="#275DA8">1 / 2</text>
 <text x="80" y="1932" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#52667F">Official Claude references checked 2026-12-01; CLI 2.1.332. Live workflow execution remains unverified.</text>
-<text x="1320" y="1960" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#52667F">Handwritten-style annotations; editable source + copy/paste text in tech-lead.md</text>
+<text x="1320" y="1960" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#52667F">Handwritten-style annotations; editable source + copy/paste text in engineering-workflow.md</text>
 <rect x="80" y="210" width="1240" height="340" rx="12" fill="#FFFFFF" stroke="#CAD5E0" stroke-width="2"/>
 <text x="104" y="253" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#192D46">1  Start with a clear task contract</text>
 <rect x="104" y="278" width="1192" height="202" rx="8" fill="#192D46"/>

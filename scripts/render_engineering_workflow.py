@@ -18,19 +18,19 @@ HAND = "Bradley Hand, Chalkboard, cursive"
 class Sheet:
     def __init__(self, number, title, subtitle):
         self.parts = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1980" viewBox="0 0 1400 1980" role="img" aria-labelledby="title desc" xml:space="preserve">
-<title id="title">Claude Code tech-lead cheat sheet {number}: {escape(title)}</title>
+<title id="title">Claude Code engineering workflow cheat sheet {number}: {escape(title)}</title>
 <desc id="desc">Concise technical reference with exact monospace snippets, handwritten-style notes and notebook lines. Examples are not activated by this document.</desc>
 <rect width="1400" height="1980" fill="#FAF9F4"/>
 ''']
         for y in range(174, 1910, 34):
             self.parts.append(f'<line x1="58" y1="{y}" x2="1342" y2="{y}" stroke="#E3E9EF" stroke-width="1"/>')
         self.parts.append('<line x1="68" y1="170" x2="68" y2="1906" stroke="#E9C0BE" stroke-width="2"/>')
-        self.text(80, 65, 'CLAUDE PROJECT FOUNDRY / TECH-LEAD FIELD NOTES', 15, MUTED, weight='700')
+        self.text(80, 65, 'CLAUDE PROJECT FOUNDRY / ENGINEERING WORKFLOW FIELD NOTES', 15, MUTED, weight='700')
         self.text(80, 125, title, 44, INK, weight='700')
         self.text(80, 164, subtitle, 21, MUTED)
         self.text(1320, 65, f'{number} / 2', 17, BLUE, anchor='end')
         self.text(80, 1932, 'Official Claude references checked 2026-12-01; CLI 2.1.332. Live workflow execution remains unverified.', 13, MUTED)
-        self.text(1320, 1960, 'Handwritten-style annotations; editable source + copy/paste text in tech-lead.md', 13, MUTED, anchor='end')
+        self.text(1320, 1960, 'Handwritten-style annotations; editable source + copy/paste text in engineering-workflow.md', 13, MUTED, anchor='end')
 
     def text(self, x, y, value, size=21, color=INK, family='Arial, Helvetica, sans-serif', weight='400', anchor='start', rotate=0):
         transform = f' transform="rotate({rotate} {x} {y})"' if rotate else ''
@@ -62,7 +62,7 @@ class Sheet:
 
 
 def workflow():
-    p = Sheet(1, 'Use Claude like a tech lead', 'Set scope. Pick the right mechanism. Require evidence before the next slice.')
+    p = Sheet(1, 'Use Claude for engineering work', 'Set scope. Pick the right mechanism. Require evidence before the next slice.')
     p.card(80, 210, 1240, 340, '1  Start with a clear task contract')
     p.code(104, 278, 1192, [
         'Goal: implement [behavior] inside [boundary].',
@@ -105,7 +105,7 @@ def workflow():
         '/backend-scaffold   /implement-change   /codebase-onboarding',
         '/project-status   /framework-audit',
     ]):p.text(106, 1780+i*30, text, 19, BLUE, 'Menlo, Consolas, monospace')
-    return p.save('tech-lead-workflow')
+    return p.save('engineering-workflow')
 
 
 def setup():
@@ -140,7 +140,7 @@ def setup():
              'Empty gates, deferred tests and a valid design file are not a working application.']
     for i, text in enumerate(items):p.text(106, 1614+i*38, text, 21)
     p.note(932, 1844, 'Review != execution', size=26)
-    return p.save('tech-lead-setup')
+    return p.save('engineering-setup')
 
 
 def main():

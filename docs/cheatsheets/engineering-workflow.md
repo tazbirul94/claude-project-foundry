@@ -1,5 +1,7 @@
-# Claude Code tech-lead cheat sheet
-[Handbook](../README.md) · [Workflow sheet: PNG](tech-lead-workflow.png) / [editable SVG](tech-lead-workflow.svg) · [Setup sheet: PNG](tech-lead-setup.png) / [editable SVG](tech-lead-setup.svg)
+# Claude Code engineering workflow cheat sheet
+[Handbook](../README.md) · [Workflow sheet: PNG](engineering-workflow.png) / [editable SVG](engineering-workflow.svg) · [Setup sheet: PNG](engineering-setup.png) / [editable SVG](engineering-setup.svg)
+
+For developers, reviewers, architects, QA, platform engineers and anyone working with this template.
 
 Two compact A4-ratio visual sheets with **handwritten-style** margin notes. Code uses a normal monospace font so it remains exact/readable. PNGs preserve the locally rendered handwriting appearance; editable SVGs use font fallbacks on other systems. Examples are inactive and are not live-model test results.
 

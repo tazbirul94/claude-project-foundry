@@ -1,4 +1,9 @@
-# Tech-lead cheat sheet validation
+## Current naming update — 2026-12-01
+Renamed guide, renderer and SVG/PNG assets to engineering workflow terminology for all template users. Rendered both pages at 1400x1980 and visually inspected title/header/footer layout. Static checks and handbook checks (307 links) passed; no runtime behavior changed and the regression suite was not rerun for this documentation-only edit. Evidence: [engineering-workflow-rename.json](evidence/engineering-workflow-rename.json). Historical raw execution records retain their original identifiers and bytes.
+
+## Historical creation checks
+
+# Engineering workflow cheat sheet validation
 Date: 2026-12-01. Source base: 2d7abdd. Two A4-ratio visual sheets, editable SVGs, PNG exports and a Markdown copy/paste guide. Handwritten-style notes use a local system font reference; font files are not redistributed. Code remains monospace.
 
 Observed checks: 83 framework regression tests passed (7.234s); static checks passed; documentation checks passed with eight skills/two agents, 269 links, four synthetic designs and four inactive native JSON examples. Visual source/PNG dimensions are 1400x1980; both pages were rendered via macOS ImageIO/sips and inspected. Setup JSON indentation is explicitly positioned for rendering; teaching snippets match the Markdown copy text, and hook settings match the canonical existing guard entry.

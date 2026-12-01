@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-01",
+  "source_base": "5f71200b6bfadabc5b7049105a820e6f08033ac3",
+  "scope": "Role-neutral engineering workflow naming, file/link renames and regenerated visual sheets. No runtime logic changes.",
+  "checks": [
+    {
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/check_docs.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"components\": {\n    \"skills\": 9,\n    \"agents\": 2\n  },\n  \"links_checked\": 307,\n  \"design_examples_checked\": 4,\n  \"native_examples_checked\": 4,\n  \"errors\": [],\n  \"limits\": \"offline structural/source-alignment checks only; no native activation, network, model calls or app tests\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/validate.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"counts\": {\n    \"skill\": 9,\n    \"agent\": 2\n  },\n  \"errors\": [],\n  \"limits\": \"static supported-subset checks; native validator and semantic review separate\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "assets": {
+    "docs/cheatsheets/engineering-workflow.png": {
+      "dimensions": [
+        1400,
+        1980
+      ],
+      "sha256": "30f06c8da89ed28e06d61d49d95d0b8a9f82d2e40b86163c59fbdb2b699d7d66",
+      "visual_inspection": "Inspected both rendered pages; updated titles/header/footer fit without clipping."
+    },
+    "docs/cheatsheets/engineering-setup.png": {
+      "dimensions": [
+        1400,
+        1980
+      ],
+      "sha256": "c7d22a103e498ce7fce150cf2be692f44c44bec4aa287c408a6d9aef2c720786",
+      "visual_inspection": "Inspected both rendered pages; updated titles/header/footer fit without clipping."
+    }
+  },
+  "historical_evidence": "Original raw evidence bytes and identifiers preserved; earlier executions are not relabeled as new results."
+}
