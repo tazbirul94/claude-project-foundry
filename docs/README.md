@@ -44,3 +44,5 @@ See the [clone-to-review walkthrough](walkthroughs/bootstrap-example.md) for aut
 For multiple contributors or concurrent sessions, use [/resolve-conflicts](reference/skills/resolve-conflicts.md) for branch/worktree coordination, ownership and verified local conflict resolution.
 
 Choose among unit-testing, integration-testing, load-testing and performance-testing using the [testing selection guide](testing-guide.md); each skill has a distinct boundary and evidence requirements.
+
+See the [skill argument reference](skill-usage.md) for required/optional inputs, missing-input behavior and minimal/full examples for all fourteen commands.

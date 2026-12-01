@@ -12,12 +12,30 @@ Do not relabel an isolated mocked unit test as real integration or connect to a 
 
 ## Invocation
 ```text
-/integration-testing Test the actual persistence boundary, rollback and constraint failures using our approved disposable database fixture.
+/integration-testing Test the booking persistence boundary.
 ```
-Arguments are ordinary request text. Model-selection eligibility is description-based, not guaranteed; explicit invocation is available.
+Autocomplete hint: `<boundary> [environment] [scenarios]`. Required information can be supplied in context; this is not a shell command or a CLI parser. Use plain-language arguments. See [argument conventions](../../skill-usage.md) for notation and permission boundaries.
+
+**Minimal example:**
+```text
+/integration-testing Test the booking persistence boundary.
+```
+**With optional context:**
+```text
+/integration-testing Test booking persistence constraints and rollback against the approved disposable database fixture; report real versus fake components and cleanup.
+```
 
 ## Inputs
-Actual boundary/contracts, provider/runtime versions, real/fake topology, test environment, fixture ownership and acceptance/failure cases.
+| Input | Requirement | If omitted |
+|---|---|---|
+| boundary and expected behavior | Required | Inspect active contracts; ask if unclear. |
+| real/fake topology | Required before coverage claims | Identify actual components; never substitute silently. |
+| environment/access and fixture ownership | Required before dependency execution | Use existing authorized disposable setup or ask; missing access blocks execution. |
+| scenarios and cleanup details | Optional at invocation | Derive relevant cases and confirm safe owned cleanup before running. |
+
+**No arguments:** Identify the active boundary; ask for missing real-dependency/environment details before execution.
+
+Optional inputs are discovered where reliable; recommendations do not become confirmed choices. Conditional requirements must be resolved before their dependent action. Required information is enforced by skill instructions, not by native autocomplete. The detailed procedure is [linked directly from SKILL.md](../../../.claude/skills/integration-testing/references/workflow.md).
 
 ## What it does
 Inspect boundary/callers → agree real/fake topology → define isolated readiness/setup/cleanup → implement actual contract/failure tests → execute authorized dependencies and checks → record results, gaps and cleanup.

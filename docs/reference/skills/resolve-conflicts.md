@@ -12,13 +12,29 @@ Do not use it as an automatic remote merge/push service, distributed lock, blank
 
 ## Invocation
 ```text
-/resolve-conflicts Plan parallel work for Alice's API and Bob's frontend; agree interfaces, ownership and integration order.
-/resolve-conflicts Resolve the current merge conflicts while preserving both supported behaviors; do not push.
+/resolve-conflicts
 ```
-Arguments are ordinary request text. Native selection is eligible by description, not guaranteed. The skill does not start a merge/rebase just because a collaboration plan was requested.
+Autocomplete hint: `[plan or resolve] [scope] [target/ownership]`. Required information can be supplied in context; this is not a shell command or a CLI parser. Use plain-language arguments. See [argument conventions](../../skill-usage.md) for notation and permission boundaries.
+
+**Minimal example:**
+```text
+/resolve-conflicts
+```
+**With optional context:**
+```text
+/resolve-conflicts Resolve the current booking merge conflicts, preserve both supported behaviors and unrelated edits, run relevant checks, and do not push.
+```
 
 ## Inputs
-Current Git state, actual refs/target and team integration policy, affected requirements/contracts, file ownership and project decisions. Missing material owner intent or conflicting requirements need a user decision; no remote message is sent automatically.
+| Input | Requirement | If omitted |
+|---|---|---|
+| plan or resolve | Optional | Inspect Git; address an active conflict, otherwise ask the collaboration goal. |
+| scope and owners | Required before semantic resolution | Infer only from reliable task records; ask about contradictory intent. |
+| integration target/strategy | Required before starting integration | Use verified team policy/refs; ask if absent. |
+
+**No arguments:** Run read-only inventory; if no conflict exists, ask for the intended collaboration task without starting a merge.
+
+Optional inputs are discovered where reliable; recommendations do not become confirmed choices. Conditional requirements must be resolved before their dependent action. Required information is enforced by skill instructions, not by native autocomplete. The detailed procedure is [linked directly from SKILL.md](../../../.claude/skills/resolve-conflicts/references/workflow.md).
 
 ## What it does
 1. Inventory local branch/head, active operation and unmerged stages with a read-only helper.

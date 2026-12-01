@@ -81,3 +81,5 @@ There is no installer or plugin step for normal template use. Review upstream ch
 This is a local template candidate. GitHub hosting/template settings and a public distribution license have not been configured.
 
 See the [clone-to-review walkthrough](docs/walkthroughs/bootstrap-example.md) for automatic project discovery, the requirements interview, runnable sample, iterative security/MR review, ADRs and evidence limits. The source template now registers two local hooks; historical default-off reports describe earlier revisions.
+
+See the [skill argument reference](docs/skill-usage.md) for required/optional inputs, missing-input behavior and minimal/full examples for all fourteen commands.

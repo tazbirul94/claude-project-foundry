@@ -1,3 +1,6 @@
+## Skill authoring and arguments update — 2026-12-01
+Current audit, evidence and qualification limits: [SKILL-AUTHORING-VALIDATION.md](SKILL-AUTHORING-VALIDATION.md). Historical checks below do not qualify the revised skill contracts or live model behavior.
+
 ## Combined review update — 2026-12-01
 Current skill synthesis and limits: [COMBINED-REVIEW-VALIDATION.md](COMBINED-REVIEW-VALIDATION.md). Historical results below do not qualify live model behavior.
 

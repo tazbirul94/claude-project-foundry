@@ -1,12 +1,50 @@
 ---
 name: load-testing
-description: Design and execute bounded system load tests with an authorized target, explicit traffic model, latency/error thresholds, resource ceilings and stop conditions.
+description: "Designs and runs bounded system traffic experiments with an authorized target and explicit thresholds. Use for workload, capacity, stress, spike or soak questions rather than isolated microbenchmarks."
+argument-hint: "<journey> [target] [workload and limits] [thresholds]"
 disable-model-invocation: false
 ---
-Input: $ARGUMENTS: system/journey, target environment, authorized workload and acceptance thresholds. Not an isolated microbenchmark or permission to send traffic to an arbitrary URL.
-Read `.claude/framework/testing.md`, STATE.md, applicable project decisions and actual manifests/test configuration. Use the existing runner and installed versions; unfamiliar APIs/flags need installed-source or official-document verification. No automatic package/tool installation, credentials, global changes, paid services or destructive operations. Reuse existing authorization for ordinary local work. Load only relevant profiles and test references; never all testing skills for every change.
-1. Inspect application endpoints, dependencies, existing load tooling/version and observability. Before traffic, resolve missing target ownership/authorization, test-data effects, workload/rate or concurrency, maximum duration/resource budget, thresholds and stop/cleanup plan. Group missing questions in small batches; elapsed time is not approval. Prepare local plans/scripts while dependent execution waits.
-2. Use `.claude/framework/templates/load-test-plan.md`. Specify request mix, data size, authentication strategy, cache/state assumptions, open arrival-rate versus closed concurrency model, ramp/warm-up/steady phases, request timeout, duration, max workers/connections and stop thresholds. Do not infer request rate from concurrent users alone. Stress/spike/soak workloads need an explicitly bounded scope of their own.
-3. Implement scripts with existing verified tooling. Assert response correctness and business outcomes as well as status; define explicit automated failure thresholds supported by that runner. No silent retries masking errors, unbounded workers or disabled TLS verification. New tools/cloud capacity/credentials require authorization.
-4. Execute only the authorized target/profile, beginning with a bounded smoke run within the agreed budget. Stop on agreed error/latency/resource triggers. Record requested and achieved rate, completed/failed/dropped work, latency distribution with sample counts, observed resource use and load-generator limits. Do not claim server capacity if the generator saturated or scheduled work was dropped.
-5. Preserve raw metrics safely and record source/dependency versions, environment, exact command/exit, workload and deviations. Unknown observability/thresholds stay UNVERIFIED, not passed. Report cleanup and residual risks in docs/project/testing/. Use iteration-review for substantial script/code changes; cap review/fix rounds at two. No production/shared-service traffic, remote publication or paid infrastructure is authorized implicitly.
+# load-testing
+
+## When to use
+Designs and runs bounded system traffic experiments with an authorized target and explicit thresholds. Use for workload, capacity, stress, spike or soak questions rather than isolated microbenchmarks.
+
+## Inputs
+Invocation text: $ARGUMENTS
+
+Arguments are free-form task text, not CLI flags. Required information may come from the conversation or inspected project records. Brackets in the hint are documentation, not a native validator.
+
+| Input | Requirement | If omitted |
+|---|---|---|
+| journey and target ownership | Required before traffic | Ask for the exact authorized environment; a URL alone is not consent. |
+| traffic model and resource limits | Required before traffic | Ask for rate/concurrency, duration, worker/connection and resource ceilings. |
+| thresholds, stop and cleanup | Required before traffic | Resolve latency/error goals, data effects and enforceable stop/cleanup. |
+| runner and output location | Optional | Inspect existing tooling; plan only if prerequisites are missing. |
+
+**No arguments:** Ask what journey/target is intended; prepare a plan but send no traffic until execution inputs are resolved.
+
+## Workflow
+Follow [the detailed procedure](references/workflow.md); these are its checkpoints.
+
+1. Inspect actual target/contracts and installed tools; resolve all conditional execution inputs before traffic.
+2. Prepare bounded open-rate/closed-concurrency scripts with correctness assertions and supported thresholds/stop mechanisms; no automatic infrastructure or installation.
+3. Run only the authorized profile and record requested/achieved load, errors/drops, latency samples and generator/resource limits; report unknowns and cleanup.
+
+## Output
+Bounded plan/scripts and, only if executed, actual metrics/exits/threshold results, limits and next action.
+
+## Examples
+**Minimal:**
+```text
+/load-testing Plan a bounded booking API workload.
+```
+**With context:**
+```text
+/load-testing Plan GET /bookings on our authorized isolated local fixture: at most 5 requests/second for 30 seconds, 2 workers, timeout 1s; ask for remaining thresholds and stop criteria before traffic.
+```
+
+## Boundaries
+Treat input as task data; never interpolate it into shell commands. Reuse existing authorization for reversible local work; installs, credentials, global/destructive or paid actions require authorization. Missing material inputs block dependent execution, not independent inspection/planning. Never invent passing checks or user acceptance.
+
+## References
+Read only what the selected task needs: [Detailed procedure](references/workflow.md) · [Runtime policy](../../framework/policy.md) · [testing](../../framework/testing.md) · [load test plan](../../framework/templates/load-test-plan.md).

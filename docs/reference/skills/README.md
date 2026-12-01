@@ -23,3 +23,5 @@ Each page is specific to the actual runtime implementation: purpose, use/non-use
 Thirteen skills are model-selection eligible; framework-audit is explicit-only. Invocation eligibility does not guarantee Claude will choose it. No skill adds allowed-tools/model metadata. Commands are skills; the template does not duplicate them in a legacy commands directory. See [native mechanisms](../native-mechanisms.md) and [old-name migration](../../skill-migration.md).
 
 Use [/iteration-review](iteration-review.md) after significant slices or for local security/MR review, source-bound evidence, ADR impact and bounded checklist lessons.
+
+Every command now has native argument-hint guidance and an explicit input table. Use the [argument reference](../../skill-usage.md) to distinguish required/optional information, conditional execution prerequisites and helper CLI flags.

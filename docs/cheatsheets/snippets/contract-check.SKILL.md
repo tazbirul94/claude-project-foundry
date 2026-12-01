@@ -1,9 +1,11 @@
 ---
 name: contract-check
-description: Check API contract compatibility.
+description: "Checks APIs when contracts change."
+argument-hint: "<change> [schema path]"
 disable-model-invocation: true
 ---
-Inspect real schema, caller and handler.
-Check auth, validation mode and errors.
-Use only reviewed existing checks.
-Return evidence, breaks and test gaps.
+Request: $ARGUMENTS
+Require a change; ask if missing.
+Schema path is optional; inspect repo.
+Check real callers/schema and tests.
+Return findings and actual evidence.

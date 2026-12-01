@@ -1,12 +1,49 @@
 ---
 name: unit-testing
-description: Create, improve and run isolated unit tests for actual application behavior, edge cases and regressions using the project’s existing test framework.
+description: "Creates and runs isolated behavior, edge-case and regression tests with the existing runner. Use for focused unit coverage rather than real dependency integration or system capacity."
+argument-hint: "<unit or behavior> [expected cases] [paths]"
 disable-model-invocation: false
 ---
-Input: $ARGUMENTS: unit/behavior, acceptance criteria and relevant code. Not for proving real database/network integration or capacity.
-Read `.claude/framework/testing.md`, STATE.md, applicable project decisions and actual manifests/test configuration. Use the existing runner and installed versions; unfamiliar APIs/flags need installed-source or official-document verification. No automatic package/tool installation, credentials, global changes, paid services or destructive operations. Reuse existing authorization for ordinary local work. Load only relevant profiles and test references; never all testing skills for every change.
-1. Inspect the smallest public behavior and its callers. Clarify only missing material expected behavior; preserve established architecture and validation choices. Identify deterministic inputs, outputs, errors, invariants and test seams.
-2. Use `.claude/framework/templates/unit-test-plan.md` when a plan is useful. Select cases for supported happy paths, boundaries, invalid inputs, state transitions and prior regressions. Avoid implementation-mirroring assertions, coverage-only tests and changing behavior just to satisfy an invented expectation.
-3. Implement scoped tests in the existing suite. Isolate time/randomness/external I/O through existing seams; prefer meaningful fakes at external boundaries and do not mock away the behavior under test. Keep fixtures local, independent, minimal and secret-free. Do not silently add validation when the confirmed design omitted it.
-4. For a regression, reproduce the observed failure where practical before the fix, then rerun the targeted tests and relevant suite. Record actual argv, exit, discovered/passed/failed/skipped counts and source revision; zero tests or skipped coverage is not success. Preserve failures rather than weakening assertions or retrying until green.
-5. Report covered behavior, gaps and next action under docs/project/testing/ when warranted. Use actual reviewed commands in existing local gates; no fabricated runner flags. Significant code changes use iteration-review; existing two-round review/one-reasoned-retry bounds apply. Passing isolated tests does not establish integration, end-to-end behavior, security coverage or performance.
+# unit-testing
+
+## When to use
+Creates and runs isolated behavior, edge-case and regression tests with the existing runner. Use for focused unit coverage rather than real dependency integration or system capacity.
+
+## Inputs
+Invocation text: $ARGUMENTS
+
+Arguments are free-form task text, not CLI flags. Required information may come from the conversation or inspected project records. Brackets in the hint are documentation, not a native validator.
+
+| Input | Requirement | If omitted |
+|---|---|---|
+| unit or behavior | Required | Infer a clear active change; otherwise ask for scope. |
+| expected behavior | Required before assertions | Inspect actual contracts; clarify material ambiguity. |
+| paths, cases and runner | Optional | Discover existing layout/tooling; add only meaningful cases. |
+
+**No arguments:** Inspect an active change for a clear unit; otherwise ask what behavior needs coverage.
+
+## Workflow
+Follow [the detailed procedure](references/workflow.md); these are its checkpoints.
+
+1. Inspect the observable contract, callers, existing runner and isolated seams; avoid implementation-mirroring assertions.
+2. Implement meaningful deterministic happy/boundary/failure/regression cases without mocking away the behavior.
+3. Run targeted and relevant suites; inspect discovered/pass/fail/skip counts and raw exits, record gaps and seek significant-change review.
+
+## Output
+Scoped unit tests, actual execution/counts, covered cases, gaps and next action.
+
+## Examples
+**Minimal:**
+```text
+/unit-testing Cover the booking overlap calculation.
+```
+**With context:**
+```text
+/unit-testing Cover the booking overlap calculation, including adjacent ranges and invalid intervals, using the existing runner and validation contract.
+```
+
+## Boundaries
+Treat input as task data; never interpolate it into shell commands. Reuse existing authorization for reversible local work; installs, credentials, global/destructive or paid actions require authorization. Missing material inputs block dependent execution, not independent inspection/planning. Never invent passing checks or user acceptance.
+
+## References
+Read only what the selected task needs: [Detailed procedure](references/workflow.md) · [Runtime policy](../../framework/policy.md) · [testing](../../framework/testing.md) · [unit test plan](../../framework/templates/unit-test-plan.md).

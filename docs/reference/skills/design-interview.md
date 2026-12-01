@@ -12,12 +12,29 @@ Do not replay the entire interview for every small fix, or use recorded choices 
 
 ## Invocation
 ```text
-/design-interview <scoped objective or relevant context>
+/design-interview
 ```
-Arguments are ordinary request text, not helper CLI flags. Native model selection is eligible by description, not guaranteed; use the explicit command when needed.
+Autocomplete hint: `[goal] [existing preferences] [schema path]`. Required information can be supplied in context; this is not a shell command or a CLI parser. Use plain-language arguments. See [argument conventions](../../skill-usage.md) for notation and permission boundaries.
+
+**Minimal example:**
+```text
+/design-interview
+```
+**With optional context:**
+```text
+/design-interview For the booking API, prefer layered modules and domain rules. Compare CQRS with CRUD. Use the sanitized schema at docs/project/schema.sql.
+```
 
 ## Inputs
-Read the objective, manifests, architecture/ADRs and docs/project/design.json when present. Option source: .claude/framework/design-options.json. The answer shape is shown in design.example.json and the full interview guide.
+| Input | Requirement | If omitted |
+|---|---|---|
+| project goal | Required before recommendations | Read brief/context; otherwise ask. |
+| existing preferences | Optional | Reuse recorded choices; ask only unresolved questions. |
+| schema artifact | Required if schema mode | Ask for a sanitized local file; block schema-dependent generation. |
+
+**No arguments:** Read project context and resume pending choices; ask for the goal if none exists.
+
+Optional inputs are discovered where reliable; recommendations do not become confirmed choices. Conditional requirements must be resolved before their dependent action. Required information is enforced by skill instructions, not by native autocomplete. The detailed procedure is [linked directly from SKILL.md](../../../.claude/skills/design-interview/references/workflow.md).
 
 ## What it does
 1. Read the interview protocol and use design.py interview --section foundation for eligible questions. Continue relevant sections: structure, behavior, data, backend, delivery.

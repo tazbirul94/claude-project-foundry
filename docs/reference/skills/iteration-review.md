@@ -12,12 +12,30 @@ Do not use it to research the framework catalog, publish a remote MR, install se
 
 ## Invocation
 ```text
-/iteration-review Review the booking slice against these criteria and the local main...HEAD diff.
+/iteration-review Review the booking overlap fix.
 ```
-Model selection is eligible by description, not guaranteed. Explicit invocation is available.
+Autocomplete hint: `<scope or objective> [criteria] [local base/head]`. Required information can be supplied in context; this is not a shell command or a CLI parser. Use plain-language arguments. See [argument conventions](../../skill-usage.md) for notation and permission boundaries.
+
+**Minimal example:**
+```text
+/iteration-review Review the booking overlap fix.
+```
+**With optional context:**
+```text
+/iteration-review Review the booking overlap fix against its acceptance criteria and local main...HEAD range; include security, ADR impact and regression lessons.
+```
 
 ## Inputs
-Acceptance criteria, local diff/base/head, STATE.md, project decisions, real raw test output and relevant contracts. Read `.claude/framework/review-pattern.md` and the optional application checklist in docs/project/review-pattern.md.
+| Input | Requirement | If omitted |
+|---|---|---|
+| scope or objective | Required | Inspect active task/diff; ask if ambiguous. |
+| acceptance criteria | Required before approval | Read actual requirements; ask instead of inventing a specification. |
+| local base/head | Required for MR-range review | Use verified supplied refs; ask if the intended range is unclear. |
+| review id | Optional | Choose an unused safe local id; never overwrite another review. |
+
+**No arguments:** Inspect the active task/working changes, then ask for missing scope or acceptance criteria before approval.
+
+Optional inputs are discovered where reliable; recommendations do not become confirmed choices. Conditional requirements must be resolved before their dependent action. Required information is enforced by skill instructions, not by native autocomplete. The detailed procedure is [linked directly from SKILL.md](../../../.claude/skills/iteration-review/references/workflow.md).
 
 ## What it does
 1. Prepare a compact scope/requirements/diff/actual-results review package.

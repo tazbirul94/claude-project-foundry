@@ -12,12 +12,28 @@ Do not run the initializer over an existing project or replace real application 
 
 ## Invocation
 ```text
-/codebase-onboarding <scoped objective or relevant context>
+/codebase-onboarding
 ```
-Arguments are ordinary request text, not helper CLI flags. Native model selection is eligible by description, not guaranteed; use the explicit command when needed.
+Autocomplete hint: `[focus or paths] [constraints]`. Required information can be supplied in context; this is not a shell command or a CLI parser. Use plain-language arguments. See [argument conventions](../../skill-usage.md) for notation and permission boundaries.
+
+**Minimal example:**
+```text
+/codebase-onboarding
+```
+**With optional context:**
+```text
+/codebase-onboarding Focus on the API and persistence boundaries; identify actual build/test commands without installing dependencies.
+```
 
 ## Inputs
-Existing repository, actual manifests/lockfiles/CI, existing instructions, project documents, Git state and versions. Do not read credential files just to inspect the stack.
+| Input | Requirement | If omitted |
+|---|---|---|
+| focus or paths | Optional | Inspect the current repository as a whole at a shallow level. |
+| constraints | Optional | Preserve existing decisions; ask only about material ambiguity. |
+
+**No arguments:** Inventory the current repository without resetting or reinitializing existing application records.
+
+Optional inputs are discovered where reliable; recommendations do not become confirmed choices. Conditional requirements must be resolved before their dependent action. Required information is enforced by skill instructions, not by native autocomplete. The detailed procedure is [linked directly from SKILL.md](../../../.claude/skills/codebase-onboarding/references/workflow.md).
 
 ## What it does
 1. Inspect actual source structure, versions and existing CI/check scripts.

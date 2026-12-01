@@ -121,7 +121,7 @@ def setup():
     p.card(720, 210, 600, 620, '2  A focused skill')
     p.text(744, 286, '.claude/skills/contract-check/SKILL.md', 17, MUTED, 'Menlo, Consolas, monospace')
     skill = (OUT / 'snippets/contract-check.SKILL.md').read_text().splitlines()
-    p.code(744, 315, 552, skill, size=19, spacing=28)
+    p.code(744, 315, 552, skill, size=16, spacing=23)
     p.note(744, 660, 'Make "done" testable.', size=29)
     p.text(744, 713, 'true = explicit /contract-check', 21)
     p.text(744, 746, 'false/omitted = model may select it.', 21)

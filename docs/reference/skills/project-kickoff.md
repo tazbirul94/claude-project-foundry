@@ -12,12 +12,29 @@ Do not run kickoff over an established application to reset it. Use codebase-onb
 
 ## Invocation
 ```text
-/project-kickoff <scoped objective or relevant context>
+/project-kickoff Build an internal booking API.
 ```
-Arguments are ordinary request text, not helper CLI flags. Native model selection is eligible by description, not guaranteed; use the explicit command when needed.
+Autocomplete hint: `<product goal> [users, constraints, stack]`. Required information can be supplied in context; this is not a shell command or a CLI parser. Use plain-language arguments. See [argument conventions](../../skill-usage.md) for notation and permission boundaries.
+
+**Minimal example:**
+```text
+/project-kickoff Build an internal booking API.
+```
+**With optional context:**
+```text
+/project-kickoff Build an internal booking API for office staff. Prevent overlapping bookings. Prefer Go; ask about unresolved architecture and data choices before scaffolding.
+```
 
 ## Inputs
-Supply the product name/goal, users, principal flows, first usable slice, constraints and any stack preferences. Existing STATE.md, manifests and docs/project records are inspected. Missing material facts become questions; preferences are not claimed as installed versions.
+| Input | Requirement | If omitted |
+|---|---|---|
+| product goal | Required | Reuse conversation; otherwise ask before initialization. |
+| users and acceptance | Required before design | Ask only missing material details. |
+| constraints and stack | Optional | Inspect repo; offer recommendations, never fabricate confirmations. |
+
+**No arguments:** Ask for the product goal; do not initialize an invented application.
+
+Optional inputs are discovered where reliable; recommendations do not become confirmed choices. Conditional requirements must be resolved before their dependent action. Required information is enforced by skill instructions, not by native autocomplete. The detailed procedure is [linked directly from SKILL.md](../../../.claude/skills/project-kickoff/references/workflow.md).
 
 ## What it does
 1. Inspect scope, ownership and current state. Preserve existing files.

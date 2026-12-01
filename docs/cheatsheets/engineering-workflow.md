@@ -52,21 +52,23 @@ No edits, shell commands or delegation.
 Request: “Use eng-reviewer on this diff, its real contract and supplied test output. Trace authorization and failure cases.” The main conversation runs actual tests; the reviewer inspects evidence. Tool limits are not an OS sandbox.
 
 ## 5. Prepare a skill
-Optional teaching example: place a needed distinct task at `.claude/skills/contract-check/SKILL.md`. Do not add it if an existing owner already covers the work. It is **not** installed as a ninth Foundry skill by these docs.
+Optional teaching example: place a needed distinct task at `.claude/skills/contract-check/SKILL.md`. Do not add it if an existing owner already covers the work. This teaching excerpt is outside the fourteen-skill runtime inventory.
 
 ```yaml
 ---
 name: contract-check
-description: Check API contract compatibility.
+description: "Checks APIs when contracts change."
+argument-hint: "<change> [schema path]"
 disable-model-invocation: true
 ---
-Inspect real schema, caller and handler.
-Check auth, validation mode and errors.
-Use only reviewed existing checks.
-Return evidence, breaks and test gaps.
+Request: $ARGUMENTS
+Require a change; ask if missing.
+Schema path is optional; inspect repo.
+Check real callers/schema and tests.
+Return findings and actual evidence.
 ```
 
-After deliberate setup, invoke `/contract-check <scoped API change>`. `true` makes invocation explicit; omitted/false permits model selection by description. Neither setting grants new tools. Precise use/non-use, inputs, outputs, checks and recovery make a skill useful.
+After deliberate setup, invoke `/contract-check <scoped API change>`. `true` makes invocation explicit; omitted/false permits model selection by description. Neither setting grants new tools. argument-hint displays expected input; it does not validate it. The change is required, the schema path optional, and missing required information must trigger a question. See [the full authoring standard](../best-practices/skills.md) and [argument reference](../skill-usage.md) for complete skills.
 
 ## 6. Register a hook; a folder alone runs nothing
 The inactive [settings snippet](snippets/path-guard.settings.json) matches Foundry's existing optional guard. Inspect `.claude/framework/hooks/protect.py`, then merge the reviewed entry into project settings only when wanted; never overwrite existing settings with a sample.

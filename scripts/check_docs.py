@@ -23,8 +23,13 @@ def metadata(path: Path) -> dict:
     parts = path.read_text().split('---', 2)
     if len(parts) != 3 or parts[0].strip():
         raise ValueError('missing frontmatter: ' + str(path))
-    return {key.strip(): value.strip() for key, value in
-            (line.split(':', 1) for line in parts[1].strip().splitlines())}
+    fields = {}
+    for line in parts[1].strip().splitlines():
+        key, value = line.split(':', 1);key = key.strip();value = value.strip()
+        if key in fields:
+            raise ValueError('duplicate frontmatter key: ' + key)
+        fields[key] = json.loads(value) if value.startswith('"') else value
+    return fields
 
 
 def without_fences(text: str) -> str:
@@ -64,14 +69,59 @@ def verify(root: Path) -> dict:
             if kind == 'skill':
                 if type(row['model_invocation']) is not bool or row['invocation'] != '/' + meta['name'] or row['model_invocation'] != (meta.get('disable-model-invocation') != 'true'):
                     errors.append('skill metadata drift: ' + row['name'])
+                hint = meta.get('argument-hint')
+                inputs = row.get('inputs')
+                if not isinstance(hint, str) or not hint or hint != row.get('argument_hint'):
+                    errors.append('skill argument hint drift: ' + row['name'])
+                runtime = source.read_text().split('---', 2)[2]
+                if not isinstance(inputs, list) or not inputs or any(
+                        not isinstance(item, dict) or set(item) != {'name','required','when_omitted'} or
+                        any(not isinstance(value,str) or not value.strip() for value in item.values()) for item in inputs):
+                    errors.append('invalid skill input contract: ' + row['name'])
+                else:
+                    contract_lines = ['| ' + item['name'] + ' | ' + item['required'] + ' | ' + item['when_omitted'] + ' |' for item in inputs]
+                    if len({item['name'] for item in inputs}) != len(inputs):
+                        errors.append('duplicate skill input: ' + row['name'])
+                    for line in contract_lines:
+                        if line not in runtime:
+                            errors.append('runtime input contract drift: ' + row['name'])
+                for key in ('minimal_example','full_example','no_arguments'):
+                    value = row.get(key)
+                    if not isinstance(value,str) or not value.strip() or value not in runtime:
+                        errors.append('runtime invocation example/default drift: ' + row['name'] + ':' + key)
+                reference = source.parent / 'references/workflow.md'
+                if not reference.is_file():
+                    errors.append('missing direct skill procedure: ' + row['name'])
+                if runtime.count('$ARGUMENTS') != 1:
+                    errors.append('skill invocation binding drift: ' + row['name'])
             elif row['tools'] != [item.strip() for item in meta['tools'].split(',')] or row['model'] != meta['model']:
                 errors.append('agent metadata drift: ' + row['name'])
             if not guide.is_file():
                 errors.append('missing component guide: ' + row['guide']);continue
             text = guide.read_text()
+            if kind == 'skill':
+                if isinstance(inputs, list) and all(isinstance(item,dict) and set(item)=={'name','required','when_omitted'} and all(isinstance(v,str) for v in item.values()) for item in inputs):
+                    for item in inputs:
+                        line = '| ' + item['name'] + ' | ' + item['required'] + ' | ' + item['when_omitted'] + ' |'
+                        if line not in text:errors.append('documented input contract drift: ' + row['name'])
+                for key in ('minimal_example','full_example','no_arguments'):
+                    if not isinstance(row.get(key),str) or row[key] not in text:
+                        errors.append('documented invocation example/default drift: ' + row['name'] + ':' + key)
             for section in SECTIONS:
                 if '## ' + section + '\n' not in text:
                     errors.append(f'{row["guide"]}: missing section {section}')
+    scenarios = json.loads((root / 'evaluation/skill-authoring-cases.json').read_text())
+    cases = scenarios.get('cases')
+    skill_names = {row['name'] for row in index['skills']}
+    if scenarios.get('schema_version') != 1 or not isinstance(cases,list) or any(
+            not isinstance(case,dict) or set(case) != {'id','skill','request','expected'} or
+            any(not isinstance(value,str) or not value.strip() for value in case.values()) for case in (cases if isinstance(cases,list) else [])):
+        errors.append('invalid semantic scenario fixtures');cases = []
+    if len({case['id'] for case in cases}) != len(cases) or any(case['skill'] not in skill_names for case in cases):
+        errors.append('semantic scenario identity/skill drift')
+    for name in skill_names:
+        if sum(case['skill'] == name for case in cases) < 3:
+            errors.append('missing semantic scenarios: ' + name)
     for relative in index['required_pages'] + index['assets']:
         if not (root / relative).is_file():errors.append('missing handbook artifact: ' + relative)
     links_checked = 0
@@ -145,7 +195,7 @@ def verify(root: Path) -> dict:
         if example['kind'] not in expected or value != expected[example['kind']]:
             errors.append(relative + ': inactive native example differs from its declared/canonical shape')
     return {'status': 'FAIL' if errors else 'PASS', 'components': counts,
-            'links_checked': links_checked, 'design_examples_checked': len(index['examples']), 'native_examples_checked': len(index['native_examples']),
+            'links_checked': links_checked, 'design_examples_checked': len(index['examples']), 'native_examples_checked': len(index['native_examples']), 'semantic_scenario_fixtures_linted': len(cases), 'semantic_scenarios_executed': False,
             'errors': errors, 'limits': 'offline structural/source-alignment checks only; no native activation, network, model calls or app tests'}
 
 

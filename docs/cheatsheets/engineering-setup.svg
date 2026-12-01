@@ -82,16 +82,18 @@
 <rect x="720" y="210" width="600" height="620" rx="12" fill="#FFFFFF" stroke="#CAD5E0" stroke-width="2"/>
 <text x="744" y="253" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#192D46">2  A focused skill</text>
 <text x="744" y="286" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="400" text-anchor="start" fill="#52667F">.claude/skills/contract-check/SKILL.md</text>
-<rect x="744" y="315" width="552" height="280" rx="8" fill="#192D46"/>
-<text x="761.0" y="341" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="400" text-anchor="start" fill="#F2F6FB">---</text>
-<text x="761.0" y="369" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="400" text-anchor="start" fill="#F2F6FB">name: contract-check</text>
-<text x="761.0" y="397" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="400" text-anchor="start" fill="#F2F6FB">description: Check API contract compatibility.</text>
-<text x="761.0" y="425" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="400" text-anchor="start" fill="#F2F6FB">disable-model-invocation: true</text>
-<text x="761.0" y="453" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="400" text-anchor="start" fill="#F2F6FB">---</text>
-<text x="761.0" y="481" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="400" text-anchor="start" fill="#F2F6FB">Inspect real schema, caller and handler.</text>
-<text x="761.0" y="509" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="400" text-anchor="start" fill="#F2F6FB">Check auth, validation mode and errors.</text>
-<text x="761.0" y="537" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="400" text-anchor="start" fill="#F2F6FB">Use only reviewed existing checks.</text>
-<text x="761.0" y="565" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="400" text-anchor="start" fill="#F2F6FB">Return evidence, breaks and test gaps.</text>
+<rect x="744" y="315" width="552" height="281" rx="8" fill="#192D46"/>
+<text x="761.0" y="341" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" text-anchor="start" fill="#F2F6FB">---</text>
+<text x="761.0" y="364" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" text-anchor="start" fill="#F2F6FB">name: contract-check</text>
+<text x="761.0" y="387" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" text-anchor="start" fill="#F2F6FB">description: &quot;Checks APIs when contracts change.&quot;</text>
+<text x="761.0" y="410" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" text-anchor="start" fill="#F2F6FB">argument-hint: &quot;&lt;change&gt; [schema path]&quot;</text>
+<text x="761.0" y="433" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" text-anchor="start" fill="#F2F6FB">disable-model-invocation: true</text>
+<text x="761.0" y="456" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" text-anchor="start" fill="#F2F6FB">---</text>
+<text x="761.0" y="479" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" text-anchor="start" fill="#F2F6FB">Request: $ARGUMENTS</text>
+<text x="761.0" y="502" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" text-anchor="start" fill="#F2F6FB">Require a change; ask if missing.</text>
+<text x="761.0" y="525" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" text-anchor="start" fill="#F2F6FB">Schema path is optional; inspect repo.</text>
+<text x="761.0" y="548" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" text-anchor="start" fill="#F2F6FB">Check real callers/schema and tests.</text>
+<text x="761.0" y="571" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" text-anchor="start" fill="#F2F6FB">Return findings and actual evidence.</text>
 <text x="744" y="660" font-family="Bradley Hand, Chalkboard, cursive" font-size="29" font-weight="400" text-anchor="start" fill="#275DA8" transform="rotate(-2 744 660)">Make &quot;done&quot; testable.</text>
 <text x="744" y="713" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#192D46">true = explicit /contract-check</text>
 <text x="744" y="746" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#192D46">false/omitted = model may select it.</text>

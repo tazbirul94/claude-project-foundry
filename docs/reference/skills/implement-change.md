@@ -12,12 +12,29 @@ Do not use it as an unbounded “make everything perfect” request, or silently
 
 ## Invocation
 ```text
-/implement-change <scoped objective or relevant context>
+/implement-change Fix the booking overlap bug.
 ```
-Arguments are ordinary request text, not helper CLI flags. Native model selection is eligible by description, not guaranteed; use the explicit command when needed.
+Autocomplete hint: `<change request> [scope] [acceptance criteria]`. Required information can be supplied in context; this is not a shell command or a CLI parser. Use plain-language arguments. See [argument conventions](../../skill-usage.md) for notation and permission boundaries.
+
+**Minimal example:**
+```text
+/implement-change Fix the booking overlap bug.
+```
+**With optional context:**
+```text
+/implement-change Fix the booking overlap bug in the existing service. Preserve API compatibility and add a regression for adjacent time ranges.
+```
 
 ## Inputs
-A concrete objective/intent, existing STATE.md and relevant project decisions, files/contracts and acceptance criteria. The user can supply a normal-language request or an intent followed by a scoped objective.
+| Input | Requirement | If omitted |
+|---|---|---|
+| change request | Required | Use current task; otherwise ask before editing. |
+| acceptance criteria | Required before declaring done | Inspect requirements/tests; clarify material ambiguity. |
+| paths and constraints | Optional | Inspect callers/current architecture; choose the smallest relevant scope. |
+
+**No arguments:** Resume a clear active task; otherwise ask what change is wanted without editing unrelated code.
+
+Optional inputs are discovered where reliable; recommendations do not become confirmed choices. Conditional requirements must be resolved before their dependent action. Required information is enforced by skill instructions, not by native autocomplete. The detailed procedure is [linked directly from SKILL.md](../../../.claude/skills/implement-change/references/workflow.md).
 
 ## What it does
 1. Inspect the actual repository, current decisions and source revision.

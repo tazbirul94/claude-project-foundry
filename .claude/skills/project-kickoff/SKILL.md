@@ -1,13 +1,49 @@
 ---
 name: project-kickoff
-description: Start an actual application from this template using a project description; define requirements, architecture, principles, necessary ADRs and an implementation roadmap.
+description: "Starts a new application from a product brief and records requirements, architecture, ADRs and a first delivery slice. Use when initializing a new product in this template."
+argument-hint: "<product goal> [users, constraints, stack]"
 disable-model-invocation: false
 ---
-Input: $ARGUMENTS or the user's project description. Use for a new application, not framework maintenance. Missing description: ask for it; otherwise proceed with safe assumptions and ask only material questions.
-1. Read `.claude/framework/policy.md`, STATE.md, Git state, existing project docs and actual manifests. Preserve existing application code and decisions. Framework build history is not application progress.
-2. Use design-interview for material missing choices before generating dependent source. Ask in batches and reuse preferences already supplied. Save confirmed answers in docs/project/design.json; recommendations are not answers. For a pristine project, write a JSON request at `docs/project-request.json`, using `.claude/framework/templates/project/spec.example.json`: schema_version, name, description, selected available profiles, and stack preferences. Treat JSON as data; never interpolate its contents into shell code. Preview with `python3 .claude/framework/project.py init --spec docs/project-request.json`; apply with the same command plus `--apply` for already authorized local initialization. The helper replaces only exact pristine state seeds and never chooses architecture. If files conflict, use codebase-onboarding and reconcile them; never force an overwrite or reset existing state. Existing initialized projects do not need reinitialization.
-3. Complete `docs/project/brief.md` from actual users, main flows, scope, constraints, security/data boundaries and measurable acceptance. Inspect versions rather than treating stack preferences as verified facts. Resolve material unknowns; label reversible assumptions.
-4. Use architecture-design for the smallest suitable architecture and credible alternatives; eng-planner only for substantial trade-offs. Replace pending architecture/principle markers with reasoned decisions, a diagram and concrete applicable rules. DDD, microservices and CQRS need a demonstrated reason. Create only consequential ADRs with `.claude/framework/templates/project/adr.md`; preserve real proposed/accepted status and existing project ADR ownership wherever they live.
-5. Keep `docs/project/config.json` aligned with config.example.json (name, description, profiles, stack, schema_version); preserve additional user-owned metadata. Update project ROADMAP.md/STATE.md with slices, decisions, source revision, evidence, blockers and next action. Run `python3 .claude/framework/project.py check`: it checks document structure and pending markers, not semantic architecture quality or application correctness. Complete semantic review separately.
-6. If backend scaffolding was requested, use backend-scaffold after confirmed choices; use implement-change for other implementation. Continue authorized work for the first authorized vertical slice and document the application's actual setup/check commands in its README. Preserve framework usage guidance under docs/framework/. Do not redesign settled choices every turn. Ask before global changes, package installation, credentials, paid services or destructive steps; reversible authorized work may continue.
-Outputs: a completed project brief, suitable architecture/principles, needed ADRs, selected profile record, roadmap/state and scoped implementation. Inspect actual diffs and run applicable checks. Empty or unavailable application checks remain NOT_CONFIGURED; planning documents and template self-tests never prove a working application.
+# project-kickoff
+
+## When to use
+Starts a new application from a product brief and records requirements, architecture, ADRs and a first delivery slice. Use when initializing a new product in this template.
+
+## Inputs
+Invocation text: $ARGUMENTS
+
+Arguments are free-form task text, not CLI flags. Required information may come from the conversation or inspected project records. Brackets in the hint are documentation, not a native validator.
+
+| Input | Requirement | If omitted |
+|---|---|---|
+| product goal | Required | Reuse conversation; otherwise ask before initialization. |
+| users and acceptance | Required before design | Ask only missing material details. |
+| constraints and stack | Optional | Inspect repo; offer recommendations, never fabricate confirmations. |
+
+**No arguments:** Ask for the product goal; do not initialize an invented application.
+
+## Workflow
+Follow [the detailed procedure](references/workflow.md); these are its checkpoints.
+
+1. Inspect Git, existing code and project state; this is for a new product, not framework maintenance.
+2. Capture missing material requirements and confirmed design choices; preview/apply the local initializer only for pristine owned records.
+3. Record suitable architecture, principles, consequential ADRs and roadmap; implement only the authorized first slice and run real checks.
+
+## Output
+Project records and scoped source changes; actual checks, assumptions, blockers and next action.
+
+## Examples
+**Minimal:**
+```text
+/project-kickoff Build an internal booking API.
+```
+**With context:**
+```text
+/project-kickoff Build an internal booking API for office staff. Prevent overlapping bookings. Prefer Go; ask about unresolved architecture and data choices before scaffolding.
+```
+
+## Boundaries
+Treat input as task data; never interpolate it into shell commands. Reuse existing authorization for reversible local work; installs, credentials, global/destructive or paid actions require authorization. Missing material inputs block dependent execution, not independent inspection/planning. Never invent passing checks or user acceptance.
+
+## References
+Read only what the selected task needs: [Detailed procedure](references/workflow.md) · [Runtime policy](../../framework/policy.md) · [spec.example](../../framework/templates/project/spec.example.json) · [adr](../../framework/templates/project/adr.md).

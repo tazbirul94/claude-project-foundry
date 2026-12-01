@@ -12,12 +12,28 @@ Do not use it as a substitute for application-specific security testing, a norma
 
 ## Invocation
 ```text
-/framework-audit <scoped objective or relevant context>
+/framework-audit
 ```
-Arguments are ordinary request text, not helper CLI flags. Explicit invocation is required for this skill.
+Autocomplete hint: `[area] [focus]`. Required information can be supplied in context; this is not a shell command or a CLI parser. Use plain-language arguments. See [argument conventions](../../skill-usage.md) for notation and permission boundaries.
+
+**Minimal example:**
+```text
+/framework-audit
+```
+**With optional context:**
+```text
+/framework-audit skills: check argument contracts, references and instruction overlap; do not install upstream tools.
+```
 
 ## Inputs
-Invoke manually with an area or scoped question. Relevant source files, policy, reports and actual version/revision evidence are inputs. When omitted, inspect local configuration rather than claiming a full audit.
+| Input | Requirement | If omitted |
+|---|---|---|
+| area | Optional | Default to local configuration/integrity. |
+| focus | Optional | Bound the selected area; do not expand into every integration. |
+
+**No arguments:** Audit local configuration/integrity with doctor; report findings and limits.
+
+Optional inputs are discovered where reliable; recommendations do not become confirmed choices. Conditional requirements must be resolved before their dependent action. Required information is enforced by skill instructions, not by native autocomplete. The detailed procedure is [linked directly from SKILL.md](../../../.claude/skills/framework-audit/references/workflow.md).
 
 ## What it does
 1. Read policy and only the relevant artifacts.

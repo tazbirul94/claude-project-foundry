@@ -33,3 +33,5 @@ sips -s format png docs/assets/project-structure.svg --out docs/assets/project-s
 python3 scripts/check_docs.py
 ```
 The checker compares PNG dimensions with the SVG and allows only the generated SVG element/attribute vocabulary, excluding CSS URL loading and animation. This is a check for this controlled asset, not a general-purpose SVG sanitizer. Other platforms need an explicitly verified renderer before preview portability is claimed.
+
+For skill changes, follow [the official-guidance-based authoring standard](best-practices/skills.md) and update input contracts/examples in SKILL.md, its manual and docs/reference/catalog.json together. Preserve direct procedures and semantic evaluation scenarios; do not claim new live qualification from source checks.

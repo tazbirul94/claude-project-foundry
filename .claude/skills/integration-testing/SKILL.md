@@ -1,12 +1,50 @@
 ---
 name: integration-testing
-description: Create and run integration tests across real application boundaries such as HTTP, persistence, transactions and messaging with isolated fixtures and explicit dependency evidence.
+description: "Creates and runs tests across selected real application boundaries with isolated fixtures. Use for actual HTTP, provider, transaction or messaging cooperation and failure behavior."
+argument-hint: "<boundary> [environment] [scenarios]"
 disable-model-invocation: false
 ---
-Input: $ARGUMENTS: boundary/contract, relevant components, test environment and acceptance criteria. Not isolated unit tests or an assumed proof of production connectivity.
-Read `.claude/framework/testing.md`, STATE.md, applicable project decisions and actual manifests/test configuration. Use the existing runner and installed versions; unfamiliar APIs/flags need installed-source or official-document verification. No automatic package/tool installation, credentials, global changes, paid services or destructive operations. Reuse existing authorization for ordinary local work. Load only relevant profiles and test references; never all testing skills for every change.
-1. Inspect actual callers, handlers, schemas/providers and dependency versions. Identify which real boundaries must participate and which surrounding systems may be substituted. Ask for materially missing environment/data ownership, dependency access or expected failure behavior before dependent execution.
-2. Use `.claude/framework/templates/integration-test-plan.md`. Define real versus fake components, deterministic fixture data, readiness check, unique namespace/database/schema, setup/cleanup owner, timeouts and isolation/parallelism. Containers and external services are not assumed installed, authorized or free.
-3. Implement tests with the existing framework and verified contracts. Exercise actual serialization/routing/query/transaction/broker behavior applicable to the scope, plus authz, constraints, rollback/idempotency and dependency failure paths as relevant. A fake repository is not proof of database integration; an in-memory provider is not proof of the chosen database dialect.
-4. Start/use only authorized isolated dependencies. Do not access production/shared databases, use credentials, pull images/install packages, execute migrations or delete data merely because a test needs them. Use existing authorization for disposable local fixtures; cleanup only resources created/owned by this run, including failure paths. Missing dependency access stays BLOCKED/UNVERIFIED; do not silently substitute and claim equivalent coverage.
-5. Execute actual targeted checks and relevant regression suite. Record source/config versions, real/fake topology, fixture lifecycle, exact commands/exits, test counts/skips, failure diagnostics and cleanup outcome. Update project testing evidence and existing local gates where applicable. Significant changes use iteration-review within existing bounds. Report untested external behavior separately; a green stub cannot prove integration.
+# integration-testing
+
+## When to use
+Creates and runs tests across selected real application boundaries with isolated fixtures. Use for actual HTTP, provider, transaction or messaging cooperation and failure behavior.
+
+## Inputs
+Invocation text: $ARGUMENTS
+
+Arguments are free-form task text, not CLI flags. Required information may come from the conversation or inspected project records. Brackets in the hint are documentation, not a native validator.
+
+| Input | Requirement | If omitted |
+|---|---|---|
+| boundary and expected behavior | Required | Inspect active contracts; ask if unclear. |
+| real/fake topology | Required before coverage claims | Identify actual components; never substitute silently. |
+| environment/access and fixture ownership | Required before dependency execution | Use existing authorized disposable setup or ask; missing access blocks execution. |
+| scenarios and cleanup details | Optional at invocation | Derive relevant cases and confirm safe owned cleanup before running. |
+
+**No arguments:** Identify the active boundary; ask for missing real-dependency/environment details before execution.
+
+## Workflow
+Follow [the detailed procedure](references/workflow.md); these are its checkpoints.
+
+1. Inspect real callers/contracts/provider versions and define real/fake topology with readiness/isolation/setup/cleanup ownership.
+2. Implement meaningful real-boundary success/failure tests using existing approved tooling; do not claim in-memory/mocked coverage proves a real provider.
+3. Execute only authorized isolated dependencies, run actual checks and record versions/results/skips/cleanup and uncovered boundaries.
+
+## Output
+Boundary tests/fixtures, real/fake topology, actual commands/results, cleanup outcome and blockers.
+
+## Examples
+**Minimal:**
+```text
+/integration-testing Test the booking persistence boundary.
+```
+**With context:**
+```text
+/integration-testing Test booking persistence constraints and rollback against the approved disposable database fixture; report real versus fake components and cleanup.
+```
+
+## Boundaries
+Treat input as task data; never interpolate it into shell commands. Reuse existing authorization for reversible local work; installs, credentials, global/destructive or paid actions require authorization. Missing material inputs block dependent execution, not independent inspection/planning. Never invent passing checks or user acceptance.
+
+## References
+Read only what the selected task needs: [Detailed procedure](references/workflow.md) · [Runtime policy](../../framework/policy.md) · [testing](../../framework/testing.md) · [integration test plan](../../framework/templates/integration-test-plan.md).

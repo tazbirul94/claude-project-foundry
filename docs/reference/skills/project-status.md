@@ -12,12 +12,27 @@ Do not use it as a hidden request to implement new work or treat framework const
 
 ## Invocation
 ```text
-/project-status <scoped objective or relevant context>
+/project-status
 ```
-Arguments are ordinary request text, not helper CLI flags. Native model selection is eligible by description, not guaranteed; use the explicit command when needed.
+Autocomplete hint: `[focus or question]`. Required information can be supplied in context; this is not a shell command or a CLI parser. Use plain-language arguments. See [argument conventions](../../skill-usage.md) for notation and permission boundaries.
+
+**Minimal example:**
+```text
+/project-status
+```
+**With optional context:**
+```text
+/project-status Which booking checks are verified for the current source, and what became stale after the latest changes?
+```
 
 ## Inputs
-Root STATE.md/ROADMAP.md, docs/project/config.json when present, optional .cef-task.json and actual Git/source state. Missing state is reported honestly.
+| Input | Requirement | If omitted |
+|---|---|---|
+| focus or question | Optional | Summarize objective, evidence, blockers and next action. |
+
+**No arguments:** Read STATE/ROADMAP and current source status; do not invent progress or start implementation.
+
+Optional inputs are discovered where reliable; recommendations do not become confirmed choices. Conditional requirements must be resolved before their dependent action. Required information is enforced by skill instructions, not by native autocomplete. The detailed procedure is [linked directly from SKILL.md](../../../.claude/skills/project-status/references/workflow.md).
 
 ## What it does
 1. Read project records, not the whole framework research archive.

@@ -32,3 +32,5 @@ Local instruction context is not settings precedence. A commands path is not a u
 The personal-note example is already ignored by the template; optional installation adds the same ignore and preserves it when a private file survives uninstall. Ignoring a file is not encryption or permission isolation. Existing tracked secrets require separate remediation, not a local-memory example.
 
 The source-template SessionStart hook emits fixed additionalContext guidance and reads only whether project config exists. It installs nothing and cannot force a question UI. See the [bootstrap walkthrough](../walkthroughs/bootstrap-example.md) for workspace trust, disabling hooks and native/live qualification limits.
+
+Each skill uses argument-hint for native autocomplete and one full $ARGUMENTS binding. Hints do not validate or enforce required inputs; skill instructions resolve those from request/context or ask. These Claude Code fields are not claimed valid for generic Skills API/claude.ai upload. See [argument conventions](../skill-usage.md).

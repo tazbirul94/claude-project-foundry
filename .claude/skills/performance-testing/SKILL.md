@@ -1,12 +1,50 @@
 ---
 name: performance-testing
-description: Measure reproducible latency, CPU, memory, allocation or throughput baselines and compare changes with equivalent workloads and correctness checks.
+description: "Profiles specific paths and compares reproducible performance baselines while preserving correctness. Use for latency, CPU, memory, allocation or throughput bottlenecks rather than system traffic generation."
+argument-hint: "<path and metric> [baseline/candidate] [dataset and budget]"
 disable-model-invocation: false
 ---
-Input: $ARGUMENTS: suspected bottleneck or performance requirement, benchmark scope, baseline/candidate revisions and metric/budget. For concurrent system capacity use load-testing instead; profiling and bounded component benchmarks belong here.
-Read `.claude/framework/testing.md`, STATE.md, applicable project decisions and actual manifests/test configuration. Use the existing runner and installed versions; unfamiliar APIs/flags need installed-source or official-document verification. No automatic package/tool installation, credentials, global changes, paid services or destructive operations. Reuse existing authorization for ordinary local work. Load only relevant profiles and test references; never all testing skills for every change.
-1. Inspect the actual hot path and correctness contract, current measurements, installed benchmark/profiling tools and build mode. Ask for missing material metric/acceptance budget and environment. Do not optimize from an invented bottleneck or add a complex pattern without measurements.
-2. Use `.claude/framework/templates/performance-test-plan.md`. Define baseline/candidate, representative dataset/seed/size, equal configuration/build/hardware, cache/GC/state conditions, warm-up, measured repetitions, workload limits and raw output location. Select appropriate supported timer/profiler APIs. Bound time/memory/process use before execution; remote/production targets and profiling credentials require explicit authorization.
-3. Implement a focused benchmark or profiling setup with existing tooling. Keep setup/cleanup separate from measured work unless setup itself is the requirement. Ensure results are consumed/validated so optimized-away or incorrect work is not reported as faster. Keep required correctness tests passing.
-4. Run repeated comparable baseline/candidate measurements, record individual samples, units, sample counts, tool/runtime/source versions, environment and variability. Explain cache/warm-up effects and profiler overhead. Do not average percentiles or present a single noisy run as a reliable improvement. Missing comparable baseline means measured candidate only, not a speedup claim.
-5. If optimization is requested, change one reasoned cause, rerun correctness and the same workload, report regressions/tradeoffs and keep unsupported conclusions UNVERIFIED. Put actual argv/exits, raw measurements, analysis and next action in docs/project/testing/. Set CI regression thresholds only from an agreed stable environment/budget; timing flakiness must not be hidden with retries. Use iteration-review for substantial changes within existing bounds. A local benchmark is not proof of production capacity or token/cost savings.
+# performance-testing
+
+## When to use
+Profiles specific paths and compares reproducible performance baselines while preserving correctness. Use for latency, CPU, memory, allocation or throughput bottlenecks rather than system traffic generation.
+
+## Inputs
+Invocation text: $ARGUMENTS
+
+Arguments are free-form task text, not CLI flags. Required information may come from the conversation or inspected project records. Brackets in the hint are documentation, not a native validator.
+
+| Input | Requirement | If omitted |
+|---|---|---|
+| path and metric | Required | Inspect a clear active performance question; otherwise ask. |
+| dataset/environment and run budget | Required before measurement | Agree representative data, comparable conditions and bounded resource use. |
+| baseline/candidate | Required for improvement claims | No baseline means candidate measurement only, never a speedup claim. |
+| threshold and profiler | Optional | Use inspected tooling; report measurements without pass/fail if no budget is agreed. |
+
+**No arguments:** Ask for the path/metric unless clear from the task; do not invent a bottleneck or speedup.
+
+## Workflow
+Follow [the detailed procedure](references/workflow.md); these are its checkpoints.
+
+1. Inspect the actual hot path and correctness contract; define metric/units, representative data and equivalent baseline/candidate conditions.
+2. Prepare bounded profiling/benchmark setup with warm-up/repetitions and validated outputs; keep setup distinct from measured work.
+3. Record raw repeated samples, versions/configuration, variability and correctness; compare only comparable evidence and use iteration-review for substantial changes.
+
+## Output
+Benchmark/profile artifacts, raw samples/units, qualified comparison or candidate-only measurements, gaps and next action.
+
+## Examples
+**Minimal:**
+```text
+/performance-testing Investigate allocations in booking serialization.
+```
+**With context:**
+```text
+/performance-testing Compare booking serialization on baseline and candidate using the same representative fixture, release build and repeated samples; agree the time/memory budget before running.
+```
+
+## Boundaries
+Treat input as task data; never interpolate it into shell commands. Reuse existing authorization for reversible local work; installs, credentials, global/destructive or paid actions require authorization. Missing material inputs block dependent execution, not independent inspection/planning. Never invent passing checks or user acceptance.
+
+## References
+Read only what the selected task needs: [Detailed procedure](references/workflow.md) · [Runtime policy](../../framework/policy.md) · [testing](../../framework/testing.md) · [performance test plan](../../framework/templates/performance-test-plan.md).

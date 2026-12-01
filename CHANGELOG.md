@@ -1,4 +1,7 @@
 # Changelog
+## Unreleased — official-guidance skill authoring and input contracts
+Reworked all fourteen native skills with third-person descriptions, argument-hint, explicit full-argument binding, structured inputs/omission behavior, minimal/full examples and directly linked detailed procedures. Added a complete argument reference, contract-drift checks and 42 NOT_RUN semantic evaluation scenarios. Hints are not native parsers; no arbitrary skill flags, tool grants or live compatibility guarantees were introduced.
+
 ## Unreleased — four focused testing skills
 Added unit-testing, integration-testing, load-testing and performance-testing with distinct boundaries, version-aware existing-tool reuse, specific evidence templates, full manuals and selection guide. Load/performance execution requires explicit bounded scope; no runner is installed or traffic generated automatically.
 

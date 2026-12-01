@@ -12,12 +12,30 @@ Do not use it as an unbounded traffic generator, default production probe, unit 
 
 ## Invocation
 ```text
-/load-testing Prepare a bounded staging checkout workload. Ask for the exact authorized target, traffic limits, thresholds and stop plan before sending traffic.
+/load-testing Plan a bounded booking API workload.
 ```
-Arguments are ordinary request text. Model-selection eligibility is description-based, not guaranteed; explicit invocation is available.
+Autocomplete hint: `<journey> [target] [workload and limits] [thresholds]`. Required information can be supplied in context; this is not a shell command or a CLI parser. Use plain-language arguments. See [argument conventions](../../skill-usage.md) for notation and permission boundaries.
+
+**Minimal example:**
+```text
+/load-testing Plan a bounded booking API workload.
+```
+**With optional context:**
+```text
+/load-testing Plan GET /bookings on our authorized isolated local fixture: at most 5 requests/second for 30 seconds, 2 workers, timeout 1s; ask for remaining thresholds and stop criteria before traffic.
+```
 
 ## Inputs
-Authorized target/environment, existing runner/version, workload/request mix, rate/concurrency model, data side effects, duration/resource ceilings, thresholds, stop/cleanup plan and observability.
+| Input | Requirement | If omitted |
+|---|---|---|
+| journey and target ownership | Required before traffic | Ask for the exact authorized environment; a URL alone is not consent. |
+| traffic model and resource limits | Required before traffic | Ask for rate/concurrency, duration, worker/connection and resource ceilings. |
+| thresholds, stop and cleanup | Required before traffic | Resolve latency/error goals, data effects and enforceable stop/cleanup. |
+| runner and output location | Optional | Inspect existing tooling; plan only if prerequisites are missing. |
+
+**No arguments:** Ask what journey/target is intended; prepare a plan but send no traffic until execution inputs are resolved.
+
+Optional inputs are discovered where reliable; recommendations do not become confirmed choices. Conditional requirements must be resolved before their dependent action. Required information is enforced by skill instructions, not by native autocomplete. The detailed procedure is [linked directly from SKILL.md](../../../.claude/skills/load-testing/references/workflow.md).
 
 ## What it does
 Inspect target/tooling → resolve missing authorization/profile/budget → author bounded script and correctness/threshold assertions → execute approved smoke/profile → inspect requested versus achieved traffic, latency/errors/drops and generator limits → record raw metrics and cleanup.

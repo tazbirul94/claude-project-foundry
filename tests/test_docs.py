@@ -32,6 +32,52 @@ class DocumentationRegressionTests(unittest.TestCase):
 
         shutil.copyfile(ROOT / '.claude/settings.json', self.root / '.claude/settings.json')
 
+    def test_argument_hint_drift_is_detected(self):
+        path = self.root / '.claude/skills/unit-testing/SKILL.md'
+        path.write_text(path.read_text().replace('argument-hint:', 'other-hint:'))
+        self.assertIn('skill argument hint drift: unit-testing', docs.verify(self.root)['errors'])
+
+    def test_runtime_requirement_cannot_silently_become_optional(self):
+        path = self.root / '.claude/skills/unit-testing/SKILL.md'
+        path.write_text(path.read_text().replace('| Required before assertions |', '| Optional |'))
+        self.assertIn('runtime input contract drift: unit-testing', docs.verify(self.root)['errors'])
+
+    def test_manual_requirement_cannot_drift_from_runtime(self):
+        path = self.root / 'docs/reference/skills/unit-testing.md'
+        path.write_text(path.read_text().replace('| Required before assertions |', '| Optional |'))
+        self.assertIn('documented input contract drift: unit-testing', docs.verify(self.root)['errors'])
+
+    def test_omission_behavior_drift_is_detected(self):
+        path = self.root / 'docs/reference/skills/project-status.md'
+        row = next(item for item in json.loads((self.root / 'docs/reference/catalog.json').read_text())['skills'] if item['name'] == 'project-status')
+        path.write_text(path.read_text().replace(row['no_arguments'], 'Unspecified default.'))
+        self.assertIn('documented invocation example/default drift: project-status:no_arguments', docs.verify(self.root)['errors'])
+
+    def test_missing_direct_procedure_is_reported(self):
+        (self.root / '.claude/skills/unit-testing/references/workflow.md').unlink()
+        self.assertIn('missing direct skill procedure: unit-testing', docs.verify(self.root)['errors'])
+
+    def test_missing_full_argument_binding_is_detected(self):
+        path = self.root / '.claude/skills/unit-testing/SKILL.md'
+        path.write_text(path.read_text().replace('$ARGUMENTS', 'unbound request'))
+        self.assertIn('skill invocation binding drift: unit-testing', docs.verify(self.root)['errors'])
+
+    def test_quoted_metadata_keeps_colons_and_escapes(self):
+        path = self.root / '.claude/skills/unit-testing/SKILL.md'
+        text = path.read_text().splitlines()
+        value = 'Creates tests: handles "quoted" context.'
+        text = ['description: ' + json.dumps(value) if line.startswith('description:') else line for line in text]
+        path.write_text('\n'.join(text) + '\n')
+        self.assertEqual(docs.metadata(path)['description'], value)
+
+    def test_missing_semantic_fixtures_are_not_counted_as_executed(self):
+        path = self.root / 'evaluation/skill-authoring-cases.json'
+        value = json.loads(path.read_text());value['cases'] = [case for case in value['cases'] if case['skill'] != 'unit-testing']
+        path.write_text(json.dumps(value))
+        result = docs.verify(self.root)
+        self.assertIn('missing semantic scenarios: unit-testing', result['errors'])
+        self.assertIs(result['semantic_scenarios_executed'], False)
+
     def test_source_hook_drift_is_reported(self):
         (self.root / '.claude/settings.json').write_text('{}')
         self.assertIn('source template hook settings differ from canonical reviewed entries', docs.verify(self.root)['errors'])

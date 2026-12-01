@@ -12,12 +12,29 @@ Do not redesign the application for every feature, treat all patterns as mutuall
 
 ## Invocation
 ```text
-/architecture-design <scoped objective or relevant context>
+/architecture-design Choose boundaries for the booking API.
 ```
-Arguments are ordinary request text, not helper CLI flags. Native model selection is eligible by description, not guaranteed; use the explicit command when needed.
+Autocomplete hint: `<decision or goal> [constraints] [existing ADRs]`. Required information can be supplied in context; this is not a shell command or a CLI parser. Use plain-language arguments. See [argument conventions](../../skill-usage.md) for notation and permission boundaries.
+
+**Minimal example:**
+```text
+/architecture-design Choose boundaries for the booking API.
+```
+**With optional context:**
+```text
+/architecture-design Compare a modular monolith with services for the booking API. We have one team and one deployment; preserve accepted ADRs.
+```
 
 ## Inputs
-The actual brief, existing architecture/principles/ADRs, confirmed design.json choices, nonfunctional constraints, inspected stack facts and source revision. Missing/changing choices invoke design-interview; settled choices are reused.
+| Input | Requirement | If omitted |
+|---|---|---|
+| decision or goal | Required | Derive from current request/brief; otherwise ask. |
+| constraints and ADRs | Optional | Inspect current decisions and manifests before proposing changes. |
+| owner acceptance | Required to mark accepted | Keep ADR proposed until authorized; do not infer acceptance. |
+
+**No arguments:** Inspect the brief/current request; ask which material decision needs resolution if unclear.
+
+Optional inputs are discovered where reliable; recommendations do not become confirmed choices. Conditional requirements must be resolved before their dependent action. Required information is enforced by skill instructions, not by native autocomplete. The detailed procedure is [linked directly from SKILL.md](../../../.claude/skills/architecture-design/references/workflow.md).
 
 ## What it does
 1. Inspect current product decisions and relevant profiles only.

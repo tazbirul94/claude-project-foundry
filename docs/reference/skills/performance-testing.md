@@ -12,12 +12,30 @@ Do not claim improvement from one noisy run, optimize an invented bottleneck or 
 
 ## Invocation
 ```text
-/performance-testing Investigate allocations in the actual serialization path; compare baseline and candidate under the same dataset and report raw repeated measurements.
+/performance-testing Investigate allocations in booking serialization.
 ```
-Arguments are ordinary request text. Model-selection eligibility is description-based, not guaranteed; explicit invocation is available.
+Autocomplete hint: `<path and metric> [baseline/candidate] [dataset and budget]`. Required information can be supplied in context; this is not a shell command or a CLI parser. Use plain-language arguments. See [argument conventions](../../skill-usage.md) for notation and permission boundaries.
+
+**Minimal example:**
+```text
+/performance-testing Investigate allocations in booking serialization.
+```
+**With optional context:**
+```text
+/performance-testing Compare booking serialization on baseline and candidate using the same representative fixture, release build and repeated samples; agree the time/memory budget before running.
+```
 
 ## Inputs
-Actual hot path and correctness contract, metric/units/budget, baseline/candidate revisions, existing profiler/runner, representative dataset, environment and resource limits.
+| Input | Requirement | If omitted |
+|---|---|---|
+| path and metric | Required | Inspect a clear active performance question; otherwise ask. |
+| dataset/environment and run budget | Required before measurement | Agree representative data, comparable conditions and bounded resource use. |
+| baseline/candidate | Required for improvement claims | No baseline means candidate measurement only, never a speedup claim. |
+| threshold and profiler | Optional | Use inspected tooling; report measurements without pass/fail if no budget is agreed. |
+
+**No arguments:** Ask for the path/metric unless clear from the task; do not invent a bottleneck or speedup.
+
+Optional inputs are discovered where reliable; recommendations do not become confirmed choices. Conditional requirements must be resolved before their dependent action. Required information is enforced by skill instructions, not by native autocomplete. The detailed procedure is [linked directly from SKILL.md](../../../.claude/skills/performance-testing/references/workflow.md).
 
 ## What it does
 Inspect question and baseline → define equal conditions, warm-up/setup/repetitions → author bounded benchmark/profile → validate outputs and correctness → capture repeated raw measurements → compare variability/tradeoffs and report unsupported conclusions.

@@ -12,12 +12,30 @@ Do not use it for unrelated UI work, a tiny fix in an established implementation
 
 ## Invocation
 ```text
-/backend-scaffold <scoped objective or relevant context>
+/backend-scaffold Create the first booking API slice.
 ```
-Arguments are ordinary request text, not helper CLI flags. Native model selection is eligible by description, not guaranteed; use the explicit command when needed.
+Autocomplete hint: `<backend slice> [stack] [model source] [validation]`. Required information can be supplied in context; this is not a shell command or a CLI parser. Use plain-language arguments. See [argument conventions](../../skill-usage.md) for notation and permission boundaries.
+
+**Minimal example:**
+```text
+/backend-scaffold Create the first booking API slice.
+```
+**With optional context:**
+```text
+/backend-scaffold Create the booking API slice with ASP.NET Core, layered modules, dummy entities and request/domain validation; confirm unresolved choices first.
+```
 
 ## Inputs
-A backend objective, actual repository/manifests, architecture/ADRs and confirmed design.json. The design check must pass before dependent scaffolding. A supplied schema must exist, be inspected and pinned; a custom stack must have verified actual contracts.
+| Input | Requirement | If omitted |
+|---|---|---|
+| backend slice | Required | Reuse request/brief; otherwise ask. |
+| stack and design choices | Required before generation | Inspect confirmed design.json; use design-interview for missing choices. |
+| model source and validation | Required before generation | Ask rather than silently choose dummy entities or validation mode. |
+| schema artifact | Required if schema mode | Inspect/pin the local artifact; block dependent entities if unavailable. |
+
+**No arguments:** Inspect project/design records; ask for the backend slice and any missing material choices.
+
+Optional inputs are discovered where reliable; recommendations do not become confirmed choices. Conditional requirements must be resolved before their dependent action. Required information is enforced by skill instructions, not by native autocomplete. The detailed procedure is [linked directly from SKILL.md](../../../.claude/skills/backend-scaffold/references/workflow.md).
 
 ## What it does
 1. Inspect existing code and ownership; use onboarding if needed.

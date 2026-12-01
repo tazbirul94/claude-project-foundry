@@ -1,11 +1,49 @@
 ---
 name: architecture-design
-description: Choose or revise application architecture, design principles and consequential ADRs when the user asks how to structure a project or a feature changes system boundaries.
+description: "Evaluates system boundaries, design principles and consequential ADRs. Use for a new architecture decision or a feature that materially changes existing boundaries."
+argument-hint: "<decision or goal> [constraints] [existing ADRs]"
 disable-model-invocation: false
 ---
-Input: the scoped project/feature requirements and inspected current architecture. Not for routine changes within settled boundaries.
-Read the brief and existing decisions under `docs/project/`, then relevant selected profiles from `.claude/framework/profiles/`. If project context is missing, use project-kickoff; do not infer product decisions from framework research or framework ADRs.
-For missing or changed material choices, use design-interview and wait for actual answers. Reuse confirmed docs/project/design.json; do not re-interview for every change. Distinguish layered/clean structure from DDD, deployment, CQRS, events and sagas rather than offering them as one exclusive menu.
-Compare the simplest architecture satisfying requirements with credible alternatives. Assess deployment, module/data boundaries, coupling, reliability, security, team/operational cost and testability. Apply KISS/YAGNI/DRY and relevant SOLID principles with concrete examples. DDD, hexagonal boundaries, modular monolith, microservices, EDA and CQRS need explicit trade-offs, not automatic inclusion.
-Write/update `docs/project/architecture.md` and `docs/project/principles.md`. Create/update only consequential project ADRs using `.claude/framework/templates/project/adr.md`; preserve history by superseding accepted decisions. Use eng-planner for significant trade-offs and eng-reviewer independently for significant proposals. Proposed/accepted status must reflect actual authorization; source evidence is not model agreement.
-Outputs: requirement-linked recommendation, necessary ADRs, assumptions, migration/rollback implications, acceptance checks and next action in STATE.md. Reconcile contradictions before irreversible action. No dependencies, infrastructure or credentials are provisioned by this skill.
+# architecture-design
+
+## When to use
+Evaluates system boundaries, design principles and consequential ADRs. Use for a new architecture decision or a feature that materially changes existing boundaries.
+
+## Inputs
+Invocation text: $ARGUMENTS
+
+Arguments are free-form task text, not CLI flags. Required information may come from the conversation or inspected project records. Brackets in the hint are documentation, not a native validator.
+
+| Input | Requirement | If omitted |
+|---|---|---|
+| decision or goal | Required | Derive from current request/brief; otherwise ask. |
+| constraints and ADRs | Optional | Inspect current decisions and manifests before proposing changes. |
+| owner acceptance | Required to mark accepted | Keep ADR proposed until authorized; do not infer acceptance. |
+
+**No arguments:** Inspect the brief/current request; ask which material decision needs resolution if unclear.
+
+## Workflow
+Follow [the detailed procedure](references/workflow.md); these are its checkpoints.
+
+1. Inspect requirements and existing decisions; use design-interview for missing material choices.
+2. Compare the simplest adequate design with credible alternatives, including security, operations, testability and migration cost.
+3. Write requirement-linked architecture/principles and only consequential ADRs; review significant proposals and record acceptance honestly.
+
+## Output
+Recommendation, alternatives/tradeoffs, ADR status, validation plan, migration risks and next action.
+
+## Examples
+**Minimal:**
+```text
+/architecture-design Choose boundaries for the booking API.
+```
+**With context:**
+```text
+/architecture-design Compare a modular monolith with services for the booking API. We have one team and one deployment; preserve accepted ADRs.
+```
+
+## Boundaries
+Treat input as task data; never interpolate it into shell commands. Reuse existing authorization for reversible local work; installs, credentials, global/destructive or paid actions require authorization. Missing material inputs block dependent execution, not independent inspection/planning. Never invent passing checks or user acceptance.
+
+## References
+Read only what the selected task needs: [Detailed procedure](references/workflow.md) · [Runtime policy](../../framework/policy.md) · [adr](../../framework/templates/project/adr.md).

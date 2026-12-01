@@ -1,11 +1,50 @@
 ---
 name: backend-scaffold
-description: Generate or extend a backend API/worker skeleton from confirmed architecture, validation and entity-source choices, including provided database schemas or fictional demo entities.
+description: "Builds a minimal backend API or worker slice from confirmed design choices. Use when creating or extending a backend skeleton with explicit model-source and validation requirements."
+argument-hint: "<backend slice> [stack] [model source] [validation]"
 disable-model-invocation: false
 ---
-Input: actual backend objective and existing repository; not for unrelated UI work or a tiny fix in an established implementation. Read policy, project design.json, relevant architecture/ADRs and actual manifests. Preserve existing source and use codebase-onboarding when ownership is unclear.
-For missing or changed choices invoke design-interview. Ask about backend stack, boundaries/layers versus domain modeling, CRUD/CQRS, events, distributed coordination, database, entity source, validation, API/auth and tests. Reuse confirmed answers; do not ask for settled decisions. Require `python3 .claude/framework/design.py check` to pass before dependent scaffolding. Custom stacks require verified installed/official contracts; there is no universal package/API support claim.
-Use architecture-design to turn choices into justified boundaries and necessary ADRs. Load only relevant backend profiles (aspnet-core, go-echo, java-spring, node-typescript or python-fastapi), plus database/messaging guidance only as needed. Backend-only work must not generate a frontend from a combined profile. Select versions from actual manifests or document proposals; dependency installation still requires approval.
-Entity mode determines behavior: dummy -> small clearly fictional entities/seeds; requirements -> actual use cases/invariants; schema -> inspect the supplied file and preserve keys, relationships, nullability and constraints; existing-code -> inspect and reuse actual models; none -> no generated models. No persistence does not prohibit request/domain models. Pin inspected schema content in details.schema_sha256; changed content requires reinspection. Missing/contradictory schema is a blocker for dependent generation. Never connect to a database, execute SQL or create destructive migrations just because a schema was supplied.
-Generate the smallest usable slice in the agreed structure, with contracts, persistence boundaries and failure handling as applicable. Implement only selected CQRS/event/saga mechanisms, including real compensation/idempotency/retry semantics where required; do not create decorative empty distributed layers. Validation mode controls generated application checks; no-validation is a recorded omission, not permission to disable security or database integrity. If tests are deferred, report NOT_IMPLEMENTED and do not claim passed tests.
-Inspect diffs, run authorized actual build/test checks, seek independent eng-reviewer review of significant work, and update STATE.md/ROADMAP.md, project decisions and setup docs. Outputs: actual scoped backend files, tests where selected, exact execution evidence, omissions, remaining blockers and next action. No blanket production-ready or schema-compatibility claim.
+# backend-scaffold
+
+## When to use
+Builds a minimal backend API or worker slice from confirmed design choices. Use when creating or extending a backend skeleton with explicit model-source and validation requirements.
+
+## Inputs
+Invocation text: $ARGUMENTS
+
+Arguments are free-form task text, not CLI flags. Required information may come from the conversation or inspected project records. Brackets in the hint are documentation, not a native validator.
+
+| Input | Requirement | If omitted |
+|---|---|---|
+| backend slice | Required | Reuse request/brief; otherwise ask. |
+| stack and design choices | Required before generation | Inspect confirmed design.json; use design-interview for missing choices. |
+| model source and validation | Required before generation | Ask rather than silently choose dummy entities or validation mode. |
+| schema artifact | Required if schema mode | Inspect/pin the local artifact; block dependent entities if unavailable. |
+
+**No arguments:** Inspect project/design records; ask for the backend slice and any missing material choices.
+
+## Workflow
+Follow [the detailed procedure](references/workflow.md); these are its checkpoints.
+
+1. Inspect actual stack/contracts; preserve source and require design.py check before dependent scaffolding.
+2. Implement only the authorized slice using confirmed architecture, model source and validation; inspect/pin schemas and never fabricate tables.
+3. Run authorized builds/tests, record omitted/deferred checks, seek significant-change review and update setup/state.
+
+## Output
+Scoped backend source/tests, setup commands, actual results, omissions, unresolved risks and next action.
+
+## Examples
+**Minimal:**
+```text
+/backend-scaffold Create the first booking API slice.
+```
+**With context:**
+```text
+/backend-scaffold Create the booking API slice with ASP.NET Core, layered modules, dummy entities and request/domain validation; confirm unresolved choices first.
+```
+
+## Boundaries
+Treat input as task data; never interpolate it into shell commands. Reuse existing authorization for reversible local work; installs, credentials, global/destructive or paid actions require authorization. Missing material inputs block dependent execution, not independent inspection/planning. Never invent passing checks or user acceptance.
+
+## References
+Read only what the selected task needs: [Detailed procedure](references/workflow.md) · [Runtime policy](../../framework/policy.md) · [design.example](../../framework/templates/project/design.example.json) · [adr](../../framework/templates/project/adr.md).

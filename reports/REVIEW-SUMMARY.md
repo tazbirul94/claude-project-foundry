@@ -1,3 +1,6 @@
+## Skill authoring and arguments update — 2026-12-01
+Current audit, evidence and qualification limits: [SKILL-AUTHORING-VALIDATION.md](SKILL-AUTHORING-VALIDATION.md). Historical checks below do not qualify the revised skill contracts or live model behavior.
+
 ## Focused testing skills update — 2026-12-01
 Current inventory, evidence and qualification limits: [TESTING-SKILLS-VALIDATION.md](TESTING-SKILLS-VALIDATION.md). Historical results below do not qualify live application testing or measured load/performance.
 

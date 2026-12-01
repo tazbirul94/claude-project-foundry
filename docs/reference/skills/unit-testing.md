@@ -12,12 +12,29 @@ Do not use it to prove real HTTP/database/broker integration, end-to-end flows o
 
 ## Invocation
 ```text
-/unit-testing Add boundary and failure-path tests for the actual pricing function using our existing runner.
+/unit-testing Cover the booking overlap calculation.
 ```
-Arguments are ordinary request text. Model-selection eligibility is description-based, not guaranteed; explicit invocation is available.
+Autocomplete hint: `<unit or behavior> [expected cases] [paths]`. Required information can be supplied in context; this is not a shell command or a CLI parser. Use plain-language arguments. See [argument conventions](../../skill-usage.md) for notation and permission boundaries.
+
+**Minimal example:**
+```text
+/unit-testing Cover the booking overlap calculation.
+```
+**With optional context:**
+```text
+/unit-testing Cover the booking overlap calculation, including adjacent ranges and invalid intervals, using the existing runner and validation contract.
+```
 
 ## Inputs
-Actual code/callers, acceptance criteria, current fixtures/runner/configuration and installed versions.
+| Input | Requirement | If omitted |
+|---|---|---|
+| unit or behavior | Required | Infer a clear active change; otherwise ask for scope. |
+| expected behavior | Required before assertions | Inspect actual contracts; clarify material ambiguity. |
+| paths, cases and runner | Optional | Discover existing layout/tooling; add only meaningful cases. |
+
+**No arguments:** Inspect an active change for a clear unit; otherwise ask what behavior needs coverage.
+
+Optional inputs are discovered where reliable; recommendations do not become confirmed choices. Conditional requirements must be resolved before their dependent action. Required information is enforced by skill instructions, not by native autocomplete. The detailed procedure is [linked directly from SKILL.md](../../../.claude/skills/unit-testing/references/workflow.md).
 
 ## What it does
 Inspect behavior → choose meaningful happy/failure/boundary cases → implement isolated fixtures/assertions → reproduce regressions where practical → run targeted and relevant suite checks → record coverage and gaps.
