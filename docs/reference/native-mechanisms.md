@@ -28,3 +28,5 @@ Project MCP server configuration uses .mcp.json; it describes server connections
 
 ## What the reference image simplifies
 Local instruction context is not settings precedence. A commands path is not a universal project namespace. Native skill eligibility is not assured automatic execution. A hook's protection depends on its event, code and coverage. None of the image's example integrations or scripts is enabled simply by documenting them here.
+
+The personal-note example is already ignored by the template; optional installation adds the same ignore and preserves it when a private file survives uninstall. Ignoring a file is not encryption or permission isolation. Existing tracked secrets require separate remediation, not a local-memory example.

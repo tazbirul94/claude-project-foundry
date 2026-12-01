@@ -1,4 +1,7 @@
 # Changelog
+## Unreleased — documentation handbook (2026-12-01)
+Added a source-linked manual for all eight skills/two agents, structure infographic (SVG/PNG), task/mechanism decision guides, configuration/CLI/workflow/profile references, walkthroughs, inactive examples and four synthetic design fixtures. Offline docs/CI checks cover inventory/metadata, links, fixture pins, native JSON alignment and the controlled SVG vocabulary. Optional private CLAUDE.local.md ignore protection is preserved on uninstall.
+
 ## 0.4.0 — 2026-12-01
 Renamed six skills by responsibility; added design-interview and backend-scaffold. Added staged option catalog, value-bound confirmations, schema-artifact pins, read-only conditional question/check helper, backend-only ASP.NET Core/Go profiles, owned-skill rename migration regression and explicit no-validation/model-source behavior. Existing agents remain read-only. Live model interactions and actual generated stack compatibility remain unverified.
 

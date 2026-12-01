@@ -16,7 +16,19 @@ class DocumentationRegressionTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).resolve() / 'foundry'
-        shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns('.git', '__pycache__', '*.pyc'))
+        self.root.mkdir()
+        # Copy framework inputs only, not a future application's source/dependencies
+        # or its ignored personal/native configuration.
+        ignored = shutil.ignore_patterns('__pycache__', '*.pyc', '.env', '.env.*',
+                                         'CLAUDE.local.md', 'settings.local.json',
+                                         'framework.local.json', 'framework-manifest.json')
+        for relative in ('.claude/skills', '.claude/agents', '.claude/framework', 'docs',
+                         'scripts', 'reports', 'integrations', 'evaluation', 'examples',
+                         'profiles', 'templates', 'governance', 'validation', 'orchestration'):
+            if (ROOT / relative).is_dir():
+                shutil.copytree(ROOT / relative, self.root / relative, ignore=ignored)
+        for name in ('README.md', 'CONTRIBUTING.md', 'STATE.md', 'ROADMAP.md'):
+            shutil.copyfile(ROOT / name, self.root / name)
 
     def test_missing_skill_manual_is_reported(self):
         (self.root / 'docs/reference/skills/backend-scaffold.md').unlink()
@@ -39,6 +51,30 @@ class DocumentationRegressionTests(unittest.TestCase):
         result = docs.verify(self.root)
         self.assertTrue(any('example design remains pending' in error and 'schema_sha256' in error
                             for error in result['errors']))
+
+    def test_svg_css_urls_and_animations_are_rejected(self):
+        path = self.root / 'docs/assets/project-structure.svg'
+        original = path.read_text()
+        for extra in ('<rect x="1" y="1" width="1" height="1" style="fill:url(https://example.invalid/a)"/>',
+                      '<rect x="1" y="1" width="1" height="1" fill="url(https://example.invalid/a)"/>',
+                      '<animate attributeName="fill" values="red;blue" dur="1s"/>',
+                      '<set attributeName="fill" to="red"/>'):
+            path.write_text(original.replace('</svg>', extra + '</svg>'))
+            result = docs.verify(self.root)
+            self.assertTrue(any('SVG contains active/external content' in error for error in result['errors']))
+
+    def test_native_example_hook_drift_is_reported(self):
+        path = self.root / 'docs/examples/native/settings.path-guard.json'
+        value = json.loads(path.read_text());value['hooks']['PreToolUse'][0]['hooks'][0]['timeout'] = 300
+        path.write_text(json.dumps(value))
+        result = docs.verify(self.root)
+        self.assertTrue(any('native example differs' in error for error in result['errors']))
+
+    def test_invalid_native_json_is_reported_without_activation(self):
+        path = self.root / 'docs/examples/native/settings.empty.json'
+        path.write_text('{invalid')
+        result = docs.verify(self.root)
+        self.assertTrue(any('invalid native example JSON' in error for error in result['errors']))
 
     def test_active_svg_content_is_rejected_without_rendering_it(self):
         path = self.root / 'docs/assets/project-structure.svg'

@@ -1,3 +1,12 @@
+# Current framework maintenance state — documentation handbook
+Date: 2026-12-01. Initial documentation base: 0ab8747; review/fix continuation preserves the user's 81f2165 documentation commit.
+Completed artifacts: docs/README handbook; full guides for eight skills/two agents; when-to-use-what, structure, configuration/native mechanisms, helper/workflow/profile reference, walkthroughs, verification/extension/troubleshooting; synthetic design/native examples and editable SVG/full PNG preview. Runtime instructions remain concise and human docs on-demand.
+Checks: scripts/check_docs.py validates source-linked coverage/metadata, internal links/anchors, four synthetic design records, three inactive native JSON shapes and a generated-asset SVG vocabulary plus PNG dimensions. It never activates examples, runs SQL, invokes models or contacts external services. CLAUDE.local.md remains ignored/preserved across optional uninstall. Canonical hook entry behavior is unchanged and factored for exact example comparison.
+Review: preliminary independent review identified SVG CSS/animation and native-JSON comparison gaps. Reviewer then stopped due a usage limit; no completed final independent re-review is claimed. Both findings were fixed and revalidated locally with regressions. Current evidence/report: reports/DOCUMENTATION-VALIDATION.md and reports/evidence/documentation-checks.json.
+Next action: use docs/README and choose the relevant skill for an actual product brief. Product state remains uninitialized; no user choices or business source were created by documentation maintenance. Live model/UI/delegation, actual backend builds, other OS execution and savings remain unverified.
+
+## Prior maintenance snapshots
+
 # Current framework maintenance state — guided design 0.4.0
 Date: 2026-12-01. Source base: 3921980. User request: responsibility-based skill names and option-driven questions for patterns/architecture/backend/validation/entity sources.
 Implemented: eight skills (seven model-selectable, one explicit audit), conditional read-only interview/check helper, separate architectural axes, value-bound confirmations, pinned schema artifacts, explicit dummy/no-model/no-validation/test-defer modes, backend-only ASP.NET Core/Go profiles and owned rename migration. Agents remain read-only and unchanged.

@@ -76,6 +76,6 @@ Installed Claude Code and Python 3.10+ for helpers. Locally qualified: macOS ARM
 
 There is no installer or plugin step for normal template use. Review upstream changes in a branch after your application diverges; preserve application code and decisions. An [optional installer](docs/installation.md) remains available for other existing repositories.
 
-[Design interview](docs/design-interview.md) · [Skill rename guide](docs/skill-migration.md) · [Setup and configuration](docs/project-setup.md) · [Template architecture](docs/framework/adr/0006-project-foundry.md) · [Current validation](reports/DESIGN-INTERVIEW-VALIDATION.md) · [Security](docs/security.md)
+[Design interview](docs/design-interview.md) · [Skill rename guide](docs/skill-migration.md) · [Setup and configuration](docs/project-setup.md) · [Template architecture](docs/framework/adr/0006-project-foundry.md) · [Current validation](reports/DOCUMENTATION-VALIDATION.md) · [Security](docs/security.md)
 
 This is a local template candidate. GitHub hosting/template settings and a public distribution license have not been configured.

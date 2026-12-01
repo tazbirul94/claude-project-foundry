@@ -25,3 +25,11 @@ Update the handbook/decision guide when names or responsibilities change. Keep d
 
 ## Updates and reviews
 Use a branch, preserve product decisions and inspect diffs. The optional installer refuses edited managed files; no force overwrite exists. Run relevant checks and bounded independent review, update reports with actual evidence/skipped checks, and keep framework maintenance state separate from product state. No automatic public release, global update or production-readiness claim follows a successful docs check.
+
+On macOS, regenerate the full-size preview after editing the SVG generator:
+```sh
+python3 scripts/render_structure.py
+sips -s format png docs/assets/project-structure.svg --out docs/assets/project-structure.png
+python3 scripts/check_docs.py
+```
+The checker compares PNG dimensions with the SVG and allows only the generated SVG element/attribute vocabulary, excluding CSS URL loading and animation. This is a check for this controlled asset, not a general-purpose SVG sanitizer. Other platforms need an explicitly verified renderer before preview portability is claimed.

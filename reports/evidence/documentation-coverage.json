@@ -1,0 +1,12 @@
+{
+  "id": "documentation-coverage",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "scripts/check_docs.py"
+  ],
+  "cwd": "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-project-foundry",
+  "exit_code": 0,
+  "stdout": "{\n  \"status\": \"PASS\",\n  \"components\": {\n    \"skills\": 8,\n    \"agents\": 2\n  },\n  \"links_checked\": 259,\n  \"design_examples_checked\": 4,\n  \"native_examples_checked\": 3,\n  \"errors\": [],\n  \"limits\": \"offline structural/source-alignment checks only; no native activation, network, model calls or app tests\"\n}\n",
+  "stderr": "",
+  "pass": true
+}

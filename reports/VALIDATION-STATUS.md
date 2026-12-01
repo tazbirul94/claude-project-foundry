@@ -1,3 +1,6 @@
+# Current validation — handbook/documentation
+Current handbook coverage, visual checks, example checks and qualification limits are in [DOCUMENTATION-VALIDATION.md](DOCUMENTATION-VALIDATION.md). Earlier sections below remain historical. Raw current evidence is recorded in reports/evidence/documentation-checks.json.
+
 # Current validation — design interview and skills 0.4.0
 Current skill names, question/data handling and limitations are in [DESIGN-INTERVIEW-VALIDATION.md](DESIGN-INTERVIEW-VALIDATION.md), with raw current evidence in reports/evidence/design-interview-checks.json. Prior sections below preserve historical checks rather than claiming they cover this change.
 

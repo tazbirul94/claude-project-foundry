@@ -62,7 +62,7 @@ def verify(root: Path) -> dict:
                 errors.append('incorrect source mapping: ' + row['name']);continue
             meta = metadata(source)
             if kind == 'skill':
-                if row['invocation'] != '/' + meta['name'] or row['model_invocation'] != (meta.get('disable-model-invocation') != 'true'):
+                if type(row['model_invocation']) is not bool or row['invocation'] != '/' + meta['name'] or row['model_invocation'] != (meta.get('disable-model-invocation') != 'true'):
                     errors.append('skill metadata drift: ' + row['name'])
             elif row['tools'] != [item.strip() for item in meta['tools'].split(',')] or row['model'] != meta['model']:
                 errors.append('agent metadata drift: ' + row['name'])
@@ -91,12 +91,23 @@ def verify(root: Path) -> dict:
     svg = root / 'docs/assets/project-structure.svg'
     if svg.exists():
         tree = ET.parse(svg).getroot()
+        allowed = {
+            'svg': {'width','height','viewBox','role','aria-labelledby'},
+            'title': {'id'}, 'desc': {'id'}, 'defs': set(),
+            'marker': {'id','viewBox','refX','refY','markerWidth','markerHeight','orient'},
+            'path': {'d','fill'},
+            'rect': {'x','y','width','height','rx','fill','stroke','stroke-width'},
+            'g': {'font-family','fill'},
+            'text': {'x','y','font-size','font-weight','fill','letter-spacing','font-family','text-anchor'},
+            'line': {'x1','y1','x2','y2','stroke','stroke-width'},
+            'circle': {'cx','cy','r','fill'}, 'polygon': {'points','fill'},
+        }
         for element in tree.iter():
-            tag = element.tag.rsplit('}', 1)[-1].lower()
-            if tag in ('script', 'foreignobject', 'image', 'style') or any(
-                    key.lower().startswith('on') or (key.rsplit('}', 1)[-1] == 'href' and not value.startswith('#'))
-                    for key, value in element.attrib.items()):
-                errors.append('structure SVG contains active/external content')
+            namespace, tag = element.tag[1:].split('}', 1) if element.tag.startswith('{') else ('', element.tag)
+            if (namespace != 'http://www.w3.org/2000/svg' or tag not in allowed
+                    or set(element.attrib) - allowed.get(tag, set())
+                    or any(re.search(r'url\s*\(|javascript:|data:', value, re.I) for value in element.attrib.values())):
+                errors.append('structure SVG contains active/external content or unsupported generated vocabulary')
         text = svg.read_text()
         if f'{counts["skills"]} skill definitions' not in text:
             errors.append('structure SVG skill count drift')
@@ -117,8 +128,21 @@ def verify(root: Path) -> dict:
             errors.append(relative + ': example design remains pending: ' + ', '.join(item['id'] for item in record['pending']))
         if record['application_correctness'] != 'NOT_VERIFIED' or record['semantic_design_review'] != 'NOT_VERIFIED':
             errors.append(relative + ': example incorrectly claims semantic/application verification')
+    for example in index['native_examples']:
+        relative = example['path']
+        try:
+            value = json.loads((root / relative).read_text())
+        except (ValueError, OSError) as error:
+            errors.append(relative + ': invalid native example JSON: ' + str(error));continue
+        expected = {
+            'empty-settings': {},
+            'empty-mcp': {'mcpServers': {}},
+            'path-guard-settings': {'hooks': {'PreToolUse': [design.engine.path_guard_entry()]}},
+        }
+        if example['kind'] not in expected or value != expected[example['kind']]:
+            errors.append(relative + ': inactive native example differs from its declared/canonical shape')
     return {'status': 'FAIL' if errors else 'PASS', 'components': counts,
-            'links_checked': links_checked, 'design_examples_checked': len(index['examples']),
+            'links_checked': links_checked, 'design_examples_checked': len(index['examples']), 'native_examples_checked': len(index['native_examples']),
             'errors': errors, 'limits': 'offline structural/source-alignment checks only; no native activation, network, model calls or app tests'}
 
 

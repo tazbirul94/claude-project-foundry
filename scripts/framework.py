@@ -29,6 +29,9 @@ def validate_settings_subset(data):
  if not isinstance(hooks,dict) or not all(isinstance(event,str) and isinstance(entries,list) and all(isinstance(entry,dict) for entry in entries) for event,entries in hooks.items()):raise ValueError('hooks must map event names to arrays of objects')
  return data
 
+def path_guard_entry():
+ return {'matcher':'Read|Edit|Write','hooks':[{'type':'command','command':'python3 "$CLAUDE_PROJECT_DIR/.claude/framework/hooks/protect.py"','timeout':5}]}
+
 def atomic(p, data):
  p.parent.mkdir(parents=True, exist_ok=True)
  fd, name = tempfile.mkstemp(dir=p.parent)
@@ -84,7 +87,7 @@ def install(args):
  desired['CLAUDE.md']=current.encode()
  if args.hooks:
   sp=safe(root,'.claude/settings.json'); settings=validate_settings_subset(read_json(sp)) if sp.exists() else {}
-  entry={'matcher':'Read|Edit|Write','hooks':[{'type':'command','command':'python3 "$CLAUDE_PROJECT_DIR/.claude/framework/hooks/protect.py"','timeout':5}]}
+  entry=path_guard_entry()
   existing=settings.setdefault('hooks',{}).setdefault('PreToolUse',[])
   if entry not in existing: existing.append(entry)
   desired['.claude/settings.json']=(json.dumps(settings,indent=2)+'\n').encode()

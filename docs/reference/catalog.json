@@ -107,5 +107,19 @@
     "docs/examples/design/provided-schema.json",
     "docs/examples/design/layered-ddd-cqrs.json",
     "docs/examples/design/distributed-saga.json"
+  ],
+  "native_examples": [
+    {
+      "path": "docs/examples/native/settings.empty.json",
+      "kind": "empty-settings"
+    },
+    {
+      "path": "docs/examples/native/settings.path-guard.json",
+      "kind": "path-guard-settings"
+    },
+    {
+      "path": "integrations/mcp/mcp.disabled.json",
+      "kind": "empty-mcp"
+    }
   ]
 }

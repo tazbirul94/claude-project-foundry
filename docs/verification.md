@@ -6,7 +6,7 @@
 |---|---|---|
 | Foundry unit/regression suite | Covered helper/installer/choice behavior under local fixtures | Your application or live model task success |
 | Static source validator | Supported metadata subset, links, byte budgets, workflow markers | Complete native schema or semantic quality |
-| Documentation checker | Guide coverage, source metadata alignment, internal references, safe SVG, example structural validity | Live UI, semantic architectural suitability or application builds |
+| Documentation checker | Guide coverage, source metadata alignment, internal references, generated SVG vocabulary/dimensions, example structural validity | Live UI, semantic architectural suitability or application builds |
 | Native inventory probe | Enumerated component paths in temporary wrapper | Full Markdown metadata validation; its malformed negative control also passes on tested CLI |
 | doctor | Its local template/ownership/configuration subset | Every inherited setting, MCP connectivity or model availability |
 | project.py check | Known fields, documents, pending markers and existing design pending status | Accepted design or correct implementation |
