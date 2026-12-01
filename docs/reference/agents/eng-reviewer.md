@@ -43,3 +43,5 @@ The request above is a proposed usage pattern, not a captured live-agent executi
 
 ## Related components
 [Architecture design](../skills/architecture-design.md) · [Implementation](../skills/implement-change.md) · [Permissions/configuration](../configuration.md) · [Quality and evidence](../../verification.md)
+
+For iteration-review, the same reviewer reports specification compliance and code-quality/security findings separately, including MR integration risks. This does not claim two independent reviewers or authorize another delegation round. See the [combined review mapping](../../research/combined-review.md).

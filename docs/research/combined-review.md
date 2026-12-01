@@ -1,0 +1,20 @@
+# Combined review: source mapping and limits
+Date: 2026-12-01. Source base: 7976277ac431eb32ce5b2227dcb912db93f7372b.
+
+This change makes the selected practices explicit in one Foundry skill. It adapts ideas with independently authored instructions; it does not bundle upstream code, claim upstream certification, or install/invoke those tools. Previous exact repository pins and source hashes remain in [bootstrap research](bootstrap-and-review.md). Public sources were re-read for this change; no remote script was executed.
+
+| Inspiration | Inspected upstream source at pinned revision | Foundry adaptation |
+|---|---|---|
+| GSD Core | [phase lifecycle](https://github.com/open-gsd/gsd-core/blob/b3ca3c6a83f0bc6bbd5743842498afc72e4126da/README.md) | Check outcomes against the phase goal, retain gaps and repair/revalidate before closure. Foundry adds an explicit outcome/artifact/wiring matrix. |
+| Superpowers | [request review](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/requesting-code-review/SKILL.md), [task review](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md) | Compact reviewer package with actual scope/refs, separate specification and quality findings, and whole-branch integration inspection for MRs. |
+| Superpowers | [receive feedback](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/receiving-code-review/SKILL.md), [verify completion](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md) | Verify reviewer suggestions against this codebase, give evidence for rejected findings, and ground completion in fresh executed checks. |
+| Spec Kit | [specification-to-implementation flow](https://github.com/github/spec-kit/blob/c4732c3a831ac064fd436d51647f32ef34df6d50/README.md) | Requirement/plan/implementation consistency, acceptance-to-evidence traceability and explicit contradictions. |
+| OpenSpec | [change artifacts and concrete scenarios](https://github.com/Fission-AI/OpenSpec/blob/5ef1c351f2e66fff6a15a39d61b352746afd57b0/README.md) | Compare changed requirements/scenarios and implementation with existing contracts and decisions; record consequential ADR changes. |
+| Existing Foundry governance | [security](../security.md) and [review pattern](../../.claude/framework/review-pattern.md) | Security/claim audit, source-bound receipts, authorized risk acceptance, two-round cap and at most three reviewed lesson proposals. These constraints are Foundry policy, not attributed upstream guarantees. |
+
+## Deliberate differences
+Use the existing eng-reviewer instead of adding multiple frameworks or a reviewer per lens. Specification and quality are separate passes/results, not two mandatory agent invocations. Two rounds cap the entire combined loop, not each method independently. Run relevant security inspection even when specification approval is blocked. Use actual project records instead of duplicate .planning/, openspec/ or spec-kit artifact trees. Do not copy upstream commands unless the corresponding tool is installed and separately authorized; none is installed here.
+
+The runtime skill stays below its 4,000-byte budget. Detailed instructions and the evidence matrix load only for a review. Context savings are NOT_MEASURED. Gate helper schema and behavior are unchanged; detailed matrices link through existing JSON evidence fields. Self-reported review results remain unauthenticated and semantic skill behavior remains UNVERIFIED. Existing reviewer service is unavailable due the previously observed usage limit, so no independent final review is claimed.
+
+See the [skill manual](../reference/skills/iteration-review.md), [runtime pattern](../../.claude/framework/review-pattern.md), [matrix template](../../.claude/framework/templates/iteration-review.md) and [validation report](../../reports/COMBINED-REVIEW-VALIDATION.md).

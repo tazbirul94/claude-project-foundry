@@ -5,3 +5,5 @@ Source base: 594fe85. Date: 2026-12-01.
 - Deterministic validation completed locally (95 framework tests plus isolated sample checks; final command evidence in the linked report): full deterministic suite, isolated sample, docs/static/doctor, root product seed preservation, final diff review. Results in reports/BOOTSTRAP-VALIDATION.md.
 - Blocked qualification: independent final reviewer unavailable due usage limit. Live Claude behavior and actual backend/external security/MR integrations need an authorized scoped session; no passing result claimed.
 - Next: use an actual project brief, observe trusted native onboarding and choose relevant backend/integrations before qualification. No install or service activation is part of this phase.
+
+Combined review follow-up (2026-12-01): explicit source-mapped review passes, compact reviewer package and reusable matrix implemented. Qualification evidence: reports/COMBINED-REVIEW-VALIDATION.md; live semantic review remains unverified.

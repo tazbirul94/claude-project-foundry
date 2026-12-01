@@ -49,3 +49,5 @@ Record zero to three lessons with finding, proposed checklist change and revalid
 
 ## Disable and rollback
 Remove the Foundry SessionStart entry from tracked settings to disable the reminder; remove its PreToolUse entry to disable the path guard. Preserve unrelated settings; use Git diff/revert to review/restore changes. Optional managed installations still use `install --hooks`, ownership-aware rollback/uninstall and default-off hooks. The source template now ships two registered hooks, superseding historical default-off snapshots. No new tool permission grants are included.
+
+The review skill now follows an explicit combined [GSD/Superpowers/Spec Kit/OpenSpec-inspired procedure](../research/combined-review.md). Use its matrix for specification versus quality findings, requirement coverage, technical feedback dispositions and whole-branch MR risks. No upstream framework installation is needed.

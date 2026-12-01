@@ -20,15 +20,17 @@ Model selection is eligible by description, not guaranteed. Explicit invocation 
 Acceptance criteria, local diff/base/head, STATE.md, project decisions, real raw test output and relevant contracts. Read `.claude/framework/review-pattern.md` and the optional application checklist in docs/project/review-pattern.md.
 
 ## What it does
-1. Inspect scope/source and prepare a review record.
-2. Inspect configured argv, run source-bound checks and review raw results.
-3. Use existing read-only eng-reviewer for significant changes when available.
-4. Review correctness/security/claim evidence and consequential ADRs.
-5. Fix/revalidate within two rounds, then escalate blockers.
-6. Propose at most three evidence-backed checklist changes for the next iteration.
+1. Prepare a compact scope/requirements/diff/actual-results review package.
+2. Run the specification pass: requirement-to-implementation/check matrix, observable goals, substantive artifacts and real wiring; identify missing or extra behavior.
+3. Run a separate code-quality/security pass through the existing read-only reviewer; inspect whole-branch interactions for local MR scope.
+4. Check reviewer suggestions technically before applying them; record supported, rejected-with-evidence and unclear feedback.
+5. Run reviewed source-bound gates, audit consequential claims, and assess changed requirements/contracts/ADRs.
+6. Fix/revalidate within two rounds total; propose at most three evidence-backed next-iteration lessons.
+
+The [source mapping](../../research/combined-review.md) explains the combined GSD, Superpowers, Spec Kit and OpenSpec inspirations. This is one native Foundry procedure; it does not execute upstream skills or require installing those frameworks. Detailed procedure and an evidence matrix live in [.claude/framework/review-pattern.md](../../../.claude/framework/review-pattern.md) and [the matrix template](../../../.claude/framework/templates/iteration-review.md).
 
 ## Outputs and ownership
-Application-owned docs/project/reviews/<id>.json, ignored .claude/review-evidence.json from executed gates, a local MR draft when requested, and reviewed checklist proposals. No agent instruction or permission changes occur automatically.
+Application-owned docs/project/reviews/<id>.json plus an optional linked <id>.md matrix, ignored .claude/review-evidence.json from executed gates, a local MR draft when requested, and reviewed checklist proposals. No agent instruction or permission changes occur automatically.
 
 ## Questions and decisions
 Ask for missing acceptance criteria, local MR base/target and material trust boundaries. Distinguish vertical versus horizontal delivery from module architecture. Record security exclusions and reasons rather than claiming checks occurred.
@@ -48,6 +50,14 @@ Preserve failing diagnostics. Correct the source/claim, rerun actual checks and 
 Map behavior claims to actual source/tests, list ADR impact and propose
 only checklist changes supported by an observed finding and revalidation.
 ```
+A combined review can also be requested directly:
+```text
+/iteration-review Review this MR using the combined workflow: check
+specification coverage first, then quality/security, verify feedback against
+actual code, rerun relevant checks and list ADR impact and regression lessons.
+```
+The combination is the default procedure; no extra mode flag is needed.
+
 This prompt is a usage example, not evidence that a live model completed it.
 
 ## Related components

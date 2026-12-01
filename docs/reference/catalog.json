@@ -104,7 +104,8 @@
     "docs/design-interview.md",
     "docs/skill-migration.md",
     "docs/cheatsheets/tech-lead.md",
-    "docs/walkthroughs/bootstrap-example.md"
+    "docs/walkthroughs/bootstrap-example.md",
+    "docs/research/combined-review.md"
   ],
   "assets": [
     "docs/assets/project-structure.svg",
