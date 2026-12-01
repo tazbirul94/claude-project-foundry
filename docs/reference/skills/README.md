@@ -1,0 +1,17 @@
+# Skill reference
+[Handbook](../../README.md) · [When to use what](../../when-to-use-what.md)
+
+Each page is specific to the actual runtime implementation: purpose, use/non-use, invocation, inputs, process, outputs/ownership, questions, permissions, checks, failure/recovery and examples. Runtime SKILL.md files stay concise; these human pages are not imported wholesale into startup context.
+
+| Skill | Responsibility |
+|---|---|
+| [/project-kickoff](project-kickoff.md) | Turn a new product description into project records, explicit design choices and the first authorized implementation slice. |
+| [/design-interview](design-interview.md) | Ask a staged set of material design questions and record the actual options and custom details chosen before dependent code generation. |
+| [/architecture-design](architecture-design.md) | Turn requirements and recorded choices into justified system boundaries, applicable design principles and consequential ADRs. |
+| [/backend-scaffold](backend-scaffold.md) | Generate or extend the smallest usable backend API/worker slice from actual confirmed structure, model-source and validation choices. |
+| [/implement-change](implement-change.md) | Implement a bounded feature, bug fix, refactor or test task within the application’s existing decisions and ownership boundaries. |
+| [/codebase-onboarding](codebase-onboarding.md) | Understand an existing application, reconcile its actual architecture/stack/ownership, and propose relevant profiles and project checks without resetting it. |
+| [/project-status](project-status.md) | Resume or explain application progress from persisted project state and the actual source revision, without manufacturing progress. |
+| [/framework-audit](framework-audit.md) | Explicitly audit a selected Foundry area using inspected artifacts, source contracts and deterministic evidence. |
+
+Seven skills are model-selection eligible; framework-audit is explicit-only. Invocation eligibility does not guarantee Claude will choose it. No skill adds allowed-tools/model metadata. Commands are skills; the template does not duplicate them in a legacy commands directory. See [native mechanisms](../native-mechanisms.md) and [old-name migration](../../skill-migration.md).

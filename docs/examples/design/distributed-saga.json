@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "choices": {
+    "project_type": "backend",
+    "backend": "aspnet-core",
+    "deployment": "microservices",
+    "module_architecture": "layered",
+    "domain_model": "crud",
+    "read_write": "crud",
+    "communication": "hybrid",
+    "transaction_boundary": "distributed",
+    "database": "postgresql",
+    "model_source": "requirements",
+    "validation": "request-and-domain",
+    "api": "rest",
+    "authentication": "oidc-jwt",
+    "tests": "unit-integration",
+    "event_transport": "rabbitmq",
+    "saga": "orchestrated"
+  },
+  "confirmed": {
+    "project_type": "backend",
+    "backend": "aspnet-core",
+    "deployment": "microservices",
+    "module_architecture": "layered",
+    "domain_model": "crud",
+    "read_write": "crud",
+    "communication": "hybrid",
+    "transaction_boundary": "distributed",
+    "database": "postgresql",
+    "model_source": "requirements",
+    "validation": "request-and-domain",
+    "api": "rest",
+    "authentication": "oidc-jwt",
+    "tests": "unit-integration",
+    "event_transport": "rabbitmq",
+    "saga": "orchestrated"
+  },
+  "confirmed_details": {
+    "saga_participants": "Booking and external payment participants; release reservation on payment failure, define idempotency/retry and manual-recovery boundaries before implementation."
+  },
+  "details": {
+    "saga_participants": "Booking and external payment participants; release reservation on payment failure, define idempotency/retry and manual-recovery boundaries before implementation.",
+    "notes": "Synthetic documentation fixture, not actual user choices or semantic application acceptance."
+  }
+}

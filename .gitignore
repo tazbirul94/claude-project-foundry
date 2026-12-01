@@ -7,3 +7,4 @@ __pycache__/
 !.env.example
 .claude/framework.local.json
 .claude/framework-manifest.json
+CLAUDE.local.md

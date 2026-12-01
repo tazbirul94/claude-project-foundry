@@ -72,7 +72,7 @@ def install(args):
  args.hooks = args.hooks if args.hooks is not None else old.get('hooks', False)
  desired=payload(args.profiles,args.hooks)
  gp=safe(root,'.gitignore'); gi=gp.read_text() if gp.exists() else ''
- for line in ('.claude/framework-manifest.json','.claude/framework.local.json','.cef-task.json'):
+ for line in ('.claude/framework-manifest.json','.claude/framework.local.json','.cef-task.json','CLAUDE.local.md'):
   if line not in gi.splitlines(): gi+=('' if not gi or gi.endswith('\n') else '\n')+line+'\n'
  desired['.gitignore']=gi.encode()
  block=START+'\n'+(SOURCE/'templates/CLAUDE.md').read_text().strip()+'\n'+END
@@ -132,7 +132,7 @@ def uninstall(args):
   if (digest(before) if before is not None else None)!=rec['sha256']: raise ValueError('modified managed file; rollback refused: '+rel)
   plan[rel]=(before,base64.b64decode(rec['original']) if rec['original'] is not None else None)
  # Retained local state must remain ignored after removal.
- retained=[rel for rel in ('.claude/framework.local.json','.cef-task.json') if safe(root,rel).exists()]
+ retained=[rel for rel in ('.claude/framework.local.json','.cef-task.json','CLAUDE.local.md') if safe(root,rel).exists()]
  if retained and '.gitignore' in plan:
   before,restored=plan['.gitignore'];text=(restored or b'').decode()
   for rel in retained:

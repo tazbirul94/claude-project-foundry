@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "choices": {
+    "project_type": "backend",
+    "backend": "go-echo",
+    "deployment": "monolith",
+    "module_architecture": "layered",
+    "domain_model": "crud",
+    "read_write": "crud",
+    "communication": "synchronous",
+    "transaction_boundary": "local",
+    "database": "postgresql",
+    "model_source": "schema",
+    "validation": "request-and-domain",
+    "api": "rest",
+    "authentication": "oidc-jwt",
+    "tests": "unit-integration"
+  },
+  "confirmed": {
+    "project_type": "backend",
+    "backend": "go-echo",
+    "deployment": "monolith",
+    "module_architecture": "layered",
+    "domain_model": "crud",
+    "read_write": "crud",
+    "communication": "synchronous",
+    "transaction_boundary": "local",
+    "database": "postgresql",
+    "model_source": "schema",
+    "validation": "request-and-domain",
+    "api": "rest",
+    "authentication": "oidc-jwt",
+    "tests": "unit-integration"
+  },
+  "confirmed_details": {
+    "schema_path": "docs/examples/schema/clinic.sql"
+  },
+  "details": {
+    "schema_path": "docs/examples/schema/clinic.sql",
+    "schema_sha256": "baceeb4086e09d6a7de747e32e77473f70e3388f44a7e2aaf76b5c9ffdfd209b",
+    "notes": "Synthetic documentation fixture, not actual user choices or semantic application acceptance."
+  }
+}

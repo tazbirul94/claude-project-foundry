@@ -2,6 +2,14 @@
 
 A Claude Code project template for building your application from a description, with requirement-driven architecture, design principles, ADRs, implementation workflows and verification.
 
+## Understand the template
+
+Start with the [complete handbook](docs/README.md), [when-to-use-what guide](docs/when-to-use-what.md), [eight skill manuals](docs/reference/skills/README.md) and [component/agent references](docs/reference/native-mechanisms.md).
+
+![Foundry project structure: native definitions, explicit helpers and inactive optional configuration](docs/assets/project-structure.svg)
+
+The [structure guide](docs/project-structure.md) includes an editable SVG, PNG preview and real/optional file map. Human docs stay outside automatic startup context.
+
 ## Start building
 
 Clone your copy or use GitHub's **Use this template** once the repository is hosted. Open Claude Code inside the project:

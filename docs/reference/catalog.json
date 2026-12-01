@@ -1,0 +1,111 @@
+{
+  "skills": [
+    {
+      "name": "project-kickoff",
+      "source": ".claude/skills/project-kickoff/SKILL.md",
+      "guide": "docs/reference/skills/project-kickoff.md",
+      "invocation": "/project-kickoff",
+      "model_invocation": true
+    },
+    {
+      "name": "design-interview",
+      "source": ".claude/skills/design-interview/SKILL.md",
+      "guide": "docs/reference/skills/design-interview.md",
+      "invocation": "/design-interview",
+      "model_invocation": true
+    },
+    {
+      "name": "architecture-design",
+      "source": ".claude/skills/architecture-design/SKILL.md",
+      "guide": "docs/reference/skills/architecture-design.md",
+      "invocation": "/architecture-design",
+      "model_invocation": true
+    },
+    {
+      "name": "backend-scaffold",
+      "source": ".claude/skills/backend-scaffold/SKILL.md",
+      "guide": "docs/reference/skills/backend-scaffold.md",
+      "invocation": "/backend-scaffold",
+      "model_invocation": true
+    },
+    {
+      "name": "implement-change",
+      "source": ".claude/skills/implement-change/SKILL.md",
+      "guide": "docs/reference/skills/implement-change.md",
+      "invocation": "/implement-change",
+      "model_invocation": true
+    },
+    {
+      "name": "codebase-onboarding",
+      "source": ".claude/skills/codebase-onboarding/SKILL.md",
+      "guide": "docs/reference/skills/codebase-onboarding.md",
+      "invocation": "/codebase-onboarding",
+      "model_invocation": true
+    },
+    {
+      "name": "project-status",
+      "source": ".claude/skills/project-status/SKILL.md",
+      "guide": "docs/reference/skills/project-status.md",
+      "invocation": "/project-status",
+      "model_invocation": true
+    },
+    {
+      "name": "framework-audit",
+      "source": ".claude/skills/framework-audit/SKILL.md",
+      "guide": "docs/reference/skills/framework-audit.md",
+      "invocation": "/framework-audit",
+      "model_invocation": false
+    }
+  ],
+  "agents": [
+    {
+      "name": "eng-planner",
+      "source": ".claude/agents/eng-planner.md",
+      "guide": "docs/reference/agents/eng-planner.md",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "model": "inherit"
+    },
+    {
+      "name": "eng-reviewer",
+      "source": ".claude/agents/eng-reviewer.md",
+      "guide": "docs/reference/agents/eng-reviewer.md",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "model": "inherit"
+    }
+  ],
+  "required_pages": [
+    "docs/README.md",
+    "docs/when-to-use-what.md",
+    "docs/project-structure.md",
+    "docs/walkthroughs.md",
+    "docs/reference/native-mechanisms.md",
+    "docs/reference/configuration.md",
+    "docs/reference/helpers.md",
+    "docs/reference/workflows.md",
+    "docs/reference/profiles.md",
+    "docs/verification.md",
+    "docs/extending-foundry.md",
+    "docs/troubleshooting.md",
+    "docs/design-interview.md",
+    "docs/skill-migration.md"
+  ],
+  "assets": [
+    "docs/assets/project-structure.svg",
+    "docs/assets/project-structure.png"
+  ],
+  "schema_version": 1,
+  "examples": [
+    "docs/examples/design/demo-dummy.json",
+    "docs/examples/design/provided-schema.json",
+    "docs/examples/design/layered-ddd-cqrs.json",
+    "docs/examples/design/distributed-saga.json"
+  ]
+}

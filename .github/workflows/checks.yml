@@ -19,3 +19,6 @@ jobs:
       - name: Static checks
         shell: bash
         run: python3 scripts/validate.py
+      - name: Handbook coverage and examples
+        shell: bash
+        run: python3 scripts/check_docs.py

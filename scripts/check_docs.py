@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Offline handbook coverage/link/example checks. Never activates native examples."""
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+from pathlib import Path
+import re
+import struct
+import sys
+from urllib.parse import unquote
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+SECTIONS = ('Purpose', 'When to use', 'When not to use', 'Invocation', 'Inputs',
+            'What it does', 'Outputs and ownership', 'Questions and decisions',
+            'Permissions and side effects', 'Validation and completion',
+            'Failure and recovery', 'Example', 'Related components')
+
+
+def metadata(path: Path) -> dict:
+    parts = path.read_text().split('---', 2)
+    if len(parts) != 3 or parts[0].strip():
+        raise ValueError('missing frontmatter: ' + str(path))
+    return {key.strip(): value.strip() for key, value in
+            (line.split(':', 1) for line in parts[1].strip().splitlines())}
+
+
+def without_fences(text: str) -> str:
+    return re.sub(r'^```[^\n]*\n.*?^```[^\n]*$', '', text, flags=re.M | re.S)
+
+
+def anchors(text: str) -> set[str]:
+    result, counts = set(), {}
+    for heading in re.findall(r'^#{1,6}\s+(.+?)\s*#*$', without_fences(text), re.M):
+        slug = re.sub(r'[^\w\- ]', '', heading.lower()).replace(' ', '-')
+        count = counts.get(slug, 0);counts[slug] = count + 1
+        result.add(slug + ('-' + str(count) if count else ''))
+    result.update(re.findall(r'\bid=["\']([^"\']+)["\']', text))
+    return result
+
+
+def verify(root: Path) -> dict:
+    root = root.resolve()
+    errors = []
+    index_path = root / 'docs/reference/catalog.json'
+    index = json.loads(index_path.read_text())
+    if index.get('schema_version') != 1:
+        raise ValueError('unsupported documentation catalog version')
+    counts = {}
+    for kind, plural in (('skill', 'skills'), ('agent', 'agents')):
+        sources = list((root / '.claude' / plural).glob('*/SKILL.md' if kind == 'skill' else '*.md'))
+        actual = {metadata(path)['name']: path for path in sources}
+        rows = index[plural]
+        if len({row['name'] for row in rows}) != len(rows) or {row['name'] for row in rows} != set(actual):
+            errors.append(plural + ': documentation inventory differs from actual native files')
+        counts[plural] = len(actual)
+        for row in rows:
+            source = root / row['source'];guide = root / row['guide']
+            if row['name'] not in actual or source != actual.get(row['name']):
+                errors.append('incorrect source mapping: ' + row['name']);continue
+            meta = metadata(source)
+            if kind == 'skill':
+                if row['invocation'] != '/' + meta['name'] or row['model_invocation'] != (meta.get('disable-model-invocation') != 'true'):
+                    errors.append('skill metadata drift: ' + row['name'])
+            elif row['tools'] != [item.strip() for item in meta['tools'].split(',')] or row['model'] != meta['model']:
+                errors.append('agent metadata drift: ' + row['name'])
+            if not guide.is_file():
+                errors.append('missing component guide: ' + row['guide']);continue
+            text = guide.read_text()
+            for section in SECTIONS:
+                if '## ' + section + '\n' not in text:
+                    errors.append(f'{row["guide"]}: missing section {section}')
+    for relative in index['required_pages'] + index['assets']:
+        if not (root / relative).is_file():errors.append('missing handbook artifact: ' + relative)
+    links_checked = 0
+    for path in [root / 'README.md', *(root / 'docs').rglob('*.md')]:
+        text = without_fences(path.read_text())
+        for value in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)', text):
+            if re.match(r'^[A-Za-z][A-Za-z0-9+.-]*:', value):continue
+            target, _, fragment = value.partition('#')
+            target = unquote(target)
+            resolved = (root / target.lstrip('/') if target.startswith('/') else path.parent / target).resolve() if target else path
+            if not resolved.is_relative_to(root):
+                errors.append(f'{path.relative_to(root)}: nonportable link outside project {value}');continue
+            if not resolved.exists():errors.append(f'{path.relative_to(root)}: missing link {value}')
+            elif fragment and resolved.suffix == '.md' and unquote(fragment) not in anchors(resolved.read_text()):
+                errors.append(f'{path.relative_to(root)}: missing anchor {value}')
+            links_checked += 1
+    svg = root / 'docs/assets/project-structure.svg'
+    if svg.exists():
+        tree = ET.parse(svg).getroot()
+        for element in tree.iter():
+            tag = element.tag.rsplit('}', 1)[-1].lower()
+            if tag in ('script', 'foreignobject', 'image', 'style') or any(
+                    key.lower().startswith('on') or (key.rsplit('}', 1)[-1] == 'href' and not value.startswith('#'))
+                    for key, value in element.attrib.items()):
+                errors.append('structure SVG contains active/external content')
+        text = svg.read_text()
+        if f'{counts["skills"]} skill definitions' not in text:
+            errors.append('structure SVG skill count drift')
+        png = root / 'docs/assets/project-structure.png'
+        if png.exists():
+            data = png.read_bytes()
+            if data[:8] != b'\x89PNG\r\n\x1a\n' or len(data) < 24:
+                errors.append('structure preview is not a PNG header')
+            elif struct.unpack('>II', data[16:24]) != (int(tree.attrib['width']), int(tree.attrib['height'])):
+                errors.append('structure PNG dimensions differ from SVG; check crop/aspect ratio')
+    # Execute only the reviewed local read-only inspector on explicitly synthetic records.
+    design_path = root / 'scripts/design.py'
+    spec = importlib.util.spec_from_file_location('foundry_documentation_design', design_path)
+    design = importlib.util.module_from_spec(spec);spec.loader.exec_module(design)
+    for relative in index['examples']:
+        record = design.inspect(root, relative)
+        if record['pending']:
+            errors.append(relative + ': example design remains pending: ' + ', '.join(item['id'] for item in record['pending']))
+        if record['application_correctness'] != 'NOT_VERIFIED' or record['semantic_design_review'] != 'NOT_VERIFIED':
+            errors.append(relative + ': example incorrectly claims semantic/application verification')
+    return {'status': 'FAIL' if errors else 'PASS', 'components': counts,
+            'links_checked': links_checked, 'design_examples_checked': len(index['examples']),
+            'errors': errors, 'limits': 'offline structural/source-alignment checks only; no native activation, network, model calls or app tests'}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=ROOT)
+    args = parser.parse_args()
+    try:
+        result = verify(args.root)
+    except (ValueError, KeyError, TypeError, OSError, ET.ParseError, struct.error) as error:
+        result = {'status': 'FAIL', 'errors': [str(error)], 'limits': 'documentation checks aborted; no success claim'}
+    print(json.dumps(result, indent=2))
+    return int(result['status'] != 'PASS')
+
+
+if __name__ == '__main__':
+    sys.exit(main())

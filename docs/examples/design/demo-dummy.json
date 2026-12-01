@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "choices": {
+    "project_type": "backend",
+    "backend": "aspnet-core",
+    "deployment": "monolith",
+    "module_architecture": "layered",
+    "domain_model": "crud",
+    "read_write": "crud",
+    "communication": "synchronous",
+    "transaction_boundary": "local",
+    "database": "in-memory",
+    "model_source": "dummy",
+    "validation": "none",
+    "api": "rest",
+    "authentication": "none",
+    "tests": "defer"
+  },
+  "confirmed": {
+    "project_type": "backend",
+    "backend": "aspnet-core",
+    "deployment": "monolith",
+    "module_architecture": "layered",
+    "domain_model": "crud",
+    "read_write": "crud",
+    "communication": "synchronous",
+    "transaction_boundary": "local",
+    "database": "in-memory",
+    "model_source": "dummy",
+    "validation": "none",
+    "api": "rest",
+    "authentication": "none",
+    "tests": "defer"
+  },
+  "confirmed_details": {},
+  "details": {
+    "notes": "Synthetic documentation fixture, not actual user choices or semantic application acceptance."
+  }
+}

@@ -34,6 +34,12 @@ class FrameworkTests(unittest.TestCase):
   legacy='.claude/skills/eng-start/SKILL.md';path=self.root/legacy;path.parent.mkdir(parents=True);path.write_bytes(b'old owned kickoff')
   data['version']='0.3.0';data['files'][legacy]={'original':None,'sha256':fw.digest(path.read_bytes())};manifest.write_text(json.dumps(data))
   self.cli('update');self.assertFalse(path.exists());self.assertTrue((self.root/'.claude/skills/project-kickoff/SKILL.md').exists())
+ def test_private_instructions_ignored_and_preserved_after_uninstall(self):
+  subprocess.run(['git','init','-q',str(self.root)],check=True)
+  local=self.root/'CLAUDE.local.md';local.write_text('Personal nonsecret preference.');before=local.read_bytes()
+  self.install();p=subprocess.run(['git','check-ignore','CLAUDE.local.md'],cwd=self.root,capture_output=True,text=True);self.assertEqual(p.returncode,0)
+  self.cli('uninstall');self.assertEqual(local.read_bytes(),before)
+  p=subprocess.run(['git','check-ignore','CLAUDE.local.md'],cwd=self.root,capture_output=True,text=True);self.assertEqual(p.returncode,0)
  def test_dry_run_no_writes(self):
   self.install('--dry-run','--hooks');self.assertEqual(self.snapshot(),{})
  def test_merge_idempotency_rollback(self):
