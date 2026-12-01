@@ -1,3 +1,6 @@
+## Current bootstrap/review update — 2026-12-01
+See [BOOTSTRAP-VALIDATION.md](BOOTSTRAP-VALIDATION.md) and [focused research](../docs/research/bootstrap-and-review.md) for current scope/evidence. Prior sections are historical. Independent final review unavailable; live model/security service/MR integration and savings unverified. No new score or token savings is asserted.
+
 # Token usage
 All input/output/cache tokens, costs, comparative latency, tool/agent-call counts, success/rework/intervention rates and savings: NOT_MEASURED.
 Static byte budgets (CLAUDE template <=1800; each skill/agent <=4000) checked by scripts/validate.py; bytes are not tokens or savings. Baseline/core/RTK/concise/MCP/combined evaluation protocol and fixtures exist. Synthetic parser tests do not establish productivity. No paid benchmark or compression integration ran. Approval needed before a budgeted live experiment. Raw original commands remain the bypass.

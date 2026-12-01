@@ -1,3 +1,6 @@
+## Current bootstrap/review update — 2026-12-01
+See [BOOTSTRAP-VALIDATION.md](BOOTSTRAP-VALIDATION.md) and [focused research](../docs/research/bootstrap-and-review.md) for current scope/evidence. Prior sections are historical. Independent final review unavailable; live model/security service/MR integration and savings unverified. No new score or token savings is asserted.
+
 # Current validation — handbook/documentation
 Current handbook coverage, visual checks, example checks and qualification limits are in [DOCUMENTATION-VALIDATION.md](DOCUMENTATION-VALIDATION.md). Earlier sections below remain historical. Raw current evidence is recorded in reports/evidence/documentation-checks.json.
 

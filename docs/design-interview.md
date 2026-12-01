@@ -23,6 +23,7 @@ The interview asks at most three questions at a time, using available native que
 | Application validation | Request+domain, request-only, domain-only, no generated validation |
 | API | REST/OpenAPI, GraphQL, gRPC, none |
 | Authentication | OIDC/JWT, session/cookie, none, existing/custom |
+| Delivery strategy | Vertical usable slices, horizontal layer-first foundation, hybrid; separate from module architecture |
 | Tests | Unit+targeted integration, unit, extend existing suite, defer implementation |
 
 Choices are separate axes, not a single exclusive pattern menu: layered code can use domain modeling; CQRS does not force independent services or event sourcing. Event-driven communication does not automatically imply a saga. Ask saga questions only for workflows with independent transaction participants, then identify failure and compensation requirements. No persistence can still require request/domain models; choose no models explicitly when appropriate.

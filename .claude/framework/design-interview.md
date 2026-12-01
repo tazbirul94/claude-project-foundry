@@ -13,3 +13,5 @@ Question source: design-options.json. Read-only CLI: design.py interview [--sect
 Confirmations must match current values; changed options need new confirmation. No persistence still allows request/domain models; model_source=none explicitly skips model generation.
 
 Custom detail acknowledgments are stored as confirmed_details mapping detail id to its exact text (custom backend/structure, participants, projection plan or schema path). Missing detail acknowledgments stay pending; changed text cannot reuse an old acknowledgment. These are still self-reported records, not proof of actual conversation events.
+
+Ask delivery_strategy (vertical/horizontal/hybrid) independently of module_architecture. Older recorded designs require this new explicit answer; never fabricate confirmation.

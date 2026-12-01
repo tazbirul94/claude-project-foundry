@@ -480,6 +480,28 @@
           "tradeoff": "Mark tests NOT_IMPLEMENTED; no passed-test claim."
         }
       ]
+    },
+    {
+      "id": "delivery_strategy",
+      "section": "delivery",
+      "question": "How should implementation work be sliced? This is separate from module architecture.",
+      "options": [
+        {
+          "value": "vertical",
+          "label": "Vertical slices",
+          "tradeoff": "Deliver one usable end-to-end capability at a time."
+        },
+        {
+          "value": "horizontal",
+          "label": "Horizontal layers",
+          "tradeoff": "Build shared layers first; demonstrable user value arrives later."
+        },
+        {
+          "value": "hybrid",
+          "label": "Hybrid",
+          "tradeoff": "Build only necessary foundations, then usable vertical slices."
+        }
+      ]
     }
   ]
 }

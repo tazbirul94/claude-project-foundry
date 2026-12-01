@@ -14,7 +14,8 @@
     "validation": "request-and-domain",
     "api": "rest",
     "authentication": "oidc-jwt",
-    "tests": "unit-integration"
+    "tests": "unit-integration",
+    "delivery_strategy": "vertical"
   },
   "confirmed": {
     "project_type": "backend",
@@ -30,7 +31,8 @@
     "validation": "request-and-domain",
     "api": "rest",
     "authentication": "oidc-jwt",
-    "tests": "unit-integration"
+    "tests": "unit-integration",
+    "delivery_strategy": "vertical"
   },
   "confirmed_details": {
     "schema_path": "docs/examples/schema/clinic.sql"

@@ -36,3 +36,5 @@ Deployment (monolith/modular monolith/services), code structure (layered/clean/s
 
 ## Stop or continue?
 Continue already authorized reversible local work with verified facts and explicit safe assumptions. Ask for material missing choices before dependent work. Global changes, package installation, credentials, paid services and destructive actions require authorization. Failed blocking application checks stay failed; a planning/document check cannot turn them green. Native permissions/organization policy remain effective.
+
+Use [/iteration-review](reference/skills/iteration-review.md) after significant slices or for local security/MR review, source-bound evidence, ADR impact and bounded checklist lessons.

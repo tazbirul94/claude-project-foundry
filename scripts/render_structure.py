@@ -10,8 +10,8 @@ ROWS = [
         'Short shared context; human handbook stays on demand.',
         'Optional personal notes add context; they do not grant permissions.']),
     (['.claude/skills/'], 'Task-specific skills', 'NATIVE', '#147A60', [
-        '8 skill definitions for kickoff, decisions, backend and changes.',
-        '7 model-selectable; framework-audit is explicit-only.',
+        '9 skill definitions for kickoff, decisions, backend and changes.',
+        '8 model-selectable; framework-audit is explicit-only.',
         'Metadata discovery is not proof of live invocation.']),
     (['.claude/agents/'], 'Read-only planning and review', 'NATIVE', '#147A60', [
         'eng-planner and eng-reviewer: Read, Grep, Glob; model inherit.',
@@ -29,16 +29,16 @@ ROWS = [
         'Handbook, skill guides, examples and recorded check results.',
         'Read the relevant page; do not preload the whole archive.',
         'Framework tests do not prove the application builds or works.']),
-    (['.claude/settings*.json', '.claude/rules/ + .mcp.json'], 'Optional native configuration', 'OPTIONAL', '#A86B0A', [
+    (['.claude/settings*.json', '.claude/rules/ + .mcp.json'], 'Native settings and optional integrations', 'OPTIONAL', '#A86B0A', [
         'Inactive examples live outside native paths under docs/examples.',
-        'No project settings, rules or MCP servers enabled by this work.',
+        'SessionStart + path guard registered; rules and MCP remain off.',
         'Hook execution needs registration; a folder alone runs nothing.']),
 ]
 
 def generate() -> str:
     parts = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1560" viewBox="0 0 1360 1560" role="img" aria-labelledby="title description">
 <title id="title">Claude Project Foundry: project structure explained</title>
-<desc id="description">Folder-to-responsibility diagram distinguishing native project definitions, explicitly read Foundry helpers and records, on-demand human documentation, and optional inactive settings/rules/MCP. Native eligibility does not establish live model execution. Hooks need event registration.</desc>
+<desc id="description">Folder-to-responsibility diagram distinguishing native project definitions, explicitly read Foundry helpers and records, on-demand human documentation, and registered settings and optional rules/MCP. Native eligibility does not establish live model execution. Hooks need event registration.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#A2B0C1"/></marker></defs>
 <rect width="1360" height="1560" fill="#F6F8FC"/>
 <rect x="0" y="0" width="1360" height="9" fill="#245CB3"/>
@@ -47,7 +47,7 @@ def generate() -> str:
 <text x="64" y="117" font-size="25" fill="#4C5F78">Project structure, explained</text>
 <circle cx="74" cy="158" r="7" fill="#147A60"/><text x="91" y="164" font-size="16">Native definition paths</text>
 <circle cx="367" cy="158" r="7" fill="#245CB3"/><text x="384" y="164" font-size="16">Read or run explicitly</text>
-<circle cx="654" cy="158" r="7" fill="#A86B0A"/><text x="671" y="164" font-size="16">Optional, not enabled by default</text>
+<circle cx="654" cy="158" r="7" fill="#A86B0A"/><text x="671" y="164" font-size="16">Rules and MCP are optional</text>
 <line x1="64" y1="190" x2="1296" y2="190" stroke="#D4DDE8"/>
 <text x="64" y="216" font-size="13" font-weight="700" letter-spacing="1.5" fill="#60728B">PROJECT ROOT</text>
 <line x1="76" y1="293" x2="76" y2="1181" stroke="#BBC9DA" stroke-width="2"/>

@@ -5,6 +5,7 @@ For a new product description use project-kickoff (`/project-kickoff <project de
 Read STATE.md and relevant docs/project/ decisions; keep them current. Framework build history is under docs/framework/, not project state.
 For missing choices use design-interview in small batches; save value-bound confirmations and schema hashes in docs/project/design.json. Use backend-scaffold for a backend skeleton.
 Use architecture-design for material design decisions, implement-change for implementation/fixes/tests, codebase-onboarding for existing code and project-status for resuming. Skills may be selected by matching descriptions; explicit slash commands are available when needed.
+Use iteration-review after significant slices or for local MR/security review.
 Read .claude/framework/policy.md for engineering work; load only the relevant workflow/profile. Keep substantial reviews independent and bounded.
 Helper: `python3 .claude/framework/framework.py doctor`; `gate` plans configured checks, `gate --execute` runs reviewed commands.
 Verify actual project behavior; framework self-tests do not prove the application works. Never invent passing checks.

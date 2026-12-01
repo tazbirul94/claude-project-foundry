@@ -1,3 +1,6 @@
+## Current bootstrap/review update — 2026-12-01
+See [BOOTSTRAP-VALIDATION.md](BOOTSTRAP-VALIDATION.md) and [focused research](../docs/research/bootstrap-and-review.md) for current scope/evidence. Prior sections are historical. Independent final review unavailable; live model/security service/MR integration and savings unverified. No new score or token savings is asserted.
+
 # Compatibility matrix
 Date: 2026-11-30. Source pins: evidence/upstream-lock.json; official documents: evidence/official-fetch.json.
 

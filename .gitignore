@@ -8,3 +8,5 @@ __pycache__/
 .claude/framework.local.json
 .claude/framework-manifest.json
 CLAUDE.local.md
+
+.claude/review-evidence.json

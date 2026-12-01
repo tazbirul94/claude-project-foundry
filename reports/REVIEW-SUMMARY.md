@@ -1,3 +1,6 @@
+## Current bootstrap/review update — 2026-12-01
+See [BOOTSTRAP-VALIDATION.md](BOOTSTRAP-VALIDATION.md) and [focused research](../docs/research/bootstrap-and-review.md) for current scope/evidence. Prior sections are historical. Independent final review unavailable; live model/security service/MR integration and savings unverified. No new score or token savings is asserted.
+
 # Review summary
 ID: CEF-2026-11-30-01. Two bounded independent source review rounds. Source revision: implementation snapshot recorded in evidence/revisions.json; initial source inventory in evidence/starter-sha256.json. Inspected: scripts/framework.py, tests/test_framework.py, runtime policy, agents and path hook. Evidence: independent reviewer reported source traces and isolated reproductions; reviewer independently ran then-current 20 tests (pass). Final local suite revalidates subsequent fixes. Native docs/CLI snapshots ground schema decisions.
 

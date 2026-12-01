@@ -15,7 +15,8 @@
     "api": "rest",
     "authentication": "none",
     "tests": "unit-integration",
-    "event_transport": "in-process"
+    "event_transport": "in-process",
+    "delivery_strategy": "vertical"
   },
   "confirmed": {
     "project_type": "backend",
@@ -32,7 +33,8 @@
     "api": "rest",
     "authentication": "none",
     "tests": "unit-integration",
-    "event_transport": "in-process"
+    "event_transport": "in-process",
+    "delivery_strategy": "vertical"
   },
   "confirmed_details": {},
   "details": {

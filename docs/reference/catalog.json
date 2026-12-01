@@ -55,6 +55,13 @@
       "guide": "docs/reference/skills/framework-audit.md",
       "invocation": "/framework-audit",
       "model_invocation": false
+    },
+    {
+      "name": "iteration-review",
+      "source": ".claude/skills/iteration-review/SKILL.md",
+      "guide": "docs/reference/skills/iteration-review.md",
+      "invocation": "/iteration-review",
+      "model_invocation": true
     }
   ],
   "agents": [
@@ -96,7 +103,8 @@
     "docs/troubleshooting.md",
     "docs/design-interview.md",
     "docs/skill-migration.md",
-    "docs/cheatsheets/tech-lead.md"
+    "docs/cheatsheets/tech-lead.md",
+    "docs/walkthroughs/bootstrap-example.md"
   ],
   "assets": [
     "docs/assets/project-structure.svg",

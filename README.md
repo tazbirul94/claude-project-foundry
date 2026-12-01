@@ -4,7 +4,7 @@ A Claude Code project template for building your application from a description,
 
 ## Understand the template
 
-Use the [short tech-lead cheat sheet](docs/cheatsheets/tech-lead.md) for annotated agent/skill/hook recipes. Start with the [complete handbook](docs/README.md), [when-to-use-what guide](docs/when-to-use-what.md), [eight skill manuals](docs/reference/skills/README.md) and [component/agent references](docs/reference/native-mechanisms.md).
+Use the [short tech-lead cheat sheet](docs/cheatsheets/tech-lead.md) for annotated agent/skill/hook recipes. Start with the [complete handbook](docs/README.md), [when-to-use-what guide](docs/when-to-use-what.md), [nine skill manuals](docs/reference/skills/README.md) and [component/agent references](docs/reference/native-mechanisms.md).
 
 ![Foundry project structure: native definitions, explicit helpers and inactive optional configuration](docs/assets/project-structure.svg)
 
@@ -72,10 +72,12 @@ Configure inspected application checks in ignored `.claude/framework.local.json`
 
 ## Requirements and boundaries
 
-Installed Claude Code and Python 3.10+ for helpers. Locally qualified: macOS ARM64, Python 3.14 and Claude Code 2.1.332 CLI/inventory. Live model selection, target-stack builds, other operating systems and token savings remain unverified. No hooks, external MCP servers or plugins are enabled by default. Global changes, package installation, credentials, paid services and destructive actions require approval.
+Installed Claude Code and Python 3.10+ for helpers. Locally qualified: macOS ARM64, Python 3.14 and Claude Code 2.1.332 CLI/inventory. Live model selection, target-stack builds, other operating systems and token savings remain unverified. The source template registers a SessionStart reminder and narrow Read/Edit/Write path guard after workspace trust; optional managed installs keep hooks opt-in. No external MCP servers or plugins are enabled by default. Global changes, package installation, credentials, paid services and destructive actions require approval.
 
 There is no installer or plugin step for normal template use. Review upstream changes in a branch after your application diverges; preserve application code and decisions. An [optional installer](docs/installation.md) remains available for other existing repositories.
 
 [Design interview](docs/design-interview.md) · [Skill rename guide](docs/skill-migration.md) · [Setup and configuration](docs/project-setup.md) · [Template architecture](docs/framework/adr/0006-project-foundry.md) · [Current validation](reports/DOCUMENTATION-VALIDATION.md) · [Security](docs/security.md)
 
 This is a local template candidate. GitHub hosting/template settings and a public distribution license have not been configured.
+
+See the [clone-to-review walkthrough](docs/walkthroughs/bootstrap-example.md) for automatic project discovery, the requirements interview, runnable sample, iterative security/MR review, ADRs and evidence limits. The source template now registers two local hooks; historical default-off reports describe earlier revisions.

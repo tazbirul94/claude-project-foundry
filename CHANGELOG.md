@@ -1,4 +1,7 @@
 # Changelog
+## 0.5.0 — 2026-12-01
+Source-template SessionStart guidance and narrow path guard are registered after workspace trust. Optional managed installs keep hooks opt-in and merge/rollback both entries. Added iteration-review skill, source/config-bound gate receipts, bounded evidence/lesson records, delivery-strategy interview question, isolated runnable sample, fresh ecosystem pins and bootstrap walkthrough. Older design records need a delivery_strategy answer. Semantic/live model and independent final review remain unverified.
+
 ## Unreleased — annotated tech-lead cheat sheet (2026-12-01)
 Added two compact A4-ratio workflow/setup sheets with handwritten-style notes, precise reviewer/skill/hook examples, editable SVGs, PNGs, copy/paste Markdown and a reproducible native-render helper. Examples stay outside native activation paths and are linked from the handbook.
 

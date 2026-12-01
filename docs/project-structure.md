@@ -9,17 +9,18 @@ The attached reference inspired the folder-to-responsibility diagram. It is not 
 ├── CLAUDE.md                         essential application guidance
 ├── STATE.md / ROADMAP.md             your product progress and next actions
 ├── .claude/
-│   ├── skills/                       eight native SKILL.md directories
+│   ├── settings.json                 SessionStart + narrow PreToolUse registration
+│   ├── skills/                       nine native SKILL.md directories
 │   ├── agents/                       eng-planner.md, eng-reviewer.md
 │   └── framework/                    Foundry-specific; explicit reads/runs
 │       ├── policy.md
 │       ├── design-options.json / design-interview.md
-│       ├── framework.py / project.py / design.py   template helper entry points
+│       ├── framework.py / project.py / design.py / review.py   template helper entry points
 │       ├── config.json / template.json
 │       ├── profiles/                 selective stack/domain guidance
 │       ├── workflows/                intent-specific steps
 │       ├── templates/                ADR, state, spec and design examples
-│       └── hooks/protect.py          inactive until explicitly registered
+│       └── hooks/                       session_start.py and protect.py; registered
 ├── docs/
 │   ├── project/                      application brief/design/ADRs after kickoff
 │   ├── reference/                    per-skill/agent and component handbook

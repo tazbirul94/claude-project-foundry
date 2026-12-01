@@ -1,0 +1,7 @@
+# Bootstrap implementation roadmap
+Source base: 594fe85. Date: 2026-12-01.
+
+- Implemented: current native/upstream research pins, explicit architecture decision, tracked local startup/guard settings, bounded iteration review/evidence helper, separate delivery strategy, runnable teaching sample, skill manual and walkthrough.
+- Deterministic validation completed locally (95 framework tests plus isolated sample checks; final command evidence in the linked report): full deterministic suite, isolated sample, docs/static/doctor, root product seed preservation, final diff review. Results in reports/BOOTSTRAP-VALIDATION.md.
+- Blocked qualification: independent final reviewer unavailable due usage limit. Live Claude behavior and actual backend/external security/MR integrations need an authorized scoped session; no passing result claimed.
+- Next: use an actual project brief, observe trusted native onboarding and choose relevant backend/integrations before qualification. No install or service activation is part of this phase.

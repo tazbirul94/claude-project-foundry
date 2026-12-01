@@ -1,3 +1,6 @@
+## Current bootstrap/review update — 2026-12-01
+See [BOOTSTRAP-VALIDATION.md](BOOTSTRAP-VALIDATION.md) and [focused research](../docs/research/bootstrap-and-review.md) for current scope/evidence. Prior sections are historical. Independent final review unavailable; live model/security service/MR integration and savings unverified. No new score or token savings is asserted.
+
 # Security audit
 Scope: scripts/framework.py, runtime policy/agents/hooks, installer tests, config/rollback ownership and integration defaults. Independent reviewer inspected source in two rounds and ran the then-current 20-test suite. Findings and fixes in REVIEW-SUMMARY.md; later deterministic suite includes their regressions.
 VERIFIED local: no external installer/model execution; default no MCP/hooks/plugin/permission grants; symlink/collision/global Claude directory refusal; backup ignore entries; all gates prevalidated before execution; path guard malformed-input and protected-path cases; failing/timed-out checks block as configured. Original starter hashes checked separately.

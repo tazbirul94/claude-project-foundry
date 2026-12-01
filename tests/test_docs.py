@@ -30,6 +30,12 @@ class DocumentationRegressionTests(unittest.TestCase):
         for name in ('README.md', 'CONTRIBUTING.md', 'STATE.md', 'ROADMAP.md'):
             shutil.copyfile(ROOT / name, self.root / name)
 
+        shutil.copyfile(ROOT / '.claude/settings.json', self.root / '.claude/settings.json')
+
+    def test_source_hook_drift_is_reported(self):
+        (self.root / '.claude/settings.json').write_text('{}')
+        self.assertIn('source template hook settings differ from canonical reviewed entries', docs.verify(self.root)['errors'])
+
     def test_missing_skill_manual_is_reported(self):
         (self.root / 'docs/reference/skills/backend-scaffold.md').unlink()
         result = docs.verify(self.root)

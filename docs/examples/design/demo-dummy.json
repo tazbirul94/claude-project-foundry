@@ -14,7 +14,8 @@
     "validation": "none",
     "api": "rest",
     "authentication": "none",
-    "tests": "defer"
+    "tests": "defer",
+    "delivery_strategy": "vertical"
   },
   "confirmed": {
     "project_type": "backend",
@@ -30,7 +31,8 @@
     "validation": "none",
     "api": "rest",
     "authentication": "none",
-    "tests": "defer"
+    "tests": "defer",
+    "delivery_strategy": "vertical"
   },
   "confirmed_details": {},
   "details": {

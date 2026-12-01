@@ -128,6 +128,9 @@ def verify(root: Path) -> dict:
             errors.append(relative + ': example design remains pending: ' + ', '.join(item['id'] for item in record['pending']))
         if record['application_correctness'] != 'NOT_VERIFIED' or record['semantic_design_review'] != 'NOT_VERIFIED':
             errors.append(relative + ': example incorrectly claims semantic/application verification')
+    active = json.loads((root / '.claude/settings.json').read_text())
+    if active != {'hooks': {'SessionStart': [design.engine.session_start_entry()], 'PreToolUse': [design.engine.path_guard_entry()]}}:
+        errors.append('source template hook settings differ from canonical reviewed entries')
     for example in index['native_examples']:
         relative = example['path']
         try:

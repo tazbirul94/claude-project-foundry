@@ -22,3 +22,7 @@ jobs:
       - name: Handbook coverage and examples
         shell: bash
         run: python3 scripts/check_docs.py
+      - name: Runnable teaching slice
+        shell: bash
+        working-directory: examples/sample-project
+        run: python3 -m unittest discover -s tests -v

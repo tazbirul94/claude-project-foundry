@@ -59,3 +59,13 @@ python3 scripts/validate_native.py
 Tests exercise Foundry fixtures, not the actual application. Static checks validate a supported subset. Docs checks validate guides/examples/artifacts offline. Native probing invokes installed CLI inventory in a temporary wrapper and a deliberately malformed control; it does not call a model or claim Markdown schema validation. Do not equate any of these with live native invocation.
 
 `python3 scripts/research.py` refreshes public-source evidence over the network using curl and writes research snapshots/pins. It executes no upstream installer; run it only for requested research/update work, not routine application startup. `python3 scripts/evaluate.py records.jsonl` checks and summarizes supplied matched benchmark records; it invokes no model, authenticates no logs and computes no savings. See [evaluation protocol](../../evaluation/README.md) before an approved budgeted live experiment. Missing metrics stay null/not measured.
+
+## Iteration review
+```sh
+python3 .claude/framework/review.py prepare --id slice-001
+python3 .claude/framework/review.py prepare --id slice-001 --apply
+python3 .claude/framework/review.py run
+python3 .claude/framework/review.py run --execute
+python3 .claude/framework/review.py check --id slice-001
+```
+The optional global `--target` precedes the subcommand. A Git working tree is required. Preview is default for prepare/run. `run --execute` executes only the fully prevalidated local gates and records a source/config-bound receipt. At least one passing blocking gate is required. Timeout/failure/source or config mutation fails; malformed config runs nothing. Check exit 2 means missing/stale/self-reported review evidence or blockers, exit 1 is an invalid operation, exit 0 means STRUCTURE_CHECKED only. See [the walkthrough](../walkthroughs/bootstrap-example.md) for exclusions, trust and semantic limits.

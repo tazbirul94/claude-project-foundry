@@ -32,7 +32,7 @@ class DesignTests(unittest.TestCase):
             'communication': 'synchronous', 'transaction_boundary': 'local',
             'database': 'in-memory', 'model_source': 'dummy',
             'validation': 'request-and-domain', 'api': 'rest',
-            'authentication': 'none', 'tests': 'unit-integration',
+            'authentication': 'none', 'tests': 'unit-integration', 'delivery_strategy': 'vertical',
         }
 
     def write(self, choices=None, confirmed=None, details=None):

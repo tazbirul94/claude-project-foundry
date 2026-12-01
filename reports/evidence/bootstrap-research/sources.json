@@ -1,0 +1,146 @@
+[
+  {
+    "repo": "gsd-build/get-shit-done",
+    "sha": "bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815",
+    "path": "README.md",
+    "bytes": 329,
+    "sha256": "6530ef6aad23383980a7c405d32c40e73c798ee4263a883f804aef31548569b6",
+    "url": "https://github.com/gsd-build/get-shit-done/blob/bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815/README.md"
+  },
+  {
+    "repo": "gsd-build/get-shit-done",
+    "sha": "bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815",
+    "path": "package.json",
+    "bytes": 3742,
+    "sha256": "ad28e24ce2ec1bebaec29a1063b3ee84814b6044e1d1dab30d419d514e77a9bb",
+    "url": "https://github.com/gsd-build/get-shit-done/blob/bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815/package.json"
+  },
+  {
+    "repo": "open-gsd/gsd-core",
+    "sha": "b3ca3c6a83f0bc6bbd5743842498afc72e4126da",
+    "path": "README.md",
+    "bytes": 5922,
+    "sha256": "66fe062ee3705af835b09ffa8da112fd14bc8a6025f0d4fb22b4291d353268a9",
+    "url": "https://github.com/open-gsd/gsd-core/blob/b3ca3c6a83f0bc6bbd5743842498afc72e4126da/README.md"
+  },
+  {
+    "repo": "open-gsd/gsd-core",
+    "sha": "b3ca3c6a83f0bc6bbd5743842498afc72e4126da",
+    "path": "package.json",
+    "bytes": 14038,
+    "sha256": "5a954a2c9a1172f1fcbcb7554376eed864fcecf9cea1a9a5082175c89df5b064",
+    "url": "https://github.com/open-gsd/gsd-core/blob/b3ca3c6a83f0bc6bbd5743842498afc72e4126da/package.json"
+  },
+  {
+    "repo": "open-gsd/gsd-core",
+    "sha": "b3ca3c6a83f0bc6bbd5743842498afc72e4126da",
+    "path": ".claude-plugin/plugin.json",
+    "bytes": 602,
+    "sha256": "5f90dc003c9f152c8a6560dd602b2027ca9860fa1746ac7fe1abbe3bf34fba90",
+    "url": "https://github.com/open-gsd/gsd-core/blob/b3ca3c6a83f0bc6bbd5743842498afc72e4126da/.claude-plugin/plugin.json"
+  },
+  {
+    "repo": "open-gsd/gsd-core",
+    "sha": "b3ca3c6a83f0bc6bbd5743842498afc72e4126da",
+    "path": "bin/install.js",
+    "bytes": 786625,
+    "sha256": "e6bb5f40d7d8e3bcad5c8562c21873ce1090783b088bc038829bf5ec4e8fc26f",
+    "url": "https://github.com/open-gsd/gsd-core/blob/b3ca3c6a83f0bc6bbd5743842498afc72e4126da/bin/install.js"
+  },
+  {
+    "repo": "obra/superpowers",
+    "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "path": "README.md",
+    "bytes": 14847,
+    "sha256": "79f29f50c735862d2e304ea547b4c9aa67d9db6909ff6fb7b5ea922d7bcbc3e7",
+    "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/README.md"
+  },
+  {
+    "repo": "obra/superpowers",
+    "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "path": "package.json",
+    "bytes": 433,
+    "sha256": "49004c08be59f027bf23a500d57ab1ba6a288deb5697d3cbd743432cf4a42059",
+    "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/package.json"
+  },
+  {
+    "repo": "obra/superpowers",
+    "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "path": ".claude-plugin/plugin.json",
+    "bytes": 497,
+    "sha256": "6728b554d1aaf9235f7981c7838a32f50c191297284af97f4c2a808155f7c399",
+    "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/.claude-plugin/plugin.json"
+  },
+  {
+    "repo": "obra/superpowers",
+    "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "path": "skills/requesting-code-review/SKILL.md",
+    "bytes": 2974,
+    "sha256": "2180e14a448e9410bec88e6646a2d1f0ce7fdd58de27388c1e052e929679d2bc",
+    "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/requesting-code-review/SKILL.md"
+  },
+  {
+    "repo": "obra/superpowers",
+    "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "path": "skills/verification-before-completion/SKILL.md",
+    "bytes": 3646,
+    "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+    "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md"
+  },
+  {
+    "repo": "obra/superpowers",
+    "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "path": "skills/using-superpowers/SKILL.md",
+    "bytes": 3192,
+    "sha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba",
+    "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/using-superpowers/SKILL.md"
+  },
+  {
+    "repo": "obra/superpowers",
+    "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "path": "hooks/hooks.json",
+    "bytes": 424,
+    "sha256": "19fa1af26a0ed32bfabee6c4d744e5447ea3bdf769efceba9e268f2d9f6dc263",
+    "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/hooks/hooks.json"
+  },
+  {
+    "repo": "obra/superpowers",
+    "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "path": "hooks/session-start",
+    "bytes": 4421,
+    "sha256": "38fdeed045b28b62034a809e45602e33358573acbc23c83787d76d449cb89902",
+    "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/hooks/session-start"
+  },
+  {
+    "repo": "github/spec-kit",
+    "sha": "c4732c3a831ac064fd436d51647f32ef34df6d50",
+    "path": "README.md",
+    "bytes": 14337,
+    "sha256": "076c7ae6d7f58798a0c063ad398356bf64f1ce1002202b5f215a83d893c6fa29",
+    "url": "https://github.com/github/spec-kit/blob/c4732c3a831ac064fd436d51647f32ef34df6d50/README.md"
+  },
+  {
+    "repo": "github/spec-kit",
+    "sha": "c4732c3a831ac064fd436d51647f32ef34df6d50",
+    "path": "pyproject.toml",
+    "bytes": 3700,
+    "sha256": "6558d9f9ee6be8cfed1e05bdc701dbfe62de3c327cb98a84f13132b3992d7c17",
+    "url": "https://github.com/github/spec-kit/blob/c4732c3a831ac064fd436d51647f32ef34df6d50/pyproject.toml"
+  },
+  {
+    "repo": "Fission-AI/OpenSpec",
+    "sha": "5ef1c351f2e66fff6a15a39d61b352746afd57b0",
+    "path": "README.md",
+    "bytes": 10684,
+    "sha256": "ee065131e6817b7221e3933c2531189d9cbca0054d43a3c851df6bea18d87b84",
+    "url": "https://github.com/Fission-AI/OpenSpec/blob/5ef1c351f2e66fff6a15a39d61b352746afd57b0/README.md"
+  },
+  {
+    "repo": "Fission-AI/OpenSpec",
+    "sha": "5ef1c351f2e66fff6a15a39d61b352746afd57b0",
+    "path": "package.json",
+    "bytes": 2276,
+    "sha256": "4b1450ca1af5bc7ab2c880ec3d90beac77c2298307b2b3490af525de26dd3c2e",
+    "url": "https://github.com/Fission-AI/OpenSpec/blob/5ef1c351f2e66fff6a15a39d61b352746afd57b0/package.json"
+  }
+]

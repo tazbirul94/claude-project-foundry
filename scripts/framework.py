@@ -2,7 +2,7 @@
 """Local-only framework installer and deterministic gates; Python standard library."""
 import argparse, base64, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
-VERSION = '0.4.0'
+VERSION = '0.5.0'
 SOURCE = Path(__file__).resolve().parents[1]
 MANIFEST = '.claude/framework-manifest.json'
 START, END = '<!-- cef:start -->', '<!-- cef:end -->'
@@ -32,6 +32,9 @@ def validate_settings_subset(data):
 def path_guard_entry():
  return {'matcher':'Read|Edit|Write','hooks':[{'type':'command','command':'python3 "$CLAUDE_PROJECT_DIR/.claude/framework/hooks/protect.py"','timeout':5}]}
 
+def session_start_entry():
+ return {'hooks':[{'type':'command','command':'python3 "$CLAUDE_PROJECT_DIR/.claude/framework/hooks/session_start.py"','timeout':5}]}
+
 def atomic(p, data):
  p.parent.mkdir(parents=True, exist_ok=True)
  fd, name = tempfile.mkstemp(dir=p.parent)
@@ -57,7 +60,7 @@ def payload(profiles, hooks):
    if p.is_file() and '__pycache__' not in p.parts and not rel.startswith('.claude/framework/profiles/') and p.name not in ('template.json','config.json'):
     result[rel]=p.read_bytes()
  result['.claude/framework/framework.py']=Path(__file__).read_bytes()
- for helper in ('project','design'):
+ for helper in ('project','design','review'):
   helper_source=SOURCE/f'scripts/{helper}.py'
   if not helper_source.is_file():raise ValueError(helper+' helper missing from source distribution')
   result[f'.claude/framework/{helper}.py']=helper_source.read_bytes()
@@ -75,7 +78,7 @@ def install(args):
  args.hooks = args.hooks if args.hooks is not None else old.get('hooks', False)
  desired=payload(args.profiles,args.hooks)
  gp=safe(root,'.gitignore'); gi=gp.read_text() if gp.exists() else ''
- for line in ('.claude/framework-manifest.json','.claude/framework.local.json','.cef-task.json','CLAUDE.local.md'):
+ for line in ('.claude/framework-manifest.json','.claude/framework.local.json','.cef-task.json','CLAUDE.local.md','.claude/review-evidence.json'):
   if line not in gi.splitlines(): gi+=('' if not gi or gi.endswith('\n') else '\n')+line+'\n'
  desired['.gitignore']=gi.encode()
  block=START+'\n'+(SOURCE/'templates/CLAUDE.md').read_text().strip()+'\n'+END
@@ -87,9 +90,9 @@ def install(args):
  desired['CLAUDE.md']=current.encode()
  if args.hooks:
   sp=safe(root,'.claude/settings.json'); settings=validate_settings_subset(read_json(sp)) if sp.exists() else {}
-  entry=path_guard_entry()
-  existing=settings.setdefault('hooks',{}).setdefault('PreToolUse',[])
-  if entry not in existing: existing.append(entry)
+  for event,entry in (('PreToolUse',path_guard_entry()),('SessionStart',session_start_entry())):
+   existing=settings.setdefault('hooks',{}).setdefault(event,[])
+   if entry not in existing: existing.append(entry)
   desired['.claude/settings.json']=(json.dumps(settings,indent=2)+'\n').encode()
  elif '.claude/settings.json' in old['files']:
   entry=old['files']['.claude/settings.json'];desired['.claude/settings.json']=base64.b64decode(entry['original']) if entry['original'] is not None else None
@@ -135,7 +138,7 @@ def uninstall(args):
   if (digest(before) if before is not None else None)!=rec['sha256']: raise ValueError('modified managed file; rollback refused: '+rel)
   plan[rel]=(before,base64.b64decode(rec['original']) if rec['original'] is not None else None)
  # Retained local state must remain ignored after removal.
- retained=[rel for rel in ('.claude/framework.local.json','.cef-task.json','CLAUDE.local.md') if safe(root,rel).exists()]
+ retained=[rel for rel in ('.claude/framework.local.json','.cef-task.json','CLAUDE.local.md','.claude/review-evidence.json') if safe(root,rel).exists()]
  if retained and '.gitignore' in plan:
   before,restored=plan['.gitignore'];text=(restored or b'').decode()
   for rel in retained:
@@ -152,8 +155,8 @@ def doctor(args):
  elif template.exists() and not mp.exists():
   metadata=read_json(template)
   if metadata.get('mode')!='project-template' or metadata.get('version')!=VERSION:issues.append('invalid template metadata')
-  required=['scripts/design.py','.claude/framework/design.py','.claude/framework/design-options.json','.claude/framework/design-interview.md','.claude/framework/templates/project/design.example.json','scripts/project.py','.claude/framework/project.py','scripts/framework.py','.claude/framework/framework.py','.claude/framework/config.json','.claude/framework/policy.md','.claude/framework/templates/project/adr.md']
-  required += [f'.claude/skills/{name}/SKILL.md' for name in ('project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','framework-audit')]
+  required=['scripts/review.py','.claude/framework/review.py','.claude/framework/review-pattern.md','.claude/framework/hooks/session_start.py','scripts/design.py','.claude/framework/design.py','.claude/framework/design-options.json','.claude/framework/design-interview.md','.claude/framework/templates/project/design.example.json','scripts/project.py','.claude/framework/project.py','scripts/framework.py','.claude/framework/framework.py','.claude/framework/config.json','.claude/framework/policy.md','.claude/framework/templates/project/adr.md']
+  required += [f'.claude/skills/{name}/SKILL.md' for name in ('project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','iteration-review','framework-audit')]
   required += [f'.claude/agents/{name}.md' for name in ('eng-planner','eng-reviewer')]
   required += [f'.claude/framework/workflows/{name}.md' for name in ('init','architecture','feature','fix','review','test')]
   for rel in required:

@@ -1,3 +1,6 @@
+## Current bootstrap/review update — 2026-12-01
+See [BOOTSTRAP-VALIDATION.md](BOOTSTRAP-VALIDATION.md) and [focused research](../docs/research/bootstrap-and-review.md) for current scope/evidence. Prior sections are historical. Independent final review unavailable; live model/security service/MR integration and savings unverified. No new score or token savings is asserted.
+
 # Framework scorecard
 Criteria defined before scoring; no aggregate until semantic/live coverage is available. Previous value: NOT_MEASURED. Current measured local checks are reported in VALIDATION-STATUS.md; no invented numeric quality score.
 
