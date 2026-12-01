@@ -1,3 +1,6 @@
+# Current validation — design interview and skills 0.4.0
+Current skill names, question/data handling and limitations are in [DESIGN-INTERVIEW-VALIDATION.md](DESIGN-INTERVIEW-VALIDATION.md), with raw current evidence in reports/evidence/design-interview-checks.json. Prior sections below preserve historical checks rather than claiming they cover this change.
+
 # Current validation — Claude Project Foundry 0.3.0
 Current renamed-project checks and limitations are in [FOUNDRY-VALIDATION.md](FOUNDRY-VALIDATION.md), with raw command evidence under reports/evidence/foundry-checks.json. Sections below preserve previous 0.2.0/0.1.0 results rather than claiming they cover this change.
 

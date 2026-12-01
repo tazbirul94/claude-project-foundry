@@ -1,6 +1,6 @@
 # init
 Entry: a new application description, or an initialized product architecture ready for its first source slice.
-Steps and agents/skills: use eng-start for requirements and initial project decisions; use eng-architecture for material choices. Read docs/project/ and preserve existing application files. Once scope and boundaries are clear, main conversation scaffolds the smallest authorized application slice in the chosen layout; eng-reviewer independently reviews significant changes. Follow policy limits.
+Steps and agents/skills: use project-kickoff for requirements and initial project decisions; use architecture-design for material choices. Read docs/project/ and preserve existing application files. Once scope and boundaries are clear, main conversation scaffolds the smallest authorized application slice in the chosen layout; eng-reviewer independently reviews significant changes. Follow policy limits.
 Artifacts: product brief, architecture, applicable principles, necessary project ADRs, selected profile record, application source where authorized, and project STATE.md/ROADMAP.md.
 Dependencies: actual product requirements, existing manifests/version evidence, chosen architecture and relevant available profile. This is application initialization; no framework installation is needed inside the cloned template.
 Gates: validate design/document consistency; inspect generated source and run actual available project checks. Report application gates NOT_CONFIGURED until suitable commands exist; template self-tests cannot establish application success.

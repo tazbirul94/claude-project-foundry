@@ -7,7 +7,7 @@ def validate():
  errors=[]; counts={};names=set()
  for kind,pattern,allowed in [('skill','.claude/skills/*/SKILL.md',{'name','description','disable-model-invocation'}),('agent','.claude/agents/*.md',{'name','description','tools','model'})]:
   paths=list(ROOT.glob(pattern));counts[kind]=len(paths)
-  expected={'eng-start','eng-architecture','eng-work','eng-onboard','eng-status','eng-audit'} if kind=='skill' else {'eng-planner','eng-reviewer'}
+  expected={'project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','framework-audit'} if kind=='skill' else {'eng-planner','eng-reviewer'}
   actual={p.parent.name if kind=='skill' else p.stem for p in paths}
   if actual!=expected:errors.append(f'{kind}: missing or unexpected component names')
   for p in paths:
@@ -23,7 +23,7 @@ def validate():
    name=fields.get('name','')
    if name in names:errors.append(f'{p}: duplicate name')
    names.add(name)
-   if kind=='skill' and (fields.get('disable-model-invocation')!=('true' if name=='eng-audit' else 'false') or name!=p.parent.name):errors.append(f'{p}: skill contract')
+   if kind=='skill' and (fields.get('disable-model-invocation')!=('true' if name=='framework-audit' else 'false') or name!=p.parent.name):errors.append(f'{p}: skill contract')
    if kind=='agent' and (fields.get('tools')!='Read, Grep, Glob' or fields.get('model')!='inherit' or name!=p.stem):errors.append(f'{p}: agent contract')
    if len(text.encode())>4000:errors.append(f'{p}: context byte budget exceeded')
  if len((ROOT/'templates/CLAUDE.md').read_bytes())>1800:errors.append('generated CLAUDE byte budget exceeded')

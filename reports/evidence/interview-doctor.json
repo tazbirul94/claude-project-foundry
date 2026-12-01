@@ -1,0 +1,14 @@
+{
+  "id": "interview-doctor",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    ".claude/framework/framework.py",
+    "doctor"
+  ],
+  "cwd": "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-project-foundry",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "stdout": "2.1.332 (Claude Code)\n{\n  \"status\": \"VERIFIED_LOCAL\",\n  \"issues\": [],\n  \"live_mcp\": \"NOT_TESTED\",\n  \"model_invocation\": \"NOT_TESTED\",\n  \"mode\": \"project-template\"\n}\n",
+  "stderr": "",
+  "pass": true
+}

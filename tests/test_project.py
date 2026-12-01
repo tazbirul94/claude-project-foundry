@@ -24,7 +24,7 @@ class ProjectTests(unittest.TestCase):
         shutil.copytree(ROOT / '.claude', self.root / '.claude',
                         ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
         (self.root / 'scripts').mkdir()
-        for name in ('framework.py', 'project.py'):
+        for name in ('framework.py', 'project.py', 'design.py'):
             shutil.copyfile(ROOT / 'scripts' / name, self.root / 'scripts' / name)
         for name in ('STATE.md', 'ROADMAP.md'):
             shutil.copyfile(ROOT / '.claude/framework/templates/project' / (name + '.seed.md'), self.root / name)

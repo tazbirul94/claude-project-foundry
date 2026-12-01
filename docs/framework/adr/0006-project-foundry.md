@@ -6,3 +6,5 @@ Initialization creates explicitly incomplete planning records, no selected archi
 Alternatives: rename only (insufficient usability improvement); autonomous framework that decides architecture in a script (unsupported and inflexible); forced file overwrite (rejected); adding another orchestrator (unnecessary).
 Consequences: more testable, reversible onboarding and fewer ownership ambiguities; no hidden application setup or dependency installation. A single trusted writer and ordinary local filesystem assumptions remain; no crash-safe journal or concurrency guarantee. Existing evolved project records use onboarding rather than forced reinitialization.
 Evidence: unit regressions for preview/no writes, repeat idempotency, conflicts, schema/examples, selected profiles, input/output symlinks, failures before and after state replacement, installed helper and explicit document-check limitations; bounded independent review and reports/FOUNDRY-VALIDATION.md. Live native semantic selection remains unverified.
+
+Command naming/interview behavior is superseded by [ADR 0007](0007-design-interview.md); earlier stable /eng-* names describe the 0.3.0 release only.

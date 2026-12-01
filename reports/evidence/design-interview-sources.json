@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-01",
+  "installed_claude": "2.1.332",
+  "sources": [
+    {
+      "url": "https://code.claude.com/docs/en/skills",
+      "use": "native name/frontmatter and model-invocation controls"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs",
+      "use": "commands/queries and shared versus separate persistence distinctions"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+      "use": "distributed transaction participants and compensation"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
+      "use": "event producers/consumers/channel and decoupling"
+    }
+  ],
+  "limits": "document inspection, not implementation compatibility tests"
+}

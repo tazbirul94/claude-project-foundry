@@ -1,6 +1,6 @@
 # status
 Entry: Task state exists or is missing.
-Steps and agents/skills: Use eng-status; compare revision and invalidate stale evidence. Main conversation implements; eng-reviewer reviews significant changes independently. Follow policy limits.
+Steps and agents/skills: Use project-status; compare revision and invalidate stale evidence. Main conversation implements; eng-reviewer reviews significant changes independently. Follow policy limits.
 Artifacts: status and next action; structured handoff with source revision and next action.
 Dependencies: actual repository manifests/contracts, selected profile, reviewed commands; no automatic installation.
 Gates: evidence references; configure actual commands and justify non-applicable gates.

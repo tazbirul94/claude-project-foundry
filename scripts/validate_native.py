@@ -17,7 +17,7 @@ def run():
    cmd=['claude','plugin','validate',str(p),'--strict','--json'];r=subprocess.run(cmd,capture_output=True,text=True,timeout=30)
    return {'command':cmd,'exit_code':r.returncode,'output':json.loads(r.stdout),'stderr':r.stderr}
   positive=probe()
-  (p/'skills/eng-work/SKILL.md').write_text('---\nname: !!bad!!!\ndescription: 123\nunknown-bad-field: true\n---\nx\n')
+  (p/'skills/implement-change/SKILL.md').write_text('---\nname: !!bad!!!\ndescription: 123\nunknown-bad-field: true\n---\nx\n')
   negative=probe()
   inventory=positive['output'].get('provides') or {}
   result={'positive':positive,'negative_control':negative,'limitation':'Native validator enumerates component paths but does not reject malformed skill metadata on tested CLI. Markdown fields are documentation-checked + restricted static-validator checked only. Live discovery/invocation remains UNVERIFIED.'}

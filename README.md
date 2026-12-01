@@ -14,7 +14,7 @@ claude
 Describe what you want to build:
 
 ```text
-/eng-start Build a booking platform for a small clinic.
+/project-kickoff Build a booking platform for a small clinic.
 Users: receptionists, clinicians and patients.
 First slice: create and cancel an appointment, with authorization tests.
 Preferred stack: .NET and Angular.
@@ -22,32 +22,36 @@ Choose a suitable architecture and design principles, record the necessary
 ADRs, then implement the first usable slice. Ask only material questions.
 ```
 
-The startup skill prepares project records, selects relevant guidance, reasons about architecture and proceeds with authorized implementation. You can also use natural-language prompts; explicit commands remain available if native skill selection is missed. Selection is model-directed and has not been live-qualified here.
+The startup skill asks unresolved design questions in small batches, saves actual choices, prepares project records, selects relevant guidance, reasons about architecture and proceeds with authorized implementation. You can also use natural-language prompts; explicit commands remain available if native skill selection is missed. Selection is model-directed and has not been live-qualified here.
 
 ## Your day-to-day workflow
 
 | Intent | Prompt or command |
 |---|---|
-| New application | `/eng-start <project description>` |
-| Architecture or consequential decision | `/eng-architecture <design question>` |
-| Feature, fix, refactor or test | `/eng-work <intent> <objective>` or a normal request |
-| Existing code | `/eng-onboard` |
-| Resume/progress | `/eng-status` |
-| Framework audit | `/eng-audit <area>` |
+| New application | `/project-kickoff <project description>` |
+| Ask architecture/backend/data questions | `/design-interview` |
+| Generate a backend slice from confirmed choices | `/backend-scaffold <objective>` |
+| Architecture or consequential decision | `/architecture-design <design question>` |
+| Feature, fix, refactor or test | `/implement-change <intent> <objective>` or a normal request |
+| Existing code | `/codebase-onboarding` |
+| Resume/progress | `/project-status` |
+| Framework audit | `/framework-audit <area>` |
 
 The main conversation implements. A read-only planner supports substantial choices; an independent read-only reviewer examines significant changes. Established decisions are reused; specialized profiles are read only when relevant.
+
+The [design interview](docs/design-interview.md) offers layered/clean/DDD, CRUD/CQRS, synchronous/events, saga choices, backend stack, validation and dummy/schema/existing entity sources. It keeps these as separate compatible axes, preserves explicit no-validation choices, and requires a pinned supplied schema instead of inventing one.
 
 Project documents and ADRs live in `docs/project/`. Root `STATE.md` and `ROADMAP.md` track your application. Application source layout follows your chosen architecture. Framework construction history is separate under `docs/framework/` and `reports/`.
 
 ## Safe project preparation
 
-`/eng-start` can use the deterministic initializer. For manual use, write `docs/project-request.json` following `.claude/framework/templates/project/spec.example.json`, then preview:
+`/project-kickoff` can use the deterministic initializer. For manual use, write `docs/project-request.json` following `.claude/framework/templates/project/spec.example.json`, then preview:
 
 ```sh
 python3 .claude/framework/project.py init --spec docs/project-request.json
 ```
 
-Add `--apply` to write the plan. It creates planning records, replaces only exact pristine state seeds, and refuses conflicting project files. It does not choose architecture, create accepted ADRs or run application commands. Existing projects use `/eng-onboard` rather than forced reinitialization.
+Add `--apply` to write the plan. It creates planning records, replaces only exact pristine state seeds, and refuses conflicting project files. It does not choose architecture, create accepted ADRs or run application commands. Existing projects use `/codebase-onboarding` rather than forced reinitialization.
 
 ```sh
 python3 .claude/framework/project.py check
@@ -64,6 +68,6 @@ Installed Claude Code and Python 3.10+ for helpers. Locally qualified: macOS ARM
 
 There is no installer or plugin step for normal template use. Review upstream changes in a branch after your application diverges; preserve application code and decisions. An [optional installer](docs/installation.md) remains available for other existing repositories.
 
-[Setup and configuration](docs/project-setup.md) · [Template architecture](docs/framework/adr/0006-project-foundry.md) · [Validation](reports/FOUNDRY-VALIDATION.md) · [Security](docs/security.md)
+[Design interview](docs/design-interview.md) · [Skill rename guide](docs/skill-migration.md) · [Setup and configuration](docs/project-setup.md) · [Template architecture](docs/framework/adr/0006-project-foundry.md) · [Current validation](reports/DESIGN-INTERVIEW-VALIDATION.md) · [Security](docs/security.md)
 
 This is a local template candidate. GitHub hosting/template settings and a public distribution license have not been configured.

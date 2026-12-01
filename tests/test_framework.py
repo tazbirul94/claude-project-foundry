@@ -15,20 +15,25 @@ class FrameworkTests(unittest.TestCase):
   self.install();self.assertFalse((self.root/'.claude/settings.json').exists());self.assertFalse((self.root/'.mcp.json').exists());self.assertFalse(json.loads((self.root/'.claude/framework/config.json').read_text())['hooks'])
  def copy_template(self):
   shutil.copytree(ROOT/'.claude',self.root/'.claude',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-  (self.root/'scripts').mkdir();shutil.copyfile(ROOT/'scripts/framework.py',self.root/'scripts/framework.py');shutil.copyfile(ROOT/'scripts/project.py',self.root/'scripts/project.py')
+  (self.root/'scripts').mkdir();shutil.copyfile(ROOT/'scripts/framework.py',self.root/'scripts/framework.py');shutil.copyfile(ROOT/'scripts/project.py',self.root/'scripts/project.py');shutil.copyfile(ROOT/'scripts/design.py',self.root/'scripts/design.py')
  def test_template_doctor_and_helper(self):
   self.copy_template();self.cli('doctor')
   p=subprocess.run([sys.executable,str(self.root/'.claude/framework/framework.py'),'doctor','--target',str(self.root)],capture_output=True,text=True)
   self.assertEqual(p.returncode,0,p.stderr);self.assertIn('project-template',p.stdout)
  def test_template_doctor_missing_components(self):
   self.copy_template()
-  for rel in ('.claude/skills/eng-work/SKILL.md','.claude/skills/eng-architecture/SKILL.md','.claude/agents/eng-planner.md','.claude/framework/config.json','.claude/framework/policy.md'):
+  for rel in ('.claude/skills/implement-change/SKILL.md','.claude/skills/architecture-design/SKILL.md','.claude/agents/eng-planner.md','.claude/framework/config.json','.claude/framework/policy.md'):
    p=self.root/rel;data=p.read_bytes();p.unlink();self.cli('doctor',code=1);p.write_bytes(data)
  def test_template_project_profile_validation(self):
   self.copy_template();p=self.root/'docs/project/config.json';p.parent.mkdir(parents=True);p.write_text('{"profiles":["go-vue"]}');self.cli('doctor')
   p.write_text('{"profiles":"go-vue"}');self.cli('doctor',code=1)
  def test_installer_excludes_template_marker_and_unselected_profiles(self):
   self.install('--profiles','go-vue');self.assertFalse((self.root/'.claude/framework/template.json').exists());self.assertEqual([p.stem for p in (self.root/'.claude/framework/profiles').glob('*.md')],['go-vue'])
+ def test_update_removes_owned_renamed_skills(self):
+  self.install();manifest=self.root/fw.MANIFEST;data=json.loads(manifest.read_text())
+  legacy='.claude/skills/eng-start/SKILL.md';path=self.root/legacy;path.parent.mkdir(parents=True);path.write_bytes(b'old owned kickoff')
+  data['version']='0.3.0';data['files'][legacy]={'original':None,'sha256':fw.digest(path.read_bytes())};manifest.write_text(json.dumps(data))
+  self.cli('update');self.assertFalse(path.exists());self.assertTrue((self.root/'.claude/skills/project-kickoff/SKILL.md').exists())
  def test_dry_run_no_writes(self):
   self.install('--dry-run','--hooks');self.assertEqual(self.snapshot(),{})
  def test_merge_idempotency_rollback(self):

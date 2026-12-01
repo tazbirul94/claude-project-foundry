@@ -1,9 +1,12 @@
 # Changelog
+## 0.4.0 — 2026-12-01
+Renamed six skills by responsibility; added design-interview and backend-scaffold. Added staged option catalog, value-bound confirmations, schema-artifact pins, read-only conditional question/check helper, backend-only ASP.NET Core/Go profiles, owned-skill rename migration regression and explicit no-validation/model-source behavior. Existing agents remain read-only. Live model interactions and actual generated stack compatibility remain unverified.
+
 ## 0.3.0 — 2026-11-30
 Renamed to Claude Project Foundry (`claude-project-foundry`) while preserving Git history and stable /eng-* entry points. Added preview-first project initialization, exact-seed ownership, document-structure checks, compatible project metadata examples and stronger nested-settings diagnostics. No architecture, accepted ADR or application-success result is fabricated by initialization.
 
 ## 0.2.0 — 2026-11-30
-User-aligned project template: canonical root .claude skills/agents, requirement-driven eng-start and eng-architecture, model-selectable engineering skills, separate product/framework state and ADRs. Optional installer uses the same canonical files. Template diagnostics and regression coverage added. Plugin-first use is not implemented. Live model behavior remains unverified.
+User-aligned project template: canonical root .claude skills/agents, requirement-driven project-kickoff and architecture-design, model-selectable engineering skills, separate product/framework state and ADRs. Optional installer uses the same canonical files. Template diagnostics and regression coverage added. Plugin-first use is not implemented. Live model behavior remains unverified.
 
 ## 0.1.0 — 2026-11-30
 Initial local framework candidate: transactional installer, ownership manifest, selective profiles, native skills/agents, optional path guard, deterministic routing and project gates, tests and evaluation protocol. No external integrations enabled. Live model invocation and cross-platform qualification remain open.

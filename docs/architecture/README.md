@@ -1,5 +1,5 @@
 # Architecture
-The native main conversation owns implementation. Two read-only agents own planning and independent review; domain expertise is selected profile data, avoiding an agent per stack. Six native skills own project startup, architecture, work, onboarding, status and audit; all except audit may be selected by matching descriptions. Deterministic Python owns installation, routing suggestions, diagnostics and gate execution. No external orchestrator is enabled.
+The native main conversation owns implementation. Two read-only agents own planning and independent review; domain expertise is selected profile data, avoiding an agent per stack. Eight native skills own kickoff, design interview, architecture, backend scaffold, implementation, onboarding, status and audit; all except audit may be selected by matching descriptions. Deterministic Python owns installation, routing suggestions, diagnostics and gate execution. No external orchestrator is enabled.
 
 ```mermaid
 flowchart LR
@@ -26,3 +26,5 @@ Trust boundaries: upstream documents/MCP/logs are untrusted data; hook and gate 
 Evidence: [official sources](../../reports/evidence/official-fetch.json), [CLI help](../../reports/evidence/claude-help.txt), [ADRs](../framework/adr/0001-native-core.md).
 
 Primary distribution is now a cloneable application project template; ADR 0005 supersedes the earlier installer-first distribution choice. Root .claude is canonical. Application requirements and project decisions go in docs/project, while framework construction ADRs remain docs/framework/adr. Root STATE/ROADMAP are product records; old framework build state/roadmap are archived. The optional installer reads the same root assets, copies only selected profiles and excludes template metadata so another repository is not misidentified as the source template. No plugin package or plugin-install step is implemented.
+
+ADR 0007 adds conditional choice interviews and responsibility-based names without another orchestrator. Questionnaire data is not native frontmatter; native skills own dialogue while deterministic helpers check saved structure. Options/confirmations/artifact hashes are separate from semantic approval and application behavior.

@@ -1,3 +1,11 @@
+# Current framework maintenance state — guided design 0.4.0
+Date: 2026-12-01. Source base: 3921980. User request: responsibility-based skill names and option-driven questions for patterns/architecture/backend/validation/entity sources.
+Implemented: eight skills (seven model-selectable, one explicit audit), conditional read-only interview/check helper, separate architectural axes, value-bound confirmations, pinned schema artifacts, explicit dummy/no-model/no-validation/test-defer modes, backend-only ASP.NET Core/Go profiles and owned rename migration. Agents remain read-only and unchanged.
+Current evidence: reports/DESIGN-INTERVIEW-VALIDATION.md and reports/evidence/design-interview-checks.json. Product state remains uninitialized; framework maintenance does not choose a product architecture or generate an application without a real request and answers.
+Next action: run Claude with an actual product brief and /project-kickoff; /design-interview or /backend-scaffold focuses the requested questions. Old skill names are mapped in docs/skill-migration.md. Live model interaction/credential use/paid evaluations still need authorization before agent-run qualification.
+
+## Prior maintenance snapshots
+
 # Current framework maintenance state — Claude Project Foundry
 Date: 2026-11-30. Version: 0.3.0 local candidate. Source base: 5945c04.
 User request: rename project and improve the clone-to-application workflow. Project folder is now claude-project-foundry; Git history and stable /eng-* skill entry points are preserved.

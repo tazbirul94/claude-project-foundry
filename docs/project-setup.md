@@ -4,9 +4,9 @@ Claude Project Foundry lives inside the application you build from it. Root `.cl
 
 ## Describe the application
 
-Start with `/eng-start` and include users, principal flows, the first usable slice, constraints and any stack preference. The skill distinguishes actual version evidence from your preferences, compares suitable architectures, records applicable principles and only consequential ADRs, then implements authorized work. Ask for design only if you do not want implementation yet.
+Start with `/project-kickoff` and include users, principal flows, the first usable slice, constraints and any stack preference. The skill distinguishes actual version evidence from your preferences, compares suitable architectures, records applicable principles and only consequential ADRs, then implements authorized work. Ask for design only if you do not want implementation yet.
 
-For an existing application, use `/eng-onboard`. Existing code, state and ADRs are authoritative evidence to inspect; they are not replaced with the template's construction history.
+For an existing application, use `/codebase-onboarding`. Existing code, state and ADRs are authoritative evidence to inspect; they are not replaced with the template's construction history.
 
 ## Deterministic initialization
 
@@ -65,3 +65,6 @@ python3 .claude/framework/framework.py gate --execute
 Plan is read-only. Execution returns 2 for no configured checks, 1 for failing blocking checks or malformed config, and 0 when blocking checks pass. Advisory failures remain visible. Design-only work may complete after applicable document checks without pretending application gates ran.
 
 For template maintenance, run `python3 -m unittest discover -s tests -v` and `python3 scripts/validate.py`. These exercise Foundry, not your application's behavior. Add application checks to your CI separately. Keep root application state current and framework maintenance history out of routine project context.
+
+## Ask before choosing the backend shape
+Use `/design-interview` directly or let `/project-kickoff`/`/backend-scaffold` invoke it for missing choices. The [interview guide](design-interview.md) documents the options and saved-answer schema. It separates layered/clean organization, DDD, deployment, CQRS, events and sagas rather than forcing one pattern. Dummy, requirements-derived, schema-derived, existing-code and no-model modes are explicit. Supplied schema files are inspected/pinned; they are not executed. Validation and test omissions remain visible. Legacy /eng-* skill commands have been replaced; see [migration](skill-migration.md).

@@ -107,7 +107,7 @@ Selected profiles: {', '.join(spec['profiles']) or 'none selected'}.
 Architecture, principles and ADRs: pending requirement-driven design.
 Evidence: deterministic planning skeleton only; user-supplied preferences are not verified versions.
 Application build/test status: NOT_CONFIGURED. No application checks have passed.
-Next action: use eng-start/eng-architecture to complete the brief, choose suitable
+Next action: use project-kickoff/architecture-design to complete the brief, choose suitable
 boundaries and principles, then implement the first authorized vertical slice.
 ''',
         'ROADMAP.md': f'''# {name}: roadmap
@@ -138,7 +138,7 @@ def initialize(args: argparse.Namespace) -> int:
             seed = engine.safe(root, f'.claude/framework/templates/project/{relative}.seed.md')
             pristine_state = relative in ('STATE.md', 'ROADMAP.md') and seed.exists() and seed.read_bytes() == before
             if not pristine_state:
-                raise ValueError('existing project file differs; use eng-onboard or review manually: ' + relative)
+                raise ValueError('existing project file differs; use codebase-onboarding or review manually: ' + relative)
         plan[relative] = (before, after)
     print(json.dumps({
         'operation': 'project-init', 'mode': 'apply' if args.apply else 'plan',
@@ -173,9 +173,17 @@ def check(args: argparse.Namespace) -> int:
     for name in ('STATE.md', 'ROADMAP.md'):
         if not engine.safe(root, name).exists():
             issues.append('missing project record: ' + name)
+    design_record = None
+    if engine.safe(root, 'docs/project/design.json').exists():
+        design_spec = importlib.util.spec_from_file_location('foundry_design', Path(__file__).with_name('design.py'))
+        design = importlib.util.module_from_spec(design_spec)
+        design_spec.loader.exec_module(design)
+        design_record = design.inspect(root, 'docs/project/design.json')
+        issues.extend('design choice pending: ' + item['id'] for item in design_record['pending'])
     print(json.dumps({
         'status': 'PLANNING_INCOMPLETE' if issues else 'DOCUMENT_STRUCTURE_CHECKED',
-        'issues': issues, 'semantic_architecture_review': 'NOT_VERIFIED',
+        'issues': issues, 'design_choices': design_record['status'] if design_record else 'NOT_CAPTURED (legacy/project documentation check only)',
+        'semantic_architecture_review': 'NOT_VERIFIED',
         'application_correctness': 'NOT_VERIFIED',
         'scope': 'known config fields, available profiles, document presence and unresolved initialization markers only; additional project metadata is not validated',
     }, indent=2))

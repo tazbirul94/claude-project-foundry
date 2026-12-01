@@ -1,5 +1,5 @@
 ---
-name: eng-audit
+name: framework-audit
 description: Audit one framework area using inspected files and deterministic evidence.
 disable-model-invocation: true
 ---

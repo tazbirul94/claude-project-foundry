@@ -1,0 +1,12 @@
+# Design interview and skill naming — 0.4.0
+Date: 2026-12-01. Source base: 3921980. Implementation revision: this change's Git history; raw evidence: reports/evidence/design-interview-checks.json.
+
+Scope: six responsibility-based skill renames, two new skills, conditional questionnaire data/helper, value-bound self-reported confirmation records, schema artifact pins, explicit validation/model modes, project check integration and optional installed helper/owned rename migration. No actual user product is initialized.
+
+Tests exercise independent design axes, conditional frontend/events/saga options, missing/unconfirmed choices, stale conditional answers, changed answers with old confirmation, projection/participant details, unknown input, cyclic conditions, supplied-schema absence/path escape/symlink/mutation/pinning, explicit omissions, stateless model generation, read-only behavior, template/installed helpers, project document check propagation, and optional installer migration.
+
+Review is bounded to two independent source passes. Initial review independently ran the then-current 69-test suite, found bare-id confirmations could become stale and persistence-none suppressed needed request models, and requested schema-change regression coverage. Confirmations now bind to values, schemas are content-pinned, model generation has a separate explicit none option, and regressions cover each change. The final reviewer independently ran 73 tests, static checks and doctor. It identified a remaining custom-detail reconfirmation gap; confirmed_details now binds custom text/participant plans/schema paths, with regressions for missing and stale detail confirmations. The final deterministic suite passed 75 tests; no third independent review pass was claimed.
+
+No CLI check certifies architectural suitability, schema compatibility, actual user interaction, generated backend behavior or application readiness. Native interview UI/automatic skill selection/delegation and generated stack builds remain unverified; no credentials/model calls, package installs, live database use or paid services were used. All schema handling is data-only and no SQL is executed.
+
+Current observed local checks: 75 tests passed, static metadata/links/context checks passed (eight skills/two agents), template doctor passed. Final raw evidence and clean-clone probes distinguish these deterministic checks from unexecuted native model behavior. Root project state remains pristine and no user design.json has been created.

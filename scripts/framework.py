@@ -2,11 +2,11 @@
 """Local-only framework installer and deterministic gates; Python standard library."""
 import argparse, base64, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
-VERSION = '0.3.0'
+VERSION = '0.4.0'
 SOURCE = Path(__file__).resolve().parents[1]
 MANIFEST = '.claude/framework-manifest.json'
 START, END = '<!-- cef:start -->', '<!-- cef:end -->'
-PROFILES = ('dotnet-angular','go-vue','react-next','nuxt','java-spring','node-typescript','python-fastapi','database','messaging','platform')
+PROFILES = ('aspnet-core','go-echo','dotnet-angular','go-vue','react-next','nuxt','java-spring','node-typescript','python-fastapi','database','messaging','platform')
 def digest(data): return hashlib.sha256(data).hexdigest()
 def read_json(path):
  value=json.loads(path.read_text())
@@ -54,9 +54,10 @@ def payload(profiles, hooks):
    if p.is_file() and '__pycache__' not in p.parts and not rel.startswith('.claude/framework/profiles/') and p.name not in ('template.json','config.json'):
     result[rel]=p.read_bytes()
  result['.claude/framework/framework.py']=Path(__file__).read_bytes()
- project_source=SOURCE/'scripts/project.py'
- if not project_source.is_file():raise ValueError('project helper missing from source distribution')
- result['.claude/framework/project.py']=project_source.read_bytes()
+ for helper in ('project','design'):
+  helper_source=SOURCE/f'scripts/{helper}.py'
+  if not helper_source.is_file():raise ValueError(helper+' helper missing from source distribution')
+  result[f'.claude/framework/{helper}.py']=helper_source.read_bytes()
  for name in profiles:
   p=SOURCE/'.claude/framework/profiles'/f'{name}.md'
   if not p.is_file(): raise ValueError('unknown profile: '+name)
@@ -148,8 +149,8 @@ def doctor(args):
  elif template.exists() and not mp.exists():
   metadata=read_json(template)
   if metadata.get('mode')!='project-template' or metadata.get('version')!=VERSION:issues.append('invalid template metadata')
-  required=['scripts/project.py','.claude/framework/project.py','scripts/framework.py','.claude/framework/framework.py','.claude/framework/config.json','.claude/framework/policy.md','.claude/framework/templates/project/adr.md']
-  required += [f'.claude/skills/{name}/SKILL.md' for name in ('eng-start','eng-architecture','eng-work','eng-onboard','eng-status','eng-audit')]
+  required=['scripts/design.py','.claude/framework/design.py','.claude/framework/design-options.json','.claude/framework/design-interview.md','.claude/framework/templates/project/design.example.json','scripts/project.py','.claude/framework/project.py','scripts/framework.py','.claude/framework/framework.py','.claude/framework/config.json','.claude/framework/policy.md','.claude/framework/templates/project/adr.md']
+  required += [f'.claude/skills/{name}/SKILL.md' for name in ('project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','framework-audit')]
   required += [f'.claude/agents/{name}.md' for name in ('eng-planner','eng-reviewer')]
   required += [f'.claude/framework/workflows/{name}.md' for name in ('init','architecture','feature','fix','review','test')]
   for rel in required:
