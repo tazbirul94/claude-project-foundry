@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-01",
+  "implementation_revision": "9a6f2af26f1140deb1783a937eb964b2ca17dd95",
+  "checks": [
+    {
+      "id": "local-clone",
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--no-hardlinks",
+        "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-project-foundry",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpupb_553o/application"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "initial-clone-status",
+      "command": [
+        "git",
+        "-C",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpupb_553o/application",
+        "status",
+        "--porcelain"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "clone-initially-clean",
+      "pass": true
+    },
+    {
+      "id": "new-template-doctor",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpupb_553o/application/.claude/framework/framework.py",
+        "doctor",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpupb_553o/application"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "2.1.332 (Claude Code)\n{\n  \"status\": \"VERIFIED_LOCAL\",\n  \"issues\": [],\n  \"live_mcp\": \"NOT_TESTED\",\n  \"model_invocation\": \"NOT_TESTED\",\n  \"mode\": \"project-template\"\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "renamed-native-inventory",
+      "pass": true,
+      "skills": [
+        "architecture-design",
+        "backend-scaffold",
+        "codebase-onboarding",
+        "design-interview",
+        "framework-audit",
+        "implement-change",
+        "project-kickoff",
+        "project-status"
+      ]
+    },
+    {
+      "id": "foundation-options",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpupb_553o/application/.claude/framework/design.py",
+        "interview",
+        "--section",
+        "foundation",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpupb_553o/application"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"AWAITING_ANSWERS\",\n  \"pending\": [\n    {\n      \"id\": \"project_type\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"backend\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"deployment\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"module_architecture\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"domain_model\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"read_write\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"communication\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"transaction_boundary\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"database\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"model_source\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"validation\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"api\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"authentication\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"tests\",\n      \"reason\": \"unanswered\"\n    }\n  ],\n  \"choices\": {},\n  \"confirmed\": {},\n  \"confirmed_details\": {},\n  \"confirmation_scope\": \"self-reported value-bound records, not proof of actual user interaction\",\n  \"schema_evidence\": null,\n  \"omissions\": {},\n  \"semantic_design_review\": \"NOT_VERIFIED\",\n  \"application_correctness\": \"NOT_VERIFIED\",\n  \"questions\": [\n    {\n      \"id\": \"project_type\",\n      \"section\": \"foundation\",\n      \"question\": \"What are we building?\",\n      \"options\": [\n        {\n          \"value\": \"backend\",\n          \"label\": \"Backend/API only\",\n          \"tradeoff\": \"No frontend is generated.\"\n        },\n        {\n          \"value\": \"full-stack\",\n          \"label\": \"Backend and frontend\",\n          \"tradeoff\": \"Plan both application boundaries.\"\n        },\n        {\n          \"value\": \"worker\",\n          \"label\": \"Worker or integration service\",\n          \"tradeoff\": \"HTTP endpoints are optional.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"backend\",\n      \"section\": \"foundation\",\n      \"question\": \"Which backend stack should be used?\",\n      \"options\": [\n        {\n          \"value\": \"aspnet-core\",\n          \"label\": \"ASP.NET Core\",\n          \"tradeoff\": \"Inspect the installed .NET/EF versions before selecting APIs.\"\n        },\n        {\n          \"value\": \"go-echo\",\n          \"label\": \"Go / Echo\",\n          \"tradeoff\": \"Inspect go.mod and middleware contracts.\"\n        },\n        {\n          \"value\": \"java-spring\",\n          \"label\": \"Java / Spring\",\n          \"tradeoff\": \"Inspect the project Java/Spring build and versions.\"\n        },\n        {\n          \"value\": \"node-typescript\",\n          \"label\": \"Node / TypeScript\",\n          \"tradeoff\": \"Choose the server framework from actual requirements.\"\n        },\n        {\n          \"value\": \"python-fastapi\",\n          \"label\": \"Python / FastAPI\",\n          \"tradeoff\": \"Inspect Python/Pydantic versions.\"\n        },\n        {\n          \"value\": \"other\",\n          \"label\": \"Another backend\",\n          \"tradeoff\": \"Name the stack; verify its official contracts and record unsupported coverage.\"\n        }\n      ]\n    }\n  ],\n  \"interaction\": \"ask at most three questions at a time; no automatic defaults or confirmations\"\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "no-implicit-answers",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpupb_553o/application/.claude/framework/design.py",
+        "check",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpupb_553o/application"
+      ],
+      "expected_exit": 2,
+      "exit_code": 2,
+      "stdout": "{\n  \"status\": \"AWAITING_ANSWERS\",\n  \"pending\": [\n    {\n      \"id\": \"project_type\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"backend\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"deployment\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"module_architecture\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"domain_model\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"read_write\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"communication\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"transaction_boundary\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"database\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"model_source\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"validation\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"api\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"authentication\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"tests\",\n      \"reason\": \"unanswered\"\n    }\n  ],\n  \"choices\": {},\n  \"confirmed\": {},\n  \"confirmed_details\": {},\n  \"confirmation_scope\": \"self-reported value-bound records, not proof of actual user interaction\",\n  \"schema_evidence\": null,\n  \"omissions\": {},\n  \"semantic_design_review\": \"NOT_VERIFIED\",\n  \"application_correctness\": \"NOT_VERIFIED\"\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "compatible-independent-axes-and-pinned-schema",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpupb_553o/application/.claude/framework/design.py",
+        "check",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpupb_553o/application"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"CHOICES_RECORDED\",\n  \"pending\": [],\n  \"choices\": {\n    \"project_type\": \"backend\",\n    \"backend\": \"aspnet-core\",\n    \"deployment\": \"modular-monolith\",\n    \"module_architecture\": \"layered\",\n    \"domain_model\": \"ddd\",\n    \"read_write\": \"cqrs-shared\",\n    \"communication\": \"event-driven\",\n    \"event_transport\": \"in-process\",\n    \"transaction_boundary\": \"local\",\n    \"database\": \"postgresql\",\n    \"model_source\": \"schema\",\n    \"validation\": \"none\",\n    \"api\": \"rest\",\n    \"authentication\": \"none\",\n    \"tests\": \"defer\"\n  },\n  \"confirmed\": {\n    \"project_type\": \"backend\",\n    \"backend\": \"aspnet-core\",\n    \"deployment\": \"modular-monolith\",\n    \"module_architecture\": \"layered\",\n    \"domain_model\": \"ddd\",\n    \"read_write\": \"cqrs-shared\",\n    \"communication\": \"event-driven\",\n    \"event_transport\": \"in-process\",\n    \"transaction_boundary\": \"local\",\n    \"database\": \"postgresql\",\n    \"model_source\": \"schema\",\n    \"validation\": \"none\",\n    \"api\": \"rest\",\n    \"authentication\": \"none\",\n    \"tests\": \"defer\"\n  },\n  \"confirmed_details\": {\n    \"schema_path\": \"docs/fixture.sql\"\n  },\n  \"confirmation_scope\": \"self-reported value-bound records, not proof of actual user interaction\",\n  \"schema_evidence\": {\n    \"path\": \"docs/fixture.sql\",\n    \"sha256\": \"2e7ac48b4a45712a83aa32b28e41c44f8154c523b1361d7bdd563a406cc628d1\",\n    \"pinned\": true,\n    \"compatibility\": \"NOT_VERIFIED; artifact hash binding is not semantic review, never executed\"\n  },\n  \"omissions\": {\n    \"validation\": \"none\",\n    \"authentication\": \"none\",\n    \"tests\": \"defer\"\n  },\n  \"semantic_design_review\": \"NOT_VERIFIED\",\n  \"application_correctness\": \"NOT_VERIFIED\"\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "omissions-and-semantic-limits-visible",
+      "pass": true
+    },
+    {
+      "id": "changed-schema-blocks-dependent-generation",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpupb_553o/application/.claude/framework/design.py",
+        "check",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpupb_553o/application"
+      ],
+      "expected_exit": 2,
+      "exit_code": 2,
+      "stdout": "{\n  \"status\": \"AWAITING_ANSWERS\",\n  \"pending\": [\n    {\n      \"id\": \"schema_sha256\",\n      \"reason\": \"inspect and pin the current schema; absent/changed digest blocks dependent generation\"\n    }\n  ],\n  \"choices\": {\n    \"project_type\": \"backend\",\n    \"backend\": \"aspnet-core\",\n    \"deployment\": \"modular-monolith\",\n    \"module_architecture\": \"layered\",\n    \"domain_model\": \"ddd\",\n    \"read_write\": \"cqrs-shared\",\n    \"communication\": \"event-driven\",\n    \"event_transport\": \"in-process\",\n    \"transaction_boundary\": \"local\",\n    \"database\": \"postgresql\",\n    \"model_source\": \"schema\",\n    \"validation\": \"none\",\n    \"api\": \"rest\",\n    \"authentication\": \"none\",\n    \"tests\": \"defer\"\n  },\n  \"confirmed\": {\n    \"project_type\": \"backend\",\n    \"backend\": \"aspnet-core\",\n    \"deployment\": \"modular-monolith\",\n    \"module_architecture\": \"layered\",\n    \"domain_model\": \"ddd\",\n    \"read_write\": \"cqrs-shared\",\n    \"communication\": \"event-driven\",\n    \"event_transport\": \"in-process\",\n    \"transaction_boundary\": \"local\",\n    \"database\": \"postgresql\",\n    \"model_source\": \"schema\",\n    \"validation\": \"none\",\n    \"api\": \"rest\",\n    \"authentication\": \"none\",\n    \"tests\": \"defer\"\n  },\n  \"confirmed_details\": {\n    \"schema_path\": \"docs/fixture.sql\"\n  },\n  \"confirmation_scope\": \"self-reported value-bound records, not proof of actual user interaction\",\n  \"schema_evidence\": {\n    \"path\": \"docs/fixture.sql\",\n    \"sha256\": \"5f3fbed12a37cd417ac498094398d19ab920e9eae34b3417ca134103c94af9ca\",\n    \"pinned\": false,\n    \"compatibility\": \"NOT_VERIFIED; artifact hash binding is not semantic review, never executed\"\n  },\n  \"omissions\": {\n    \"validation\": \"none\",\n    \"authentication\": \"none\",\n    \"tests\": \"defer\"\n  },\n  \"semantic_design_review\": \"NOT_VERIFIED\",\n  \"application_correctness\": \"NOT_VERIFIED\"\n}\n",
+      "stderr": "",
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}
