@@ -1,4 +1,7 @@
 # Changelog
+## Unreleased — annotated tech-lead cheat sheet (2026-12-01)
+Added two compact A4-ratio workflow/setup sheets with handwritten-style notes, precise reviewer/skill/hook examples, editable SVGs, PNGs, copy/paste Markdown and a reproducible native-render helper. Examples stay outside native activation paths and are linked from the handbook.
+
 ## Unreleased — documentation handbook (2026-12-01)
 Added a source-linked manual for all eight skills/two agents, structure infographic (SVG/PNG), task/mechanism decision guides, configuration/CLI/workflow/profile references, walkthroughs, inactive examples and four synthetic design fixtures. Offline docs/CI checks cover inventory/metadata, links, fixture pins, native JSON alignment and the controlled SVG vocabulary. Optional private CLAUDE.local.md ignore protection is preserved on uninstall.
 

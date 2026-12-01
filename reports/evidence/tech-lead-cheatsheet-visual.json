@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-01",
+  "visual_inspection": "both pages rendered with macOS ImageIO/sips; final setup JSON indentation explicitly positioned and visually rechecked",
+  "font": "Handwritten-style system font reference Bradley Hand; no font files redistributed",
+  "checks": [
+    {
+      "id": "tech-lead-workflow-dimensions",
+      "pass": true
+    },
+    {
+      "id": "tech-lead-workflow-text-anchor-bounds",
+      "pass": true
+    },
+    {
+      "id": "tech-lead-workflow-handwritten-style",
+      "pass": true
+    },
+    {
+      "id": "tech-lead-setup-dimensions",
+      "pass": true
+    },
+    {
+      "id": "tech-lead-setup-text-anchor-bounds",
+      "pass": true
+    },
+    {
+      "id": "tech-lead-setup-handwritten-style",
+      "pass": true
+    },
+    {
+      "id": "reviewer-agent.md-copy-text-alignment",
+      "pass": true
+    },
+    {
+      "id": "contract-check.SKILL.md-copy-text-alignment",
+      "pass": true
+    },
+    {
+      "id": "hook-json-copy-alignment",
+      "pass": true
+    },
+    {
+      "id": "no-active-example-install",
+      "pass": true
+    }
+  ],
+  "all_pass": true,
+  "not_claimed": [
+    "human handwriting",
+    "active example configuration",
+    "live model/agent/hook execution",
+    "PDF export"
+  ]
+}

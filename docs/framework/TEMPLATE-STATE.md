@@ -1,3 +1,9 @@
+# Current maintenance addition — tech-lead cheat sheet
+Date: 2026-12-01. Source base: 2d7abdd. Added docs/cheatsheets/tech-lead.md, two SVG/PNG pages and inactive teaching snippets for reviewer, skill and hook preparation. Handwritten-style annotations are explicitly styled, not claimed human handwriting. Sources and renderer are reproducible; code snippets remain exact/copyable in Markdown.
+Validation: local 83-test suite, static/docs checks and visual/snippet/dimension checks passed; see reports/TECH-LEAD-CHEATSHEET-VALIDATION.md and reports/evidence/tech-lead-cheatsheet-checks.json. No active native definitions/settings changed, and actual user product state remains untouched. Next: use the handbook or /project-kickoff with a real project brief. Live native/model behavior remains unqualified.
+
+## Prior maintenance snapshots
+
 # Current framework maintenance state — documentation handbook
 Date: 2026-12-01. Initial documentation base: 0ab8747; review/fix continuation preserves the user's 81f2165 documentation commit.
 Completed artifacts: docs/README handbook; full guides for eight skills/two agents; when-to-use-what, structure, configuration/native mechanisms, helper/workflow/profile reference, walkthroughs, verification/extension/troubleshooting; synthetic design/native examples and editable SVG/full PNG preview. Runtime instructions remain concise and human docs on-demand.

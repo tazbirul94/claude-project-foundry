@@ -95,11 +95,16 @@
     "docs/extending-foundry.md",
     "docs/troubleshooting.md",
     "docs/design-interview.md",
-    "docs/skill-migration.md"
+    "docs/skill-migration.md",
+    "docs/cheatsheets/tech-lead.md"
   ],
   "assets": [
     "docs/assets/project-structure.svg",
-    "docs/assets/project-structure.png"
+    "docs/assets/project-structure.png",
+    "docs/cheatsheets/tech-lead-workflow.svg",
+    "docs/cheatsheets/tech-lead-workflow.png",
+    "docs/cheatsheets/tech-lead-setup.svg",
+    "docs/cheatsheets/tech-lead-setup.png"
   ],
   "schema_version": 1,
   "examples": [
@@ -120,6 +125,10 @@
     {
       "path": "integrations/mcp/mcp.disabled.json",
       "kind": "empty-mcp"
+    },
+    {
+      "path": "docs/cheatsheets/snippets/path-guard.settings.json",
+      "kind": "path-guard-settings"
     }
   ]
 }
