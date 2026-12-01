@@ -10,7 +10,7 @@ The attached reference inspired the folder-to-responsibility diagram. It is not 
 ├── STATE.md / ROADMAP.md             your product progress and next actions
 ├── .claude/
 │   ├── settings.json                 SessionStart + narrow PreToolUse registration
-│   ├── skills/                       fourteen native SKILL.md directories
+│   ├── skills/                       fifteen native SKILL.md directories
 │   ├── agents/                       eng-planner.md, eng-reviewer.md
 │   └── framework/                    Foundry-specific; explicit reads/runs
 │       ├── policy.md

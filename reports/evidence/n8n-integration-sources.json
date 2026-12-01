@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-02",
+  "source_base": "615624f",
+  "sources": [
+    {
+      "url": "https://docs.n8n.io/workflows/export-import/",
+      "observation": "Workflow JSON exports may include credential names/IDs and embedded authorization headers; sanitize before sharing."
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/",
+      "observation": "Test and production trigger URLs and target-version-dependent auth/configuration must be verified."
+    },
+    {
+      "url": "https://docs.n8n.io/hosting/cli-commands/",
+      "observation": "Server CLI and remote n8n CLI have distinct access models; matching import IDs can overwrite existing records."
+    },
+    {
+      "url": "https://docs.n8n.io/flow-logic/error-handling/",
+      "observation": "Error workflow/trigger behavior and actual execution observations are separate from offline JSON checks."
+    },
+    {
+      "url": "https://github.com/n8n-io/skills/blob/main/skills/n8n-workflow-lifecycle-official/SKILL.md",
+      "observation": "Official lifecycle separates plan/build/validate/test/publish/handoff and names connected tools; availability is not established locally."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "observation": "Transaction isolation/concurrency semantics depend on provider/version; use actual interleavings to test invariants."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+      "observation": "A transactional outbox addresses commit/publication gaps but can deliver duplicates requiring consumer idempotency."
+    },
+    {
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "observation": "Provider idempotency scopes, replayed results and retention are explicit API contracts, not universal end-to-end guarantees."
+    }
+  ],
+  "local_tools": {
+    "n8n": "NOT_INSTALLED",
+    "n8n-cli": "NOT_INSTALLED"
+  },
+  "limits": "Primary-source inspection only; no upstream code installed/copied, no target version schema or live instance verified."
+}

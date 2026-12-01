@@ -1,3 +1,6 @@
+## n8n integration and reliability ADRs — 2026-12-02
+Current scope/evidence: [N8N-INTEGRATION-VALIDATION.md](N8N-INTEGRATION-VALIDATION.md). Historical checks below do not qualify n8n target behavior or the new skill.
+
 ## Collaboration update — 2026-12-01
 Current scope and evidence: [COLLABORATION-VALIDATION.md](COLLABORATION-VALIDATION.md). Historical results below do not qualify the new skill or live semantic conflict resolution.
 

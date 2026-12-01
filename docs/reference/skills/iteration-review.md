@@ -80,3 +80,5 @@ This prompt is a usage example, not evidence that a live model completed it.
 
 ## Related components
 [implement-change](implement-change.md) · [architecture-design](architecture-design.md) · [eng-reviewer](../agents/eng-reviewer.md) · [bootstrap walkthrough](../../walkthroughs/bootstrap-example.md)
+
+Use the [meaningful ADR guide](../../adr-guide.md) for idempotency, races, delivery/recovery, compatibility and trust decisions. Proposed templates do not authorize a product decision or prove execution.

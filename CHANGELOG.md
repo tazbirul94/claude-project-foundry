@@ -1,4 +1,7 @@
 # Changelog
+## Unreleased — n8n integration and meaningful reliability ADRs (2026-12-02)
+Added n8n-workflow-integration for existing applications, explicit conditional version/access inputs, workflow/adaptor validation and controlled handoff. Added substantial proposed ADR templates for idempotency, cross-writer concurrency/races, delivery/recovery, contract evolution and trust boundaries, plus integration plan and selection guide. No n8n/node installation, credential use, workflow execution or publication.
+
 ## Unreleased — official-guidance skill authoring and input contracts
 Reworked all fourteen native skills with third-person descriptions, argument-hint, explicit full-argument binding, structured inputs/omission behavior, minimal/full examples and directly linked detailed procedures. Added a complete argument reference, contract-drift checks and 42 NOT_RUN semantic evaluation scenarios. Hints are not native parsers; no arbitrary skill flags, tool grants or live compatibility guarantees were introduced.
 

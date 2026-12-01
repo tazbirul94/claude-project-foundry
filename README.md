@@ -4,7 +4,7 @@ A Claude Code project template for building your application from a description,
 
 ## Understand the template
 
-Use the [short engineering workflow cheat sheet](docs/cheatsheets/engineering-workflow.md) for annotated agent/skill/hook recipes. Start with the [complete handbook](docs/README.md), [when-to-use-what guide](docs/when-to-use-what.md), [fourteen skill manuals](docs/reference/skills/README.md) and [component/agent references](docs/reference/native-mechanisms.md).
+Use the [short engineering workflow cheat sheet](docs/cheatsheets/engineering-workflow.md) for annotated agent/skill/hook recipes. Start with the [complete handbook](docs/README.md), [when-to-use-what guide](docs/when-to-use-what.md), [fifteen skill manuals](docs/reference/skills/README.md) and [component/agent references](docs/reference/native-mechanisms.md).
 
 ![Foundry project structure: native definitions, explicit helpers and inactive optional configuration](docs/assets/project-structure.svg)
 
@@ -82,4 +82,6 @@ This is a local template candidate. GitHub hosting/template settings and a publi
 
 See the [clone-to-review walkthrough](docs/walkthroughs/bootstrap-example.md) for automatic project discovery, the requirements interview, runnable sample, iterative security/MR review, ADRs and evidence limits. The source template now registers two local hooks; historical default-off reports describe earlier revisions.
 
-See the [skill argument reference](docs/skill-usage.md) for required/optional inputs, missing-input behavior and minimal/full examples for all fourteen commands.
+See the [skill argument reference](docs/skill-usage.md) for required/optional inputs, missing-input behavior and minimal/full examples for all fifteen commands.
+
+Add n8n automation to an existing app with [n8n-workflow-integration](docs/reference/skills/n8n-workflow-integration.md). Use [meaningful ADRs](docs/adr-guide.md) for actual idempotency, concurrency/race, recovery, contract and trust decisions.

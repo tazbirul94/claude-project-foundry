@@ -13,3 +13,5 @@ Collaboration follow-up (2026-12-01): resolve-conflicts, read-only Git operation
 Testing follow-up (2026-12-01): four focused native testing skills, evidence templates and selection manual implemented. Qualification: reports/TESTING-SKILLS-VALIDATION.md. Actual application-stack and load/benchmark execution remain separate scoped tasks.
 
 Skill authoring follow-up (2026-12-01): all fourteen native skills/manuals restructured with explicit argument contracts and official native hints; direct procedure references, drift checks and 42 semantic scenarios prepared. Qualification: reports/SKILL-AUTHORING-VALIDATION.md; model execution remains unverified.
+
+n8n/ADR follow-up (2026-12-02): one existing-project integration skill, version-aware workflow plan and five meaningful proposed ADR templates implemented. Qualification: reports/N8N-INTEGRATION-VALIDATION.md. No target instance, execution or deployment qualified.

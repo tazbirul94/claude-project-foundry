@@ -46,3 +46,5 @@ For multiple contributors or concurrent sessions, use [/resolve-conflicts](refer
 Choose among unit-testing, integration-testing, load-testing and performance-testing using the [testing selection guide](testing-guide.md); each skill has a distinct boundary and evidence requirements.
 
 See the [skill argument reference](skill-usage.md) for required/optional inputs, missing-input behavior and minimal/full examples for all fourteen commands.
+
+Use [n8n-workflow-integration](reference/skills/n8n-workflow-integration.md) to add automation to an existing application. The [meaningful ADR guide](adr-guide.md) covers idempotency, concurrency/races, delivery/recovery, contract evolution and trust boundaries.

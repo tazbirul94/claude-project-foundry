@@ -2,13 +2,14 @@
 [Handbook](README.md) · [Skill index](reference/skills/README.md)
 
 ## How invocation works
-Open Claude Code at this repository's root and type `/skill-name` followed by ordinary task text. The fourteen skills now expose native `argument-hint` autocomplete guidance and receive the whole invocation through `$ARGUMENTS`. No skill invokes a shell with that text.
+Open Claude Code at this repository's root and type `/skill-name` followed by ordinary task text. The fifteen skills now expose native `argument-hint` autocomplete guidance and receive the whole invocation through `$ARGUMENTS`. No skill invokes a shell with that text.
 
 `<value>` marks information required for the indicated phase; `[value]` marks optional context in documentation. Do not type the brackets. These conventions describe the skill contract; they do not create a native parser or required-field validator. Inputs can be supplied in the invocation, previous conversation or inspected project records. Arguments can be a sentence or a multiline request. They are not Python CLI flags, and quoting is not required merely because the request contains spaces.
 
 **Required** means ask if the information cannot be reliably recovered. **Required before ...** is conditional: planning/discovery can continue, but that action must wait. **Optional** means use the documented default/discovery behavior; it does not mean invent a choice, credential or approval. A shorter invocation may therefore lead to questions. No-argument skills with documented defaults can proceed without a fabricated task.
 
 ## Quick reference
+
 | Skill | Required information | Optional information | If invoked without text |
 |---|---|---|---|
 | [/project-kickoff](reference/skills/project-kickoff.md) | product goal (Required); users and acceptance (Required before design) | constraints and stack | Ask for the product goal; do not initialize an invented application. |
@@ -25,6 +26,7 @@ Open Claude Code at this repository's root and type `/skill-name` followed by or
 | [/integration-testing](reference/skills/integration-testing.md) | boundary and expected behavior (Required); real/fake topology (Required before coverage claims); environment/access and fixture ownership (Required before dependency execution) | scenarios and cleanup details | Identify the active boundary; ask for missing real-dependency/environment details before execution. |
 | [/load-testing](reference/skills/load-testing.md) | journey and target ownership (Required before traffic); traffic model and resource limits (Required before traffic); thresholds, stop and cleanup (Required before traffic) | runner and output location | Ask what journey/target is intended; prepare a plan but send no traffic until execution inputs are resolved. |
 | [/performance-testing](reference/skills/performance-testing.md) | path and metric (Required); dataset/environment and run budget (Required before measurement); baseline/candidate (Required for improvement claims) | threshold and profiler | Ask for the path/metric unless clear from the task; do not invent a bottleneck or speedup. |
+| [/n8n-workflow-integration](reference/skills/n8n-workflow-integration.md) | automation goal and success criteria (Required); project scope and trigger/contracts (Required before implementation); n8n version/deployment and node contracts (Required before executable workflow generation); instance access and credential mapping (Required before remote import/test/publish) | artifact paths and existing export | Inspect existing project context and ask what automation is wanted; do not initialize a new application or connect to n8n. |
 
 ## Practical examples
 ```text
@@ -64,4 +66,4 @@ Each native SKILL.md has third-person discovery text, argument-hint, input table
 The [catalog](reference/catalog.json) is a documentation/QA index. Its input fields are not native Claude frontmatter or a runtime parser. Offline checks compare the catalog, SKILL.md and manual to detect drift. `argument-hint` is a Claude Code extension; these skills are not claimed compatible with direct claude.ai/Skills API upload, which has a different accepted-field set.
 
 ## Authoring and verification
-See [authoring guidance](best-practices/skills.md), [official Claude Code skills](https://code.claude.com/docs/en/skills) and [Anthropic authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices). Sources were checked against installed CLI 2.1.332 on 2026-12-01. Documentation/inventory checks do not prove native autocomplete rendering or model behavior. Forty-two prepared semantic scenarios remain NOT_RUN until an authorized live evaluation; no multi-model qualification or performance claim is made.
+See [authoring guidance](best-practices/skills.md), [official Claude Code skills](https://code.claude.com/docs/en/skills) and [Anthropic authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices). Sources were checked against installed CLI 2.1.332 on 2026-12-01. Documentation/inventory checks do not prove native autocomplete rendering or model behavior. Forty-six prepared semantic scenarios remain NOT_RUN until an authorized live evaluation; no multi-model qualification or performance claim is made.

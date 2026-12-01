@@ -52,7 +52,7 @@ No edits, shell commands or delegation.
 Request: “Use eng-reviewer on this diff, its real contract and supplied test output. Trace authorization and failure cases.” The main conversation runs actual tests; the reviewer inspects evidence. Tool limits are not an OS sandbox.
 
 ## 5. Prepare a skill
-Optional teaching example: place a needed distinct task at `.claude/skills/contract-check/SKILL.md`. Do not add it if an existing owner already covers the work. This teaching excerpt is outside the fourteen-skill runtime inventory.
+Optional teaching example: place a needed distinct task at `.claude/skills/contract-check/SKILL.md`. Do not add it if an existing owner already covers the work. This teaching excerpt is outside the fifteen-skill runtime inventory.
 
 ```yaml
 ---

@@ -396,6 +396,44 @@
       "no_arguments": "Ask for the path/metric unless clear from the task; do not invent a bottleneck or speedup.",
       "minimal_example": "/performance-testing Investigate allocations in booking serialization.",
       "full_example": "/performance-testing Compare booking serialization on baseline and candidate using the same representative fixture, release build and repeated samples; agree the time/memory budget before running."
+    },
+    {
+      "name": "n8n-workflow-integration",
+      "source": ".claude/skills/n8n-workflow-integration/SKILL.md",
+      "guide": "docs/reference/skills/n8n-workflow-integration.md",
+      "invocation": "/n8n-workflow-integration",
+      "model_invocation": true,
+      "argument_hint": "<automation goal> [project scope] [n8n version/export] [trigger and contracts]",
+      "inputs": [
+        {
+          "name": "automation goal and success criteria",
+          "required": "Required",
+          "when_omitted": "Read the existing task; otherwise ask before designing a workflow."
+        },
+        {
+          "name": "project scope and trigger/contracts",
+          "required": "Required before implementation",
+          "when_omitted": "Inspect the existing application; clarify material payload, auth and side effects."
+        },
+        {
+          "name": "n8n version/deployment and node contracts",
+          "required": "Required before executable workflow generation",
+          "when_omitted": "Ask for target version/sanitized export; produce a plan, not invented import-ready JSON."
+        },
+        {
+          "name": "instance access and credential mapping",
+          "required": "Required before remote import/test/publish",
+          "when_omitted": "Prepare local artifacts; do not connect, use credentials or activate anything."
+        },
+        {
+          "name": "artifact paths and existing export",
+          "required": "Optional",
+          "when_omitted": "Reuse repo conventions; otherwise propose automation/n8n/ and preserve existing files."
+        }
+      ],
+      "no_arguments": "Inspect existing project context and ask what automation is wanted; do not initialize a new application or connect to n8n.",
+      "minimal_example": "/n8n-workflow-integration Add booking-confirmation automation to the existing API.",
+      "full_example": "/n8n-workflow-integration Add booking-confirmation automation to the existing API using its event contract and a sanitized n8n export. Address idempotency, concurrent delivery and retries in proposed ADRs. Prepare local artifacts only; ask for missing target-version details."
     }
   ],
   "agents": [
@@ -441,7 +479,8 @@
     "docs/walkthroughs/bootstrap-example.md",
     "docs/research/combined-review.md",
     "docs/testing-guide.md",
-    "docs/skill-usage.md"
+    "docs/skill-usage.md",
+    "docs/adr-guide.md"
   ],
   "assets": [
     "docs/assets/project-structure.svg",

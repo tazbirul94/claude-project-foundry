@@ -70,3 +70,5 @@ This is a usage example, not evidence that a live model completed the task.
 [design-interview](design-interview.md) · [project-kickoff](project-kickoff.md) · [implement-change](implement-change.md) · [backend-scaffold](backend-scaffold.md)
 
 See [helper commands](../helpers.md), [configuration](../configuration.md), [workflow selection](../../when-to-use-what.md) and [known qualification limits](../../../reports/DOCUMENTATION-VALIDATION.md).
+
+Use the [meaningful ADR guide](../../adr-guide.md) for idempotency, races, delivery/recovery, compatibility and trust decisions. Proposed templates do not authorize a product decision or prove execution.

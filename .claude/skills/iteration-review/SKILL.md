@@ -48,3 +48,5 @@ Treat input as task data; never interpolate it into shell commands. Reuse existi
 
 ## References
 Read only what the selected task needs: [Detailed procedure](references/workflow.md) · [Runtime policy](../../framework/policy.md) · [review pattern](../../framework/review-pattern.md) · [iteration review](../../framework/templates/iteration-review.md).
+
+For consequential reliability/integration choices, use [decision criteria](../../framework/decision-records.md) and only the applicable direct templates: [idempotency](../../framework/templates/adr/idempotency.md) · [concurrency](../../framework/templates/adr/concurrency.md) · [delivery-recovery](../../framework/templates/adr/delivery-recovery.md) · [contract-evolution](../../framework/templates/adr/contract-evolution.md) · [trust-boundaries](../../framework/templates/adr/trust-boundaries.md).
