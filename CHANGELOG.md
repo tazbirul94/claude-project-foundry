@@ -1,4 +1,11 @@
 # Changelog
+
+## Skill evidence dashboard — 2026-12-02
+- Added a searchable offline inventory with a versioned structural rubric, revision history, separate observed assertion results, local evidence and candidate diffs.
+- Added complete result imports, frozen-suite paired comparisons, two-candidate limits, explicit reviewed promotion and hash-bound rollback through the existing audit skill.
+- Included portable tools/assets in clean boilerplates; no source scores/history, model runner, new agents/hooks, external installation or automatic promotion.
+- Added lifecycle/security regression tests and installed-Chrome desktop/mobile checks. Actual source behavior evaluations remain 0/15; structural scores are not execution quality.
+
 ## Unreleased — styled local documentation handbook (2026-12-02)
 Added a Markdown-driven static handbook with chapter/search/contents navigation, copyable examples, callouts, workflow sequence and responsive local styling. Clean boilerplates include the same builder/theme/handbook and writing guide. No package install, CDN, hosting or publication; restricted rendering and evidence boundaries are documented.
 

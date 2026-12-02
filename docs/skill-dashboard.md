@@ -12,7 +12,7 @@ python3 .claude/framework/skill_lab.py scan --apply
 open docs/skill-dashboard/index.html
 ```
 
-`scan` without `--apply` prints JSON and writes nothing. With `--apply`, it saves a structural snapshot and rebuilds an owned offline HTML dashboard. On systems without macOS `open`, open the HTML file in a browser. No server, npm dependency or CDN is needed. It reads the current project's `.claude/skills/*/SKILL.md`, not your global skills or another project.
+`scan` without `--apply` prints JSON and writes nothing. `python3 .claude/framework/skill_lab.py check` checks generated ownership, inventory/evidence and asset freshness without writes; it returns nonzero on stale or modified output. With `--apply`, it saves a structural snapshot and rebuilds an owned offline HTML dashboard. On systems without macOS `open`, open the HTML file in a browser. No server, npm dependency or CDN is needed. It reads the current project's `.claude/skills/*/SKILL.md`, not your global skills or another project.
 
 The table supports search, gap/evaluation/candidate filters and score sorting. Select a skill to inspect its criteria, source, earlier structural snapshots, imported evaluation evidence and candidate diffs. The **Improve** tab downloads an evidence brief and gives the prompt for the existing audit skill. **Export inventory** downloads this snapshot as JSON. These browser actions do not write repository files or call Claude.
 
@@ -54,12 +54,14 @@ python3 .claude/framework/skill_lab.py scan --apply
 | Envelope field | Required meaning |
 |---|---|
 | `schema_version`, `kind`, `skill` | `1`, `observed` or `synthetic`, actual local skill name |
-| `skill_sha256` | Full current/candidate skill-tree digest from scan/propose, not just SKILL.md |
+| `skill_sha256` | Digest of all regular files inside that skill directory from scan/propose, not just SKILL.md |
 | `suite_sha256` | SHA-256 of exact frozen evals/evals.json bytes |
-| `model`, `settings_sha256`, `cache_condition`, `evaluator` | Actual model, evaluation-settings digest, cache condition and grader/reviewer attribution |
+| `model`, `settings_sha256`, `cache_condition`, `evaluator` | Actual model, reviewed settings/context digest (including shared instructions, inputs, tools and permissions), cache condition and grader/reviewer attribution |
 | `cases` | Complete case/assertion/repetition set; unique tuples and true JSON booleans |
 | `cases[].evidence`, `evidence_sha256` | Local reviewed artifact under the lab artifacts directory and its exact digest |
 | `tokens`, `latency_seconds` | Actual nonnegative measurement or null; no estimated savings |
+
+For a baseline without the skill, use the official execution/benchmark workflow and existing evaluate.py protocol; this candidate promotion helper compares two skill revisions. Do not assign a fake skill digest to a no-skill run.
 
 Imported records are content-addressed and create-only. Reimporting the same record is idempotent. Imports validate data and hashes; they do not execute the evidence, verify a model provider receipt or certify that a grader was honest. Stale/invalid evidence blocks comparison; repair or archive it explicitly rather than hiding a failure.
 
@@ -98,3 +100,5 @@ Dashboard files under `docs/skill-dashboard/` are generated and owned by a hash 
 Clean boilerplates include the helper, template and assets. Generate their dashboard after cloning so it reflects that project's current skills; source reports/scores/history are not copied. Browser display uses no network, telemetry or local-server write API. Scan explicitly to refresh; there is no background polling. Repeated structural snapshots are not behavioral score improvements. Generalization, accessibility, native discovery, live evaluation, reviewer independence, budget savings and real application behavior require separate evidence.
 
 The supplied video identifies dynamic Claude workflows; a full transcript/screens were unavailable during this implementation. The design is an original Foundry interface grounded in [official evaluation guidance](https://code.claude.com/docs/en/skills#evaluate-and-iterate-on-a-skill) and [Anthropic's evaluation/benchmarking article](https://claude.com/resources/articles/improving-skill-creator-test-measure-and-refine-agent-skills), not a claim to have reproduced unseen video features.
+
+Design rationale: [ADR-0012](framework/adr/0012-skill-evidence-dashboard.md). Local evidence and qualification: [skill lab validation](../reports/SKILL-LAB-VALIDATION.md).

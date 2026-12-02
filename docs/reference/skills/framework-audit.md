@@ -68,3 +68,7 @@ This is a usage example, not evidence that a live model completed the task.
 [project-status](project-status.md) · [codebase-onboarding](codebase-onboarding.md)
 
 See [helper commands](../helpers.md), [configuration](../configuration.md), [workflow selection](../../when-to-use-what.md) and [known qualification limits](../../../reports/DOCUMENTATION-VALIDATION.md).
+
+## Skill scoring and improvement
+
+Use `/framework-audit improvement unit-testing` (substitute the actual skill) to load the [bounded lab procedure](../../../.claude/framework/skill-improvement.md). [Dashboard guide](../../skill-dashboard.md) documents the structural rubric, imported observed assertions, same-suite comparisons, two-candidate limit and explicit promotion/rollback. The browser prepares briefs; the active Claude session drafts improvements. No installed model runner, evaluation budget or background job is inferred.

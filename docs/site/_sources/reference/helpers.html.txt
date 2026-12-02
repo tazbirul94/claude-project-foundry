@@ -82,3 +82,7 @@ python3 .claude/framework/docs.py
 python3 .claude/framework/docs.py --check
 ```
 Optional --root selects an existing project root; default current directory. Build owns docs/site through its manifest and refuses modified/unowned output collisions. Check is read-only and fails on stale output. No server, network, install or deployment action. See [documentation style](../documentation-style.md) for renderer/clipboard/data-review limits.
+
+## Skill lab
+
+`python3 .claude/framework/skill_lab.py scan --apply` refreshes the local skill dashboard and structural history. `seed`, `import-eval`, `propose`, `compare`, `promote` and `rollback` support evaluation definitions, supplied evidence and bounded candidate management. No model/network execution. [Full commands and argument contract](../skill-dashboard.md).

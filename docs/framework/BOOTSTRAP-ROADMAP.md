@@ -1,3 +1,6 @@
+# Skill evaluation dashboard milestone — 2026-12-02
+Implemented local inspection, transparent structural rubric/history, supplied observed assertion grades, offline review UI, candidate/diff lifecycle, two-candidate stopping rule and explicit promotion/rollback. Local qualification passed: 157 regression tests plus source/export diagnostics and browser checks. Deferred: live model evaluation, installed official skill-creator integration, authenticated grading/review, recurring jobs, multi-writer transactions and cross-platform/hosted qualification. See reports/SKILL-LAB-VALIDATION.md and docs/skill-dashboard.md.
+
 # Bootstrap implementation roadmap
 Source base: 594fe85. Date: 2026-12-01.
 

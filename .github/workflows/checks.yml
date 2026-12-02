@@ -29,3 +29,6 @@ jobs:
       - name: Generated handbook freshness
         shell: bash
         run: python3 .claude/framework/docs.py --check
+      - name: Skill dashboard freshness
+        shell: bash
+        run: python3 .claude/framework/skill_lab.py check

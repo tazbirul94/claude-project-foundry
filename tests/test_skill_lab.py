@@ -114,3 +114,26 @@ class SkillLabTests(unittest.TestCase):
         with patch.object(lab.engine,'atomic',side_effect=fail):
             with self.assertRaises(OSError):lab.promote(self.root,p['id'],a,b,'Reviewer',True)
         self.assertEqual((self.root/self.rel).read_bytes(),self.original)
+
+    def test_hash_identity_and_blank_reviewer_cannot_promote(self):
+        p,a,b=self.pair()
+        with self.assertRaises(ValueError):lab.promote(self.root,p['id'],a,b,'   ',True)
+        path=self.root/f'{lab.BASE}/evaluations/{b}.json';obj=json.loads(path.read_text());obj['record']['model']='tampered';path.write_bytes(lab.encode(obj))
+        with self.assertRaises(ValueError):lab.compare(self.root,p['id'],a,b)
+    def test_history_is_chronological_not_hash_filename_order(self):
+        for name,at,score in [('a','2026-12-02T03:00:00+00:00',80),('z','2026-12-02T01:00:00+00:00',65)]:
+            self.put(f'{lab.BASE}/scans/{name}.json',{'at':at,'skills':[{'name':self.name,'skill_sha256':'a'*64,'structural_score':score}]})
+        row=next(r for r in lab.collect(self.root)['skills'] if r['name']==self.name)
+        self.assertEqual([x['score'] for x in row['history']],[65,80])
+    def test_new_unowned_dashboard_collision_preserved(self):
+        rel=self.put(lab.SITE+'/index.html',b'user file')
+        with self.assertRaises(ValueError):lab.render(self.root,lab.collect(self.root))
+        self.assertEqual((self.root/rel).read_bytes(),b'user file')
+
+    def test_dashboard_check_detects_stale_skills_and_assets_without_writes(self):
+        lab.render(self.root,lab.collect(self.root));before={p:p.read_bytes() for p in (self.root/lab.SITE).glob('*')}
+        self.assertEqual(lab.check_dashboard(self.root)['status'],'CURRENT');self.assertEqual(before,{p:p.read_bytes() for p in (self.root/lab.SITE).glob('*')})
+        self.put(self.rel,self.original+b'\nChanged\n')
+        with self.assertRaises(ValueError):lab.check_dashboard(self.root)
+        self.put(self.rel,self.original);p=self.root/'.claude/framework/dashboard-assets/dashboard.js';p.write_text(p.read_text()+'\n// changed\n')
+        with self.assertRaises(ValueError):lab.check_dashboard(self.root)

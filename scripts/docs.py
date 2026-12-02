@@ -124,7 +124,7 @@ def markdown(text,link):
 def groups_for(files,home):
     if 'docs/reference/catalog.json' in files:
         catalog=json.loads(files['docs/reference/catalog.json'])
-        return [('Start here',[home,'docs/boilerplate.md','docs/project-setup.md','docs/skill-usage.md','docs/when-to-use-what.md']),('Build and decide',['docs/design-interview.md','docs/adr-guide.md','docs/testing-guide.md','docs/walkthroughs/bootstrap-example.md']),('Skills',[row['guide'] for row in catalog['skills']]),('Configuration',['docs/project-structure.md','docs/reference/native-mechanisms.md','docs/reference/configuration.md','docs/reference/helpers.md','docs/security.md']),('Review and evidence',['docs/verification.md','docs/reference/agents/eng-reviewer.md','docs/reference/agents/eng-planner.md','docs/troubleshooting.md'])]
+        return [('Start here',[home,'docs/boilerplate.md','docs/project-setup.md','docs/skill-usage.md','docs/skill-dashboard.md','docs/when-to-use-what.md']),('Build and decide',['docs/design-interview.md','docs/adr-guide.md','docs/testing-guide.md','docs/walkthroughs/bootstrap-example.md']),('Skills',[row['guide'] for row in catalog['skills']]),('Configuration',['docs/project-structure.md','docs/reference/native-mechanisms.md','docs/reference/configuration.md','docs/reference/helpers.md','docs/security.md']),('Review and evidence',['docs/verification.md','docs/reference/agents/eng-reviewer.md','docs/reference/agents/eng-planner.md','docs/troubleshooting.md'])]
     skills=sorted(x for x in files if x.startswith('docs/engineering/skills/') and x.endswith('.md'))
     return [('Start here',[home,'docs/engineering/README.md','docs/engineering/writing-docs.md','docs/project/README.md']),('Skills',skills)]
 
@@ -149,6 +149,7 @@ def bundle(files,home=None,brand=None):
         if parsed.scheme or parsed.netloc:
             return url if not image and parsed.scheme in ('http','https','mailto') else None
         target,fragment=resolve(current,url)
+        if target=='docs/skill-dashboard/index.html':return quote(posixpath.relpath('../skill-dashboard/index.html',posixpath.dirname(route(current,home)) or '.'),safe='/')
         if target==OUTPUT+'index.html':return quote(posixpath.relpath('index.html',posixpath.dirname(route(current,home)) or '.'),safe='/')
         if target not in files:raise ValueError('documentation target missing: '+current+': '+url)
         if target.endswith('.md') and not image:

@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+// Optional local-browser QA: built-in Node modules + an already-installed Chrome. Never installs/deploys.
+import {spawn} from 'node:child_process';
+import {mkdtemp, mkdir, writeFile, rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {resolve, join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const [entryArg='docs/skill-dashboard/index.html', evidenceArg='reports/evidence/skill-dashboard-browser', chromeArg='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome']=process.argv.slice(2);
+const entry=resolve(entryArg), evidence=resolve(evidenceArg), profile=await mkdtemp(join(tmpdir(),'foundry-lab-browser-'));
+await mkdir(evidence,{recursive:true});
+const browser=spawn(chromeArg,['--headless=new','--remote-debugging-pipe','--no-first-run','--disable-sync','--disable-background-networking','--disable-component-update','--disable-default-apps','--no-default-browser-check','--user-data-dir='+profile],{stdio:['ignore','pipe','pipe','pipe','pipe']});
+let counter=0,buffer='',session,exceptions=[];const pending=new Map();
+browser.on('error',error=>{for(const {reject} of pending.values())reject(error);pending.clear();});
+browser.stdio[4].on('data',chunk=>{
+ buffer+=chunk.toString();let end;
+ while((end=buffer.indexOf('\0'))>=0){const raw=buffer.slice(0,end);buffer=buffer.slice(end+1);if(!raw)continue;const message=JSON.parse(raw);
+  if(message.method==='Runtime.exceptionThrown')exceptions.push(message.params.exceptionDetails.text);
+  if(message.id&&pending.has(message.id)){const {resolve,reject,timer}=pending.get(message.id);clearTimeout(timer);pending.delete(message.id);message.error?reject(Error(JSON.stringify(message.error))):resolve(message.result);}
+ }
+});
+function call(method,params={},sessionId=session){return new Promise((resolve,reject)=>{const id=++counter;const timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout: '+method));},15000);pending.set(id,{resolve,reject,timer});browser.stdio[3].write(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})})+'\0');});}
+async function evaluate(expression){const result=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description||result.exceptionDetails.text);return result.result.value;}
+async function ready(){for(let i=0;i<80;i++){if(await evaluate("document.readyState === 'complete' && document.body.classList.contains('lab-ready')"))return;await new Promise(r=>setTimeout(r,80));}throw Error('Document or local script did not load');}
+function assert(value,message){if(!value)throw Error(message);}
+const checks=[];
+try{
+ const version=await call('Browser.getVersion',{},null);
+ const target=await call('Target.createTarget',{url:'about:blank'},null);session=(await call('Target.attachToTarget',{targetId:target.targetId,flatten:true},null)).sessionId;
+ await call('Page.enable');await call('Runtime.enable');
+ await call('Emulation.setDeviceMetricsOverride',{width:1540,height:1100,deviceScaleFactor:1,mobile:false});
+ await call('Page.navigate',{url:pathToFileURL(entry).href});await ready();
+ assert(await evaluate("document.querySelectorAll('#skills tr').length===15 && document.querySelectorAll('#summary .stat').length===4"),'Real inventory count');checks.push('All 15 local skills and four evidence summaries render');
+ assert(await evaluate("document.querySelector('#skills').textContent.includes('Not measured') && document.querySelector('#detail').textContent.includes('Evaluation cases defined')"),'Missing behavior not scored');checks.push('Unexecuted behavior stays Not measured; structural rubric is visible');
+ assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'),'Desktop overflow');
+ let shot=await call('Page.captureScreenshot',{format:'png'});await writeFile(join(evidence,'desktop.png'),Buffer.from(shot.data,'base64'));
+ await evaluate("document.querySelector('#search').value='unit-testing';document.querySelector('#search').dispatchEvent(new Event('input',{bubbles:true}))");
+ assert(await evaluate("document.querySelectorAll('#skills tr').length===1 && document.querySelector('#detail h2').textContent==='/unit-testing'"),'Search and selection');checks.push('Search filters the actual table and selects matching skill details');
+ await evaluate("document.getElementById('tab-evidence').click()");
+ assert(await evaluate("document.querySelector('#detail-panel').textContent.includes('No current observed evaluation') && document.querySelector('#detail-panel').textContent.includes('seed --skill unit-testing')"),'Evidence instructions');checks.push('Evidence tab shows missing-result explanation and scoped evaluation setup');
+ await evaluate("document.getElementById('tab-improve').click()");
+ assert(await evaluate("document.querySelector('#detail-panel').textContent.includes('at most two candidates')"),'Bounded improvement prompt');
+ await evaluate("window.__downloads=[];window.__blobs=[];URL.createObjectURL=blob=>{window.__blobs.push(blob);return 'blob:fixture'};URL.revokeObjectURL=()=>{};HTMLAnchorElement.prototype.click=function(){window.__downloads.push(this.download)};document.querySelector('#detail-panel .primary').click();new Promise(r=>setTimeout(r,20))");
+ assert(await evaluate("(async()=>window.__downloads[0]==='unit-testing-improvement.md' && (await window.__blobs[0].text()).includes('Baseline skill-tree SHA-256'))()"),'Improvement brief download');checks.push('Improvement brief download contains real selected skill and baseline digest; download API stubbed');
+ await evaluate("document.getElementById('export').click()");
+ assert(await evaluate("(async()=>window.__downloads[1]==='skill-inventory.json' && JSON.parse(await window.__blobs[1].text()).skills.length===15)()"),'Inventory export');checks.push('JSON export contains complete actual inventory; download API stubbed');
+ await evaluate("document.querySelector('#search').value='';document.querySelector('#search').dispatchEvent(new Event('input'));document.querySelector('#filter').value='candidates';document.querySelector('#filter').dispatchEvent(new Event('change'))");
+ assert(await evaluate("document.querySelectorAll('#skills tr').length===0 && !document.querySelector('#empty').hidden"),'Empty candidate filter');checks.push('Empty candidate queue provides a clear empty state');
+ await evaluate("document.querySelector('#filter').value='unmeasured';document.querySelector('#filter').dispatchEvent(new Event('change'));document.querySelector('#sort').value='score';document.querySelector('#sort').dispatchEvent(new Event('change'))");
+ assert(await evaluate("document.querySelectorAll('#skills tr').length===15"),'Unmeasured filter and sort');
+ await evaluate("document.querySelector('#tab-criteria').focus()");
+ await call('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight'});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight'});
+ assert(await evaluate("document.activeElement.id==='tab-evidence' && document.activeElement.getAttribute('aria-selected')==='true'"),'Keyboard tab navigation');checks.push('Arrow keys navigate the skill detail tabs');
+ // Render an adversarial data string. It must remain text, never an image/event handler.
+ await evaluate("window.SKILL_LAB.skills[0].description='<img src=x onerror=alert(1)>';document.querySelector('#search').dispatchEvent(new Event('input'))");
+ assert(await evaluate("document.querySelectorAll('img').length===0 && document.querySelector('#skills').textContent.includes('<img src=x')"),'Text rendering injection');checks.push('Adversarial skill descriptions render as text');
+ await call('Page.navigate',{url:pathToFileURL(entry).href});await ready();
+ await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'),'Mobile overflow');
+ await evaluate("document.querySelector('#search').value='unit-testing';document.querySelector('#search').dispatchEvent(new Event('input'));document.getElementById('tab-improve').click()");
+ assert(await evaluate("document.querySelector('#detail-panel .primary').textContent==='Download improvement brief'"),'Mobile improvement action');checks.push('390px layout has no document overflow; skill selection and improvement action work');
+ shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});await writeFile(join(evidence,'mobile.png'),Buffer.from(shot.data,'base64'));
+ assert(exceptions.length===0,'Browser runtime exception');
+ const result={status:'PASS',browser:version.product,checks,exceptions,limits:'Local headless DOM/interaction checks; download APIs stubbed. Not model evaluation, OS download verification, full accessibility audit or hosted deployment.'};
+ await writeFile(join(evidence,'checks.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));
+}catch(error){console.error(error.stack);process.exitCode=1;}
+finally{try{await call('Browser.close',{},null);}catch{}browser.kill();for(const {timer} of pending.values())clearTimeout(timer);await new Promise(r=>setTimeout(r,300));await rm(profile,{recursive:true,force:true});}

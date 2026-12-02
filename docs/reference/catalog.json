@@ -482,7 +482,8 @@
     "docs/skill-usage.md",
     "docs/adr-guide.md",
     "docs/boilerplate.md",
-    "docs/documentation-style.md"
+    "docs/documentation-style.md",
+    "docs/skill-dashboard.md"
   ],
   "assets": [
     "docs/assets/project-structure.svg",

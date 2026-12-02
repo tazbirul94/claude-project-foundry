@@ -97,3 +97,7 @@ See the [clone-to-review walkthrough](docs/walkthroughs/bootstrap-example.md) fo
 See the [skill argument reference](docs/skill-usage.md) for required/optional inputs, missing-input behavior and minimal/full examples for all fifteen commands.
 
 Add n8n automation to an existing app with [n8n-workflow-integration](docs/reference/skills/n8n-workflow-integration.md). Use [meaningful ADRs](docs/adr-guide.md) for actual idempotency, concurrency/race, recovery, contract and trust decisions.
+
+### Skill evaluation dashboard
+
+Run `python3 .claude/framework/skill_lab.py scan --apply`, then open [the local skill dashboard](docs/skill-dashboard/index.html). Search skills, inspect structural scores, import measured assertion results and review bounded improvement candidates. [Usage and evidence rules](docs/skill-dashboard.md).

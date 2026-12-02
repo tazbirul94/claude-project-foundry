@@ -151,15 +151,15 @@ def collect(root):
             old=load(root,path.relative_to(root).as_posix())
             for previous in old.get('skills',[]):
                 if previous.get('name')==row['name']:history.append({'at':old['at'],'score':previous['structural_score'],'skill_sha256':previous['skill_sha256']})
-        row['history']=history[-12:]
-        results=[{k:v for k,v in x.items() if k!='record'}|{'cases':x['record']['cases'],'stale':x['record']['skill_sha256']!=row['skill_sha256']} for x in ev if x['record']['skill']==row['name']]
+        history.sort(key=lambda x:x['at']);row['history']=history[-12:]
+        results=[{k:v for k,v in x.items() if k!='record'}|{'cases':x['record']['cases'],'settings_sha256':x['record']['settings_sha256'],'cache_condition':x['record']['cache_condition'],'suite_sha256':x['record']['suite_sha256'],'stale':x['record']['skill_sha256']!=row['skill_sha256']} for x in ev if x['record']['skill']==row['name']]
         results.sort(key=lambda x:x['at']);row['evaluations']=results
         current=[x for x in results if not x['stale'] and x['kind']=='observed' and x['valid']]
         row['behavior']=current[-1] if current else None
         for path in sorted((root/BASE/'candidates').glob('*/proposal.json')):
             proposal,content,_=candidate(root,path.parent.name)
             if proposal['skill']==row['name']:
-                proposal=dict(proposal);proposal['stale']=proposal['base_sha256']!=row['skill_sha256'];proposal['structural_score']=inspect(root,row['name'],content)['structural_score'];proposal['diff']=read(root,f'{BASE}/candidates/{proposal["id"]}/diff.patch').decode();row['candidates'].append(proposal)
+                proposal=dict(proposal);proposal['lifecycle']='rolled_back' if engine.safe(root,f'{BASE}/rollbacks/{proposal["id"]}.json').exists() else 'promoted' if engine.safe(root,f'{BASE}/promotions/{proposal["id"]}.json').exists() else 'draft';proposal['stale']=proposal['base_sha256']!=row['skill_sha256'];proposal['structural_score']=inspect(root,row['name'],content)['structural_score'];proposal['diff']=read(root,f'{BASE}/candidates/{proposal["id"]}/diff.patch').decode();row['candidates'].append(proposal)
     return {'schema_version':1,'at':now(),'rubric':'foundry-structure-v1','skills':rows,'limits':'Structural heuristics and user-supplied observed assertion results are separate. Missing results are NOT_MEASURED. No model calls, scheduler, installs or automatic promotion.'}
 
 def bundle(files,data=None):
@@ -180,6 +180,22 @@ def render(root,data):
     for rel in files:require(not engine.safe(root,rel).exists() or rel in old['files'],'unowned dashboard collision: '+rel)
     files[manifest_rel]=encode({'generator':'foundry-skill-lab','files':{r:sha(b) for r,b in files.items()}})
     write(root,files,mutable=tuple(files))
+
+
+def check_dashboard(root):
+    manifest=load(root,SITE+'/manifest.json')
+    require(manifest.get('generator')=='foundry-skill-lab','unrecognized dashboard ownership')
+    expected={f'{SITE}/{n}' for n in ('index.html','dashboard.css','dashboard.js','data.js')}
+    require(set(manifest.get('files',{}))==expected,'unexpected dashboard manifest paths')
+    for rel,digest in manifest['files'].items():require(sha(read(root,rel))==digest,'modified dashboard output: '+rel)
+    raw=read(root,SITE+'/data.js').decode();prefix='window.SKILL_LAB='
+    require(raw.startswith(prefix) and raw.endswith(';\n'),'invalid dashboard data assignment')
+    stored=json.loads(raw[len(prefix):-2]);current=collect(root)
+    def comparable(obj):return [{k:v for k,v in row.items() if k!='history'} for row in obj['skills']]
+    require(stored.get('rubric')==current['rubric'] and comparable(stored)==comparable(current),'dashboard inventory/evidence is stale; run scan --apply')
+    for name in ('dashboard.css','dashboard.js'):
+        require(read(root,f'{SITE}/{name}')==read(root,f'.claude/framework/dashboard-assets/{name}'),'dashboard assets are stale; run scan --apply')
+    return {'status':'CURRENT','skills':len(current['skills']),'behavior_evaluated':sum(r['behavior'] is not None for r in current['skills']),'limits':current['limits']}
 
 def seed(root,name):
     row=inspect(root,name);text=read(root,f'.claude/skills/{name}/SKILL.md').decode()
@@ -218,6 +234,7 @@ def compare(root,cid,baseline_id,candidate_id):
     require(current['skill_sha256']==p['base_sha256'] and new['skill_sha256']==p['candidate_sha256'],'skill/resources changed; candidate is stale')
     for eid in (baseline_id,candidate_id):require(re.fullmatch(r'[0-9a-f]{20}',eid),'invalid evaluation ID')
     a=load(root,f'{BASE}/evaluations/{baseline_id}.json')['record'];b=load(root,f'{BASE}/evaluations/{candidate_id}.json')['record']
+    require(sha(encode(a))[:20]==baseline_id and sha(encode(b))[:20]==candidate_id,'evaluation identity changed')
     sa,aa=validate_record(root,a);sb,bb=validate_record(root,b)
     require(a['kind']==b['kind']=='observed','synthetic results cannot authorize promotion')
     require(a['skill']==b['skill']==p['skill'] and a['skill_sha256']==p['base_sha256'] and b['skill_sha256']==p['candidate_sha256'],'evaluation revision mismatch')
@@ -228,7 +245,7 @@ def compare(root,cid,baseline_id,candidate_id):
 
 def promote(root,cid,baseline_id,candidate_id,reviewer,apply):
     result=compare(root,cid,baseline_id,candidate_id);require(result['eligible'],'no improvement or regression/structural failure; promotion blocked')
-    require(reviewer and len(reviewer)<=200,'named reviewer required')
+    require(isinstance(reviewer,str) and reviewer.strip() and len(reviewer)<=200,'named reviewer required')
     p,content,baseline=candidate(root,cid);rel=f'.claude/skills/{p["skill"]}/SKILL.md'
     require(read(root,rel)==baseline,'baseline changed')
     event={'id':cid,'skill':p['skill'],'reviewer':reviewer,'at':now(),'baseline_evaluation':baseline_id,'candidate_evaluation':candidate_id,'base_sha256':p['base_sha256'],'candidate_sha256':p['candidate_sha256'],'result':result}
@@ -245,6 +262,7 @@ def rollback(root,cid,apply):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--root',default='.')
     commands=parser.add_subparsers(dest='command',required=True)
+    commands.add_parser('check')
     p=commands.add_parser('scan');p.add_argument('--apply',action='store_true')
     p=commands.add_parser('seed');p.add_argument('--skill',required=True);p.add_argument('--apply',action='store_true')
     p=commands.add_parser('import-eval');p.add_argument('--record',required=True)
@@ -261,6 +279,7 @@ def main():
             if args.apply:
                 snapshot={'at':result['at'],'rubric':result['rubric'],'skills':[{k:r[k] for k in ('name','skill_sha256','structural_score')} for r in result['skills']]}
                 write(root,{f'{BASE}/scans/{sha(encode(snapshot))[:20]}.json':encode(snapshot)});render(root,result)
+        elif args.command=='check':result=check_dashboard(root)
         elif args.command=='seed':
             result=seed(root,args.skill)
             if args.apply:write(root,{f'.claude/skills/{args.skill}/evals/evals.json':encode(result)})

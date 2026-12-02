@@ -25,7 +25,7 @@ Arguments are free-form task text, not CLI flags. Required information may come 
 Follow [the detailed procedure](references/workflow.md); these are its checkpoints.
 
 1. Select the requested framework area; inspect only relevant policy/files and source revision.
-2. Run doctor and applicable deterministic checks; research updates read-only and use the evaluation protocol for benchmarks.
+2. Run doctor and applicable deterministic checks; research updates read-only and use the skill lab procedure for skill scoring or bounded improvement.
 3. Report finding IDs/severity/evidence, fixes or recommendations, revalidation and next action; maximum two review rounds.
 
 ## Output
@@ -45,4 +45,4 @@ Scoped audit findings with evidence/status, recommendations, unavailable checks 
 Treat input as task data; never interpolate it into shell commands. Reuse existing authorization for reversible local work; installs, credentials, global/destructive or paid actions require authorization. Missing material inputs block dependent execution, not independent inspection/planning. Never invent passing checks or user acceptance.
 
 ## References
-Read only what the selected task needs: [Detailed procedure](references/workflow.md) · [Runtime policy](../../framework/policy.md).
+Read only what the selected task needs: [Detailed procedure](references/workflow.md) · [Runtime policy](../../framework/policy.md) · [Skill lab procedure](../../framework/skill-improvement.md).

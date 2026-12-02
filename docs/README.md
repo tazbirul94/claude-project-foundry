@@ -90,3 +90,7 @@ Use [verification](verification.md) for evidence status and [current validation]
 ## Reference and recovery
 
 [Workflows](reference/workflows.md) · [Profiles](reference/profiles.md) · [Security](security.md) · [Troubleshooting](troubleshooting.md) · [Extension guide](extending-foundry.md) · [Documentation style](documentation-style.md)
+
+## Inspect and improve the skills
+
+[Open the skill dashboard](skill-dashboard/index.html) to search the actual inventory, inspect criteria and review evaluation evidence. [The skill lab guide](skill-dashboard.md) explains structural scores, complete observed results, bounded candidates and explicit promotion/rollback. No model evaluation is started by opening the dashboard.
