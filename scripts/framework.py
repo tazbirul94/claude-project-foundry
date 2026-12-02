@@ -63,7 +63,7 @@ def payload(profiles, hooks, tracked=None):
    if p.is_file() and '__pycache__' not in p.parts and not rel.startswith('.claude/framework/profiles/') and p.name not in ('template.json','config.json'):
     if tracked is None or rel in tracked:result[rel]=source_bytes(rel)
  result['.claude/framework/framework.py']=source_bytes('scripts/framework.py')
- for helper in ('project','design','review','collaboration','docs'):
+ for helper in ('project','design','review','collaboration','docs','skill_lab'):
   helper_source=SOURCE/f'scripts/{helper}.py'
   if not helper_source.is_file():raise ValueError(helper+' helper missing from source distribution')
   result[f'.claude/framework/{helper}.py']=source_bytes(f'scripts/{helper}.py')
