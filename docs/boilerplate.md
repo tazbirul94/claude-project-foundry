@@ -46,6 +46,7 @@ CLAUDE.md / STATE.md / ROADMAP.md
   settings.json                only if hooks enabled
 docs/
   engineering/                 generated skill usage/input docs and source/content provenance
+  site/                        styled handbook, search, copyable examples and on-page navigation
   project/                     fresh records guidance; product decisions not yet made
 ```
 No source checkout history, research archive, framework reports/tests/CI, ignored or untracked native assets, local credentials/settings or ownership backup manifest is copied. Tracked source still needs secret review: file selection is not a content scanner. Existing tracked LICENSE/NOTICE files are retained if present; the generator does not select a distribution license. The output has no .git directory or remote, no dependency installation and no live service configuration.
@@ -63,6 +64,16 @@ Initialize your own local Git history before using source-bound review/collabora
 The exporter is create-only: repeat generation into nonempty output is refused, even for an identical name. Use an empty target, not a force/reset option. Project files become application-owned; this is not an optional managed installation, so installer uninstall/update is not its lifecycle. Use your project's normal Git/review/revert process. The existing managed installer remains available for an already-populated project and requires a separate source checkout.
 
 Generation assumes trusted, exclusive local access. It preflights paths and uses the existing per-file atomic/best-effort rollback engine; ordinary I/O failures restore created files, but empty directories may remain. No crash-safe multi-file transaction or concurrent-writer lock is claimed. Do not generate into a checkout being edited by another person/session.
+
+## Styled application documentation
+Open docs/site/index.html in the new workspace. The same locally generated documentation layout includes sidebar navigation, search, copy buttons and the skill input contracts; it does not load source framework reports or maintenance history.
+
+Edit application Markdown, then rebuild/check from the application root:
+```sh
+python3 .claude/framework/docs.py
+python3 .claude/framework/docs.py --check
+```
+No package install, web server, external font or CDN is needed. Output ownership and renderer limits are documented in the [documentation style guide](documentation-style.md). Creating the boilerplate does not publish documentation or enable hosted CI.
 
 ## Complete source template through GitHub
 The repository is already publicly hosted. On 2026-12-02 its public repository metadata reported is_template=false. An administrator can select **Settings → Template repository** to enable **Use this template**. No GitHub setting was changed here. See [GitHub's template setup](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository) and [creating from a template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).

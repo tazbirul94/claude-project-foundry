@@ -75,3 +75,10 @@ The optional global `--target` precedes the subcommand. A Git working tree is re
 python3 .claude/framework/collaboration.py status
 ```
 Read-only local Git inventory: branch/head, operation, dirty flag, unmerged paths/stages and ready_for_new_integration. Global --target precedes status and must be a worktree root. Exit 0: no operation/conflict (dirty work may remain); 2: operation/conflict needs attention; 1: invalid Git/path/tool input. No remote freshness, semantic resolution or test claim. See [resolve-conflicts](skills/resolve-conflicts.md).
+
+## Styled handbook
+```sh
+python3 .claude/framework/docs.py
+python3 .claude/framework/docs.py --check
+```
+Optional --root selects an existing project root; default current directory. Build owns docs/site through its manifest and refuses modified/unowned output collisions. Check is read-only and fails on stale output. No server, network, install or deployment action. See [documentation style](../documentation-style.md) for renderer/clipboard/data-review limits.

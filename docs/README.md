@@ -1,52 +1,92 @@
-# Claude Project Foundry handbook
-Start here to understand the template, choose the right mechanism and use every skill without loading the entire handbook into model context.
+# Start a project. Keep the engineering decisions.
 
-![Foundry project structure: native paths, explicit helpers, project records and optional features](assets/project-structure.svg)
+Claude Project Foundry is a reusable engineering workspace: describe your application, resolve the important choices, implement a small slice and keep evidence beside the work.
 
-For a compact annotated reference, open the [two-page engineering workflow cheat sheet](cheatsheets/engineering-workflow.md): handwritten-style notes beside exact agent, skill and hook snippets.
+[Open the styled handbook](site/index.html) · [Skill arguments](skill-usage.md) · [Engineering field notes](cheatsheets/engineering-workflow.md)
 
-## Choose a reading path
-| You want to… | Read |
-|---|---|
-| Understand the folders and the reference-style diagram | [Project structure](project-structure.md) |
-| Know which skill or mechanism to use | [When to use what](when-to-use-what.md) |
-| Start or inherit an application | [Walkthroughs](walkthroughs.md) and [setup](project-setup.md) |
-| Understand every skill | [Eight skill guides](reference/skills/README.md) |
-| Know what agents can/cannot do | [Planner](reference/agents/eng-planner.md), [reviewer](reference/agents/eng-reviewer.md) |
-| Choose patterns, backend, validation or model source | [Design interview](design-interview.md) |
-| Configure memory/settings/rules/hooks/MCP | [Native mechanisms](reference/native-mechanisms.md), [configuration](reference/configuration.md) |
-| Run actual helper commands and interpret results | [CLI reference](reference/helpers.md) |
-| Choose a workflow or technology profile | [Workflows](reference/workflows.md), [profiles](reference/profiles.md) |
-| Know what constitutes verified work | [Verification and evidence](verification.md) |
-| Extend or update the template | [Extension guide](extending-foundry.md), [contribution guide](../CONTRIBUTING.md) |
-| Recover from a failure or renamed command | [Troubleshooting](troubleshooting.md), [migration](skill-migration.md) |
+> [!NOTE]
+> You choose the product and stack. The template supplies the engineering workflow; it does not preselect architecture, install services or manufacture passing checks.
 
-## The intended path
+## Start with your project
+
+Create a clean application workspace from the source checkout. Preview before writing:
+
+```sh
+mkdir ../my-application
+python3 scripts/create_project.py --target ../my-application --name "My Application"
+```
+
+Apply the reviewed plan, then start your own project history:
+
+```sh
+python3 scripts/create_project.py --target ../my-application --name "My Application" --apply
+cd ../my-application
+git init
+claude
+```
+
+Describe an actual goal, users, constraints and the first useful behavior:
+
+```text
+/project-kickoff Build our booking API for office staff.
+First slice: create and cancel bookings, with authorization and conflict tests.
+Ask about unresolved architecture, data and stack choices before implementation.
+```
+
+Read the [boilerplate guide](boilerplate.md) for available profiles, hooks, ownership and updates. For existing application code, start with [codebase-onboarding](reference/skills/codebase-onboarding.md) instead of reinitializing it.
+
+## Choose your starting point
+
+| Situation | Start here | What happens next |
+|---|---|---|
+| New application | [project-kickoff](reference/skills/project-kickoff.md) | Capture requirements and material choices, then deliver the first authorized slice |
+| Existing codebase | [codebase-onboarding](reference/skills/codebase-onboarding.md) | Inspect actual contracts, versions, decisions and checks |
+| Feature or bug fix | [implement-change](reference/skills/implement-change.md) | Make a bounded change within established architecture |
+| Returning to work | [project-status](reference/skills/project-status.md) | Recover facts, stale evidence, blockers and next action |
+| Shared repository or conflict | [resolve-conflicts](reference/skills/resolve-conflicts.md) | Coordinate ownership and integrate both intents with checks |
+
+## From brief to verified change
+
+This sequence describes a new product. A small fix can start directly with its existing requirements.
+
 ```mermaid
 flowchart LR
-    A[Actual product brief] --> B[project-kickoff]
-    B --> C[design-interview: missing choices]
-    C --> D[architecture-design and necessary ADRs]
-    D --> E[backend-scaffold or implement-change]
-    E --> F[Actual application checks]
-    F --> G[Independent eng-reviewer]
-    G --> H[Project state and next slice]
+    A[Describe the product] --> B[Confirm material choices]
+    B[Confirm material choices] --> C[Record consequential ADRs]
+    C[Record consequential ADRs] --> D[Implement a usable slice]
+    D[Implement a usable slice] --> E[Run actual application checks]
+    E[Run actual application checks] --> F[Review evidence and update state]
 ```
-For existing code, start with codebase-onboarding. For a bounded fix, use implement-change directly rather than restarting design. For status, use project-status. The helper scripts check structures and execute only explicitly selected reviewed operations; native model behavior is not a deterministic orchestrator.
 
-## Read the status correctly
-The native skill/agent definitions and deterministic tools exist. Local source tests and static/inventory probes are recorded in [documentation validation](../reports/DOCUMENTATION-VALIDATION.md). They do not prove live Claude interaction, generated application builds, other operating systems, external connectivity or token savings. Examples are synthetic, not your actual project decisions. Optional native settings/rules/hooks/MCP examples are inactive until deliberately configured.
+The main conversation implements; the existing planner/reviewer support substantial decisions and independent review. This is a bounded engineering process, not a guaranteed autonomous scheduler.
 
-Framework maintenance/history stays under docs/framework and reports. Your application decisions belong under docs/project with root STATE.md/ROADMAP.md. Do not copy the framework's own ADRs or test results into product acceptance.
+## Build and decide
 
-See the [clone-to-review walkthrough](walkthroughs/bootstrap-example.md) for automatic project discovery, the requirements interview, runnable sample, iterative security/MR review, ADRs and evidence limits. The source template now registers two local hooks; historical default-off reports describe earlier revisions.
+| Guide | Use it for |
+|---|---|
+| [Design interview](design-interview.md) | Separate layering, DDD, deployment, CQRS, events, sagas, validation and model-source choices |
+| [Meaningful ADRs](adr-guide.md) | Idempotency, concurrency/races, delivery/recovery, compatibility and trust boundaries |
+| [Testing selection](testing-guide.md) | Unit, integration, load and performance tests with distinct evidence |
+| [n8n integration](reference/skills/n8n-workflow-integration.md) | Add automation to an existing application without inventing target schemas or deployment results |
+| [Combined review](reference/skills/iteration-review.md) | Specification and quality/security findings, actual checks and bounded regression lessons |
 
-For multiple contributors or concurrent sessions, use [/resolve-conflicts](reference/skills/resolve-conflicts.md) for branch/worktree coordination, ownership and verified local conflict resolution.
+## Use the right mechanism
 
-Choose among unit-testing, integration-testing, load-testing and performance-testing using the [testing selection guide](testing-guide.md); each skill has a distinct boundary and evidence requirements.
+| Mechanism | Responsibility | Read more |
+|---|---|---|
+| CLAUDE.md | Short project guidance and boundaries | [Project structure](project-structure.md) |
+| Skill | A scoped procedure and input contract | [All fifteen skills](reference/skills/README.md) |
+| Agent | Scoped independent planning/review | [Planner](reference/agents/eng-planner.md), [reviewer](reference/agents/eng-reviewer.md) |
+| Hook/settings | Registered events and actual configuration | [Native mechanisms](reference/native-mechanisms.md), [configuration](reference/configuration.md) |
+| Helpers/gates | Deterministic local checks and explicitly reviewed commands | [CLI reference](reference/helpers.md) |
 
-See the [skill argument reference](skill-usage.md) for required/optional inputs, missing-input behavior and minimal/full examples for all fourteen commands.
+## Read evidence correctly
 
-Use [n8n-workflow-integration](reference/skills/n8n-workflow-integration.md) to add automation to an existing application. The [meaningful ADR guide](adr-guide.md) covers idempotency, concurrency/races, delivery/recovery, contract evolution and trust boundaries.
+> [!IMPORTANT]
+> Template checks verify the framework. They do not prove your application works, a real integration connected, a race was prevented or a performance target was met.
 
-For a fresh workspace without framework maintenance artifacts, use the [boilerplate exporter](boilerplate.md). It retains native skills/hooks/helpers and starts application README/changelog/state separately.
+Use [verification](verification.md) for evidence status and [current validation](../reports/VALIDATION-STATUS.md) for what was actually checked. Root STATE/ROADMAP and docs/project belong to your application; framework maintenance/history stays separate. Native invocation and semantic skill quality still require live observation.
+
+## Reference and recovery
+
+[Workflows](reference/workflows.md) · [Profiles](reference/profiles.md) · [Security](security.md) · [Troubleshooting](troubleshooting.md) · [Extension guide](extending-foundry.md) · [Documentation style](documentation-style.md)

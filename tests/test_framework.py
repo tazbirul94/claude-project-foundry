@@ -15,7 +15,7 @@ class FrameworkTests(unittest.TestCase):
   self.install();self.assertFalse((self.root/'.claude/settings.json').exists());self.assertFalse((self.root/'.mcp.json').exists());self.assertFalse(json.loads((self.root/'.claude/framework/config.json').read_text())['hooks'])
  def copy_template(self):
   shutil.copytree(ROOT/'.claude',self.root/'.claude',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-  (self.root/'scripts').mkdir();shutil.copyfile(ROOT/'scripts/framework.py',self.root/'scripts/framework.py');shutil.copyfile(ROOT/'scripts/project.py',self.root/'scripts/project.py');shutil.copyfile(ROOT/'scripts/design.py',self.root/'scripts/design.py');shutil.copyfile(ROOT/'scripts/review.py',self.root/'scripts/review.py');shutil.copyfile(ROOT/'scripts/collaboration.py',self.root/'scripts/collaboration.py')
+  (self.root/'scripts').mkdir();shutil.copyfile(ROOT/'scripts/framework.py',self.root/'scripts/framework.py');shutil.copyfile(ROOT/'scripts/project.py',self.root/'scripts/project.py');shutil.copyfile(ROOT/'scripts/design.py',self.root/'scripts/design.py');shutil.copyfile(ROOT/'scripts/review.py',self.root/'scripts/review.py');shutil.copyfile(ROOT/'scripts/collaboration.py',self.root/'scripts/collaboration.py');shutil.copyfile(ROOT/'scripts/docs.py',self.root/'scripts/docs.py')
  def test_template_doctor_and_helper(self):
   self.copy_template();self.cli('doctor')
   p=subprocess.run([sys.executable,str(self.root/'.claude/framework/framework.py'),'doctor','--target',str(self.root)],capture_output=True,text=True)

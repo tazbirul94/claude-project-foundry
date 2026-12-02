@@ -1,4 +1,7 @@
 # Changelog
+## Unreleased — styled local documentation handbook (2026-12-02)
+Added a Markdown-driven static handbook with chapter/search/contents navigation, copyable examples, callouts, workflow sequence and responsive local styling. Clean boilerplates include the same builder/theme/handbook and writing guide. No package install, CDN, hosting or publication; restricted rendering and evidence boundaries are documented.
+
 ## Unreleased — clean application boilerplate (2026-12-02)
 Added a preview-first/create-only boilerplate exporter with canonical tracked native assets, fresh application README/changelog/state, self-contained helper diagnostics, generated skill usage docs and source/content provenance. Excludes Git/private/local files and framework maintenance archives/tests/CI; no stack, account, remote or application success is preselected.
 

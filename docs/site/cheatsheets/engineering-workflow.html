@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"><title>Claude Code engineering workflow cheat sheet | Claude Project Foundry</title><link rel="stylesheet" href="../assets/book.css"><script defer src="../assets/search.js"></script><script defer src="../assets/book.js"></script></head>
+<body data-prefix="../"><a class="skip" href="#content">Skip to content</a><aside class="sidebar" id="sidebar"><a class="brand" href="../index.html">Claude Project Foundry<small>Engineering handbook</small></a><nav aria-label="Documentation"><details class="nav-group" open><summary>Start here</summary><a href="../index.html">Start a project. Keep the engineering decisions.</a><a href="../boilerplate.html">Use Foundry as a project boilerplate</a><a href="../project-setup.html">Project setup and verification</a><a href="../skill-usage.html">Skill usage and argument reference</a><a href="../when-to-use-what.html">When to use what</a></details><details class="nav-group" open><summary>Build and decide</summary><a href="../design-interview.html">Guided project and backend design</a><a href="../adr-guide.html">Meaningful ADRs for reliability and integrations</a><a href="../testing-guide.html">Choose the right testing skill</a><a href="../walkthroughs/bootstrap-example.html">Clone → interview → slice → review</a></details><details class="nav-group" open><summary>Skills</summary><a href="../reference/skills/project-kickoff.html">/project-kickoff</a><a href="../reference/skills/design-interview.html">/design-interview</a><a href="../reference/skills/architecture-design.html">/architecture-design</a><a href="../reference/skills/backend-scaffold.html">/backend-scaffold</a><a href="../reference/skills/implement-change.html">/implement-change</a><a href="../reference/skills/codebase-onboarding.html">/codebase-onboarding</a><a href="../reference/skills/project-status.html">/project-status</a><a href="../reference/skills/framework-audit.html">/framework-audit</a><a href="../reference/skills/iteration-review.html">/iteration-review</a><a href="../reference/skills/resolve-conflicts.html">/resolve-conflicts</a><a href="../reference/skills/unit-testing.html">/unit-testing</a><a href="../reference/skills/integration-testing.html">/integration-testing</a><a href="../reference/skills/load-testing.html">/load-testing</a><a href="../reference/skills/performance-testing.html">/performance-testing</a><a href="../reference/skills/n8n-workflow-integration.html">/n8n-workflow-integration</a></details><details class="nav-group" open><summary>Configuration</summary><a href="../project-structure.html">Project structure, explained</a><a href="../reference/native-mechanisms.html">Native Claude Code mechanisms versus Foundry files</a><a href="../reference/configuration.html">Configuration and ownership reference</a><a href="../reference/helpers.html">Helper command reference</a><a href="../security.html">Security boundaries</a></details><details class="nav-group" open><summary>Review and evidence</summary><a href="../verification.html">Verification, evidence and completion</a><a href="../reference/agents/eng-reviewer.html">eng-reviewer</a><a href="../reference/agents/eng-planner.html">eng-planner</a><a href="../troubleshooting.html">Troubleshooting</a></details></nav><div class="nav-footer">Source stays in Markdown.<br>Local checks and live behavior are separate.</div></aside><div class="shell"><header class="topbar"><button class="menu-button" id="menu" aria-controls="sidebar" aria-expanded="false">Menu</button><span class="crumb">Documentation / Claude Code engineering workflow cheat sheet</span><div class="search-wrap"><label class="sr-only" for="search">Search the handbook</label><input id="search" type="search" placeholder="Search guides and skills…" autocomplete="off" aria-controls="search-results"><div class="search-results" id="search-results" role="region" aria-label="Search results" hidden></div></div></header><main class="layout"><article id="content" tabindex="-1"><h1 id="claude-code-engineering-workflow-cheat-sheet">Claude Code engineering workflow cheat sheet</h1>
+<p><a href="../index.html">Handbook</a> · <a href="../_files/docs/cheatsheets/engineering-workflow.png">Workflow sheet: PNG</a> / <a href="../_files/docs/cheatsheets/engineering-workflow.svg">editable SVG</a> · <a href="../_files/docs/cheatsheets/engineering-setup.png">Setup sheet: PNG</a> / <a href="../_files/docs/cheatsheets/engineering-setup.svg">editable SVG</a></p>
+<p>For developers, reviewers, architects, QA, platform engineers and anyone working with this template.</p>
+<p>Two compact A4-ratio visual sheets with <strong>handwritten-style</strong> margin notes. Code uses a normal monospace font so it remains exact/readable. PNGs preserve the locally rendered handwriting appearance; editable SVGs use font fallbacks on other systems. Examples are inactive and are not live-model test results.</p>
+<h2 id="1-give-a-clear-task-contract">1. Give a clear task contract</h2>
+<div class="code-block"><div class="code-head"><span>text</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>Goal: implement [behavior] inside [boundary].
+Inspect: [files/contracts + installed versions].
+Done: [observable acceptance + failure cases].
+Verify: [existing build/test commands].
+Return: diff, actual exits, risks and next step.
+Ask before new deps, credentials or destructive work.</code></pre></div>
+<p><strong>Margin note:</strong> Small slice, clear owner, real failure case.</p>
+<h2 id="2-pick-the-mechanism">2. Pick the mechanism</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Need</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Essential purpose/commands/boundaries</td><td>Short CLAUDE.md</td></tr><tr><td>Repeatable task and acceptance checklist</td><td>Skill at .claude/skills/name/SKILL.md</td></tr><tr><td>Separate planning/review responsibility</td><td>Agent at .claude/agents/name.md</td></tr><tr><td>Stable convention for selected paths</td><td>Optional .claude/rules/*.md with paths frontmatter</td></tr><tr><td>Deterministic check at a native event</td><td>Hook script registered in settings</td></tr><tr><td>Tool access/model/hook configuration</td><td>Native settings; prose is not enforcement</td></tr><tr><td>A genuinely needed integration</td><td>Scoped, reviewed MCP connection</td></tr></tbody></table></div>
+<h2 id="3-lead-the-loop">3. Lead the loop</h2>
+<p>Inspect requirements/versions/revision → plan the smallest slice → implement with one writer per file → run actual checks → independent read-only review → fix/recheck/update state. Ask before restricted actions; no automatic publication follows a green check.</p>
+<p><strong>Margin notes:</strong> Evidence beats confidence. A reviewer without Bash did not rerun tests. Agent agreement is not execution evidence.</p>
+<p>For design, ask only material unknowns: layering and domain modeling; CRUD/CQRS; events; distributed participants/saga; validation; dummy versus real/schema models. Do not select every pattern. Use <code>/design-interview</code> for options and saved confirmations.</p>
+<h2 id="4-prepare-the-reviewer">4. Prepare the reviewer</h2>
+<p>Adapt the existing Foundry file <code>.claude/agents/eng-reviewer.md</code>; avoid a duplicate reviewer with the same name. The following is a minimal teaching excerpt, not a command that overwrites the richer existing definition:</p>
+<div class="code-block"><div class="code-head"><span>yaml</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>---
+name: eng-reviewer
+description: Review a diff for correctness.
+tools: Read, Grep, Glob
+model: inherit
+---
+Read actual code, contract and test evidence.
+Report severity, file, evidence, fix and gaps.
+No edits, shell commands or delegation.</code></pre></div>
+<p>Request: “Use eng-reviewer on this diff, its real contract and supplied test output. Trace authorization and failure cases.” The main conversation runs actual tests; the reviewer inspects evidence. Tool limits are not an OS sandbox.</p>
+<h2 id="5-prepare-a-skill">5. Prepare a skill</h2>
+<p>Optional teaching example: place a needed distinct task at <code>.claude/skills/contract-check/SKILL.md</code>. Do not add it if an existing owner already covers the work. This teaching excerpt is outside the fifteen-skill runtime inventory.</p>
+<div class="code-block"><div class="code-head"><span>yaml</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>---
+name: contract-check
+description: &quot;Checks APIs when contracts change.&quot;
+argument-hint: &quot;&lt;change&gt; [schema path]&quot;
+disable-model-invocation: true
+---
+Request: $ARGUMENTS
+Require a change; ask if missing.
+Schema path is optional; inspect repo.
+Check real callers/schema and tests.
+Return findings and actual evidence.</code></pre></div>
+<p>After deliberate setup, invoke <code>/contract-check &lt;scoped API change&gt;</code>. <code>true</code> makes invocation explicit; omitted/false permits model selection by description. Neither setting grants new tools. argument-hint displays expected input; it does not validate it. The change is required, the schema path optional, and missing required information must trigger a question. See <a href="../best-practices/skills.html">the full authoring standard</a> and <a href="../skill-usage.html">argument reference</a> for complete skills.</p>
+<h2 id="6-register-a-hook-a-folder-alone-runs-nothing">6. Register a hook; a folder alone runs nothing</h2>
+<p>The inactive <a href="../_files/docs/cheatsheets/snippets/path-guard.settings.json.txt">settings snippet</a> matches Foundry&#x27;s existing optional guard. Inspect <code>.claude/framework/hooks/protect.py</code>, then merge the reviewed entry into project settings only when wanted; never overwrite existing settings with a sample.</p>
+<div class="code-block"><div class="code-head"><span>json</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>{
+  &quot;hooks&quot;: {
+    &quot;PreToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Read|Edit|Write&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;python3 \&quot;$CLAUDE_PROJECT_DIR/.claude/framework/hooks/protect.py\&quot;&quot;,
+            &quot;timeout&quot;: 5
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre></div>
+<p>This path guard reads native JSON and uses exit 2 to block selected path calls. Coverage is Read/Edit/Write, <strong>not Bash</strong>, aliases, every secret or every tool. Use native permissions/appropriate isolation separately; actual native dispatch remains unqualified here. Test the script&#x27;s allowed/blocked/malformed cases before opting in.</p>
+<h2 id="7-your-sign-off">7. Your sign-off</h2>
+<p>Inspect actual diff and contract; identify real commands/exits; address significant findings; recheck changed source; record risks/omissions/next action. Empty gates, deferred tests and a structurally valid design are not a working application. Do not bypass permissions for convenience.</p>
+<p>Foundry shortcuts: <code>/project-kickoff</code>, <code>/design-interview</code>, <code>/architecture-design</code>, <code>/backend-scaffold</code>, <code>/implement-change</code>, <code>/codebase-onboarding</code>, <code>/project-status</code>, <code>/framework-audit</code>.</p>
+<p><strong>References:</strong> <a href="https://code.claude.com/docs/en/sub-agents">Agents</a>, <a href="https://code.claude.com/docs/en/skills">skills</a>, <a href="https://code.claude.com/docs/en/hooks">hooks</a>, <a href="https://code.claude.com/docs/en/permissions">permissions</a>, checked 2026-12-01 with installed CLI 2.1.332. <a href="../reference/skills/README.html">Full local skill guides</a> and <a href="../reference/configuration.html">configuration reference</a> provide the longer explanations. No live model or generated application run is claimed.</p><footer class="page-foot"><span>Read the procedure. Verify the outcome.</span><a href="../_sources/cheatsheets/engineering-workflow.html.txt">View Markdown source</a></footer></article><aside class="toc" aria-label="On this page"><strong>On this page</strong><a href="#1-give-a-clear-task-contract">1. Give a clear task contract</a><a href="#2-pick-the-mechanism">2. Pick the mechanism</a><a href="#3-lead-the-loop">3. Lead the loop</a><a href="#4-prepare-the-reviewer">4. Prepare the reviewer</a><a href="#5-prepare-a-skill">5. Prepare a skill</a><a href="#6-register-a-hook-a-folder-alone-runs-nothing">6. Register a hook; a folder alone runs nothing</a><a href="#7-your-sign-off">7. Your sign-off</a></aside></main></div><span class="sr-only" id="copy-status" role="status" aria-live="polite"></span><noscript>Search, copy and mobile navigation need JavaScript. All guide content remains readable.</noscript></body></html>

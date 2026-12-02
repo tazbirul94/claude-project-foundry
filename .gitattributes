@@ -1,3 +1,9 @@
 # Reproducible hashes for documentation schema artifacts.
 docs/examples/schema/*.sql text eol=lf
 docs/examples/design/*.json text eol=lf
+
+*.css text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.html text eol=lf
+*.txt text eol=lf

@@ -1,0 +1,8 @@
+# ADR-001: Keep the teaching slice in memory
+Status: accepted for this teaching fixture only, by the template author.
+
+Context: exercise validation, identity and state transitions with no third-party installation, secrets or services.
+Decision: one immutable entity and a single-process service with an in-memory collection; implement the create/complete vertical slice together.
+Alternatives: database-backed layered application; CQRS read projections; event-driven distributed service with saga. These require requirements and operational contracts absent from this example.
+Consequences: simple reproducible tests; no durability, authentication, API, transactions across services or concurrency guarantee. A real product requiring those needs a new ADR and relevant integration/security tests.
+Evidence: work_items.py and tests/test_work_items.py in this directory. Execute the documented commands; file presence alone is not test evidence.

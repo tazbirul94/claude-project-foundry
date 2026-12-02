@@ -1,0 +1,2 @@
+# Personal project notes — example only
+Keep personal, nonsecret preferences here after deliberately copying to project-root CLAUDE.local.md. Inspect real commands before adding a local testing preference. Do not store tokens, passwords or instructions to bypass shared/native permissions.

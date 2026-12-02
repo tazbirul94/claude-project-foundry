@@ -17,3 +17,5 @@ Skill authoring follow-up (2026-12-01): all fourteen native skills/manuals restr
 n8n/ADR follow-up (2026-12-02): one existing-project integration skill, version-aware workflow plan and five meaningful proposed ADR templates implemented. Qualification: reports/N8N-INTEGRATION-VALIDATION.md. No target instance, execution or deployment qualified.
 
 Boilerplate follow-up (2026-12-02): clean create-only export and standalone helper mode implemented. Qualification: reports/BOILERPLATE-VALIDATION.md. GitHub template flag remains off; enabling it is an administrator step, not performed here.
+
+Documentation follow-up (2026-12-02): styled local handbook and source-to-boilerplate documentation integration implemented. Qualification: reports/DOCUMENTATION-SITE-VALIDATION.md; hosted publishing remains a separate explicit decision.

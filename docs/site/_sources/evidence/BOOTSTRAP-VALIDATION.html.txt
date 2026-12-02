@@ -1,0 +1,14 @@
+# Bootstrap/review qualification — 2026-12-01
+Source base: 594fe851aa71d6c34d7770917af739c5ac6ff403. Local candidate 0.5.0.
+
+Implemented: tracked SessionStart/path guard registration, nine native skills/two existing read-only agents, iteration-review workflow/helper, delivery-strategy question, isolated runnable sample, fresh primary-source research and ADR-0008. Root product STATE/ROADMAP remain starter records.
+
+Final local results: **95 framework regression tests passed**, **3 isolated sample tests passed**, executable sample ran successfully, static/docs checks passed, doctor passed and native inventory probe exited 0. The inventory negative control also exited 0 despite malformed skill metadata; it proves enumeration only, not metadata validation or live behavior. Handbook checker covers nine skills/two agents, four design fixtures, four inactive JSON examples and exact source-template hook entries. Raw argv, exits, output, OS/Python, CLI help and source hashes: [bootstrap-checks.json](evidence/bootstrap-checks.json).
+
+New regression coverage includes real gate success/failure, empty/nonblocking-only gates, prevalidation, timeout, source/config changes, mutation during checks, bounded records, unsafe paths, hook packet, installed helper and rollback. An additional integrated test copies the runnable sample into an isolated repository with installed native assets, executes its actual tests through the review helper, then verifies that missing independent review still blocks completion. Synthetic test fields marked REVIEWED do not claim a real semantic reviewer.
+
+Root STATE.md and ROADMAP.md match their pristine seeds byte-for-byte. The updated structure PNG was rendered locally and visually inspected. No global setting, installation, credential or service was changed. Checks cover the source snapshot hashes in the evidence file; later implementation changes require revalidation.
+
+Independent review: attempted existing reviewer; failed due service usage limit. No completed independent final review is claimed. Semantic review remains UNVERIFIED. Native documentation/CLI inventory and direct Python hook tests do not establish live hook dispatch, question UI, model skill routing/delegation, actual backend compatibility, external vulnerability scanning, remote MR operations, production readiness, token savings or zero hallucinations. No upstream installers, packages, global settings, credential or paid model calls were used.
+
+Review receipt limitations: Git-visible regular-file bytes/HEAD and gate configuration covered; ignored files, Git metadata and review records excluded. Concurrent mutation/restore, local tampering, signed provenance and semantic evidence authenticity are not addressed. Raw gate output is shown in terminal and stored only as digests in ignored local receipts.

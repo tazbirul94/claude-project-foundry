@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-02",
+  "source_base": "615624fff8d14a3d5326da39fae061931be8b569",
+  "platform": "macOS-26.7.2-arm64-arm-64bit-Mach-O",
+  "checks": [
+    {
+      "name": "regressions",
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-q"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "----------------------------------------------------------------------\nRan 113 tests in 15.795s\n\nOK\n"
+    },
+    {
+      "name": "static",
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/validate.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"counts\": {\n    \"skill\": 15,\n    \"agent\": 2\n  },\n  \"errors\": [],\n  \"limits\": \"static supported-subset checks; native validator and semantic review separate\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "handbook",
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/check_docs.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"components\": {\n    \"skills\": 15,\n    \"agents\": 2\n  },\n  \"links_checked\": 457,\n  \"design_examples_checked\": 4,\n  \"native_examples_checked\": 4,\n  \"semantic_scenario_fixtures_linted\": 46,\n  \"semantic_scenarios_executed\": false,\n  \"errors\": [],\n  \"limits\": \"offline structural/source-alignment checks only; no native activation, network, model calls or app tests\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "doctor",
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        ".claude/framework/framework.py",
+        "doctor"
+      ],
+      "exit_code": 0,
+      "stdout": "INFO: hooks execute local code; inspect .claude/settings.json\n2.1.332 (Claude Code)\n{\n  \"status\": \"VERIFIED_LOCAL\",\n  \"issues\": [],\n  \"live_mcp\": \"NOT_TESTED\",\n  \"model_invocation\": \"NOT_TESTED\",\n  \"mode\": \"project-template\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-inventory",
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/validate_native.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"positive\": {\n    \"command\": [\n      \"claude\",\n      \"plugin\",\n      \"validate\",\n      \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpsmychk50\",\n      \"--strict\",\n      \"--json\"\n    ],\n    \"exit_code\": 0,\n    \"output\": {\n      \"success\": true,\n      \"strict\": true,\n      \"target\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpsmychk50/.claude-plugin/plugin.json\",\n      \"manifest\": {\n        \"file\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpsmychk50/.claude-plugin/plugin.json\",\n        \"type\": \"plugin\",\n        \"errors\": [],\n        \"warnings\": [],\n        \"notes\": [],\n        \"gatingHooks\": [],\n        \"wasm\": [],\n        \"modules\": []\n      },\n      \"contents\": [],\n      \"provides\": {\n        \"modules\": [],\n        \"hooks\": [],\n        \"mcpServers\": [],\n        \"lspServers\": [],\n        \"monitors\": [],\n        \"skills\": [\n          \"cef-validation-only:architecture-design\",\n          \"cef-validation-only:backend-scaffold\",\n          \"cef-validation-only:codebase-onboarding\",\n          \"cef-validation-only:design-interview\",\n          \"cef-validation-only:framework-audit\",\n          \"cef-validation-only:implement-change\",\n          \"cef-validation-only:integration-testing\",\n          \"cef-validation-only:iteration-review\",\n          \"cef-validation-only:load-testing\",\n          \"cef-validation-only:n8n-workflow-integration\",\n          \"cef-validation-only:performance-testing\",\n          \"cef-validation-only:project-kickoff\",\n          \"cef-validation-only:project-status\",\n          \"cef-validation-only:resolve-conflicts\",\n          \"cef-validation-only:unit-testing\"\n        ],\n        \"commands\": [],\n        \"agents\": [\n          \"cef-validation-only:eng-planner\",\n          \"cef-validation-only:eng-reviewer\"\n        ],\n        \"outputStyles\": [],\n        \"themes\": [],\n        \"workflows\": [],\n        \"bin\": []\n      },\n      \"hosts\": {\n        \"named\": [],\n        \"unread\": [\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:architecture-design\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:backend-scaffold\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:codebase-onboarding\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:design-interview\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:framework-audit\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:implement-change\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:integration-testing\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:iteration-review\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:load-testing\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:n8n-workflow-integration\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:performance-testing\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:project-kickoff\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:project-status\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:resolve-conflicts\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:unit-testing\",\n            \"reason\": \"process\"\n          }\n        ],\n        \"declared\": {\n          \"plugin\": false,\n          \"servers\": []\n        }\n      },\n      \"advice\": [\n        {\n          \"file\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpsmychk50/README.md\",\n          \"message\": \"This README has no line that installs \\\"cef-validation-only\\\" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.\",\n          \"installLine\": \"/plugin install cef-validation-only --marketplace <owner>/<repo>\"\n        }\n      ],\n      \"directory\": {\n        \"profile\": null,\n        \"findings\": [\n          {\n            \"code\": \"LICENSE_MISSING\",\n            \"title\": \"License missing\",\n            \"severity\": \"error\",\n            \"blocking\": true,\n            \"hold\": false,\n            \"file\": \"LICENSE\",\n            \"field\": \"\",\n            \"message\": \"This plugin has no LICENSE file and plugin.json has no `license`. The directory requires one of them.\",\n            \"fix\": \"Add a LICENSE file to the plugin folder, or set `license` (an SPDX id) in plugin.json. A LICENSE at the repository root also counts for a plugin in a sub-folder.\"\n          },\n          {\n            \"code\": \"ICON_MISSING\",\n            \"title\": \"No icon\",\n            \"severity\": \"warning\",\n            \"blocking\": false,\n            \"hold\": false,\n            \"file\": \".claude-plugin/plugin.json\",\n            \"field\": \"icon\",\n            \"message\": \"No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.\",\n            \"fix\": \"Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.\"\n          }\n        ],\n        \"undecided\": [],\n        \"incomplete\": false,\n        \"failure\": null,\n        \"notes\": []\n      }\n    },\n    \"stderr\": \"\"\n  },\n  \"negative_control\": {\n    \"command\": [\n      \"claude\",\n      \"plugin\",\n      \"validate\",\n      \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpsmychk50\",\n      \"--strict\",\n      \"--json\"\n    ],\n    \"exit_code\": 0,\n    \"output\": {\n      \"success\": true,\n      \"strict\": true,\n      \"target\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpsmychk50/.claude-plugin/plugin.json\",\n      \"manifest\": {\n        \"file\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpsmychk50/.claude-plugin/plugin.json\",\n        \"type\": \"plugin\",\n        \"errors\": [],\n        \"warnings\": [],\n        \"notes\": [],\n        \"gatingHooks\": [],\n        \"wasm\": [],\n        \"modules\": []\n      },\n      \"contents\": [],\n      \"provides\": {\n        \"modules\": [],\n        \"hooks\": [],\n        \"mcpServers\": [],\n        \"lspServers\": [],\n        \"monitors\": [],\n        \"skills\": [\n          \"cef-validation-only:architecture-design\",\n          \"cef-validation-only:backend-scaffold\",\n          \"cef-validation-only:codebase-onboarding\",\n          \"cef-validation-only:design-interview\",\n          \"cef-validation-only:framework-audit\",\n          \"cef-validation-only:implement-change\",\n          \"cef-validation-only:integration-testing\",\n          \"cef-validation-only:iteration-review\",\n          \"cef-validation-only:load-testing\",\n          \"cef-validation-only:n8n-workflow-integration\",\n          \"cef-validation-only:performance-testing\",\n          \"cef-validation-only:project-kickoff\",\n          \"cef-validation-only:project-status\",\n          \"cef-validation-only:resolve-conflicts\",\n          \"cef-validation-only:unit-testing\"\n        ],\n        \"commands\": [],\n        \"agents\": [\n          \"cef-validation-only:eng-planner\",\n          \"cef-validation-only:eng-reviewer\"\n        ],\n        \"outputStyles\": [],\n        \"themes\": [],\n        \"workflows\": [],\n        \"bin\": []\n      },\n      \"hosts\": {\n        \"named\": [],\n        \"unread\": [\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:architecture-design\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:backend-scaffold\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:codebase-onboarding\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:design-interview\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:framework-audit\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:implement-change\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:integration-testing\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:iteration-review\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:load-testing\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:n8n-workflow-integration\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:performance-testing\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:project-kickoff\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:project-status\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:resolve-conflicts\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:unit-testing\",\n            \"reason\": \"process\"\n          }\n        ],\n        \"declared\": {\n          \"plugin\": false,\n          \"servers\": []\n        }\n      },\n      \"advice\": [\n        {\n          \"file\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpsmychk50/README.md\",\n          \"message\": \"This README has no line that installs \\\"cef-validation-only\\\" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.\",\n          \"installLine\": \"/plugin install cef-validation-only --marketplace <owner>/<repo>\"\n        }\n      ],\n      \"directory\": {\n        \"profile\": null,\n        \"findings\": [\n          {\n            \"code\": \"LICENSE_MISSING\",\n            \"title\": \"License missing\",\n            \"severity\": \"error\",\n            \"blocking\": true,\n            \"hold\": false,\n            \"file\": \"LICENSE\",\n            \"field\": \"\",\n            \"message\": \"This plugin has no LICENSE file and plugin.json has no `license`. The directory requires one of them.\",\n            \"fix\": \"Add a LICENSE file to the plugin folder, or set `license` (an SPDX id) in plugin.json. A LICENSE at the repository root also counts for a plugin in a sub-folder.\"\n          },\n          {\n            \"code\": \"ICON_MISSING\",\n            \"title\": \"No icon\",\n            \"severity\": \"warning\",\n            \"blocking\": false,\n            \"hold\": false,\n            \"file\": \".claude-plugin/plugin.json\",\n            \"field\": \"icon\",\n            \"message\": \"No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.\",\n            \"fix\": \"Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.\"\n          }\n        ],\n        \"undecided\": [],\n        \"incomplete\": false,\n        \"failure\": null,\n        \"notes\": []\n      }\n    },\n    \"stderr\": \"\"\n  },\n  \"limitation\": \"Native validator enumerates component paths but does not reject malformed skill metadata on tested CLI. Markdown fields are documentation-checked + restricted static-validator checked only. Live discovery/invocation remains UNVERIFIED.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "diff",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "isolated_installation": {
+    "install": {
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-project-foundry/scripts/framework.py",
+        "install",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpff8671i1"
+      ],
+      "exit_code": 0
+    },
+    "copied_artifacts": {
+      ".claude/skills/n8n-workflow-integration/SKILL.md": true,
+      ".claude/skills/n8n-workflow-integration/references/workflow.md": true,
+      ".claude/framework/decision-records.md": true,
+      ".claude/framework/templates/n8n-integration-plan.md": true,
+      ".claude/framework/templates/project/adr.md": true,
+      ".claude/framework/templates/adr/idempotency.md": true,
+      ".claude/framework/templates/adr/concurrency.md": true,
+      ".claude/framework/templates/adr/delivery-recovery.md": true,
+      ".claude/framework/templates/adr/contract-evolution.md": true,
+      ".claude/framework/templates/adr/trust-boundaries.md": true
+    },
+    "uninstall": {
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-project-foundry/scripts/framework.py",
+        "uninstall",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpff8671i1"
+      ],
+      "exit_code": 0
+    },
+    "sentinel_preserved": true
+  },
+  "skill_bytes": 3820,
+  "implementation_sha256": {
+    ".claude/skills/n8n-workflow-integration/SKILL.md": "770e86693ae225cc6f2f21674a13a2ed09cee38b6def4759576314460c009384",
+    ".claude/skills/n8n-workflow-integration/references/workflow.md": "a2e7dbeff157b18a0726a4a9b3e06ff0e025660fe0a4f3906e5876df83666dce",
+    ".claude/framework/decision-records.md": "0f319af08145ea81e4c9b236355e412fe632c6ea30614fa452a93120e5bf8cf6",
+    ".claude/framework/templates/n8n-integration-plan.md": "d62e37368cf477161c7498f817c5f6d8d4a91b9199ff9377ced24d8f2b6735b6",
+    ".claude/framework/templates/project/adr.md": "2de54239f7098503ba25429471f1a452466c94db6899eaea75a632a608208c21",
+    ".claude/framework/templates/adr/idempotency.md": "54ed46e29ad0e1fe4cc570ec39a4f2773191cb4eb9edc21cca4bdd943dc27f21",
+    ".claude/framework/templates/adr/concurrency.md": "d646838937d8ee890e28d422ff8b49d2c7ea937aee90e3053d4f7c0f47e83251",
+    ".claude/framework/templates/adr/delivery-recovery.md": "7013aa5b75bfd0c0f60dc12836fd1d67099c78dda6b9d53f96fa578fb175d874",
+    ".claude/framework/templates/adr/contract-evolution.md": "36e9a669662f1d0128697003b6baa92acb18b1356e6cdd7acc42b5a4770e9619",
+    ".claude/framework/templates/adr/trust-boundaries.md": "6c2092af387d270c01aaf6e1481ac25eb5dc8f5fd6b1834955f259572c1f24dd",
+    "scripts/framework.py": "c4b904d6e937e99dd6371d54bfa3661392a0e2882bf9d5479fe1aaaee79e2194",
+    "scripts/validate.py": "10eb351fac0d0017b7f5ecd0625cc609f1c89bf1047beb9e11f2b879c7138dfd",
+    "docs/reference/catalog.json": "485be36b34285dc21f3363046b64e5327ebc21a7cd9c067e022439d99a7c3b34",
+    "evaluation/skill-authoring-cases.json": "beb974ca9e49921d81332859ccb29143623ec750021b25b35fffe275f831f2d4"
+  },
+  "product_seeds_unchanged": {
+    "STATE.md": true,
+    "ROADMAP.md": true
+  },
+  "semantic_scenario_count": 46,
+  "semantic_execution": "NOT_RUN",
+  "independent_review": "UNVERIFIED; existing reviewer previously unavailable due service usage limit",
+  "n8n_runtime_validation": "NOT_RUN; n8n/n8n-cli not installed, no target instance/credentials",
+  "limits": "Source/contract/packaging checks only; domain ADRs are proposed templates and tests therein remain planned."
+}

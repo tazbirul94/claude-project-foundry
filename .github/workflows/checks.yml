@@ -26,3 +26,6 @@ jobs:
         shell: bash
         working-directory: examples/sample-project
         run: python3 -m unittest discover -s tests -v
+      - name: Generated handbook freshness
+        shell: bash
+        run: python3 .claude/framework/docs.py --check

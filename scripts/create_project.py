@@ -14,6 +14,8 @@ sys.dont_write_bytecode=True
 _spec=importlib.util.spec_from_file_location('foundry_engine',Path(__file__).with_name('framework.py'))
 engine=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(engine)
 SOURCE=Path(__file__).resolve().parents[1]
+_docs_spec=importlib.util.spec_from_file_location('foundry_docs',Path(__file__).with_name('docs.py'))
+docs=importlib.util.module_from_spec(_docs_spec);_docs_spec.loader.exec_module(docs)
 
 
 def encoded(value):
@@ -78,12 +80,14 @@ Then describe the product, users, constraints and first acceptance criteria:
 That line is a prompt template, not actual product requirements. Required skill inputs can come from the conversation; missing material choices must be asked. {hook_note}
 
 ## Engineering workflow
-[Skill usage and input contracts](docs/engineering/README.md) · [Project records](docs/project/README.md)
+[Open the styled handbook](docs/site/index.html) · [Skill usage and input contracts](docs/engineering/README.md) · [Project records](docs/project/README.md)
 
 ```sh
 python3 .claude/framework/framework.py doctor
 python3 .claude/framework/framework.py gate
 ```
+Rebuild the styled handbook after editing Markdown with `python3 .claude/framework/docs.py`; check freshness with the same command plus `--check`. Open docs/site/index.html locally; no server or package install is needed.
+
 Doctor checks local framework structure, not application correctness. Empty application gates return 2 (NOT_CONFIGURED); inspect actual project commands before configuring ignored .claude/framework.local.json. No application CI, build or test result is preconfigured or claimed.
 
 This README/CHANGELOG and root STATE/ROADMAP belong to your application. Framework maintenance history and its regression suite are not copied. This workspace has not been Git-initialized, connected to a remote, installed or published. Source revision/content provenance is recorded in docs/engineering/PROVENANCE.json. Manage future changes through your project's Git workflow; review upstream changes separately, never blindly overwrite project files.
@@ -106,6 +110,8 @@ Use project-kickoff to capture the actual product brief, confirmed choices, arch
         files[f'docs/engineering/skills/{skill}.md']=(f'# /{skill}\n\n[Skill index](../README.md) · [Native instructions](../../../{source})\n\n## Inputs\n'+table+'\n\n**No arguments:** '+entry['no_arguments']+'\n\n## Examples\n```text\n'+entry['minimal_example']+'\n'+entry['full_example']+'\n```\n\nRequired information may come from inspected context. These are natural-language requests, not CLI flags. Inspect the linked native instructions for workflow, output, boundaries and direct procedures. Native invocation and semantic quality require actual verification; no results are supplied by this guide.\n').encode()
     rows += ['', '## Available guidance',', '.join(profiles) if profiles else 'No stack profiles included.','Profiles are guidance, not installed stacks or confirmed architecture. All project selections start empty. Load only relevant profiles; add omitted guidance from the reviewed Foundry source when needed.','','## Evidence and updates','Application checks start NOT_CONFIGURED. Use the existing focused testing/review/collaboration skills; n8n integration needs verified target contracts and authorization before remote actions. No external MCP server/plugin is installed.','This distribution is application-owned, not a managed installation: uninstall/update commands are not an upgrade path. Review upstream changes from a separate Foundry source checkout and merge selected changes through project review. Git history, private/local settings, framework reports/research/tests and CI are not copied.','Provenance is in PROVENANCE.json. Content hashes are reference evidence, not signed attestations or an instruction to revert intentional customization.']
     files['docs/engineering/README.md']=('\n'.join(rows)+'\n').encode()
+    files['docs/engineering/writing-docs.md']=files['.claude/framework/templates/documentation-guide.md']
+    files.update(docs.bundle(files))
     # Closure checks apply only to Markdown links, not plain historical source pointers.
     for rel,data in files.items():
         if not rel.endswith('.md'):continue

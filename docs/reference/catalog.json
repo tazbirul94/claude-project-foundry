@@ -481,7 +481,8 @@
     "docs/testing-guide.md",
     "docs/skill-usage.md",
     "docs/adr-guide.md",
-    "docs/boilerplate.md"
+    "docs/boilerplate.md",
+    "docs/documentation-style.md"
   ],
   "assets": [
     "docs/assets/project-structure.svg",

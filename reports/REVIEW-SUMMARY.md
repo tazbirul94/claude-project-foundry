@@ -1,3 +1,6 @@
+## Styled documentation handbook — 2026-12-02
+Current scope/evidence: [DOCUMENTATION-SITE-VALIDATION.md](DOCUMENTATION-SITE-VALIDATION.md). Historical checks below do not qualify the new renderer/UI or live application behavior.
+
 ## Clean boilerplate update — 2026-12-02
 Current scope/evidence: [BOILERPLATE-VALIDATION.md](BOILERPLATE-VALIDATION.md). Historical source checks below do not qualify the new standalone output or live backend behavior.
 

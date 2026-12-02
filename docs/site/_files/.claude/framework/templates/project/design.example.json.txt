@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "choices": {
+    "delivery_strategy": "vertical"
+  },
+  "confirmed": {
+    "delivery_strategy": "vertical"
+  },
+  "details": {},
+  "confirmed_details": {}
+}

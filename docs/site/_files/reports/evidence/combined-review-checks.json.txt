@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-01",
+  "source_base": "7976277ac431eb32ce5b2227dcb912db93f7372b",
+  "results": [
+    {
+      "name": "regressions",
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-q"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "----------------------------------------------------------------------\nRan 95 tests in 10.442s\n\nOK\n"
+    },
+    {
+      "name": "static",
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/validate.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"counts\": {\n    \"skill\": 9,\n    \"agent\": 2\n  },\n  \"errors\": [],\n  \"limits\": \"static supported-subset checks; native validator and semantic review separate\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "handbook",
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/check_docs.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"components\": {\n    \"skills\": 9,\n    \"agents\": 2\n  },\n  \"links_checked\": 307,\n  \"design_examples_checked\": 4,\n  \"native_examples_checked\": 4,\n  \"errors\": [],\n  \"limits\": \"offline structural/source-alignment checks only; no native activation, network, model calls or app tests\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "diff",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "runtime_sha256": {
+    ".claude/skills/iteration-review/SKILL.md": "cacaafb930627fd8c44bafa9e9488193ffec085fb2dedc8916eb784622766191",
+    ".claude/agents/eng-reviewer.md": "19e140cc16b6fb5c3c8faa117b599dcfac4bc76262fdc8d96e61ca46869bdcf2",
+    ".claude/framework/review-pattern.md": "0e29a3f702f4c4a97dfcd71e8e87cbef989c37ae5f94eef48b05cfe1300e6c68",
+    ".claude/framework/templates/iteration-review.md": "d49bba99df35903abf2e82208023e9ca3c0b2f0b25b50048f59aaf60dac89e6e"
+  },
+  "skill_bytes": 3660,
+  "product_seeds_unchanged": {
+    "STATE.md": true,
+    "ROADMAP.md": true
+  },
+  "independent_review": "UNVERIFIED; existing reviewer unavailable due service usage limit",
+  "semantic_model_execution": "NOT_TESTED"
+}

@@ -34,6 +34,7 @@ class BoilerplateTests(unittest.TestCase):
     def test_clean_export_has_application_state_not_framework_history(self):
         self.cli('--apply')
         self.assertTrue((self.root/'.claude/skills/n8n-workflow-integration/SKILL.md').is_file())
+        self.assertTrue((self.root/'docs/site/index.html').is_file())
         self.assertEqual((self.root/'STATE.md').read_bytes(),(self.root/'.claude/framework/templates/project/STATE.md.seed.md').read_bytes())
         self.assertIn('# Booking API',(self.root/'README.md').read_text())
         self.assertNotIn('docs/framework/',(self.root/'STATE.md').read_text()+(self.root/'ROADMAP.md').read_text())
@@ -77,6 +78,8 @@ class BoilerplateTests(unittest.TestCase):
             result=engine.doctor(type('Args',(),{'target':str(self.root)})())
         data=json.loads(out.getvalue()[out.getvalue().index('{'):]);self.assertEqual(result,True)
         self.assertEqual(data['mode'],'project-boilerplate');self.assertEqual(data['issues'],['claude unavailable'])
+        doc_check=subprocess.run([sys.executable,str(self.root/'.claude/framework/docs.py'),'--root',str(self.root),'--check'],capture_output=True,text=True)
+        self.assertEqual(doc_check.returncode,0,doc_check.stdout+doc_check.stderr)
         request=self.root/'docs/project-request.json'
         request.write_text(json.dumps({'schema_version':1,'name':'Booking API','description':'Team booking workflow','profiles':['go-echo'],'stack':{}}))
         p=subprocess.run([sys.executable,str(self.root/'.claude/framework/project.py'),'init','--spec','docs/project-request.json','--target',str(self.root),'--apply'],capture_output=True,text=True)

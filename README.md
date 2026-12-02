@@ -2,6 +2,8 @@
 
 A Claude Code project template for building your application from a description, with requirement-driven architecture, design principles, ADRs, implementation workflows and verification.
 
+[Open the styled handbook](docs/site/index.html) · [Build/read documentation](docs/documentation-style.md)
+
 ## Use as boilerplate
 
 Keep this full source template, or create a clean application workspace without framework maintenance history:

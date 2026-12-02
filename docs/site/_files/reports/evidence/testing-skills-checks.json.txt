@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-01",
+  "source_base": "204622f277cbc8367cbe8310426b4e2d98ecf141",
+  "platform": "macOS-26.7.2-arm64-arm-64bit-Mach-O",
+  "checks": [
+    {
+      "name": "regressions",
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-q"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "----------------------------------------------------------------------\nRan 105 tests in 13.411s\n\nOK\n"
+    },
+    {
+      "name": "static",
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/validate.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"counts\": {\n    \"skill\": 14,\n    \"agent\": 2\n  },\n  \"errors\": [],\n  \"limits\": \"static supported-subset checks; native validator and semantic review separate\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "handbook",
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/check_docs.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"components\": {\n    \"skills\": 14,\n    \"agents\": 2\n  },\n  \"links_checked\": 369,\n  \"design_examples_checked\": 4,\n  \"native_examples_checked\": 4,\n  \"errors\": [],\n  \"limits\": \"offline structural/source-alignment checks only; no native activation, network, model calls or app tests\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "doctor",
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        ".claude/framework/framework.py",
+        "doctor"
+      ],
+      "exit_code": 0,
+      "stdout": "INFO: hooks execute local code; inspect .claude/settings.json\n2.1.332 (Claude Code)\n{\n  \"status\": \"VERIFIED_LOCAL\",\n  \"issues\": [],\n  \"live_mcp\": \"NOT_TESTED\",\n  \"model_invocation\": \"NOT_TESTED\",\n  \"mode\": \"project-template\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-inventory",
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/validate_native.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"positive\": {\n    \"command\": [\n      \"claude\",\n      \"plugin\",\n      \"validate\",\n      \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp7aoo9q74\",\n      \"--strict\",\n      \"--json\"\n    ],\n    \"exit_code\": 0,\n    \"output\": {\n      \"success\": true,\n      \"strict\": true,\n      \"target\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp7aoo9q74/.claude-plugin/plugin.json\",\n      \"manifest\": {\n        \"file\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp7aoo9q74/.claude-plugin/plugin.json\",\n        \"type\": \"plugin\",\n        \"errors\": [],\n        \"warnings\": [],\n        \"notes\": [],\n        \"gatingHooks\": [],\n        \"wasm\": [],\n        \"modules\": []\n      },\n      \"contents\": [],\n      \"provides\": {\n        \"modules\": [],\n        \"hooks\": [],\n        \"mcpServers\": [],\n        \"lspServers\": [],\n        \"monitors\": [],\n        \"skills\": [\n          \"cef-validation-only:architecture-design\",\n          \"cef-validation-only:backend-scaffold\",\n          \"cef-validation-only:codebase-onboarding\",\n          \"cef-validation-only:design-interview\",\n          \"cef-validation-only:framework-audit\",\n          \"cef-validation-only:implement-change\",\n          \"cef-validation-only:integration-testing\",\n          \"cef-validation-only:iteration-review\",\n          \"cef-validation-only:load-testing\",\n          \"cef-validation-only:performance-testing\",\n          \"cef-validation-only:project-kickoff\",\n          \"cef-validation-only:project-status\",\n          \"cef-validation-only:resolve-conflicts\",\n          \"cef-validation-only:unit-testing\"\n        ],\n        \"commands\": [],\n        \"agents\": [\n          \"cef-validation-only:eng-planner\",\n          \"cef-validation-only:eng-reviewer\"\n        ],\n        \"outputStyles\": [],\n        \"themes\": [],\n        \"workflows\": [],\n        \"bin\": []\n      },\n      \"hosts\": {\n        \"named\": [],\n        \"unread\": [\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:architecture-design\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:backend-scaffold\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:codebase-onboarding\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:design-interview\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:framework-audit\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:implement-change\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:integration-testing\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:iteration-review\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:load-testing\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:performance-testing\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:project-kickoff\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:project-status\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:resolve-conflicts\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:unit-testing\",\n            \"reason\": \"process\"\n          }\n        ],\n        \"declared\": {\n          \"plugin\": false,\n          \"servers\": []\n        }\n      },\n      \"advice\": [\n        {\n          \"file\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp7aoo9q74/README.md\",\n          \"message\": \"This README has no line that installs \\\"cef-validation-only\\\" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.\",\n          \"installLine\": \"/plugin install cef-validation-only --marketplace <owner>/<repo>\"\n        }\n      ],\n      \"directory\": {\n        \"profile\": null,\n        \"findings\": [\n          {\n            \"code\": \"LICENSE_MISSING\",\n            \"title\": \"License missing\",\n            \"severity\": \"error\",\n            \"blocking\": true,\n            \"hold\": false,\n            \"file\": \"LICENSE\",\n            \"field\": \"\",\n            \"message\": \"This plugin has no LICENSE file and plugin.json has no `license`. The directory requires one of them.\",\n            \"fix\": \"Add a LICENSE file to the plugin folder, or set `license` (an SPDX id) in plugin.json. A LICENSE at the repository root also counts for a plugin in a sub-folder.\"\n          },\n          {\n            \"code\": \"ICON_MISSING\",\n            \"title\": \"No icon\",\n            \"severity\": \"warning\",\n            \"blocking\": false,\n            \"hold\": false,\n            \"file\": \".claude-plugin/plugin.json\",\n            \"field\": \"icon\",\n            \"message\": \"No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.\",\n            \"fix\": \"Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.\"\n          }\n        ],\n        \"undecided\": [],\n        \"incomplete\": false,\n        \"failure\": null,\n        \"notes\": []\n      }\n    },\n    \"stderr\": \"\"\n  },\n  \"negative_control\": {\n    \"command\": [\n      \"claude\",\n      \"plugin\",\n      \"validate\",\n      \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp7aoo9q74\",\n      \"--strict\",\n      \"--json\"\n    ],\n    \"exit_code\": 0,\n    \"output\": {\n      \"success\": true,\n      \"strict\": true,\n      \"target\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp7aoo9q74/.claude-plugin/plugin.json\",\n      \"manifest\": {\n        \"file\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp7aoo9q74/.claude-plugin/plugin.json\",\n        \"type\": \"plugin\",\n        \"errors\": [],\n        \"warnings\": [],\n        \"notes\": [],\n        \"gatingHooks\": [],\n        \"wasm\": [],\n        \"modules\": []\n      },\n      \"contents\": [],\n      \"provides\": {\n        \"modules\": [],\n        \"hooks\": [],\n        \"mcpServers\": [],\n        \"lspServers\": [],\n        \"monitors\": [],\n        \"skills\": [\n          \"cef-validation-only:architecture-design\",\n          \"cef-validation-only:backend-scaffold\",\n          \"cef-validation-only:codebase-onboarding\",\n          \"cef-validation-only:design-interview\",\n          \"cef-validation-only:framework-audit\",\n          \"cef-validation-only:implement-change\",\n          \"cef-validation-only:integration-testing\",\n          \"cef-validation-only:iteration-review\",\n          \"cef-validation-only:load-testing\",\n          \"cef-validation-only:performance-testing\",\n          \"cef-validation-only:project-kickoff\",\n          \"cef-validation-only:project-status\",\n          \"cef-validation-only:resolve-conflicts\",\n          \"cef-validation-only:unit-testing\"\n        ],\n        \"commands\": [],\n        \"agents\": [\n          \"cef-validation-only:eng-planner\",\n          \"cef-validation-only:eng-reviewer\"\n        ],\n        \"outputStyles\": [],\n        \"themes\": [],\n        \"workflows\": [],\n        \"bin\": []\n      },\n      \"hosts\": {\n        \"named\": [],\n        \"unread\": [\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:architecture-design\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:backend-scaffold\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:codebase-onboarding\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:design-interview\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:framework-audit\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:implement-change\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:integration-testing\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:iteration-review\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:load-testing\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:performance-testing\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:project-kickoff\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:project-status\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:resolve-conflicts\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:unit-testing\",\n            \"reason\": \"process\"\n          }\n        ],\n        \"declared\": {\n          \"plugin\": false,\n          \"servers\": []\n        }\n      },\n      \"advice\": [\n        {\n          \"file\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp7aoo9q74/README.md\",\n          \"message\": \"This README has no line that installs \\\"cef-validation-only\\\" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.\",\n          \"installLine\": \"/plugin install cef-validation-only --marketplace <owner>/<repo>\"\n        }\n      ],\n      \"directory\": {\n        \"profile\": null,\n        \"findings\": [\n          {\n            \"code\": \"LICENSE_MISSING\",\n            \"title\": \"License missing\",\n            \"severity\": \"error\",\n            \"blocking\": true,\n            \"hold\": false,\n            \"file\": \"LICENSE\",\n            \"field\": \"\",\n            \"message\": \"This plugin has no LICENSE file and plugin.json has no `license`. The directory requires one of them.\",\n            \"fix\": \"Add a LICENSE file to the plugin folder, or set `license` (an SPDX id) in plugin.json. A LICENSE at the repository root also counts for a plugin in a sub-folder.\"\n          },\n          {\n            \"code\": \"ICON_MISSING\",\n            \"title\": \"No icon\",\n            \"severity\": \"warning\",\n            \"blocking\": false,\n            \"hold\": false,\n            \"file\": \".claude-plugin/plugin.json\",\n            \"field\": \"icon\",\n            \"message\": \"No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.\",\n            \"fix\": \"Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.\"\n          }\n        ],\n        \"undecided\": [],\n        \"incomplete\": false,\n        \"failure\": null,\n        \"notes\": []\n      }\n    },\n    \"stderr\": \"\"\n  },\n  \"limitation\": \"Native validator enumerates component paths but does not reject malformed skill metadata on tested CLI. Markdown fields are documentation-checked + restricted static-validator checked only. Live discovery/invocation remains UNVERIFIED.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "diff",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "isolated_installation": {
+    "install": {
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-project-foundry/scripts/framework.py",
+        "install",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpbd0ox165"
+      ],
+      "exit_code": 0
+    },
+    "copied_skills": {
+      "unit-testing": true,
+      "integration-testing": true,
+      "load-testing": true,
+      "performance-testing": true
+    },
+    "copied_templates": {
+      "unit": true,
+      "integration": true,
+      "load": true,
+      "performance": true
+    },
+    "shared_guide_matches": true,
+    "uninstall": {
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-project-foundry/scripts/framework.py",
+        "uninstall",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpbd0ox165"
+      ],
+      "exit_code": 0
+    },
+    "sentinel_preserved": true
+  },
+  "skill_bytes": {
+    "unit-testing": 2477,
+    "integration-testing": 2828,
+    "load-testing": 2926,
+    "performance-testing": 2931
+  },
+  "implementation_sha256": {
+    ".claude/skills/unit-testing/SKILL.md": "91df47599ccfc9bc14afded21a1bfeb6c9654870b9e85d2d7fbdbae4cfeec4ee",
+    ".claude/skills/integration-testing/SKILL.md": "6d759f66299352b8b7d45e2d2a619e3bf4c9404b0772bac473dfc06b345f2d1d",
+    ".claude/skills/load-testing/SKILL.md": "dce73bd9dbb97456efb8dc359db16b8e9b749aee81bd1307e413ee879dbf2224",
+    ".claude/skills/performance-testing/SKILL.md": "0a804a046883163c07882d22bdd7c942ec371025f3c617a48505325064b322fc",
+    ".claude/framework/testing.md": "2fec2e5e332ec3e25aadd39ec45f66362c63b60ec7ed835458ed12a16bd6a37a",
+    "scripts/framework.py": "521412b1c3bf17d8de74beeecdee8e3cc6bb8487e3623e182988e1e67656dcc6",
+    "scripts/validate.py": "8894129c60d8ea9602425264b5c111a89f1367b3c69d1bdb06e55d41f2a2b594",
+    ".claude/framework/templates/unit-test-plan.md": "3eab3a19be07a1e21626941e8e04ec812a196a75d697c392c3990f00b69bc764",
+    ".claude/framework/templates/integration-test-plan.md": "bdeb29bf4cdb1032dee806cc93ae78d00939ecd06a58ab2aef8177122f558661",
+    ".claude/framework/templates/load-test-plan.md": "447bfd5fff3fde27a2ea0b76d936912bd0f7a778e711e5b27fbd39d6a84c4047",
+    ".claude/framework/templates/performance-test-plan.md": "affeb4328591c86a33bb7526851fd395318fe881bfbeca3a1fdb2d6953e19c21"
+  },
+  "product_seeds_unchanged": {
+    "STATE.md": true,
+    "ROADMAP.md": true
+  },
+  "limits": "Template structure/packaging/local regressions only; no live application tests, traffic, benchmark or semantic model review."
+}
