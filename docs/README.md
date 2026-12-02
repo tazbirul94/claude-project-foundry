@@ -48,3 +48,5 @@ Choose among unit-testing, integration-testing, load-testing and performance-tes
 See the [skill argument reference](skill-usage.md) for required/optional inputs, missing-input behavior and minimal/full examples for all fourteen commands.
 
 Use [n8n-workflow-integration](reference/skills/n8n-workflow-integration.md) to add automation to an existing application. The [meaningful ADR guide](adr-guide.md) covers idempotency, concurrency/races, delivery/recovery, contract evolution and trust boundaries.
+
+For a fresh workspace without framework maintenance artifacts, use the [boilerplate exporter](boilerplate.md). It retains native skills/hooks/helpers and starts application README/changelog/state separately.

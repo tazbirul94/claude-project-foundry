@@ -68,3 +68,5 @@ For template maintenance, run `python3 -m unittest discover -s tests -v` and `py
 
 ## Ask before choosing the backend shape
 Use `/design-interview` directly or let `/project-kickoff`/`/backend-scaffold` invoke it for missing choices. The [interview guide](design-interview.md) documents the options and saved-answer schema. It separates layered/clean organization, DDD, deployment, CQRS, events and sagas rather than forcing one pattern. Dummy, requirements-derived, schema-derived, existing-code and no-model modes are explicit. Supplied schema files are inspected/pinned; they are not executed. Validation and test omissions remain visible. Legacy /eng-* skill commands have been replaced; see [migration](skill-migration.md).
+
+For a fresh workspace without framework maintenance artifacts, use the [boilerplate exporter](boilerplate.md). It retains native skills/hooks/helpers and starts application README/changelog/state separately.

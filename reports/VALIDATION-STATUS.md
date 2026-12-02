@@ -1,3 +1,6 @@
+## Clean boilerplate update — 2026-12-02
+Current scope/evidence: [BOILERPLATE-VALIDATION.md](BOILERPLATE-VALIDATION.md). Historical source checks below do not qualify the new standalone output or live backend behavior.
+
 ## n8n integration and reliability ADRs — 2026-12-02
 Current scope/evidence: [N8N-INTEGRATION-VALIDATION.md](N8N-INTEGRATION-VALIDATION.md). Historical checks below do not qualify n8n target behavior or the new skill.
 

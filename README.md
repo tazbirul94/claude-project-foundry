@@ -2,6 +2,16 @@
 
 A Claude Code project template for building your application from a description, with requirement-driven architecture, design principles, ADRs, implementation workflows and verification.
 
+## Use as boilerplate
+
+Keep this full source template, or create a clean application workspace without framework maintenance history:
+```sh
+mkdir ../my-application
+python3 scripts/create_project.py --target ../my-application --name "My Application"
+python3 scripts/create_project.py --target ../my-application --name "My Application" --apply
+```
+Then open Claude in the new directory and use `/project-kickoff` with your actual requirements. All fifteen skills, native hooks, standalone helpers and ADR templates are available; no backend architecture or packages are preselected. See [the complete boilerplate guide](docs/boilerplate.md) for flags, profiles, rollback and GitHub template setup.
+
 ## Understand the template
 
 Use the [short engineering workflow cheat sheet](docs/cheatsheets/engineering-workflow.md) for annotated agent/skill/hook recipes. Start with the [complete handbook](docs/README.md), [when-to-use-what guide](docs/when-to-use-what.md), [fifteen skill manuals](docs/reference/skills/README.md) and [component/agent references](docs/reference/native-mechanisms.md).
@@ -12,7 +22,7 @@ The [structure guide](docs/project-structure.md) includes an editable SVG, PNG p
 
 ## Start building
 
-Clone your copy or use GitHub's **Use this template** once the repository is hosted. Open Claude Code inside the project:
+Clone your copy, or use GitHub's **Use this template** after an administrator enables the template setting. Open Claude Code inside the project:
 
 ```sh
 cd claude-project-foundry
@@ -76,9 +86,9 @@ Installed Claude Code and Python 3.10+ for helpers. Locally qualified: macOS ARM
 
 There is no installer or plugin step for normal template use. Review upstream changes in a branch after your application diverges; preserve application code and decisions. An [optional installer](docs/installation.md) remains available for other existing repositories.
 
-[Design interview](docs/design-interview.md) · [Skill rename guide](docs/skill-migration.md) · [Setup and configuration](docs/project-setup.md) · [Template architecture](docs/framework/adr/0006-project-foundry.md) · [Current validation](reports/DOCUMENTATION-VALIDATION.md) · [Security](docs/security.md)
+[Design interview](docs/design-interview.md) · [Skill rename guide](docs/skill-migration.md) · [Setup and configuration](docs/project-setup.md) · [Template architecture](docs/framework/adr/0006-project-foundry.md) · [Current validation](reports/VALIDATION-STATUS.md) · [Security](docs/security.md)
 
-This is a local template candidate. GitHub hosting/template settings and a public distribution license have not been configured.
+This repository is publicly hosted. Its GitHub template flag was off when checked on 2026-12-02; no remote setting was changed here. A distribution license has not been selected. Local checks do not establish production readiness.
 
 See the [clone-to-review walkthrough](docs/walkthroughs/bootstrap-example.md) for automatic project discovery, the requirements interview, runnable sample, iterative security/MR review, ADRs and evidence limits. The source template now registers two local hooks; historical default-off reports describe earlier revisions.
 

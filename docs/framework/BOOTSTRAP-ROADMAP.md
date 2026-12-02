@@ -15,3 +15,5 @@ Testing follow-up (2026-12-01): four focused native testing skills, evidence tem
 Skill authoring follow-up (2026-12-01): all fourteen native skills/manuals restructured with explicit argument contracts and official native hints; direct procedure references, drift checks and 42 semantic scenarios prepared. Qualification: reports/SKILL-AUTHORING-VALIDATION.md; model execution remains unverified.
 
 n8n/ADR follow-up (2026-12-02): one existing-project integration skill, version-aware workflow plan and five meaningful proposed ADR templates implemented. Qualification: reports/N8N-INTEGRATION-VALIDATION.md. No target instance, execution or deployment qualified.
+
+Boilerplate follow-up (2026-12-02): clean create-only export and standalone helper mode implemented. Qualification: reports/BOILERPLATE-VALIDATION.md. GitHub template flag remains off; enabling it is an administrator step, not performed here.

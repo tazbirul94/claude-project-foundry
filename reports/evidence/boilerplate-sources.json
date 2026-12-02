@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-02",
+  "repository_url": "https://github.com/tazbirul94/claude-project-foundry",
+  "metadata_source": "https://api.github.com/repos/tazbirul94/claude-project-foundry",
+  "public_metadata": {
+    "full_name": "tazbirul94/claude-project-foundry",
+    "private": false,
+    "is_template": false,
+    "default_branch": "main",
+    "license": null
+  },
+  "reference_url": "https://github.com/tazbirul94/claude-project-foundry/blob/main/CHANGELOG.md",
+  "github_docs": [
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template"
+  ],
+  "remote_mutations": "NONE"
+}

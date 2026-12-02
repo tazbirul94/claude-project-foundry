@@ -52,26 +52,30 @@ def target_path(raw):
  if not p.is_dir(): raise ValueError('target directory must exist')
  return p
 
-def payload(profiles, hooks):
+def payload(profiles, hooks, tracked=None):
+ def source_bytes(rel):
+  if tracked is not None and rel not in tracked:raise ValueError('required source file is not tracked: '+rel)
+  return safe(SOURCE,rel).read_bytes()
  result={}
  for folder in ('agents','skills','framework'):
   for p in (SOURCE/'.claude'/folder).rglob('*'):
    rel=p.relative_to(SOURCE).as_posix()
    if p.is_file() and '__pycache__' not in p.parts and not rel.startswith('.claude/framework/profiles/') and p.name not in ('template.json','config.json'):
-    result[rel]=p.read_bytes()
- result['.claude/framework/framework.py']=Path(__file__).read_bytes()
+    if tracked is None or rel in tracked:result[rel]=source_bytes(rel)
+ result['.claude/framework/framework.py']=source_bytes('scripts/framework.py')
  for helper in ('project','design','review','collaboration'):
   helper_source=SOURCE/f'scripts/{helper}.py'
   if not helper_source.is_file():raise ValueError(helper+' helper missing from source distribution')
-  result[f'.claude/framework/{helper}.py']=helper_source.read_bytes()
+  result[f'.claude/framework/{helper}.py']=source_bytes(f'scripts/{helper}.py')
  for name in profiles:
   p=SOURCE/'.claude/framework/profiles'/f'{name}.md'
   if not p.is_file(): raise ValueError('unknown profile: '+name)
-  result[f'.claude/framework/profiles/{name}.md']=p.read_bytes()
+  result[f'.claude/framework/profiles/{name}.md']=source_bytes(f'.claude/framework/profiles/{name}.md')
  result['.claude/framework/config.json']=(json.dumps({'version':VERSION,'profiles':profiles,'hooks':hooks,'limits':{'delegation_depth':1,'review_rounds':2,'retries':1},'gates':[]},indent=2)+'\n').encode()
  return result
 
 def install(args):
+ if not (SOURCE/'templates/CLAUDE.md').is_file():raise ValueError('install/update require the Foundry source checkout; preserve project customizations and update from that source')
  root=target_path(args.target); mp=safe(root,MANIFEST)
  old=read_json(mp) if mp.exists() else {'version':VERSION,'files':{}}
  args.profiles = args.profiles if args.profiles is not None else old.get('profiles', [])
@@ -149,12 +153,13 @@ def uninstall(args):
  if not args.dry_run: apply(root,plan)
 
 def doctor(args):
- root=target_path(args.target);issues=[];mp=safe(root,MANIFEST)
+ root=target_path(args.target);issues=[];mp=safe(root,MANIFEST);mode='installed'
  template=safe(root,'.claude/framework/template.json')
  if not mp.exists() and not template.exists(): issues.append('framework not installed and project template missing')
  elif template.exists() and not mp.exists():
   metadata=read_json(template)
-  if metadata.get('mode')!='project-template' or metadata.get('version')!=VERSION:issues.append('invalid template metadata')
+  mode=metadata.get('mode')
+  if mode not in ('project-template','project-boilerplate') or metadata.get('version')!=VERSION:issues.append('invalid template metadata')
   required=['.claude/framework/testing.md','scripts/collaboration.py','.claude/framework/collaboration.py','.claude/framework/collaboration.md','scripts/review.py','.claude/framework/review.py','.claude/framework/review-pattern.md','.claude/framework/hooks/session_start.py','scripts/design.py','.claude/framework/design.py','.claude/framework/design-options.json','.claude/framework/design-interview.md','.claude/framework/templates/project/design.example.json','scripts/project.py','.claude/framework/project.py','scripts/framework.py','.claude/framework/framework.py','.claude/framework/config.json','.claude/framework/policy.md','.claude/framework/templates/project/adr.md']
   required += [f'.claude/skills/{name}/SKILL.md' for name in ('project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit')]
   required += [f'.claude/framework/templates/{name}-test-plan.md' for name in ('unit','integration','load','performance')]
@@ -163,6 +168,9 @@ def doctor(args):
   required += [f'.claude/framework/templates/adr/{name}.md' for name in ('idempotency','concurrency','delivery-recovery','contract-evolution','trust-boundaries')]
   required += [f'.claude/agents/{name}.md' for name in ('eng-planner','eng-reviewer')]
   required += [f'.claude/framework/workflows/{name}.md' for name in ('init','architecture','feature','fix','review','test')]
+  if mode=='project-boilerplate':
+   required=[rel for rel in required if not rel.startswith('scripts/')]
+   required += ['README.md','CHANGELOG.md','STATE.md','ROADMAP.md','docs/engineering/PROVENANCE.json','docs/engineering/README.md']
   for rel in required:
    if not safe(root,rel).exists():issues.append('missing template component: '+rel)
  else:
@@ -199,7 +207,7 @@ def doctor(args):
   v=subprocess.run([claude,'--version'],capture_output=True,text=True,timeout=10);print(v.stdout.strip())
   if not v.stdout.startswith('2.1.332 '):print('WARNING: version differs from tested CLI; revalidate native discovery')
  else: issues.append('claude unavailable')
- print(json.dumps({'status':'FAILED' if issues else 'VERIFIED_LOCAL','issues':issues,'live_mcp':'NOT_TESTED','model_invocation':'NOT_TESTED','mode':'project-template' if template.exists() and not mp.exists() else 'installed'},indent=2))
+ print(json.dumps({'status':'FAILED' if issues else 'VERIFIED_LOCAL','issues':issues,'live_mcp':'NOT_TESTED','model_invocation':'NOT_TESTED','mode':mode},indent=2))
  return bool(issues)
 
 def route(args):

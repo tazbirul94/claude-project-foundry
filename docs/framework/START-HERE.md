@@ -12,10 +12,12 @@ Canonical instructions:
 - [Skill and agent responsibilities](../agents-skills.md)
 - [Security boundaries](../security.md)
 - [Template architecture decision](adr/0006-project-foundry.md)
-- [Latest local validation](../../reports/BOOTSTRAP-VALIDATION.md)
+- [Latest local validation](../../reports/VALIDATION-STATUS.md)
 
 Product records live under docs/project/ and root STATE.md/ROADMAP.md. This directory contains framework construction history, not application progress. Do not copy framework ADRs as product decisions. Application setup/check commands belong in your application's README; framework self-tests do not establish application correctness.
 
 For question-driven backend/data/validation choices use `/design-interview`; `/backend-scaffold` implements a slice only after relevant choices are recorded. See [interview](../design-interview.md) and [renamed commands](../skill-migration.md).
 
 Use the [clone-to-review walkthrough](../walkthroughs/bootstrap-example.md) for trusted startup guidance, the runnable teaching sample, /iteration-review, local MR/security review and bounded evidence-backed checklist changes.
+
+For a clean application workspace rather than the full source template, use the [boilerplate guide](../boilerplate.md).

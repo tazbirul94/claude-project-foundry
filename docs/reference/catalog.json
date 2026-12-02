@@ -480,7 +480,8 @@
     "docs/research/combined-review.md",
     "docs/testing-guide.md",
     "docs/skill-usage.md",
-    "docs/adr-guide.md"
+    "docs/adr-guide.md",
+    "docs/boilerplate.md"
   ],
   "assets": [
     "docs/assets/project-structure.svg",

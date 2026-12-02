@@ -1,4 +1,7 @@
 # Changelog
+## Unreleased — clean application boilerplate (2026-12-02)
+Added a preview-first/create-only boilerplate exporter with canonical tracked native assets, fresh application README/changelog/state, self-contained helper diagnostics, generated skill usage docs and source/content provenance. Excludes Git/private/local files and framework maintenance archives/tests/CI; no stack, account, remote or application success is preselected.
+
 ## Unreleased — n8n integration and meaningful reliability ADRs (2026-12-02)
 Added n8n-workflow-integration for existing applications, explicit conditional version/access inputs, workflow/adaptor validation and controlled handoff. Added substantial proposed ADR templates for idempotency, cross-writer concurrency/races, delivery/recovery, contract evolution and trust boundaries, plus integration plan and selection guide. No n8n/node installation, credential use, workflow execution or publication.
 

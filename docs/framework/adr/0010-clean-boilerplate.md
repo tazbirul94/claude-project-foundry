@@ -1,0 +1,12 @@
+# ADR-0010: Create-only clean application boilerplate
+Date: 2026-12-02. Source base: d8828b2. Status: accepted for local framework implementation; external release/live qualification pending.
+
+Context: users want this solution as reusable boilerplate, while full source clones also carry framework development reports/tests/history and the source README/changelog. No business stack or domain is yet selected. GitHub template creation copies repository files and creates a new history; it does not filter development artifacts or initialize an application.
+
+Decision: add a preview-first create_project.py that targets only an existing empty directory. Reuse the canonical native payload/helpers and per-file rollback engine, filtering copies to tracked regular source files and rejecting symlinks. Export fresh application README/changelog/state, all skills/direct procedures, selected available profile guidance and standalone helpers. A project-boilerplate marker lets doctor validate the standalone layout without assuming source scripts exist. All project selections remain pending; framework source history/tests/CI and local/private configuration are excluded. Content/source provenance is recorded without remotes/credentials or a signed-attestation claim.
+
+Alternatives: only document full clone/use-template (leaves application and maintenance artifacts mixed); reinitialize/delete Git in-place (destructive and unnecessary); copy the entire source tree (privacy/maintenance baggage); use managed installer output with an ignored ownership manifest (a later clone loses that manifest and is not a self-contained template); implement another bootstrap framework (duplicate owner).
+
+Consequences: one small source-only exporter and one explicit standalone marker mode. No stack package, account, remote, new hook or global setting is installed. Application CI/checks start NOT_CONFIGURED and must be configured for the chosen stack. Future source updates are reviewed/migrated rather than generator overwrite. Output is application-owned; managed uninstall/update does not apply. Generation assumes exclusive trusted access; rollback is best-effort for ordinary failures and may leave empty directories. No concurrency/crash-safe transaction guarantee.
+
+Evidence: [boilerplate guide](../../boilerplate.md), tests/test_create_project.py, [validation](../../../reports/BOILERPLATE-VALIDATION.md), official GitHub template documentation inspected 2026-12-02. Public metadata currently reports template mode off; no remote setting or credential action was performed.
