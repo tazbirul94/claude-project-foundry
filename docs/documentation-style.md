@@ -57,3 +57,13 @@ Search results are local document matches, not AI answers. The UI distinguishes 
 
 ## Optional browser QA
 With Node and an already-installed Chrome, maintainers can run scripts/check_docs_browser.mjs against a generated index.html. The script creates an isolated temporary browser profile, uses local files, captures desktop/mobile screenshots and checks search/copy/menu/keyboard behavior. It never installs a browser, uses an existing signed-in profile or publishes a site. See [UI qualification](../reports/DOCUMENTATION-SITE-VALIDATION.md) for actual observations and limits.
+
+## Optional localhost preview
+
+```sh
+python3 .claude/framework/serve_docs.py --port 8000
+```
+
+Open http://localhost:8000/docs/index.html for the handbook or http://localhost:8000/docs/skill-dashboard/index.html for Skill Lab (generate the dashboard first). The helper finds its project independently of the shell working directory. It binds to loopback and serves only generated handbook/dashboard files; it does not build, mutate or expose the whole project. Use --root PATH for another generated workspace and Ctrl+C to stop. If port 8000 is occupied, stop your old preview or choose --port 8001. A plain `python3 -m http.server --directory docs/site` depends on the shell directory and serves the handbook at /index.html instead.
+
+Local preview fix evidence: [HTTP routing and export checks](../reports/DOCS-PREVIEW-VALIDATION.md).

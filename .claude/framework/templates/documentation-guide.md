@@ -19,3 +19,11 @@ Source content and linked attachments still need secret/data review. Known local
 
 ## Keep evidence separate
 A polished document does not establish passing tests, correct architecture or verified integrations. Record actual source/version/commands/results and keep unknowns visible. Rebuild docs after changing project records and review the resulting source/output diff.
+
+## Optional localhost preview
+
+```sh
+python3 .claude/framework/serve_docs.py --port 8000
+```
+
+Open http://localhost:8000/docs/index.html for the handbook or http://localhost:8000/docs/skill-dashboard/index.html for Skill Lab (generate the dashboard first). The helper finds its project independently of the shell working directory. It binds to loopback and serves only generated handbook/dashboard files; it does not build, mutate or expose the whole project. Use --root PATH for another generated workspace and Ctrl+C to stop. If port 8000 is occupied, stop your old preview or choose --port 8001. A plain `python3 -m http.server --directory docs/site` depends on the shell directory and serves the handbook at /index.html instead.

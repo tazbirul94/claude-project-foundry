@@ -1,5 +1,9 @@
 # Changelog
 
+## Local documentation preview — 2026-12-03
+- Fixed the reported localhost /docs/index.html path through a cwd-independent loopback preview helper, included in standalone exports.
+- Added handbook/dashboard routing and focused HTTP/export checks; preview serves only generated files.
+
 ## claude-bootstrap entry skill — 2026-12-03
 - Added the explicit native entry point adapted from claude-bootstrap-prompt.md, with progressive mode, discovery, review, integration, feedback, evaluation, security and maintenance references.
 - Reused existing Foundry owners; added bounded discovery, source/span report validation and idempotent pending feedback storage.

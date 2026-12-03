@@ -91,6 +91,10 @@ Open [Skill Lab](docs/skill-dashboard/index.html) for the actual skill inventory
 
 The [handbook](docs/site/index.html), [annotated field notes](docs/cheatsheets/engineering-workflow.md), [project structure](docs/project-structure.md), [ADR guide](docs/adr-guide.md) and [full skill manuals](docs/reference/skills/README.md) explain when to use each component. Generated applications receive their own handbook/runbook and retain the framework MIT notice; their application license is a separate choice.
 
+## Preview the documentation
+
+Run `python3 .claude/framework/serve_docs.py --port 8000`, then open http://localhost:8000/docs/index.html. The preview finds this project independently of the shell directory and serves generated documentation only.
+
 ## Qualification and contribution
 
 Local CLI/tooling qualification covers macOS ARM64. Live native/model behavior, real target-stack builds, other operating systems and savings need their own evidence. Inspect native code/settings before workspace trust. Installations, credentials, paid services, global/destructive actions and publication require authorization. This is not a production-readiness certification.
