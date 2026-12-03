@@ -58,9 +58,11 @@ def metadata(text):
 def suite(root,name):
     rel=f'.claude/skills/{name}/evals/evals.json'
     data=read(root,rel);obj=json.loads(data)
+    require(isinstance(obj,dict),'suite must be an object')
     require(obj.get('skill_name')==name and isinstance(obj.get('evals'),list) and 2<=len(obj['evals'])<=100,'suite needs 2..100 cases and matching skill_name')
     expected={};ids=set()
     for case in obj['evals']:
+        require(isinstance(case,dict) and type(case.get('id')) in (str,int) and str(case['id']).strip(),'case needs a string/integer ID')
         cid=str(case['id']);require(cid not in ids and cid and isinstance(case.get('prompt'),str) and case['prompt'].strip() and isinstance(case.get('expected_output'),str) and case['expected_output'].strip(),'invalid/duplicate evaluation case')
         ids.add(cid);assertions=case.get('assertions')
         require(isinstance(assertions,list) and assertions and all(isinstance(a,str) and a.strip() for a in assertions) and len(set(assertions))==len(assertions),'case needs unique nonempty assertion strings')
@@ -97,11 +99,11 @@ def inspect(root,name,content=None):
 
 def validate_record(root,record):
     required={'schema_version','kind','skill','skill_sha256','suite_sha256','model','settings_sha256','cache_condition','evaluator','cases','tokens','latency_seconds'}
-    require(isinstance(record,dict) and set(record)==required and record['schema_version']==1,'invalid Foundry evaluation envelope; not a native/plugin schema')
+    require(isinstance(record,dict) and set(record)==required and type(record['schema_version']) is int and record['schema_version']==1,'invalid Foundry evaluation envelope; not a native/plugin schema')
     require(record['kind'] in ('observed','synthetic'),'kind must be observed or synthetic')
     name_check(record['skill'])
     for key in ('skill_sha256','suite_sha256','settings_sha256'):require(isinstance(record[key],str) and DIGEST.fullmatch(record[key]),'invalid digest: '+key)
-    for key in ('model','cache_condition','evaluator'):require(isinstance(record[key],str) and 0<len(record[key])<=300,'missing provenance: '+key)
+    for key in ('model','cache_condition','evaluator'):require(isinstance(record[key],str) and 0<len(record[key].strip())<=300,'missing provenance: '+key)
     for key in ('tokens','latency_seconds'):
         v=record[key];require(v is None or type(v) in (int,float) and math.isfinite(v) and v>=0 and (key!='tokens' or type(v) is int),'invalid metric: '+key)
     suite_digest,expected=suite(root,record['skill']);require(suite_digest==record['suite_sha256'],'suite changed')
@@ -120,11 +122,67 @@ def validate_record(root,record):
     require(set(seen)=={(*p,r) for p in expected for r in reps},'incomplete cases/assertions; cannot score partial suite')
     return {'score':round(100*sum(seen.values())/len(seen),1),'assertions':len(seen),'passed':sum(seen.values()),'repetitions':len(reps),'kind':record['kind'],'model':record['model'],'evaluator':record['evaluator'],'tokens':record['tokens'],'latency_seconds':record['latency_seconds'],'evidence_status':'USER_SUPPLIED_LOCAL_ARTIFACTS; model execution and grading require review'},seen
 
+
+def validate_envelope(data):
+    require(isinstance(data,dict) and set(data)=={'id','at','record'},'evaluation envelope has unexpected fields')
+    require(isinstance(data['at'],str),'evaluation timestamp required')
+    at=datetime.datetime.fromisoformat(data['at']);require(at.utcoffset() is not None,'evaluation timestamp needs timezone')
+    require(isinstance(data['record'],dict),'evaluation record must be an object')
+
+
+def prepare_eval(root,name,cid=None,repetitions=1):
+    require(type(repetitions) is int and 1<=repetitions<=20,'repetitions must be 1..20')
+    current=inspect(root,name);fingerprint=current['skill_sha256']
+    if cid:
+        proposal,content,_=candidate(root,cid)
+        require(proposal['skill']==name and proposal['base_sha256']==fingerprint,'candidate skill/baseline mismatch')
+        fingerprint=inspect(root,name,content)['skill_sha256']
+        require(fingerprint==proposal['candidate_sha256'],'candidate resources changed')
+    suite_digest,expected=suite(root,name);case_numbers={cid:n+1 for n,cid in enumerate(dict.fromkeys(cid for cid,_ in expected))}
+    return {'schema_version':1,'kind':'synthetic','skill':name,'skill_sha256':fingerprint,'suite_sha256':suite_digest,'model':None,'settings_sha256':None,'cache_condition':None,'evaluator':None,'tokens':None,'latency_seconds':None,'cases':[{'case_id':cid,'repetition':r,'assertion':a,'passed':None,'evidence':f'{BASE}/artifacts/{name}-case-{case_numbers[cid]}-run-{r}.txt','evidence_sha256':None} for r in range(1,repetitions+1) for cid,a in expected]}
+
+
+def next_action(row):
+    command='python3 .claude/framework/skill_lab.py '
+    draft=[c for c in row['candidates'] if c['lifecycle']=='draft' and not c['stale']]
+    if any(not c['passed'] and c['id']!='suite' for c in row['checks']):
+        return {'stage':'repair_structure','title':'Repair structural findings','detail':'Inspect the failed criteria before drafting an evaluated candidate.','command':'/framework-audit skills '+row['name']+': address the inspected structural findings.'}
+    if not next(c for c in row['checks'] if c['id']=='suite')['passed']:
+        return {'stage':'define_evaluations','title':'Define evaluation cases','detail':'Author concrete tasks and assertions; a starter suite is not measured behavior.','command':command+'seed --skill '+row['name']+' --apply'}
+    for c in draft:
+        for comparison in c['comparisons']:
+            if comparison.get('eligible'):
+                return {'stage':'review_candidate','title':'Review a measured candidate','detail':'Inspect the diff, changed assertions and actual outputs before explicit promotion.','command':command+'compare --candidate '+c['id']+' --baseline-eval '+comparison['baseline_evaluation']+' --candidate-eval '+comparison['candidate_evaluation']}
+    if len(draft)>=2 and all(c['comparisons'] and not any(x.get('eligible') for x in c['comparisons']) for c in draft):
+        return {'stage':'stop_for_review','title':'Stop and review blocked candidates','detail':'Two candidates have blocked comparisons. Review the evidence and retain the baseline; do not generate another candidate.','command':'/framework-audit improvement '+row['name']+': review the two blocked candidates and report remaining blockers; do not draft another.'}
+    if draft:
+        return {'stage':'evaluate_candidate','title':'Evaluate the candidate','detail':'Prepare the candidate result template, then run only already-authorized evaluations.','command':command+'prepare-eval --skill '+row['name']+' --candidate '+draft[-1]['id']}
+    if row['behavior'] is None:
+        return {'stage':'run_evaluation','title':'Measure the baseline','detail':'Prepare a pinned result template; null grades cannot be imported as results.','command':command+'prepare-eval --skill '+row['name']}
+    if row['behavior']['score']==100:
+        return {'stage':'review_coverage','title':'Review evaluation coverage','detail':'All measured assertions pass. Inspect holdouts and trigger cases before changing instructions.','command':'/framework-audit skills '+row['name']+': review case coverage and held-out gaps; preserve passing behavior.'}
+    return {'stage':'draft_candidate','title':'Draft from observed failures','detail':'Use actual failed outputs to prepare at most two focused candidates.','command':'/framework-audit improvement '+row['name']+': inspect current failures and stop before promotion.'}
+
+
+def comparison_cards(root,proposal,evaluations):
+    valid=[e for e in evaluations if e['valid'] and e['kind']=='observed' and e['record']['skill']==proposal['skill']]
+    baseline=sorted([e for e in valid if e['record']['skill_sha256']==proposal['base_sha256']],key=lambda e:e['at'],reverse=True)
+    versions=sorted([e for e in valid if e['record']['skill_sha256']==proposal['candidate_sha256']],key=lambda e:e['at'],reverse=True)
+    result=[]
+    for version in versions[:3]:
+        if not baseline:break
+        matching=[e for e in baseline if all(e['record'][k]==version['record'][k] for k in ('suite_sha256','model','settings_sha256','cache_condition','evaluator'))]
+        old=(matching or baseline)[0];ids={'baseline_evaluation':old['id'],'candidate_evaluation':version['id']}
+        try:card=compare(root,proposal['id'],old['id'],version['id']);result.append({**ids,**card,'status':'review' if card['eligible'] else 'blocked'})
+        except (ValueError,OSError,KeyError,TypeError) as exc:result.append({**ids,'eligible':False,'status':'blocked','blockers':[str(exc)]})
+    return result
+
 def records(root):
     result=[]
     folder=root/BASE/'evaluations'
     for path in sorted(folder.glob('*.json')):
         data=load(root,path.relative_to(root).as_posix())
+        validate_envelope(data)
         require(data.get('id')==path.stem and path.stem==sha(encode(data['record']))[:20],'evaluation identity changed')
         try:summary,_=validate_record(root,data['record']);summary['valid']=True
         except (ValueError,OSError,KeyError,TypeError) as exc:
@@ -159,7 +217,9 @@ def collect(root):
         for path in sorted((root/BASE/'candidates').glob('*/proposal.json')):
             proposal,content,_=candidate(root,path.parent.name)
             if proposal['skill']==row['name']:
-                proposal=dict(proposal);proposal['lifecycle']='rolled_back' if engine.safe(root,f'{BASE}/rollbacks/{proposal["id"]}.json').exists() else 'promoted' if engine.safe(root,f'{BASE}/promotions/{proposal["id"]}.json').exists() else 'draft';proposal['stale']=proposal['base_sha256']!=row['skill_sha256'];proposal['structural_score']=inspect(root,row['name'],content)['structural_score'];proposal['diff']=read(root,f'{BASE}/candidates/{proposal["id"]}/diff.patch').decode();row['candidates'].append(proposal)
+                proposal=dict(proposal);proposal['lifecycle']='rolled_back' if engine.safe(root,f'{BASE}/rollbacks/{proposal["id"]}.json').exists() else 'promoted' if engine.safe(root,f'{BASE}/promotions/{proposal["id"]}.json').exists() else 'draft';proposal['stale']=proposal['base_sha256']!=row['skill_sha256'];proposal['structural_score']=inspect(root,row['name'],content)['structural_score'];proposal['diff']=read(root,f'{BASE}/candidates/{proposal["id"]}/diff.patch').decode();proposal['comparisons']=comparison_cards(root,proposal,ev);row['candidates'].append(proposal)
+        row['next_action']=next_action(row)
+        row['evaluation_template']=prepare_eval(root,row['name']) if next(c for c in row['checks'] if c['id']=='suite')['passed'] else None
     return {'schema_version':1,'at':now(),'rubric':'foundry-structure-v1','skills':rows,'limits':'Structural heuristics and user-supplied observed assertion results are separate. Missing results are NOT_MEASURED. No model calls, scheduler, installs or automatic promotion.'}
 
 def bundle(files,data=None):
@@ -212,7 +272,9 @@ def import_eval(root,source):
             require(inspect(root,name,content)['skill_sha256']==proposal['candidate_sha256'],'candidate resources changed');known.add(proposal['candidate_sha256'])
     require(record['skill_sha256'] in known,'result is not bound to current skill or a current candidate')
     eid=sha(encode(record))[:20];rel=f'{BASE}/evaluations/{eid}.json'
-    if not engine.safe(root,rel).exists():write(root,{rel:encode({'id':eid,'at':now(),'record':record})})
+    if engine.safe(root,rel).exists():
+        stored=load(root,rel);validate_envelope(stored);require(stored['id']==eid and stored['record']==record,'existing evaluation identity changed')
+    else:write(root,{rel:encode({'id':eid,'at':now(),'record':record})})
     return {'id':eid,**summary}
 
 def propose(root,name,source,reason):
@@ -241,7 +303,13 @@ def compare(root,cid,baseline_id,candidate_id):
     require(all(a[k]==b[k] for k in ('suite_sha256','model','settings_sha256','cache_condition','evaluator')) and set(aa)==set(bb),'evaluation conditions/cases/repetitions differ')
     regressions=[k for k in aa if aa[k] and not bb[k]]
     improved=sb['passed']>sa['passed']
-    return {'eligible':not regressions and improved and all(c['passed'] for c in new['checks']),'baseline_score':sa['score'],'candidate_score':sb['score'],'regressions':regressions,'structural_score':new['structural_score'],'limits':'Paired supplied grades, not independent proof of generalization or cost improvement.'}
+    blockers=[]
+    if not improved:blockers.append('No increase in passing assertions')
+    if regressions:blockers.append('Previously passing assertions regressed')
+    if not all(c['passed'] for c in new['checks']):blockers.append('Candidate structural gates failed')
+    metrics={key:{'baseline':a[key],'candidate':b[key],'delta':b[key]-a[key] if a[key] is not None and b[key] is not None else None} for key in ('tokens','latency_seconds')}
+    changes=[{'case_id':cid,'assertion':assertion,'repetition':r,'baseline_passed':aa[(cid,assertion,r)],'candidate_passed':bb[(cid,assertion,r)],'change':'improved' if not aa[(cid,assertion,r)] and bb[(cid,assertion,r)] else 'regressed' if aa[(cid,assertion,r)] and not bb[(cid,assertion,r)] else 'unchanged_pass' if aa[(cid,assertion,r)] else 'unchanged_fail'} for cid,assertion,r in sorted(aa)]
+    return {'eligible':not blockers,'baseline_score':sa['score'],'candidate_score':sb['score'],'regressions':regressions,'blockers':blockers,'assertion_changes':changes,'metrics':metrics,'conditions':{k:a[k] for k in ('suite_sha256','model','settings_sha256','cache_condition','evaluator')},'structural_score':new['structural_score'],'limits':'Paired supplied grades, not independent proof of generalization or cost improvement.'}
 
 def promote(root,cid,baseline_id,candidate_id,reviewer,apply):
     result=compare(root,cid,baseline_id,candidate_id);require(result['eligible'],'no improvement or regression/structural failure; promotion blocked')
@@ -264,6 +332,7 @@ def main():
     commands=parser.add_subparsers(dest='command',required=True)
     commands.add_parser('check')
     p=commands.add_parser('scan');p.add_argument('--apply',action='store_true')
+    p=commands.add_parser('prepare-eval');p.add_argument('--skill',required=True);p.add_argument('--candidate');p.add_argument('--repetitions',type=int,default=1)
     p=commands.add_parser('seed');p.add_argument('--skill',required=True);p.add_argument('--apply',action='store_true')
     p=commands.add_parser('import-eval');p.add_argument('--record',required=True)
     p=commands.add_parser('propose');p.add_argument('--skill',required=True);p.add_argument('--file',required=True);p.add_argument('--reason',required=True)
@@ -280,6 +349,7 @@ def main():
                 snapshot={'at':result['at'],'rubric':result['rubric'],'skills':[{k:r[k] for k in ('name','skill_sha256','structural_score')} for r in result['skills']]}
                 write(root,{f'{BASE}/scans/{sha(encode(snapshot))[:20]}.json':encode(snapshot)});render(root,result)
         elif args.command=='check':result=check_dashboard(root)
+        elif args.command=='prepare-eval':result=prepare_eval(root,args.skill,args.candidate,args.repetitions)
         elif args.command=='seed':
             result=seed(root,args.skill)
             if args.apply:write(root,{f'.claude/skills/{args.skill}/evals/evals.json':encode(result)})

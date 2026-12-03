@@ -22,3 +22,6 @@ Install a competing dashboard/orchestrator or official skill-creator automatical
 
 ## Evidence
 [Dashboard guide](../../skill-dashboard.md), [native improvement procedure](../../../.claude/framework/skill-improvement.md), [source research](../../../reports/evidence/skill-lab-sources.json), tests/test_skill_lab.py and [qualification report](../../../reports/SKILL-LAB-VALIDATION.md). Official sources were inspected read-only. The video title was accessible; full screens/transcript were unavailable, so no exact reproduction is claimed. Installed Claude Code 2.1.332 is inventory evidence, not native evaluation compatibility.
+
+## Usability addendum — 2026-12-03
+Keep the same local-only ownership and execution boundaries. Add read-only pinned ungraded result preparation, explicit per-skill next actions, bounded comparison summaries and assertion/metric views using the existing comparison gate. Tighten stored envelope validation so extra metadata cannot override validated scores. Prepared templates and conditional UI test fixtures are not observed execution. No new native skill, runner, model job, server or dependency. Evidence: [follow-up qualification](../../../reports/SKILL-LAB-V2-VALIDATION.md).

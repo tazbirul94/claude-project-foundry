@@ -137,3 +137,54 @@ class SkillLabTests(unittest.TestCase):
         with self.assertRaises(ValueError):lab.check_dashboard(self.root)
         self.put(self.rel,self.original);p=self.root/'.claude/framework/dashboard-assets/dashboard.js';p.write_text(p.read_text()+'\n// changed\n')
         with self.assertRaises(ValueError):lab.check_dashboard(self.root)
+
+    def test_prepare_eval_pins_exact_suite_and_never_grades(self):
+        self.suite();before={p:p.read_bytes() for p in self.root.rglob('*') if p.is_file()}
+        record=lab.prepare_eval(self.root,self.name,repetitions=2)
+        self.assertEqual(len(record['cases']),8);self.assertEqual(record['skill_sha256'],lab.inspect(self.root,self.name)['skill_sha256']);self.assertEqual(record['suite_sha256'],lab.suite(self.root,self.name)[0])
+        self.assertTrue(all(c['passed'] is None and c['evidence_sha256'] is None for c in record['cases']));self.assertEqual(before,{p:p.read_bytes() for p in self.root.rglob('*') if p.is_file()})
+        with self.assertRaises(ValueError):lab.validate_record(self.root,record)
+    def test_prepare_eval_candidate_and_bounds(self):
+        self.suite();p=self.proposed();self.assertEqual(lab.prepare_eval(self.root,self.name,p['id'])['skill_sha256'],p['candidate_sha256'])
+        for n in (0,21,True):
+            with self.assertRaises(ValueError):lab.prepare_eval(self.root,self.name,repetitions=n)
+        self.put(self.rel,self.original+b'\nChanged\n')
+        with self.assertRaises(ValueError):lab.prepare_eval(self.root,self.name,p['id'])
+    def test_comparison_explains_assertions_and_measured_deltas(self):
+        self.suite();p=self.proposed();a=self.record();a['tokens']=100;a['latency_seconds']=5
+        b=self.record(p['candidate_sha256'],[True]*4);b['tokens']=130;b['latency_seconds']=4
+        result=lab.compare(self.root,p['id'],self.imported(a),self.imported(b))
+        self.assertTrue(result['eligible']);self.assertEqual(result['blockers'],[]);self.assertEqual(result['metrics']['tokens']['delta'],30);self.assertEqual(result['metrics']['latency_seconds']['delta'],-1)
+        self.assertEqual(sum(r['change']=='improved' for r in result['assertion_changes']),1)
+    def test_comparison_missing_measurements_are_null_not_zero(self):
+        p,a,b=self.pair();result=lab.compare(self.root,p['id'],a,b)
+        self.assertIsNone(result['metrics']['tokens']['delta']);self.assertIsNone(result['metrics']['latency_seconds']['delta'])
+    def test_result_wrapper_cannot_override_validated_scores(self):
+        self.suite();eid=self.imported(self.record());path=self.root/f'{lab.BASE}/evaluations/{eid}.json';wrapper=json.loads(path.read_text());wrapper.update(score=100,valid=True);path.write_bytes(lab.encode(wrapper))
+        with self.assertRaises(ValueError):lab.collect(self.root)
+        with self.assertRaises(ValueError):self.imported(self.record())
+    def test_malformed_suite_and_schema_fail_closed(self):
+        for bad in (None,[],{'skill_name':self.name,'evals':[None,None]}):
+            self.put('.claude/skills/unit-testing/evals/evals.json',bad)
+            self.assertFalse(lab.inspect(self.root,self.name)['checks'][-1]['passed'])
+        self.suite();r=self.record();r['schema_version']=True
+        with self.assertRaises(ValueError):lab.validate_record(self.root,r)
+        r=self.record();r['evaluator']='   '
+        with self.assertRaises(ValueError):lab.validate_record(self.root,r)
+    def test_next_action_progresses_from_definition_to_review(self):
+        def current():return next(r for r in lab.collect(self.root)['skills'] if r['name']==self.name)
+        self.assertEqual(current()['next_action']['stage'],'define_evaluations');self.assertIsNone(current()['evaluation_template'])
+        self.suite();self.assertEqual(current()['next_action']['stage'],'run_evaluation');self.assertIsNotNone(current()['evaluation_template'])
+        p,a,b=self.pair();row=current();self.assertEqual(row['next_action']['stage'],'review_candidate');self.assertTrue(row['candidates'][0]['comparisons'][0]['eligible'])
+        lab.promote(self.root,p['id'],a,b,'Reviewer',True);self.assertEqual(current()['next_action']['stage'],'review_coverage')
+    def test_blocked_comparison_is_visible_without_crashing_inventory(self):
+        self.suite();p=self.proposed();a=self.imported(self.record());r=self.record(p['candidate_sha256'],[True]*4);r['model']='different';self.imported(r)
+        row=next(r for r in lab.collect(self.root)['skills'] if r['name']==self.name);card=row['candidates'][0]['comparisons'][0]
+        self.assertFalse(card['eligible']);self.assertIn('conditions',card['blockers'][0]);self.assertEqual(row['next_action']['stage'],'evaluate_candidate')
+
+    def test_two_blocked_candidates_require_stopping(self):
+        self.suite();self.imported(self.record())
+        for suffix in ('First focused attempt.','Second focused attempt.'):
+            proposal=self.proposed(suffix);self.imported(self.record(proposal['candidate_sha256']))
+        row=next(r for r in lab.collect(self.root)['skills'] if r['name']==self.name)
+        self.assertEqual(row['next_action']['stage'],'stop_for_review');self.assertEqual(len(row['candidates']),2)

@@ -44,7 +44,16 @@ The documented subset follows the [Agent Skills evaluation case shape](https://a
 
 For actual model execution, use your approved evaluation process, fresh isolated sessions, or official skill-creator when already installed and authorized. Use the same suite, model, settings, cache conditions and repetitions for baseline and candidate. Obtain cost/credential/installation authorization where missing. The existing session may draft a candidate without invoking another model.
 
-Store reviewed outputs/transcripts under `docs/project/skill-lab/artifacts/`. Create a **Foundry-specific result envelope** using [the annotated placeholder template](../.claude/framework/templates/skill-evaluation.example.json). Replace every placeholder, set `kind` to `observed` only for actually executed evaluations, and include every case/assertion for every repetition. Never turn a NOT_RUN case into a failed/passing measured assertion; complete the run first. `tokens` and `latency_seconds` stay `null` if unknown.
+### Prepare a pinned result template
+
+```sh
+python3 .claude/framework/skill_lab.py prepare-eval --skill unit-testing
+python3 .claude/framework/skill_lab.py prepare-eval --skill unit-testing --candidate CANDIDATE_ID --repetitions 3
+```
+
+This read-only command fills the actual skill/suite hashes, case IDs, exact assertion text, repetition set and suggested artifact paths. It leaves grades, evidence hashes and execution provenance **null**. The resulting JSON cannot be imported until actual results and provenance are supplied. It starts as `synthetic`; change that only when recording a genuinely executed run. A missing suite or stale candidate stops preparation. With a suite already defined, the dashboard's Evidence tab offers **Download evaluation template** for the selected snapshot; regenerate after a source/suite edit.
+
+Store reviewed outputs/transcripts under `docs/project/skill-lab/artifacts/`. Use the prepared JSON above as the **Foundry-specific result envelope**, or consult [the annotated placeholder template](../.claude/framework/templates/skill-evaluation.example.json). Replace every placeholder, set `kind` to `observed` only for actually executed evaluations, and include every case/assertion for every repetition. Never turn a NOT_RUN case into a failed/passing measured assertion; complete the run first. `tokens` and `latency_seconds` stay `null` if unknown.
 
 ```sh
 python3 .claude/framework/skill_lab.py import-eval --record docs/project/skill-lab/artifacts/baseline-result.json
@@ -82,6 +91,30 @@ python3 .claude/framework/skill_lab.py compare --candidate CANDIDATE_ID --baseli
 
 Candidates include actual `SKILL.md`, baseline bytes, reason and unified diff under `docs/project/skill-lab/candidates/`. They must pass structural gates except the still-missing suite gate at draft time. Promotion requires all structural criteria, complete paired observed evaluations with identical conditions, more passing assertions, and **no previously passing assertion becoming a failure**. A tie is not an improvement. The limit is two distinct candidates per baseline skill-tree revision. No reset/delete command is provided to evade it.
 
+## Read comparisons and next actions
+
+The selected skill shows a specific next step: fix structural gaps, define cases, measure the baseline, evaluate a draft, review a passing comparison, review coverage, or stop after two blocked candidates. The table action opens the relevant tab. Selected skill/tab links can be bookmarked; hash links stay local and do not persist scores.
+
+Candidate details include up to three recent observed comparisons. They prefer the newest matching baseline conditions; when none matches, they show the mismatch as blocked rather than comparing unlike runs. Assertion rows show before/after PASS or FAIL, with improvements and regressions distinguished. Token and elapsed-second changes appear separately; an unavailable measurement stays **not measured**, not zero. A passing gate says **Ready for human review**, not promoted or independently verified. CLI `compare` returns the same assertion changes, metric values/deltas and blockers. It performs no promotion.
+
+## Command arguments
+
+All paths are project-relative and stay inside the selected `--root` (default current directory). This CLI is separate from natural-language `/framework-audit` arguments.
+
+| Command | Required arguments | Optional arguments and defaults | Effect |
+|---|---|---|---|
+| `scan` | None | `--apply` off | Print inventory; apply saves snapshot/dashboard |
+| `check` | None | None | Check freshness without writes |
+| `seed` | `--skill NAME` | `--apply` off | Preview/create a starter suite; refuses overwrite |
+| `prepare-eval` | `--skill NAME` | `--candidate ID`; `--repetitions 1` (1..20) | Print an ungraded revision-bound result template |
+| `import-eval` | `--record PATH` | None | Validate/store complete supplied grades and artifact hashes |
+| `propose` | `--skill NAME`, `--file PATH`, `--reason TEXT` | None | Store isolated candidate, baseline and diff |
+| `compare` | `--candidate ID`, `--baseline-eval ID`, `--candidate-eval ID` | None | Read-only paired comparison |
+| `promote` | Same three IDs plus `--reviewer NAME` | `--apply` off | Preview/apply a reviewed eligible candidate |
+| `rollback` | `--candidate ID` | `--apply` off | Preview/restore exact unchanged promoted baseline |
+
+Place the global `--root PATH` before the command. No command starts a model or installs dependencies.
+
 ## Review, promote or roll back
 
 ```sh
@@ -102,3 +135,5 @@ Clean boilerplates include the helper, template and assets. Generate their dashb
 The supplied video identifies dynamic Claude workflows; a full transcript/screens were unavailable during this implementation. The design is an original Foundry interface grounded in [official evaluation guidance](https://code.claude.com/docs/en/skills#evaluate-and-iterate-on-a-skill) and [Anthropic's evaluation/benchmarking article](https://claude.com/resources/articles/improving-skill-creator-test-measure-and-refine-agent-skills), not a claim to have reproduced unseen video features.
 
 Design rationale: [ADR-0012](framework/adr/0012-skill-evidence-dashboard.md). Local evidence and qualification: [skill lab validation](../reports/SKILL-LAB-VALIDATION.md).
+
+Follow-up qualification: [usability, comparison and result-integrity checks](../reports/SKILL-LAB-V2-VALIDATION.md).

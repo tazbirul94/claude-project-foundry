@@ -1,5 +1,11 @@
 # Changelog
 
+## Skill lab preparation and comparisons — 2026-12-03
+- Added pinned, ungraded baseline/candidate result templates and dashboard downloads; missing grades/provenance remain null and cannot be imported.
+- Added concrete next actions, bookmarked skill/tabs, assertion-level comparisons, explicit blockers and separate token/time deltas.
+- Rejected unexpected result-envelope fields that could override displayed validated scores; hardened malformed suite/schema/provenance handling.
+- Validated with 166 regression tests and source/export desktop/mobile browser checks. Real source behavior remains unmeasured; no automatic promotion or model execution added.
+
 ## Skill evidence dashboard — 2026-12-02
 - Added a searchable offline inventory with a versioned structural rubric, revision history, separate observed assertion results, local evidence and candidate diffs.
 - Added complete result imports, frozen-suite paired comparisons, two-candidate limits, explicit reviewed promotion and hash-bound rollback through the existing audit skill.

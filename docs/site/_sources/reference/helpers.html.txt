@@ -85,4 +85,4 @@ Optional --root selects an existing project root; default current directory. Bui
 
 ## Skill lab
 
-`python3 .claude/framework/skill_lab.py scan --apply` refreshes the local skill dashboard and structural history. `seed`, `import-eval`, `propose`, `compare`, `promote` and `rollback` support evaluation definitions, supplied evidence and bounded candidate management. No model/network execution. [Full commands and argument contract](../skill-dashboard.md).
+`python3 .claude/framework/skill_lab.py scan --apply` refreshes the local skill dashboard and structural history. `seed`, `prepare-eval`, `import-eval`, `propose`, `compare`, `promote` and `rollback` support evaluation definitions, supplied evidence and bounded candidate management. No model/network execution. [Full commands and argument contract](../skill-dashboard.md).

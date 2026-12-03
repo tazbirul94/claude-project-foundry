@@ -1,3 +1,6 @@
+# Skill lab usability follow-up — 2026-12-03
+Completed: pinned ungraded evaluation templates, concrete workflow stages, comparison assertion/metric/blocker views, strict stored-result envelopes, and local/export/browser regression qualification. Next: author actual project-specific cases and collect authorized observed results; keep model-running, recurring automation and native/cross-platform qualification explicitly unverified. See reports/SKILL-LAB-V2-VALIDATION.md.
+
 # Skill evaluation dashboard milestone — 2026-12-02
 Implemented local inspection, transparent structural rubric/history, supplied observed assertion grades, offline review UI, candidate/diff lifecycle, two-candidate stopping rule and explicit promotion/rollback. Local qualification passed: 157 regression tests plus source/export diagnostics and browser checks. Deferred: live model evaluation, installed official skill-creator integration, authenticated grading/review, recurring jobs, multi-writer transactions and cross-platform/hosted qualification. See reports/SKILL-LAB-VALIDATION.md and docs/skill-dashboard.md.
 

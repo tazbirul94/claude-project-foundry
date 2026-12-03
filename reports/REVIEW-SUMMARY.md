@@ -1,3 +1,6 @@
+# Skill lab follow-up — 2026-12-03
+[Qualification and findings](SKILL-LAB-V2-VALIDATION.md): pinned ungraded preparation, explicit workflow stages, paired assertion/metric views and strict result envelopes. 166 regressions passed with local/source/export/browser checks; synthetic fixtures do not establish model behavior. Source observed behavior remains 0/15. No model job, installation or automatic promotion. Historical scope below is preserved.
+
 # Skill lab update — 2026-12-02
 [Dashboard qualification](SKILL-LAB-VALIDATION.md): local structure/observed-grade separation, bounded candidate lifecycle and portable offline UI. Actual behavior is NOT_MEASURED (0/15); structural scores are a separately defined heuristic, not a replacement for the framework scorecard. No installs/model calls/credentials/publication or automatic promotion. Final independent semantic review and live/cross-platform/hosted behavior remain unverified. Historical reports below preserve their original scope.
 
