@@ -5,6 +5,7 @@ Each page is specific to the actual runtime implementation: purpose, use/non-use
 
 | Skill | Responsibility |
 |---|---|
+| [/claude-bootstrap](claude-bootstrap.md) | Explicit unified discovery, infrastructure setup/review and bounded improvement entry point. |
 | [/project-kickoff](project-kickoff.md) | Turn a new product description into project records, explicit design choices and the first authorized implementation slice. |
 | [/design-interview](design-interview.md) | Ask a staged set of material design questions and record the actual options and custom details chosen before dependent code generation. |
 | [/architecture-design](architecture-design.md) | Turn requirements and recorded choices into justified system boundaries, applicable design principles and consequential ADRs. |
@@ -21,7 +22,7 @@ Each page is specific to the actual runtime implementation: purpose, use/non-use
 | [/n8n-workflow-integration](n8n-workflow-integration.md) | Add n8n automation to an existing application with versioned contracts, meaningful ADRs and controlled validation/release. |
 | [/framework-audit](framework-audit.md) | Explicitly audit a selected Foundry area using inspected artifacts, source contracts and deterministic evidence. |
 
-Fourteen skills are model-selection eligible; framework-audit is explicit-only. Invocation eligibility does not guarantee Claude will choose it. No skill adds allowed-tools/model metadata. Commands are skills; the template does not duplicate them in a legacy commands directory. See [native mechanisms](../native-mechanisms.md) and [old-name migration](../../skill-migration.md).
+Fourteen skills are model-selection eligible; framework-audit and claude-bootstrap are explicit-only. Invocation eligibility does not guarantee Claude will choose it. No skill adds allowed-tools/model metadata. Commands are skills; the template does not duplicate them in a legacy commands directory. See [native mechanisms](../native-mechanisms.md) and [old-name migration](../../skill-migration.md).
 
 Use [/iteration-review](iteration-review.md) after significant slices or for local security/MR review, source-bound evidence, ADR impact and bounded checklist lessons.
 

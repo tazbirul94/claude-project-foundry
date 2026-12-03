@@ -35,7 +35,7 @@ python3 .claude/framework/framework.py gate --execute
 Empty gates return NOT_CONFIGURED and exit 2. Passing framework tests or readiness is not passing application tests. review.py uses the same combined gate list when capturing source-bound receipts. An independent review remains a separate requirement; a command receipt is not a reviewer.
 
 ## Skills, hooks and evaluation
-Fifteen predefined native skills cover kickoff, discovery, design, architecture, backend scaffolding, implementation, unit/integration/load/performance testing, iteration/MR review, collaboration conflicts, status, n8n integration and framework audit. Detailed input contracts are in docs/engineering/skills/ and native procedures in .claude/skills/. Use `/skill-name` plus ordinary task text; hints are not a CLI parser.
+Sixteen predefined native skills cover kickoff, discovery, design, architecture, backend scaffolding, implementation, unit/integration/load/performance testing, iteration/MR review, collaboration conflicts, status, n8n integration and framework audit. Detailed input contracts are in docs/engineering/skills/ and native procedures in .claude/skills/. Use `/skill-name` plus ordinary task text; hints are not a CLI parser.
 
 SessionStart provides bounded setup/resume guidance. PreToolUse registers a narrow Read/Edit/Write path guard when hooks were included. Inspect actual .claude/settings.json; no permission grants, MCP server, automatic full-suite run, secret-scanner guarantee or global installation is supplied. Optional hooks remain subject to native trust and permission handling.
 

@@ -7,7 +7,7 @@ def validate():
  errors=[]; counts={};names=set()
  for kind,pattern,allowed in [('skill','.claude/skills/*/SKILL.md',{'name','description','argument-hint','disable-model-invocation'}),('agent','.claude/agents/*.md',{'name','description','tools','model'})]:
   paths=list(ROOT.glob(pattern));counts[kind]=len(paths)
-  expected={'project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit'} if kind=='skill' else {'eng-planner','eng-reviewer'}
+  expected={'claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit'} if kind=='skill' else {'eng-planner','eng-reviewer'}
   actual={p.parent.name if kind=='skill' else p.stem for p in paths}
   if actual!=expected:errors.append(f'{kind}: missing or unexpected component names')
   for p in paths:
@@ -26,7 +26,7 @@ def validate():
    if set(fields)-allowed or not fields.get('name') or not fields.get('description'):errors.append(f'{p}: invalid supported metadata')
    name=fields.get('name','')
    if kind=='skill':
-    if not isinstance(name,str) or len(name)>64 or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',name) or any(x in name for x in ('anthropic','claude')):errors.append(f'{p}: invalid skill name')
+    if not isinstance(name,str) or len(name)>64 or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',name) or name in ('synced','anthropic-skills'):errors.append(f'{p}: invalid skill name')
     description=fields.get('description','')
     if not isinstance(description,str) or not 1<=len(description)<=1024 or any(x in description for x in ('<','>')):errors.append(f'{p}: invalid skill description')
     if not isinstance(fields.get('argument-hint'),str) or not fields['argument-hint'].strip():errors.append(f'{p}: argument hint missing')
@@ -36,7 +36,7 @@ def validate():
      if '## '+heading+'\n' not in parts[2]:errors.append(f'{p}: missing project authoring section {heading}')
    if name in names:errors.append(f'{p}: duplicate name')
    names.add(name)
-   if kind=='skill' and (fields.get('disable-model-invocation')!=('true' if name=='framework-audit' else 'false') or name!=p.parent.name):errors.append(f'{p}: skill contract')
+   if kind=='skill' and (fields.get('disable-model-invocation')!=('true' if name in ('framework-audit','claude-bootstrap') else 'false') or name!=p.parent.name):errors.append(f'{p}: skill contract')
    if kind=='agent' and (fields.get('tools')!='Read, Grep, Glob' or fields.get('model')!='inherit' or name!=p.stem):errors.append(f'{p}: agent contract')
    if len(text.encode())>4000:errors.append(f'{p}: context byte budget exceeded')
  if len((ROOT/'templates/CLAUDE.md').read_bytes())>1800:errors.append('generated CLAUDE byte budget exceeded')

@@ -1,5 +1,10 @@
 # Changelog
 
+## claude-bootstrap entry skill — 2026-12-03
+- Added the explicit native entry point adapted from claude-bootstrap-prompt.md, with progressive mode, discovery, review, integration, feedback, evaluation, security and maintenance references.
+- Reused existing Foundry owners; added bounded discovery, source/span report validation and idempotent pending feedback storage.
+- Included the skill/helpers in clean and managed payloads, catalog, manuals and dashboard; recorded staged/global and live integration gaps explicitly.
+
 ## Reusable automation workspace — 2026-12-03
 - Added preview-first new/existing and solo/team workspace setup, readiness, exact ownership and rollback without native permission changes or check execution.
 - Added shared application gates with additive personal checks and unified execution/doctor/review-receipt loading; duplicate names fail closed.

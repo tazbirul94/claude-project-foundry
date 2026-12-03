@@ -1,0 +1,6 @@
+# Infrastructure architecture and safe setup
+Reuse Foundry's existing fifteen task skills plus this explicit entry point, two read-only agents, registered hooks and standalone helpers. The main conversation implements; bootstrap coordinates scoped owners rather than creating duplicate role trees. workspace.py configures new/existing mode, solo/team guidance and shared checks; it does not initialize an application or change permissions. Keep architecture/requirements choices in the project's existing records.
+
+A clean Foundry export is application-owned. Managed installations use the existing manifest/merge/rollback engine; preview upgrades from the matching reviewed source checkout and respect modified-file refusal. A copied single SKILL.md is not a self-contained global installation: this package requires Foundry helper/runtime assets. Stage it locally with the repository or clean export. Global installation needs explicit authorization, conflict review and a complete dependency-aware package; no global deployer is supplied by this skill.
+
+Read source .claude/framework/policy.md when present. For non-Foundry targets, discover and propose the reviewed local install first; do not invent available helper paths. Root CLAUDE stays short, references load progressively, and no existing app architecture is overwritten.

@@ -1,3 +1,6 @@
+# Unified bootstrap skill milestone — 2026-12-03
+Implemented explicit native entry skill, progressive mode references, current-source evidence/feedback helper and reuse of existing setup/review/eval owners. Local qualification passed: 191 regressions plus source/export discovery/dispatch/doctor/docs/dashboard/browser checks. Deferred global standalone deployer, native/model/upstream qualification, historical replay, automatic metrics/holdouts and recurring jobs are listed in reports/CLAUDE-BOOTSTRAP-SKILL-VALIDATION.md.
+
 # Professional automation workspace milestone — 2026-12-03
 Implemented coherent setup/readiness, new/existing modes, solo/team guidance, shared reviewed checks, licensing and reusable docs/community workflow. Local qualification passed: 179 regressions, standalone export/setup/check/rollback, startup packet and source/export browser checks. Deferred: live model/native-hook validation, actual project-stack onboarding, hosted CI/branch policies and broader platform qualification. See reports/AUTOMATION-TEMPLATE-VALIDATION.md.
 

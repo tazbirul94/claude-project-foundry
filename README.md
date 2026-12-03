@@ -54,6 +54,7 @@ Start Claude and use `/codebase-onboarding <scope>`. The existing mode preserves
 | Review and collaboration | `iteration-review`, `resolve-conflicts` | Security/claim/MR review, integration plans and conflict resolution |
 | Discovery and continuity | `codebase-onboarding`, `project-status` | Adopt existing code and resume from persistent state |
 | Automation integration | `n8n-workflow-integration` | Add a reviewed workflow to an existing project |
+| Unified bootstrap | `claude-bootstrap` | Explicit discovery, setup, review and bounded improvement modes |
 | Framework improvement | `framework-audit` and Skill Lab | Inspect, evaluate and improve skills through bounded candidates |
 | Native agents | Read-only `eng-planner`, `eng-reviewer` | Separate material design planning and significant-change review |
 | Native hooks | `SessionStart`, narrow `PreToolUse` guard | Setup/resume guidance and reviewed Read/Edit/Write path checks |

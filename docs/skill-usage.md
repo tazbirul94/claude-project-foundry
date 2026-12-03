@@ -2,7 +2,7 @@
 [Handbook](README.md) · [Skill index](reference/skills/README.md)
 
 ## How invocation works
-Open Claude Code at this repository's root and type `/skill-name` followed by ordinary task text. The fifteen skills now expose native `argument-hint` autocomplete guidance and receive the whole invocation through `$ARGUMENTS`. No skill invokes a shell with that text.
+Open Claude Code at this repository's root and type `/skill-name` followed by ordinary task text. The sixteen skills now expose native `argument-hint` autocomplete guidance and receive the whole invocation through `$ARGUMENTS`. No skill invokes a shell with that text.
 
 `<value>` marks information required for the indicated phase; `[value]` marks optional context in documentation. Do not type the brackets. These conventions describe the skill contract; they do not create a native parser or required-field validator. Inputs can be supplied in the invocation, previous conversation or inspected project records. Arguments can be a sentence or a multiline request. They are not Python CLI flags, and quoting is not required merely because the request contains spaces.
 
@@ -67,3 +67,5 @@ The [catalog](reference/catalog.json) is a documentation/QA index. Its input fie
 
 ## Authoring and verification
 See [authoring guidance](best-practices/skills.md), [official Claude Code skills](https://code.claude.com/docs/en/skills) and [Anthropic authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices). Sources were checked against installed CLI 2.1.332 on 2026-12-01. Documentation/inventory checks do not prove native autocomplete rendering or model behavior. Forty-six prepared semantic scenarios remain NOT_RUN until an authorized live evaluation; no multi-model qualification or performance claim is made.
+
+Use [/claude-bootstrap](reference/skills/claude-bootstrap.md) for unified explicit infrastructure discovery/init/plan/review/feedback/improve/evaluate/maintain/upgrade/rollback/doctor/status. plan is read-only; the helper CLI is separate from natural-language modes.

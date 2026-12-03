@@ -75,7 +75,7 @@ The main conversation implements; the existing planner/reviewer support substant
 | Mechanism | Responsibility | Read more |
 |---|---|---|
 | CLAUDE.md | Short project guidance and boundaries | [Project structure](project-structure.md) |
-| Skill | A scoped procedure and input contract | [All fifteen skills](reference/skills/README.md) |
+| Skill | A scoped procedure and input contract | [All sixteen skills](reference/skills/README.md) |
 | Agent | Scoped independent planning/review | [Planner](reference/agents/eng-planner.md), [reviewer](reference/agents/eng-reviewer.md) |
 | Hook/settings | Registered events and actual configuration | [Native mechanisms](reference/native-mechanisms.md), [configuration](reference/configuration.md) |
 | Helpers/gates | Deterministic local checks and explicitly reviewed commands | [CLI reference](reference/helpers.md) |

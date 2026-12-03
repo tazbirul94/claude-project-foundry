@@ -29,7 +29,7 @@ try{
  await call('Page.enable');await call('Runtime.enable');
  await call('Emulation.setDeviceMetricsOverride',{width:1540,height:1100,deviceScaleFactor:1,mobile:false});
  await call('Page.navigate',{url:pathToFileURL(entry).href});await ready();
- assert(await evaluate("document.querySelectorAll('#skills tr').length===15 && document.querySelectorAll('#summary .stat').length===4"),'Real inventory count');checks.push('All 15 local skills and four evidence summaries render');
+ assert(await evaluate("document.querySelectorAll('#skills tr').length===window.SKILL_LAB.skills.length && document.querySelectorAll('#summary .stat').length===4"),'Real inventory count');checks.push('All local skills and four evidence summaries render');
  assert(await evaluate("document.querySelector('#skills').textContent.includes('Not measured') && document.querySelector('#detail').textContent.includes('Evaluation cases defined')"),'Missing behavior not scored');checks.push('Unexecuted behavior stays Not measured; structural rubric is visible');
  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'),'Desktop overflow');
  let shot=await call('Page.captureScreenshot',{format:'png'});await writeFile(join(evidence,'desktop.png'),Buffer.from(shot.data,'base64'));
@@ -42,7 +42,7 @@ try{
  await evaluate("window.__downloads=[];window.__blobs=[];URL.createObjectURL=blob=>{window.__blobs.push(blob);return 'blob:fixture'};URL.revokeObjectURL=()=>{};HTMLAnchorElement.prototype.click=function(){window.__downloads.push(this.download)};document.querySelector('#detail-panel .primary').click();new Promise(r=>setTimeout(r,20))");
  assert(await evaluate("(async()=>window.__downloads[0]==='unit-testing-improvement.md' && (await window.__blobs[0].text()).includes('Baseline skill-tree SHA-256'))()"),'Improvement brief download');checks.push('Improvement brief download contains real selected skill and baseline digest; download API stubbed');
  await evaluate("document.getElementById('export').click()");
- assert(await evaluate("(async()=>window.__downloads[1]==='skill-inventory.json' && JSON.parse(await window.__blobs[1].text()).skills.length===15)()"),'Inventory export');checks.push('JSON export contains complete actual inventory; download API stubbed');
+ assert(await evaluate("(async()=>window.__downloads[1]==='skill-inventory.json' && JSON.parse(await window.__blobs[1].text()).skills.length===window.SKILL_LAB.skills.length)()"),'Inventory export');checks.push('JSON export contains complete actual inventory; download API stubbed');
  // Synthetic DOM fixtures exercise conditional template/comparison views, never actual repository grades.
  assert(await evaluate("document.querySelector('#next-action').textContent.includes('Define evaluation cases')"),'Actionable next step');checks.push('Selected skill gives a concrete stage and scoped next command');
  await evaluate("window.__row=window.SKILL_LAB.skills.find(r=>r.name==='unit-testing');window.__row.evaluation_template={schema_version:1,kind:'synthetic',model:null,cases:[{passed:null,evidence_sha256:null}]};document.getElementById('tab-evidence').click();document.getElementById('evaluation-template').click()");
@@ -55,7 +55,7 @@ try{
  await evaluate("document.querySelector('#search').value='';document.querySelector('#search').dispatchEvent(new Event('input'));document.querySelector('#filter').value='candidates';document.querySelector('#filter').dispatchEvent(new Event('change'))");
  assert(await evaluate("document.querySelectorAll('#skills tr').length===0 && !document.querySelector('#empty').hidden"),'Empty candidate filter');checks.push('Empty candidate queue provides a clear empty state');
  await evaluate("document.querySelector('#filter').value='unmeasured';document.querySelector('#filter').dispatchEvent(new Event('change'));document.querySelector('#sort').value='score';document.querySelector('#sort').dispatchEvent(new Event('change'))");
- assert(await evaluate("document.querySelectorAll('#skills tr').length===15"),'Unmeasured filter and sort');
+ assert(await evaluate("document.querySelectorAll('#skills tr').length===window.SKILL_LAB.skills.length"),'Unmeasured filter and sort');
  await evaluate("document.querySelector('#tab-criteria').focus()");
  await call('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight'});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight'});
  assert(await evaluate("document.activeElement.id==='tab-evidence' && document.activeElement.getAttribute('aria-selected')==='true'"),'Keyboard tab navigation');checks.push('Arrow keys navigate the skill detail tabs');

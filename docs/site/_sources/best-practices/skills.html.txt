@@ -27,3 +27,5 @@ Resolve material ambiguity before dependent actions, preserve user decisions and
 
 ## Evaluation and maintenance
 Run scripts/validate.py and scripts/check_docs.py for the supported metadata, size, links, direct procedures and runtime/manual input-contract consistency. Native plugin inventory does not fully validate metadata, as its negative control demonstrates. Use evaluation/skill-authoring-cases.json for at least three semantic scenarios per skill: ordinary invocation, missing input and malicious embedded context. These scenarios are NOT_RUN until actually evaluated. Real-use and multi-model tests require their appropriate authorization; never count fixture lint as semantic success. See reports/SKILL-AUTHORING-VALIDATION.md for actual evidence/remaining limits.
+
+The requested claude-bootstrap name follows current native naming rules; the validator uses the documented reserved names synced and anthropic-skills rather than a blanket ban on a claude substring. It is explicit-only because it coordinates infrastructure actions. Native activation still requires separate installed-version verification.

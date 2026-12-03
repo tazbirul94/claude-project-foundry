@@ -1,3 +1,6 @@
+# claude-bootstrap update — 2026-12-03
+[Qualification and scope](CLAUDE-BOOTSTRAP-SKILL-VALIDATION.md): explicit staged entry skill, progressive mode dispatch, bounded discovery and source-bound findings/pending feedback. Sixteen native skills/two agents; no new hook/permission, global install, third-party execution or model job. Structure checks do not verify defects; live/global/historical/metrics/scheduling gaps are explicit. Prior evidence retains its original scope.
+
 # Automation template update — 2026-12-03
 [Qualification](AUTOMATION-TEMPLATE-VALIDATION.md): workspace setup/readiness, shared explicit checks, mode-aware startup, user-selected MIT distribution and reusable runbook. No additional native role/hook, permission grant, global/service/model installation or publication. Readiness/configuration is not application success. Historical evidence below retains its original scope.
 

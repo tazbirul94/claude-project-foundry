@@ -1,0 +1,6 @@
+# Maintenance, upgrade and rollback
+After a review, validate evidence, deduplicate findings and propose relevant follow-ups without changing approved requirements. After verified feedback, propose lessons and regression fixtures; feedback storage alone does not verify a lesson. Weekly/monthly schedules in the source prompt are desired operating cadences, not installed jobs. maintain is an on-demand review/proposal mode; no scheduler is configured.
+
+Review retention candidates before archival/deletion. Keep curated fixtures/approved lessons/versioned definitions in Git; use approved artifacts/storage for large raw output. Do not erase raw evidence merely to make metrics look better. n8n integration is optional through the existing n8n-workflow-integration skill and requires target contracts/authorization.
+
+upgrade distinguishes source-owned, managed-installed and clean-boilerplate distributions. Inspect supported updater/version and preview first; no third-party/global updater is bundled. rollback selects setup, managed install or candidate ownership, previews exact paths and refuses modified/unowned content. No Git reset or automatic commits. Global reuse remains staged as a project-local skill/runtime bundle until a dependency-aware global installation is explicitly authorized and implemented.

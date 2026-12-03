@@ -1,0 +1,8 @@
+{
+  "finding_id": "F-001",
+  "finding_sha256": "REPLACE_WITH_SHA256_OF_SORTED_INDENT2_JSON_PLUS_NEWLINE_FINDING",
+  "revision": "REPLACE_WITH_FINDING_REVISION",
+  "kind": "uncertain",
+  "reason": "REPLACE_WITH_ACTUAL_FEEDBACK_AND_EVIDENCE",
+  "reviewer": "REPLACE_WITH_ACTUAL_ATTRIBUTION"
+}

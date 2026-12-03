@@ -1,6 +1,34 @@
 {
   "skills": [
     {
+      "name": "claude-bootstrap",
+      "source": ".claude/skills/claude-bootstrap/SKILL.md",
+      "guide": "docs/reference/skills/claude-bootstrap.md",
+      "invocation": "/claude-bootstrap",
+      "model_invocation": false,
+      "argument_hint": "[mode] [scope or goal]",
+      "inputs": [
+        {
+          "name": "mode",
+          "required": "Optional",
+          "when_omitted": "Discover safely, propose missing setup, then scope an initial review; never invent application code."
+        },
+        {
+          "name": "scope or goal",
+          "required": "Required before dependent changes",
+          "when_omitted": "Inspect repository/context; ask only unresolved material scope or product questions."
+        },
+        {
+          "name": "target and authorization",
+          "required": "Required before installation or publication",
+          "when_omitted": "Use the current repository; global/third-party/destructive/paid or remote actions require explicit authorization."
+        }
+      ],
+      "no_arguments": "Inspect the current repository and existing infrastructure, propose only missing setup, and review actual code when scope is clear. Empty projects receive setup guidance, not invented findings.",
+      "minimal_example": "/claude-bootstrap",
+      "full_example": "/claude-bootstrap review diff Inspect the current changes for authorization, idempotency and missing tests. Preserve application code and report only evidence-backed findings."
+    },
+    {
       "name": "project-kickoff",
       "source": ".claude/skills/project-kickoff/SKILL.md",
       "guide": "docs/reference/skills/project-kickoff.md",
