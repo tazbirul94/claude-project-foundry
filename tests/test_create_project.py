@@ -37,6 +37,10 @@ class BoilerplateTests(unittest.TestCase):
         self.assertTrue((self.root/'docs/site/index.html').is_file())
         self.assertTrue((self.root/'.claude/framework/skill_lab.py').is_file())
         self.assertTrue((self.root/'.claude/framework/dashboard-assets/dashboard.js').is_file())
+        self.assertEqual((self.root/'.claude/framework/LICENSE.md').read_bytes(),(ROOT/'LICENSE.md').read_bytes())
+        self.assertTrue((self.root/'.claude/framework/workspace.py').is_file())
+        self.assertTrue((self.root/'docs/engineering/automation.md').is_file())
+        self.assertFalse((self.root/'.claude/framework/automation.json').exists())
         self.assertFalse((self.root/'docs/project/skill-lab').exists())
         self.assertFalse((self.root/'docs/skill-dashboard').exists())
         self.assertEqual((self.root/'STATE.md').read_bytes(),(self.root/'.claude/framework/templates/project/STATE.md.seed.md').read_bytes())
@@ -89,6 +93,11 @@ class BoilerplateTests(unittest.TestCase):
         lab_data=json.loads(lab_run.stdout);self.assertEqual(len(lab_data['skills']),15)
         self.assertTrue(all(r['behavior'] is None for r in lab_data['skills']))
         self.assertTrue((self.root/'docs/skill-dashboard/index.html').is_file())
+        workspace_run=subprocess.run([sys.executable,str(self.root/'.claude/framework/workspace.py'),'--root',str(self.root),'configure','--mode','new','--preset','team','--apply'],capture_output=True,text=True)
+        self.assertEqual(workspace_run.returncode,0,workspace_run.stdout+workspace_run.stderr)
+        status_run=subprocess.run([sys.executable,str(self.root/'.claude/framework/workspace.py'),'--root',str(self.root),'status'],capture_output=True,text=True)
+        self.assertEqual(status_run.returncode,0,status_run.stdout+status_run.stderr)
+        self.assertEqual(json.loads(status_run.stdout)['configuration']['preset'],'team')
         request=self.root/'docs/project-request.json'
         request.write_text(json.dumps({'schema_version':1,'name':'Booking API','description':'Team booking workflow','profiles':['go-echo'],'stack':{}}))
         p=subprocess.run([sys.executable,str(self.root/'.claude/framework/project.py'),'init','--spec','docs/project-request.json','--target',str(self.root),'--apply'],capture_output=True,text=True)
@@ -101,7 +110,9 @@ class BoilerplateTests(unittest.TestCase):
         source=self.root/'source';source.mkdir();target=self.root/'target';target.mkdir()
         for relative in ['.claude','scripts','templates','docs/reference']:
             shutil.copytree(ROOT/relative,source/relative,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-        for name in ['.gitignore','.gitattributes']:shutil.copyfile(ROOT/name,source/name)
+        for name in ('automation.json','gates.json','setup-manifest.json'):
+            (source/'.claude/framework'/name).write_text('{"private_source_choice":true}')
+        for name in ['.gitignore','.gitattributes','LICENSE.md']:shutil.copyfile(ROOT/name,source/name)
         env=dict(os.environ,GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_GLOBAL=os.devnull)
         subprocess.run(['git','init','-q',str(source)],check=True,env=env)
         subprocess.run(['git','-C',str(source),'add','--','.'],check=True,env=env)
@@ -111,6 +122,8 @@ class BoilerplateTests(unittest.TestCase):
         with patch.object(factory,'SOURCE',source),patch.object(factory.engine,'SOURCE',source):
             files=factory.build('Example',[],False)
         self.assertNotIn('.claude/framework/private-notes.txt',files)
+        for name in ('automation.json','gates.json','setup-manifest.json'):
+            self.assertNotIn('.claude/framework/'+name,files)
 
     def test_symlink_and_invalid_name_refused(self):
         link=self.root/'link';link.symlink_to(self.root,target_is_directory=True)

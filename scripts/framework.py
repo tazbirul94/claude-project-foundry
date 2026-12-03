@@ -60,10 +60,11 @@ def payload(profiles, hooks, tracked=None):
  for folder in ('agents','skills','framework'):
   for p in (SOURCE/'.claude'/folder).rglob('*'):
    rel=p.relative_to(SOURCE).as_posix()
-   if p.is_file() and '__pycache__' not in p.parts and not rel.startswith('.claude/framework/profiles/') and p.name not in ('template.json','config.json'):
+   if p.is_file() and '__pycache__' not in p.parts and not rel.startswith('.claude/framework/profiles/') and p.name not in ('template.json','config.json','automation.json','gates.json','setup-manifest.json'):
     if tracked is None or rel in tracked:result[rel]=source_bytes(rel)
+ result['.claude/framework/LICENSE.md']=source_bytes('LICENSE.md')
  result['.claude/framework/framework.py']=source_bytes('scripts/framework.py')
- for helper in ('project','design','review','collaboration','docs','skill_lab'):
+ for helper in ('project','design','review','collaboration','docs','skill_lab','workspace'):
   helper_source=SOURCE/f'scripts/{helper}.py'
   if not helper_source.is_file():raise ValueError(helper+' helper missing from source distribution')
   result[f'.claude/framework/{helper}.py']=source_bytes(f'scripts/{helper}.py')
@@ -160,7 +161,7 @@ def doctor(args):
   metadata=read_json(template)
   mode=metadata.get('mode')
   if mode not in ('project-template','project-boilerplate') or metadata.get('version')!=VERSION:issues.append('invalid template metadata')
-  required=['scripts/skill_lab.py','.claude/framework/skill_lab.py','.claude/framework/skill-improvement.md','.claude/framework/dashboard-assets/dashboard.css','.claude/framework/dashboard-assets/dashboard.js','scripts/docs.py','.claude/framework/docs.py','.claude/framework/docs-assets/book.css','.claude/framework/docs-assets/book.js','.claude/framework/testing.md','scripts/collaboration.py','.claude/framework/collaboration.py','.claude/framework/collaboration.md','scripts/review.py','.claude/framework/review.py','.claude/framework/review-pattern.md','.claude/framework/hooks/session_start.py','scripts/design.py','.claude/framework/design.py','.claude/framework/design-options.json','.claude/framework/design-interview.md','.claude/framework/templates/project/design.example.json','scripts/project.py','.claude/framework/project.py','scripts/framework.py','.claude/framework/framework.py','.claude/framework/config.json','.claude/framework/policy.md','.claude/framework/templates/project/adr.md']
+  required=['scripts/workspace.py','.claude/framework/workspace.py','scripts/skill_lab.py','.claude/framework/skill_lab.py','.claude/framework/skill-improvement.md','.claude/framework/dashboard-assets/dashboard.css','.claude/framework/dashboard-assets/dashboard.js','scripts/docs.py','.claude/framework/docs.py','.claude/framework/docs-assets/book.css','.claude/framework/docs-assets/book.js','.claude/framework/testing.md','scripts/collaboration.py','.claude/framework/collaboration.py','.claude/framework/collaboration.md','scripts/review.py','.claude/framework/review.py','.claude/framework/review-pattern.md','.claude/framework/hooks/session_start.py','scripts/design.py','.claude/framework/design.py','.claude/framework/design-options.json','.claude/framework/design-interview.md','.claude/framework/templates/project/design.example.json','scripts/project.py','.claude/framework/project.py','scripts/framework.py','.claude/framework/framework.py','.claude/framework/config.json','.claude/framework/policy.md','.claude/framework/templates/project/adr.md']
   required += [f'.claude/skills/{name}/SKILL.md' for name in ('project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit')]
   required += [f'.claude/framework/templates/{name}-test-plan.md' for name in ('unit','integration','load','performance')]
   required += [f'.claude/skills/{name}/references/workflow.md' for name in ('project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit')]
@@ -182,7 +183,7 @@ def doctor(args):
  if config.exists():
   c=read_json(config)
   local=safe(root,'.claude/framework.local.json')
-  if local.exists(): validate_gates(read_json(local))
+  project_gates(root)
   selected=c.get('profiles')
   if c.get('version')!=VERSION or not isinstance(selected,list) or not all(isinstance(p,str) and p in PROFILES for p in selected) or type(c.get('hooks')) is not bool:issues.append('invalid config')
  project=safe(root,'docs/project/config.json')
@@ -224,9 +225,18 @@ def validate_gates(c):
   names.add(g['name'])
  return c['gates']
 
+
+def project_gates(root):
+ gates=[]
+ for rel in ('.claude/framework/gates.json','.claude/framework.local.json'):
+  path=safe(root,rel)
+  if path.exists():gates.extend(validate_gates(read_json(path)))
+ if len({g['name'] for g in gates})!=len(gates):raise ValueError('duplicate gate name across shared/local configuration')
+ return gates
+
 def gate(args):
- root=target_path(args.target);local=safe(root,'.claude/framework.local.json');c=read_json(local) if local.exists() else {'gates':[]};results=[]
- gates=validate_gates(c)
+ root=target_path(args.target);results=[]
+ gates=project_gates(root)
  for g in gates:
   if not args.execute:results.append({'name':g['name'],'status':'NOT_RUN','argv':g['argv']});continue
   try:

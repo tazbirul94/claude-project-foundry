@@ -71,6 +71,8 @@ A fresh application workspace based on Claude Project Foundry. No backend stack,
 Requires Claude Code and Python 3.10+ as python3. Initialize your own local Git history before source-bound review/collaboration, then open Claude here:
 ```sh
 git init
+python3 .claude/framework/workspace.py configure --mode new --preset solo
+python3 .claude/framework/workspace.py configure --mode new --preset solo --apply
 claude
 ```
 Then describe the product, users, constraints and first acceptance criteria:
@@ -80,7 +82,7 @@ Then describe the product, users, constraints and first acceptance criteria:
 That line is a prompt template, not actual product requirements. Required skill inputs can come from the conversation; missing material choices must be asked. {hook_note}
 
 ## Engineering workflow
-[Open the styled handbook](docs/site/index.html) · [Skill usage and input contracts](docs/engineering/README.md) · [Project records](docs/project/README.md)
+[Workspace setup and daily workflow](docs/engineering/automation.md) · [Open the styled handbook](docs/site/index.html) · [Skill usage and input contracts](docs/engineering/README.md) · [Project records](docs/project/README.md)
 
 ```sh
 python3 .claude/framework/framework.py doctor
@@ -109,8 +111,10 @@ Use project-kickoff to capture the actual product brief, confirmed choices, arch
         table='| Input | Requirement | If omitted |\n|---|---|---|\n'+'\n'.join('| '+i['name']+' | '+i['required']+' | '+i['when_omitted']+' |' for i in entry['inputs'])
         files[f'docs/engineering/skills/{skill}.md']=(f'# /{skill}\n\n[Skill index](../README.md) · [Native instructions](../../../{source})\n\n## Inputs\n'+table+'\n\n**No arguments:** '+entry['no_arguments']+'\n\n## Examples\n```text\n'+entry['minimal_example']+'\n'+entry['full_example']+'\n```\n\nRequired information may come from inspected context. These are natural-language requests, not CLI flags. Inspect the linked native instructions for workflow, output, boundaries and direct procedures. Native invocation and semantic quality require actual verification; no results are supplied by this guide.\n').encode()
     rows += ['', '## Skill evaluation dashboard','Run `python3 .claude/framework/skill_lab.py scan --apply` and open `docs/skill-dashboard/index.html`. It inventories the actual local skills and separates structural inspection from imported observed evaluation results. Use `/framework-audit improvement SKILL_NAME` for the bounded candidate workflow. No model evaluation or automatic promotion is started by scanning. See [the skill lab procedure](../../.claude/framework/skill-improvement.md) and [result envelope](../../.claude/framework/templates/skill-evaluation.example.json) before importing results.','','## Available guidance',', '.join(profiles) if profiles else 'No stack profiles included.','Profiles are guidance, not installed stacks or confirmed architecture. All project selections start empty. Load only relevant profiles; add omitted guidance from the reviewed Foundry source when needed.','','## Evidence and updates','Application checks start NOT_CONFIGURED. Use the existing focused testing/review/collaboration skills; n8n integration needs verified target contracts and authorization before remote actions. No external MCP server/plugin is installed.','This distribution is application-owned, not a managed installation: uninstall/update commands are not an upgrade path. Review upstream changes from a separate Foundry source checkout and merge selected changes through project review. Git history, private/local settings, framework reports/research/tests and CI are not copied.','Provenance is in PROVENANCE.json. Content hashes are reference evidence, not signed attestations or an instruction to revert intentional customization.']
+    rows += ['', '## Workspace setup and license','[Automation runbook](automation.md) explains new/existing setup, solo/team presets, shared gates and explicit execution. [Framework MIT license](../../.claude/framework/LICENSE.md) covers included Foundry assets; choose your application license separately.']
     files['docs/engineering/README.md']=('\n'.join(rows)+'\n').encode()
     files['docs/engineering/writing-docs.md']=files['.claude/framework/templates/documentation-guide.md']
+    files['docs/engineering/automation.md']=files['.claude/framework/templates/automation-handbook.md']
     files.update(docs.bundle(files))
     # Closure checks apply only to Markdown links, not plain historical source pointers.
     for rel,data in files.items():

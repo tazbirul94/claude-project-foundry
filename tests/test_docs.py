@@ -27,7 +27,7 @@ class DocumentationRegressionTests(unittest.TestCase):
                          'profiles', 'templates', 'governance', 'validation', 'orchestration'):
             if (ROOT / relative).is_dir():
                 shutil.copytree(ROOT / relative, self.root / relative, ignore=ignored)
-        for name in ('README.md', 'CONTRIBUTING.md', 'STATE.md', 'ROADMAP.md'):
+        for name in ('README.md', 'CONTRIBUTING.md', 'STATE.md', 'ROADMAP.md', 'LICENSE.md', 'SECURITY.md', 'THIRD_PARTY_NOTICES.md'):
             shutil.copyfile(ROOT / name, self.root / name)
 
         shutil.copyfile(ROOT / '.claude/settings.json', self.root / '.claude/settings.json')

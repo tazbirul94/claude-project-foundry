@@ -1,103 +1,99 @@
 # Claude Project Foundry
 
-A Claude Code project template for building your application from a description, with requirement-driven architecture, design principles, ADRs, implementation workflows and verification.
+**A reusable Claude Code automation template for deliberate engineering.**
 
-[Open the styled handbook](docs/site/index.html) · [Build/read documentation](docs/documentation-style.md)
+Clone it, bring your project, and work through requirements, architecture, implementation, testing and review with predefined native skills, hooks and agents. Keep decisions, task state and verification beside the code.
 
-## Use as boilerplate
+[Start here](docs/automation-template.md) · [Styled handbook](docs/site/index.html) · [Skill dashboard](docs/skill-dashboard/index.html) · [All skill arguments](docs/skill-usage.md) · [MIT license](LICENSE.md)
 
-Keep this full source template, or create a clean application workspace without framework maintenance history:
+## Start a clean application
+
+From this source checkout, generate an application-owned workspace. The first command previews; the second writes to an existing empty directory:
+
 ```sh
 mkdir ../my-application
 python3 scripts/create_project.py --target ../my-application --name "My Application"
 python3 scripts/create_project.py --target ../my-application --name "My Application" --apply
-```
-Then open Claude in the new directory and use `/project-kickoff` with your actual requirements. All fifteen skills, native hooks, standalone helpers and ADR templates are available; no backend architecture or packages are preselected. See [the complete boilerplate guide](docs/boilerplate.md) for flags, profiles, rollback and GitHub template setup.
-
-## Understand the template
-
-Use the [short engineering workflow cheat sheet](docs/cheatsheets/engineering-workflow.md) for annotated agent/skill/hook recipes. Start with the [complete handbook](docs/README.md), [when-to-use-what guide](docs/when-to-use-what.md), [fifteen skill manuals](docs/reference/skills/README.md) and [component/agent references](docs/reference/native-mechanisms.md).
-
-![Foundry project structure: native definitions, explicit helpers and inactive optional configuration](docs/assets/project-structure.svg)
-
-The [structure guide](docs/project-structure.md) includes an editable SVG, PNG preview and real/optional file map. Human docs stay outside automatic startup context.
-
-## Start building
-
-Clone your copy, or use GitHub's **Use this template** after an administrator enables the template setting. Open Claude Code inside the project:
-
-```sh
-cd claude-project-foundry
+cd ../my-application
+git init
+python3 .claude/framework/workspace.py configure --mode new --preset solo
+python3 .claude/framework/workspace.py configure --mode new --preset solo --apply
 claude
 ```
 
-Describe what you want to build:
+Then give Claude the actual project:
 
 ```text
-/project-kickoff Build a booking platform for a small clinic.
-Users: receptionists, clinicians and patients.
-First slice: create and cancel an appointment, with authorization tests.
-Preferred stack: .NET and Angular.
-Choose a suitable architecture and design principles, record the necessary
-ADRs, then implement the first usable slice. Ask only material questions.
+/project-kickoff Build a clinic booking platform for receptionists and clinicians.
+First slice: create and cancel an appointment with authorization tests.
+Preferred stack: .NET and Angular. Ask unresolved design/data questions,
+record consequential ADRs, then implement and verify the first slice.
 ```
 
-The startup skill asks unresolved design questions in small batches, saves actual choices, prepares project records, selects relevant guidance, reasons about architecture and proceeds with authorized implementation. You can also use natural-language prompts; explicit commands remain available if native skill selection is missed. Selection is model-directed and has not been live-qualified here.
+These are example requirements, not a preselected business application. Setup creates workspace configuration; kickoff captures your actual product choices. Requirements: Claude Code and Python 3.10+ as `python3`. No npm package, external plugin, MCP server or global installer is required.
 
-## Your day-to-day workflow
+## Adopt existing code or work as a team
 
-| Intent | Prompt or command |
-|---|---|
-| New application | `/project-kickoff <project description>` |
-| Ask architecture/backend/data questions | `/design-interview` |
-| Generate a backend slice from confirmed choices | `/backend-scaffold <objective>` |
-| Architecture or consequential decision | `/architecture-design <design question>` |
-| Feature, fix, refactor or test | `/implement-change <intent> <objective>` or a normal request |
-| Existing code | `/codebase-onboarding` |
-| Resume/progress | `/project-status` |
-| Framework audit | `/framework-audit <area>` |
-
-The main conversation implements. A read-only planner supports substantial choices; an independent read-only reviewer examines significant changes. Established decisions are reused; specialized profiles are read only when relevant.
-
-The [design interview](docs/design-interview.md) offers layered/clean/DDD, CRUD/CQRS, synchronous/events, saga choices, backend stack, validation and dummy/schema/existing entity sources. It keeps these as separate compatible axes, preserves explicit no-validation choices, and requires a pinned supplied schema instead of inventing one.
-
-Project documents and ADRs live in `docs/project/`. Root `STATE.md` and `ROADMAP.md` track your application. Application source layout follows your chosen architecture. Framework construction history is separate under `docs/framework/` and `reports/`.
-
-## Safe project preparation
-
-`/project-kickoff` can use the deterministic initializer. For manual use, write `docs/project-request.json` following `.claude/framework/templates/project/spec.example.json`, then preview:
+Keep this full clone when maintaining the framework, or use the [optional local installer](docs/installation.md) to add reviewed native assets to an existing repository. Once the assets are present:
 
 ```sh
-python3 .claude/framework/project.py init --spec docs/project-request.json
+python3 .claude/framework/workspace.py configure --mode existing --preset team
+python3 .claude/framework/workspace.py configure --mode existing --preset team --apply
+python3 .claude/framework/workspace.py status
 ```
 
-Add `--apply` to write the plan. It creates planning records, replaces only exact pristine state seeds, and refuses conflicting project files. It does not choose architecture, create accepted ADRs or run application commands. Existing projects use `/codebase-onboarding` rather than forced reinitialization.
+Start Claude and use `/codebase-onboarding <scope>`. The existing mode preserves project architecture and avoids new-project initialization. Team mode supplies handoff/review guidance; it does not change branch protection or permissions. [Setup, profiles and rollback](docs/automation-template.md).
+
+## What comes predefined
+
+| Capability | Included components | How to use |
+|---|---|---|
+| Requirements and choices | `project-kickoff`, `design-interview` | Resolve actual goals, delivery shape, stack, architecture, validation and data sources |
+| Design and delivery | `architecture-design`, `backend-scaffold`, `implement-change` | Record decisions and implement small verified slices |
+| Testing | `unit-testing`, `integration-testing`, `load-testing`, `performance-testing` | Select meaningful checks and report actual execution |
+| Review and collaboration | `iteration-review`, `resolve-conflicts` | Security/claim/MR review, integration plans and conflict resolution |
+| Discovery and continuity | `codebase-onboarding`, `project-status` | Adopt existing code and resume from persistent state |
+| Automation integration | `n8n-workflow-integration` | Add a reviewed workflow to an existing project |
+| Framework improvement | `framework-audit` and Skill Lab | Inspect, evaluate and improve skills through bounded candidates |
+| Native agents | Read-only `eng-planner`, `eng-reviewer` | Separate material design planning and significant-change review |
+| Native hooks | `SessionStart`, narrow `PreToolUse` guard | Setup/resume guidance and reviewed Read/Edit/Write path checks |
+| Stack guidance | Twelve selectable profiles | Load relevant guidance; no packages or architecture are silently chosen |
+
+The main Claude session implements. Skills are on-demand instructions; model-directed selection is not a guaranteed scheduler. Explicit `/skill-name` invocations remain available. No agent swarm, blanket permission grants or background self-modification is configured.
+
+## The delivery workflow
+
+```mermaid
+flowchart LR
+    Requirements --> Decisions --> Plan --> Implement --> Verify --> Review
+```
+
+Use `/project-status` to resume, `/design-interview` for unresolved choices, and `/iteration-review` after significant slices. Keep product decisions in `docs/project/` and actual progress in `STATE.md`/`ROADMAP.md`. Framework maintenance history stays under `docs/framework/` and `reports/`.
+
+Shared application checks live in `.claude/framework/gates.json`; ignored `.claude/framework.local.json` can add personal checks with distinct names. Configure actual reviewed argv commands, then preview or explicitly execute them:
 
 ```sh
-python3 .claude/framework/project.py check
-python3 .claude/framework/framework.py doctor
+python3 .claude/framework/framework.py gate
+python3 .claude/framework/framework.py gate --execute
 ```
 
-The project checker validates known config fields, profile availability, document presence and pending initialization markers. It does not judge architectural correctness or prove application tests passed. Doctor inspects template/local configuration. Generated planning documents remain incomplete until the actual decisions are supplied and reviewed.
+Empty checks report `NOT_CONFIGURED`; framework self-tests do not establish application success. [Quality checks and workflow details](docs/automation-template.md).
 
-Configure inspected application checks in ignored `.claude/framework.local.json`; see [project setup](docs/project-setup.md). `gate` previews those commands; `gate --execute` runs them. Empty application checks cannot establish success. The framework's own tests are separate from application verification.
+## Inspect and improve
 
-## Requirements and boundaries
+```sh
+python3 .claude/framework/skill_lab.py scan --apply
+python3 .claude/framework/workspace.py status
+```
 
-Installed Claude Code and Python 3.10+ for helpers. Locally qualified: macOS ARM64, Python 3.14 and Claude Code 2.1.332 CLI/inventory. Live model selection, target-stack builds, other operating systems and token savings remain unverified. The source template registers a SessionStart reminder and narrow Read/Edit/Write path guard after workspace trust; optional managed installs keep hooks opt-in. No external MCP servers or plugins are enabled by default. Global changes, package installation, credentials, paid services and destructive actions require approval.
+Open [Skill Lab](docs/skill-dashboard/index.html) for the actual skill inventory, structural criteria, observed evaluations, next actions and candidate comparisons. Structural scores and measured behavior remain separate. Use `/framework-audit improvement SKILL_NAME` for at most two isolated candidates; promotion needs evidence, review and explicit apply.
 
-There is no installer or plugin step for normal template use. Review upstream changes in a branch after your application diverges; preserve application code and decisions. An [optional installer](docs/installation.md) remains available for other existing repositories.
+The [handbook](docs/site/index.html), [annotated field notes](docs/cheatsheets/engineering-workflow.md), [project structure](docs/project-structure.md), [ADR guide](docs/adr-guide.md) and [full skill manuals](docs/reference/skills/README.md) explain when to use each component. Generated applications receive their own handbook/runbook and retain the framework MIT notice; their application license is a separate choice.
 
-[Design interview](docs/design-interview.md) · [Skill rename guide](docs/skill-migration.md) · [Setup and configuration](docs/project-setup.md) · [Template architecture](docs/framework/adr/0006-project-foundry.md) · [Current validation](reports/VALIDATION-STATUS.md) · [Security](docs/security.md)
+## Qualification and contribution
 
-This repository is publicly hosted. Its GitHub template flag was off when checked on 2026-12-02; no remote setting was changed here. A distribution license has not been selected. Local checks do not establish production readiness.
+Local CLI/tooling qualification covers macOS ARM64. Live native/model behavior, real target-stack builds, other operating systems and savings need their own evidence. Inspect native code/settings before workspace trust. Installations, credentials, paid services, global/destructive actions and publication require authorization. This is not a production-readiness certification.
 
-See the [clone-to-review walkthrough](docs/walkthroughs/bootstrap-example.md) for automatic project discovery, the requirements interview, runnable sample, iterative security/MR review, ADRs and evidence limits. The source template now registers two local hooks; historical default-off reports describe earlier revisions.
+[Current validation](reports/VALIDATION-STATUS.md) · [Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-See the [skill argument reference](docs/skill-usage.md) for required/optional inputs, missing-input behavior and minimal/full examples for all fifteen commands.
-
-Add n8n automation to an existing app with [n8n-workflow-integration](docs/reference/skills/n8n-workflow-integration.md). Use [meaningful ADRs](docs/adr-guide.md) for actual idempotency, concurrency/race, recovery, contract and trust decisions.
-
-### Skill evaluation dashboard
-
-Run `python3 .claude/framework/skill_lab.py scan --apply`, then open [the local skill dashboard](docs/skill-dashboard/index.html). Search skills, inspect structural scores, import measured assertion results and review bounded improvement candidates. [Usage and evidence rules](docs/skill-dashboard.md).
+GitHub's **Use this template** requires an administrator to enable the repository template setting. Local clone/export use works independently; no remote repository setting is changed by these scripts.

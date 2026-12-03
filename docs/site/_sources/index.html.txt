@@ -2,7 +2,7 @@
 
 Claude Project Foundry is a reusable engineering workspace: describe your application, resolve the important choices, implement a small slice and keep evidence beside the work.
 
-[Open the styled handbook](site/index.html) · [Skill arguments](skill-usage.md) · [Engineering field notes](cheatsheets/engineering-workflow.md)
+[Workspace setup and automation](automation-template.md) · [Open the styled handbook](site/index.html) · [Skill arguments](skill-usage.md) · [Engineering field notes](cheatsheets/engineering-workflow.md)
 
 > [!NOTE]
 > You choose the product and stack. The template supplies the engineering workflow; it does not preselect architecture, install services or manufacture passing checks.

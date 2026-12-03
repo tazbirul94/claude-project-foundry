@@ -41,9 +41,8 @@ def snapshot(root):
 
 
 def config(root):
-    path = framework.safe(root, '.claude/framework.local.json')
-    data = framework.read_json(path) if path.exists() else {'gates': []}
-    gates = framework.validate_gates(data)
+    gates = framework.project_gates(root)
+    data = {'gates': gates}
     return gates, hashlib.sha256(encoded(data)).hexdigest()
 
 

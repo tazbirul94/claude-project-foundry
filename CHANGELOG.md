@@ -1,5 +1,11 @@
 # Changelog
 
+## Reusable automation workspace — 2026-12-03
+- Added preview-first new/existing and solo/team workspace setup, readiness, exact ownership and rollback without native permission changes or check execution.
+- Added shared application gates with additive personal checks and unified execution/doctor/review-receipt loading; duplicate names fail closed.
+- Added the owner-selected MIT license and exported framework notices; source workspace choices are excluded from clean payloads.
+- Reworked first-run/daily workflow documentation and exported runbook; added contribution, security reporting and GitHub issue/PR templates.
+
 ## Skill lab preparation and comparisons — 2026-12-03
 - Added pinned, ungraded baseline/candidate result templates and dashboard downloads; missing grades/provenance remain null and cannot be imported.
 - Added concrete next actions, bookmarked skill/tabs, assertion-level comparisons, explicit blockers and separate token/time deltas.

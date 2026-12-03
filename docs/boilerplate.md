@@ -49,7 +49,7 @@ docs/
   site/                        styled handbook, search, copyable examples and on-page navigation
   project/                     fresh records guidance; product decisions not yet made
 ```
-No source checkout history, research archive, framework reports/tests/CI, ignored or untracked native assets, local credentials/settings or ownership backup manifest is copied. Tracked source still needs secret review: file selection is not a content scanner. Existing tracked LICENSE/NOTICE files are retained if present; the generator does not select a distribution license. The output has no .git directory or remote, no dependency installation and no live service configuration.
+No source checkout history, research archive, framework reports/tests/CI, ignored or untracked native assets, local credentials/settings or ownership backup manifest is copied. Tracked source still needs secret review: file selection is not a content scanner. The framework MIT notice is retained in .claude/framework/LICENSE.md. Your application license is a separate choice; source research archives retain their own terms. The output has no .git directory or remote, no dependency installation and no live service configuration.
 
 ### First checks
 ```sh
@@ -82,3 +82,5 @@ GitHub creates from the template's files and starts a new history; it does not a
 
 ## Qualification
 See [boilerplate validation](../reports/BOILERPLATE-VALIDATION.md). Isolated tests cover preview, scope/overwrite refusal, profile/hook selection, content provenance, private-source exclusion, standalone helpers/kickoff, and failure restoration. Live Claude behavior, actual backend builds, GitHub template creation and hosted CI remain unverified. No production-ready claim.
+
+Prepare the generated workspace with workspace.py configure/status; see [the automation template guide](automation-template.md). The exported handbook includes its own automation runbook.

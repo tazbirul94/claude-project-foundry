@@ -1,3 +1,6 @@
+# Professional automation workspace milestone — 2026-12-03
+Implemented coherent setup/readiness, new/existing modes, solo/team guidance, shared reviewed checks, licensing and reusable docs/community workflow. Local qualification passed: 179 regressions, standalone export/setup/check/rollback, startup packet and source/export browser checks. Deferred: live model/native-hook validation, actual project-stack onboarding, hosted CI/branch policies and broader platform qualification. See reports/AUTOMATION-TEMPLATE-VALIDATION.md.
+
 # Skill lab usability follow-up — 2026-12-03
 Completed: pinned ungraded evaluation templates, concrete workflow stages, comparison assertion/metric/blocker views, strict stored-result envelopes, and local/export/browser regression qualification. Next: author actual project-specific cases and collect authorized observed results; keep model-running, recurring automation and native/cross-platform qualification explicitly unverified. See reports/SKILL-LAB-V2-VALIDATION.md.
 
