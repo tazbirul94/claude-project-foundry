@@ -61,3 +61,89 @@ function render(){const q=byId('search').value.toLowerCase(),filter=byId('filter
 }
 for(const id of ['search','filter','sort'])byId(id).addEventListener(id==='search'?'input':'change',render);render();document.body.classList.add('lab-ready');
 })();
+
+// Task-first usage guide. Local data and DOM text nodes only.
+(() => {
+const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+const recipes=[];
+const add=(id,type,title,when,steps,prompt,result,link)=>recipes.push({id,type,title,when,steps,prompt,result,link});
+add('first-backend','Workflows','Scaffold your first backend',
+ 'Start a new API when you have a product goal but no application code.',
+ ['Describe users, the first useful behavior and acceptance criteria with project-kickoff.','Use design-interview to settle stack, persistence, model source, validation, authentication and tests.','Use backend-scaffold after confirmed choices are recorded; verify startup and the first HTTP slice.'],
+ '/project-kickoff Build a backend task API for our internal team. First slice: an authenticated user creates and lists only their own tasks. Backend only. Explain stack options and ask unresolved questions in small batches. Record confirmed choices, then scaffold the first slice with persistence, startup instructions and API tests for invalid input and cross-user access. Preserve existing files and report actual checks.',
+ 'A usable first slice, setup instructions, recorded choices and real test evidence. Missing decisions are asked before dependent generation.', 'backend-scaffold');
+add('review-change','Workflows','Review a change before merging',
+ 'Inspect a significant diff or branch for specification gaps, bugs and security issues.',
+ ['Provide the feature requirements and exact diff or branch scope.','Use iteration-review to separate specification compliance from code quality and security.','Verify each finding, fix confirmed issues and rerun focused checks; stop after two review rounds.'],
+ '/iteration-review Review the current diff against the task acceptance criteria. Separate specification compliance from correctness and security. Trace authorization, validation, persistence and failure paths. Report findings with severity, file location, evidence and a concrete fix. Distinguish missing verification from confirmed bugs. Do not edit files during review or claim unrun tests passed.',
+ 'Evidence-backed findings, verification gaps and remaining risks. Review does not merge or publish changes.', 'iteration-review');
+add('coordinate','Orchestration','Coordinate planning, implementation and review',
+ 'A change has material design trade-offs or needs an independent review.',
+ ['Keep implementation in the main conversation. Ask eng-planner for a read-only plan only when design trade-offs warrant it.','Give each handoff an objective, scoped files, acceptance criteria, inspected revision and available evidence.','Ask eng-reviewer to inspect the actual diff; the main conversation verifies findings and integrates fixes. Avoid overlapping writers.'],
+ 'Implement the agreed backend slice in the main conversation. For material architecture trade-offs, ask eng-planner for a read-only plan first. After implementation, ask eng-reviewer to independently inspect the scoped diff against acceptance criteria and available test evidence. Include objective, relevant files and inspected revision in handoffs. No further delegation or overlapping writers. Bound retries to one and review rounds to two; report unresolved blockers.',
+ 'A bounded plan, implementation and independent review. This is a prompt-driven workflow; the dashboard does not launch agents.', 'resolve-conflicts');
+add('planner','Agents','Use eng-planner for a design decision',
+ 'Compare architecture choices or plan a high-risk migration before editing.',
+ ['State the decision and constraints, with the relevant files and current revision.','Ask for the smallest viable alternatives and acceptance checks.','Review the recommendation in the main conversation before implementation.'],
+ 'Use the eng-planner agent to inspect our backend requirements and existing boundaries. Compare the smallest viable designs for this change, explain trade-offs, recommend any consequential ADR and propose acceptance checks. Scope: the current task and relevant backend files. Read only; do not implement or delegate further.',
+ 'A reviewable plan, alternatives, assumptions and risks. Agent tools are Read, Grep and Glob.', 'agent:eng-planner');
+add('reviewer','Agents','Use eng-reviewer for an independent inspection',
+ 'Implementation is ready and you want a separate read-only assessment.',
+ ['Provide the actual diff, requirements and test output.','Ask the reviewer to trace failure paths and access boundaries.','Validate findings in the main conversation before making fixes.'],
+ 'Use the eng-reviewer agent to review the current backend diff against the agreed requirements. Inspect actual files and supplied test evidence. Report severity, file location, evidence and fix for each finding; separate unverified concerns. Read only, no execution, edits or further delegation.',
+ 'Independent findings and residual risks. The reviewer cannot run tests or make fixes.', 'agent:eng-reviewer');
+add('startup-hook','Hooks','Understand the SessionStart hook',
+ 'You want to know what guidance appears when a Claude Code session starts.',
+ ['Inspect .claude/settings.json for the SessionStart registration.','Read .claude/framework/hooks/session_start.py before trusting the workspace.','Start or resume a session normally. The hook supplies context based on project state; you do not invoke it as a slash command.'],
+ 'Explain the SessionStart hook registered in .claude/settings.json. Read its implementation and tell me what guidance it adds for a new project versus existing code. Do not change settings or initialize an application.',
+ 'Read-only startup guidance. It does not install dependencies, implement features or execute application gates.', 'hook:session_start');
+add('path-hook','Hooks','Understand the credential-path guard',
+ 'You want to understand which tool calls the optional PreToolUse hook checks.',
+ ['Inspect the PreToolUse matcher in .claude/settings.json: Read, Edit and Write.','Read .claude/framework/hooks/protect.py to see protected credential paths and sanitized example exceptions.','Use sanitized fixtures for secrets. The hook runs automatically on matching calls when registered.'],
+ 'Inspect the registered PreToolUse path guard and explain its protected paths, allowed example files and failure behavior. Identify its scope limitations from the code. Do not read credentials or change permissions.',
+ 'A narrow credential-path check. It is not a sandbox and does not intercept shell commands or every tool.', 'hook:protect');
+const usage={
+ 'project-kickoff':['Start a new application','Describe your product, users and first acceptance criteria.','Build a backend booking API for office staff. First slice: create and cancel bookings with authorization and conflict tests. Ask unresolved stack and data choices before implementation.'],
+ 'design-interview':['Resolve design choices','Settle material choices before generating dependent code.','Resolve the missing backend stack, persistence, model-source, validation, authentication and testing choices for our first slice. Ask small batches and preserve settled answers.'],
+ 'backend-scaffold':['Scaffold an agreed backend slice','Use after relevant design choices have been confirmed.','Implement our first backend API slice from saved design choices. Preserve existing source and chosen model source. Include startup instructions and selected integration tests. Run installed checks and report blockers.'],
+ 'architecture-design':['Make an architecture decision','Use when boundaries or consequential trade-offs need a recorded decision.','Compare the smallest viable architecture for our backend requirements. Justify boundaries and record only consequential ADRs, including acceptance checks and risks.'],
+ 'implement-change':['Implement a feature or fix','Use for a bounded change in an established project.','Implement the next agreed backend task within existing architecture. Inspect contracts first, add meaningful regression coverage and report actual checks and remaining blockers.'],
+ 'codebase-onboarding':['Understand an existing backend','Inspect existing code before changing or initializing anything.','Inspect this backend: identify entry points, runtime versions, startup commands, data access, authorization boundaries and tests. Preserve existing architecture and report missing setup evidence.'],
+ 'project-status':['Resume your project','Recover current facts, decisions, blockers and next action.','Summarize actual project state, stale evidence, blockers and the next useful backend task. Read STATE.md and relevant project decisions; distinguish completed work from plans.'],
+ 'iteration-review':['Review implementation','Review specification compliance and code quality after a substantial slice.','Review the current diff against acceptance criteria. Trace failure paths and authorization. Report evidence-backed findings, missing tests and residual risks without editing.'],
+ 'resolve-conflicts':['Integrate shared changes','Use for overlapping work or local Git conflicts.','Inspect the conflicting backend changes, explain both intents and propose an ownership and integration plan. Preserve unrelated work and verify integrated behavior.'],
+ 'unit-testing':['Test domain behavior','Test isolated rules and meaningful failure paths.','Add focused unit tests for the changed domain rules, including boundary values and failure cases. Use the existing runner and report actual execution.'],
+ 'integration-testing':['Test API and storage together','Verify real component wiring and contracts with isolated data.','Test the agreed API slice through its actual HTTP and persistence boundaries. Cover successful requests, invalid input and cross-user access with isolated data. Report executed checks.'],
+ 'load-testing':['Check behavior under traffic','Define a workload and use an authorized test environment.','Plan a bounded load test for the agreed API and target environment. Confirm workload, concurrency, duration, safety limits and acceptance thresholds before executing traffic.'],
+ 'performance-testing':['Investigate a performance target','Measure an explicit latency or resource goal before optimizing.','Define a repeatable performance experiment for the slow backend operation. Record workload, baseline, environment and acceptance target; measure before proposing optimizations.'],
+ 'n8n-workflow-integration':['Connect an automation workflow','Integrate with an existing application using verified contracts.','Plan an n8n integration for the agreed backend event. Inspect actual target contracts, authentication and retry/idempotency requirements. Prepare reviewable local artifacts before any remote action.'],
+ 'claude-bootstrap':['Discover setup or review needs','Inspect the repository and propose only missing setup.','review diff Inspect current backend changes for authorization, idempotency and missing tests. Preserve application code and report only evidence-backed findings.'],
+ 'framework-audit':['Maintain framework instructions','Use for framework maintenance rather than application delivery.','Inspect backend-scaffold for unclear inputs or procedure gaps. Report evidence-backed improvements and verification needs; do not promote changes automatically.']
+};
+for(const row of window.SKILL_LAB.skills){const u=usage[row.name]||[row.name,row.description,'Help with the scoped task using existing project requirements.'];
+ add(row.name,'Skills',u[0],u[1],['Open Claude Code in the application repository.','Provide the objective and relevant acceptance criteria. Reuse recorded choices; resolve missing material inputs.','Paste the prompt below, replacing its example task with your own. Inspect outputs and actual verification.'], '/'+row.name+' '+u[2], row.description, row.name);
+}
+let category='All', selected='first-backend';
+const categories=['All','Workflows','Skills','Hooks','Agents','Orchestration'];
+const categoryBox=document.getElementById('guide-categories'),list=document.getElementById('guide-list'),detail=document.getElementById('guide-detail'),search=document.getElementById('guide-search'),status=document.getElementById('guide-status');
+const guideLinks=key=>key.startsWith('agent:')?'../../.claude/agents/'+key.slice(6)+'.md':key.startsWith('hook:')?'../../.claude/framework/hooks/'+key.slice(5)+'.py':'../../.claude/skills/'+key+'/SKILL.md';
+function show(recipe){
+ selected=recipe.id;detail.replaceChildren();detail.append(make('p',recipe.type,'guide-kind'),make('h2',recipe.title),make('p',recipe.when,'guide-lead'),make('h3','How to use it'));
+ const skill=window.SKILL_LAB.skills.find(r=>r.name===recipe.id);if(skill){detail.append(make('h3','Invocation and inputs'),make('p','/'+skill.name+' '+skill.argument_hint),make('p','Arguments are ordinary task text. Replace example values; do not type angle brackets. Required details may come from existing project context.'));}
+ const steps=make('ol');for(const step of recipe.steps)steps.append(make('li',step));detail.append(steps);
+ detail.append(make('h3','Prompt to use in Claude Code'),make('p','Edit the example to match your task, then copy it into your conversation.'));
+ const label=make('label','Your prompt');label.htmlFor='guide-prompt';const prompt=make('textarea');prompt.id='guide-prompt';prompt.value=recipe.prompt;prompt.rows=8;detail.append(label,prompt);
+ const copy=make('button','Copy prompt','guide-copy');copy.type='button';copy.onclick=async()=>{try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(prompt.value);status.textContent='Prompt copied. Paste it into Claude Code.';}catch{prompt.focus();prompt.select();status.textContent='Select and copy the prompt with Ctrl+C or Command+C.';}};detail.append(copy);
+ detail.append(make('h3','What to expect'),make('p',recipe.result));const link=make('a','Read the source or full guide');link.href=guideLinks(recipe.link);detail.append(link);
+ for(const b of list.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.recipe===selected));
+}
+function render(){
+ const query=search.value.toLowerCase().trim();const matches=recipes.filter(r=>(category==='All'||r.type===category)&&[r.title,r.when,r.id,r.type,r.prompt].join(' ').toLowerCase().includes(query));
+ list.replaceChildren();for(const r of matches){const button=make('button');button.type='button';button.dataset.recipe=r.id;button.append(make('span',r.type,'guide-kind'),make('strong',r.title),make('span',r.when));button.onclick=()=>show(r);list.append(button);}
+ if(matches.length){show(matches.find(r=>r.id===selected)||matches[0]);}else{detail.replaceChildren(make('h2','No matching guide'),make('p','Try a task such as scaffold or review, or choose All and clear the search.'));}
+ status.textContent=matches.length+' guides found';
+}
+for(const name of categories){const button=make('button',name);button.type='button';button.setAttribute('aria-pressed',String(name===category));button.onclick=()=>{category=name;for(const b of categoryBox.children)b.setAttribute('aria-pressed',String(b===button));render();};categoryBox.append(button);}
+document.querySelector('.rail a[href="#maintenance"]').addEventListener('click',()=>{document.getElementById('maintenance').open=true;});
+search.addEventListener('input',render);render();document.body.classList.add('guide-ready');
+})();

@@ -54,6 +54,10 @@ Implement the slice with startup instructions and API tests.
 
 Generated workspaces contain engineering guidance, not a prebuilt application. Framework checks do not prove application correctness. [Workspace options](docs/automation-template.md) · [Existing repository setup](docs/installation.md)
 
+## Find the right skill, hook or agent
+
+Open the [engineering dashboard](docs/skill-dashboard/index.html) for searchable usage guides, scaffolding steps, review workflows and editable prompts you can copy into Claude Code.
+
 ## Keep working
 
 Use `/implement-change` for a feature or fix, `/project-status` to resume, and `/iteration-review` for a substantial change. Keep application decisions in `docs/project/` and progress in `STATE.md` and `ROADMAP.md`.

@@ -1,5 +1,10 @@
 # Changelog
 
+## Engineering usage dashboard
+
+- Made task guides, editable copyable prompts, hooks, agents, orchestration and backend scaffolding the dashboard entry point.
+- Moved evaluation scores into a collapsed maintenance section and added browser interaction coverage.
+
 ## Backend onboarding
 
 - Added a dependency-free local Python/SQLite task API with isolated HTTP integration tests.
