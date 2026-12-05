@@ -1,5 +1,11 @@
 # Changelog
 
+## Backend onboarding
+
+- Added a dependency-free local Python/SQLite task API with isolated HTTP integration tests.
+- Added a beginner backend guide and simplified the root README to two starting paths.
+- Added backend HTTP tests to CI; retained framework reference material outside the quickstart.
+
 ## Local documentation preview — 2026-12-03
 - Fixed the reported localhost /docs/index.html path through a cwd-independent loopback preview helper, included in standalone exports.
 - Added handbook/dashboard routing and focused HTTP/export checks; preview serves only generated files.
