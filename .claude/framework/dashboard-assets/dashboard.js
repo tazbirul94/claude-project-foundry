@@ -82,6 +82,19 @@ add('coordinate','Orchestration','Coordinate planning, implementation and review
  ['Keep implementation in the main conversation. Ask eng-planner for a read-only plan only when design trade-offs warrant it.','Give each handoff an objective, scoped files, acceptance criteria, inspected revision and available evidence.','Ask eng-reviewer to inspect the actual diff; the main conversation verifies findings and integrates fixes. Avoid overlapping writers.'],
  'Implement the agreed backend slice in the main conversation. For material architecture trade-offs, ask eng-planner for a read-only plan first. After implementation, ask eng-reviewer to independently inspect the scoped diff against acceptance criteria and available test evidence. Include objective, relevant files and inspected revision in handoffs. No further delegation or overlapping writers. Bound retries to one and review rounds to two; report unresolved blockers.',
  'A bounded plan, implementation and independent review. This is a prompt-driven workflow; the dashboard does not launch agents.', 'resolve-conflicts');
+add('statusline','Workflows','Create a detailed terminal status line',
+ 'Configure a readable Claude Code status line for tokens, context, repository, worktree, branch and model.',
+ ['Open Claude Code and paste the setup prompt below. This is the built-in /statusline command, not a Foundry skill.','Have it inspect the installed version, existing statusLine configuration and official field documentation before choosing supported metrics.','Review the configuration scope and preview. Preserve other settings; test missing data and narrow terminals.'],
+ `/statusline Create a sophisticated, readable two-row status line for my installed Claude Code version. First inspect existing configuration and https://code.claude.com/docs/en/statusline.
+
+Show model, repository, shortened directory, branch or detached HEAD, worktree identity and dirty/staged/untracked counts. Show context usage as a compact color-coded bar with used/remaining percentages and token counts against capacity; also show available input/output and cache-read/cache-write counts with precise labels. Verify token-field semantics for this version: do not confuse current context with cumulative session consumption or double-count cached input. Add estimated session cost, elapsed time and rate-limit/reset information only when supplied; never invent metrics.
+
+Target layout: row 1 shows model | repo | branch | worktree | Git counts; row 2 shows context bar, used/capacity, remaining %, input/output, cache counters, estimated cost and elapsed time. Drop optional fields as width shrinks. Use restrained colors, readable separators and ASCII fallbacks. Adapt to terminal width, keeping model, branch and context visible first; use N/A for missing values and distinguish missing from zero. Derive Git state from the active workspace directory with bounded read-only argv commands; handle linked worktrees, detached HEAD and non-Git directories. Avoid network calls, transcript scans, extra API requests and package installation.
+
+Reuse an installed runtime. Keep refresh work fast and bound Git execution. Sanitize terminal control characters from paths and branch names. Preview normal, empty, high-context, linked-worktree and narrow-terminal cases using synthetic fixtures labeled as examples.
+
+Prepare the script and a minimal statusLine settings change, preserve all unrelated settings and explain scope and rollback. Prefer project-local setup where supported; do not silently edit global settings. If global scope is necessary, show the exact change before requesting approval. Do not change hooks, permissions or model settings.`,
+ 'A tested script, a minimal configuration change, an output preview and rollback instructions. This dashboard stores the prompt; it does not install or activate a status line.', 'https://code.claude.com/docs/en/statusline');
 add('planner','Agents','Use eng-planner for a design decision',
  'Compare architecture choices or plan a high-risk migration before editing.',
  ['State the decision and constraints, with the relevant files and current revision.','Ask for the smallest viable alternatives and acceptance checks.','Review the recommendation in the main conversation before implementation.'],
@@ -127,11 +140,22 @@ for(const row of window.SKILL_LAB.skills){const u=usage[row.name]||[row.name,row
 let category='All', selected='first-backend';
 const categories=['All','Workflows','Skills','Hooks','Agents','Orchestration'];
 const categoryBox=document.getElementById('guide-categories'),list=document.getElementById('guide-list'),detail=document.getElementById('guide-detail'),search=document.getElementById('guide-search'),status=document.getElementById('guide-status');
-const guideLinks=key=>key.startsWith('agent:')?'../../.claude/agents/'+key.slice(6)+'.md':key.startsWith('hook:')?'../../.claude/framework/hooks/'+key.slice(5)+'.py':'../../.claude/skills/'+key+'/SKILL.md';
+const guideLinks=key=>key==='https://code.claude.com/docs/en/statusline'?key:key.startsWith('agent:')?'../../.claude/agents/'+key.slice(6)+'.md':key.startsWith('hook:')?'../../.claude/framework/hooks/'+key.slice(5)+'.py':'../../.claude/skills/'+key+'/SKILL.md';
 function show(recipe){
  selected=recipe.id;detail.replaceChildren();detail.append(make('p',recipe.type,'guide-kind'),make('h2',recipe.title),make('p',recipe.when,'guide-lead'),make('h3','How to use it'));
  const skill=window.SKILL_LAB.skills.find(r=>r.name===recipe.id);if(skill){detail.append(make('h3','Invocation and inputs'),make('p','/'+skill.name+' '+skill.argument_hint),make('p','Arguments are ordinary task text. Replace example values; do not type angle brackets. Required details may come from existing project context.'));}
  const steps=make('ol');for(const step of recipe.steps)steps.append(make('li',step));detail.append(steps);
+ if(recipe.id==='statusline'){
+  const preview=make('section',undefined,'terminal-preview');preview.id='statusline-preview';preview.append(make('h3','How it could look in your terminal'),make('p','Illustrative values only, not live session measurements. Field availability and token semantics depend on your installed version.'));
+  const examples=[['Wide terminal',[
+   ['model','Opus'],['plain',' | repo: booking-api | branch: feature/auth | wt: auth-fix | staged:2 modified:3 untracked:1\n'],
+   ['context','ctx [######--------------] 32%'],['plain',' 64k/200k | left:68% | in:64k out:4k | cache read:45k write:10k | est:$0.42 | 18m']]],
+   ['Narrow terminal', [['model','Opus'],['plain',' | feature/auth\n'],['context','ctx [###-------] 32%'],['plain',' | left:68%']]],
+   ['High context usage', [['model','Opus'],['plain',' | booking-api | feature/auth\n'],['warning','ctx [##################--] 91%'],['plain',' 182k/200k | left:9%']]]];
+  for(const [title,segments] of examples){preview.append(make('h4',title));const pre=make('pre');pre.tabIndex=0;pre.setAttribute('aria-label',title+' status line example');const code=make('code');for(const [tone,text] of segments)code.append(make('span',text,'terminal-'+tone));pre.append(code);preview.append(pre);}
+  preview.append(make('p','Input can already include cached tokens: cache counters are a breakdown, not extra tokens to add to context. Missing metrics should display N/A. Cost is an estimate.'));
+  detail.append(preview);
+ }
  detail.append(make('h3','Prompt to use in Claude Code'),make('p','Edit the example to match your task, then copy it into your conversation.'));
  const label=make('label','Your prompt');label.htmlFor='guide-prompt';const prompt=make('textarea');prompt.id='guide-prompt';prompt.value=recipe.prompt;prompt.rows=8;detail.append(label,prompt);
  const copy=make('button','Copy prompt','guide-copy');copy.type='button';copy.onclick=async()=>{try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(prompt.value);status.textContent='Prompt copied. Paste it into Claude Code.';}catch{prompt.focus();prompt.select();status.textContent='Select and copy the prompt with Ctrl+C or Command+C.';}};detail.append(copy);

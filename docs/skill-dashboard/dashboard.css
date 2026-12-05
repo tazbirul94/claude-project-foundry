@@ -39,3 +39,11 @@ body{background:#f7f9fc;font-family:'Avenir Next','Segoe UI',sans-serif}
 .rail .wordmark span,.rail nav a,.rail nav a:first-child{color:#254c88}
 .rail .refresh code{color:#304f7d}
 .rail nav a:hover{color:#173773;text-decoration:underline}
+
+#guide .terminal-preview{margin:1.5rem 0 2rem;min-width:0}
+#guide .terminal-preview h4{font-size:.85rem;font-weight:600;margin:1.1rem 0 .45rem}
+#guide .terminal-preview pre{background:#162231;color:#e4edf6;border:1px solid #33495f;border-radius:6px;padding:1rem;overflow-x:auto;max-width:100%;font:12px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;word-break:normal;overflow-wrap:normal}
+#guide .terminal-preview code{font:inherit;background:transparent;color:inherit;padding:0;white-space:pre}
+#guide .terminal-model{color:#99caff;font-weight:600}
+#guide .terminal-context{color:#9ee3c1}
+#guide .terminal-warning{color:#ffcb87}
