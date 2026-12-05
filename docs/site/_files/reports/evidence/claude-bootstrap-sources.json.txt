@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-03",
+  "source_base": "849e16ef20ade5f6ce7c68afa42d9a845ec48f80",
+  "source_prompt": {
+    "path": "../claude-bootstrap-prompt.md",
+    "sha256": "3eafb81cf93b3b58607cc92592452fac65a9d906c10974feca1ec479a3efb5bb",
+    "treatment": "User-supplied build specification; original preserved; no automatic global/third-party execution."
+  },
+  "official_skills": "https://code.claude.com/docs/en/skills",
+  "integration_sources": [
+    {
+      "repository": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "archived": false,
+      "license": "MIT",
+      "decision": "ADAPT responsibility/fallback policy; installed runtime capability remains NOT_VERIFIED; no install or upstream execution."
+    },
+    {
+      "repository": "gsd-build/get-shit-done",
+      "url": "https://github.com/gsd-build/get-shit-done",
+      "revision": "bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815",
+      "archived": true,
+      "license": "MIT",
+      "decision": "ADAPT responsibility/fallback policy; installed runtime capability remains NOT_VERIFIED; no install or upstream execution."
+    }
+  ]
+}

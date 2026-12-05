@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-02",
+  "source_revision": "72be6aa",
+  "initial_reference_revision": "59b6b81",
+  "installed_claude": "2.1.332",
+  "sources": [
+    {
+      "url": "https://www.youtube.com/watch?v=jZgcWCzxh1I",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>",
+      "scope": "Browser tool result was also inspected; no installation performed"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/skills",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>",
+      "scope": "Browser tool result was also inspected; no installation performed"
+    },
+    {
+      "url": "https://agentskills.io/skill-creation/evaluating-skills",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>",
+      "scope": "Browser tool result was also inspected; no installation performed"
+    },
+    {
+      "url": "https://claude.com/resources/articles/improving-skill-creator-test-measure-and-refine-agent-skills",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>",
+      "scope": "Browser tool result was also inspected; no installation performed"
+    },
+    {
+      "upstream_metadata_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://api.github.com/repos/anthropics/claude-plugins-official/commits?path=plugins/skill-creator/skills/skill-creator/SKILL.md&per_page=1",
+      "transport": "curl with normal certificate verification; Python trust-store request failed separately",
+      "upstream_skill_creator_commit": "2a40fd2e7c52207aa903bd33fc4c65716126966e",
+      "decision": "ADAPT evaluation/review concepts only; no plugin installed or upstream source executed/copied."
+    }
+  ],
+  "limits": "YouTube title only was accessible through the web reader. No complete video transcript/screens verified. Current official docs may describe capabilities beyond locally qualified scope; this implementation makes no native eval syntax claim.",
+  "web_reader_evidence": [
+    {
+      "url": "https://code.claude.com/docs/en/skills",
+      "verified": "Official guidance describes assertion grades, baseline benchmarks, human review and separate plugin-eval versus skill-creator formats. No native eval invocation is implemented/claimed here."
+    },
+    {
+      "url": "https://agentskills.io/skill-creation/evaluating-skills",
+      "verified": "Case file includes skill_name and evals with id/prompt/expected_output/files/assertions. Guidance compares revisions in clean contexts, records concrete assertion evidence and separate token/time measurements."
+    },
+    {
+      "url": "https://claude.com/resources/articles/improving-skill-creator-test-measure-and-refine-agent-skills",
+      "verified": "Official March 3, 2026 article describes testing, benchmark metrics, description tuning and storing local results for a dashboard."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=jZgcWCzxh1I",
+      "verified": "Title: Claude Code Dynamic Workflows Clearly Explained. Full transcript and dashboard frames unavailable."
+    }
+  ]
+}

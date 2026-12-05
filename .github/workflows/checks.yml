@@ -1,0 +1,38 @@
+name: Local deterministic checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, resolved 2026-11-30; not executed locally
+        with:
+          persist-credentials: false
+      - name: Unit checks
+        shell: bash
+        run: python3 -m unittest discover -s tests -v
+      - name: Static checks
+        shell: bash
+        run: python3 scripts/validate.py
+      - name: Handbook coverage and examples
+        shell: bash
+        run: python3 scripts/check_docs.py
+      - name: Runnable teaching slice
+        shell: bash
+        working-directory: examples/sample-project
+        run: python3 -m unittest discover -s tests -v
+      - name: Backend API integration tests
+        shell: bash
+        working-directory: examples/backend-starter
+        run: python3 -m unittest discover -s tests -v
+      - name: Generated handbook freshness
+        shell: bash
+        run: python3 .claude/framework/docs.py --check
+      - name: Skill dashboard freshness
+        shell: bash
+        run: python3 .claude/framework/skill_lab.py check

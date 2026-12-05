@@ -1,0 +1,290 @@
+{
+  "date": "2026-12-03",
+  "source_base": "d03bd541435aac2ca903f48572376b79cbd89fda",
+  "environment": {
+    "os": "macOS-26.7.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.3"
+  },
+  "license": {
+    "selection": "MIT",
+    "authorization": "Explicit user choice in this session",
+    "source": "https://opensource.org/license/mit",
+    "sha256": "cb9eb7cfe6c3417b1f584bbb38654eeb02bb2ad987c7cbfc0d8dd72c47f431ae",
+    "scope": "Original framework material; third-party terms retained; application license not silently chosen"
+  },
+  "native_references": [
+    "https://code.claude.com/docs/en/hooks",
+    "https://code.claude.com/docs/en/settings"
+  ],
+  "tests": {
+    "status": "PASS",
+    "count": 179,
+    "focused_workspace_tests": 13,
+    "duration_seconds": 20.607,
+    "command": "python3 -m unittest discover -s tests"
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "scripts/validate.py"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"counts\": {\n    \"skill\": 15,\n    \"agent\": 2\n  },\n  \"errors\": [],\n  \"limits\": \"static supported-subset checks; native validator and semantic review separate\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/check_docs.py"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"components\": {\n    \"skills\": 15,\n    \"agents\": 2\n  },\n  \"links_checked\": 519,\n  \"design_examples_checked\": 4,\n  \"native_examples_checked\": 4,\n  \"semantic_scenario_fixtures_linted\": 46,\n  \"semantic_scenarios_executed\": false,\n  \"errors\": [],\n  \"limits\": \"offline structural/source-alignment checks only; no native activation, network, model calls or app tests\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/framework.py",
+        "doctor"
+      ],
+      "exit": 0,
+      "stdout": "INFO: hooks execute local code; inspect .claude/settings.json\n2.1.332 (Claude Code)\n{\n  \"status\": \"VERIFIED_LOCAL\",\n  \"issues\": [],\n  \"live_mcp\": \"NOT_TESTED\",\n  \"model_invocation\": \"NOT_TESTED\",\n  \"mode\": \"project-template\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/workspace.py",
+        "status"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"INSPECTED_LOCAL\",\n  \"configuration\": null,\n  \"readiness\": [\n    {\n      \"name\": \"Workspace setup\",\n      \"status\": \"PENDING\",\n      \"detail\": \"Project-local choices only; no application decisions inferred.\"\n    },\n    {\n      \"name\": \"Native skills\",\n      \"status\": \"PRESENT\",\n      \"detail\": [\n        \"architecture-design\",\n        \"backend-scaffold\",\n        \"codebase-onboarding\",\n        \"design-interview\",\n        \"framework-audit\",\n        \"implement-change\",\n        \"integration-testing\",\n        \"iteration-review\",\n        \"load-testing\",\n        \"n8n-workflow-integration\",\n        \"performance-testing\",\n        \"project-kickoff\",\n        \"project-status\",\n        \"resolve-conflicts\",\n        \"unit-testing\"\n      ]\n    },\n    {\n      \"name\": \"Read-only agents\",\n      \"status\": \"PRESENT\",\n      \"detail\": [\n        \"eng-planner\",\n        \"eng-reviewer\"\n      ]\n    },\n    {\n      \"name\": \"Native hook registrations\",\n      \"status\": \"PRESENT_NOT_LIVE_VERIFIED\",\n      \"detail\": [\n        \"PreToolUse\",\n        \"SessionStart\"\n      ]\n    },\n    {\n      \"name\": \"Application checks\",\n      \"status\": \"NOT_CONFIGURED\",\n      \"detail\": []\n    },\n    {\n      \"name\": \"Application records\",\n      \"status\": \"PENDING\",\n      \"detail\": \"Records/architecture require the appropriate kickoff or onboarding workflow.\"\n    },\n    {\n      \"name\": \"Skill behavior\",\n      \"status\": \"NOT_MEASURED_BY_READINESS\",\n      \"detail\": \"Use skill_lab.py scan; readiness never infers evaluation success.\"\n    }\n  ],\n  \"next_prompt\": \"/project-kickoff <actual product goal>\",\n  \"limits\": \"Presence/configuration is not native activation, application success or production readiness.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/skill_lab.py",
+        "check"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"CURRENT\",\n  \"skills\": 15,\n  \"behavior_evaluated\": 0,\n  \"limits\": \"Structural heuristics and user-supplied observed assertion results are separate. Missing results are NOT_MEASURED. No model calls, scheduler, installs or automatic promotion.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "node",
+        "scripts/check_docs_browser.mjs",
+        "docs/site/index.html",
+        "reports/evidence/automation-handbook-browser"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"browser\": \"Chrome/158.0.8127.91\",\n  \"checks\": [\n    \"Desktop heading/navigation rendered; six-step workflow verified when present\",\n    \"No document-level desktop overflow\",\n    \"Local search finds idempotency documentation\",\n    \"Skill required/optional contracts visible\",\n    \"Copy handler preserves command text (clipboard API stubbed; OS clipboard not asserted)\",\n    \"Clipboard denial selects exact code and reports manual-copy instructions\",\n    \"390px mobile menu opens/closes without document overflow\",\n    \"Keyboard / shortcut focuses search\"\n  ],\n  \"exceptions\": [],\n  \"limits\": \"Local headless DOM/interaction checks and screenshots; not a full accessibility audit, OS clipboard verification, hosted deployment or live Claude behavior.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/create_project.py",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j",
+        "--name",
+        "Automation Workspace",
+        "--apply"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"create-boilerplate\",\n  \"mode\": \"apply\",\n  \"target\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j\",\n  \"project\": \"Automation Workspace\",\n  \"file_count\": 296,\n  \"paths\": [\n    \".claude/agents/eng-planner.md\",\n    \".claude/agents/eng-reviewer.md\",\n    \".claude/framework/LICENSE.md\",\n    \".claude/framework/collaboration.md\",\n    \".claude/framework/collaboration.py\",\n    \".claude/framework/config.json\",\n    \".claude/framework/dashboard-assets/dashboard.css\",\n    \".claude/framework/dashboard-assets/dashboard.js\",\n    \".claude/framework/decision-records.md\",\n    \".claude/framework/design-interview.md\",\n    \".claude/framework/design-options.json\",\n    \".claude/framework/design.py\",\n    \".claude/framework/docs-assets/book.css\",\n    \".claude/framework/docs-assets/book.js\",\n    \".claude/framework/docs.py\",\n    \".claude/framework/framework.py\",\n    \".claude/framework/hooks/protect.py\",\n    \".claude/framework/hooks/session_start.py\",\n    \".claude/framework/policy.md\",\n    \".claude/framework/profiles/aspnet-core.md\",\n    \".claude/framework/profiles/database.md\",\n    \".claude/framework/profiles/dotnet-angular.md\",\n    \".claude/framework/profiles/go-echo.md\",\n    \".claude/framework/profiles/go-vue.md\",\n    \".claude/framework/profiles/java-spring.md\",\n    \".claude/framework/profiles/messaging.md\",\n    \".claude/framework/profiles/node-typescript.md\",\n    \".claude/framework/profiles/nuxt.md\",\n    \".claude/framework/profiles/platform.md\",\n    \".claude/framework/profiles/python-fastapi.md\",\n    \".claude/framework/profiles/react-next.md\",\n    \".claude/framework/project.py\",\n    \".claude/framework/review-pattern.md\",\n    \".claude/framework/review.py\",\n    \".claude/framework/skill-improvement.md\",\n    \".claude/framework/skill_lab.py\",\n    \".claude/framework/template.json\",\n    \".claude/framework/templates/adr/concurrency.md\",\n    \".claude/framework/templates/adr/contract-evolution.md\",\n    \".claude/framework/templates/adr/delivery-recovery.md\",\n    \".claude/framework/templates/adr/idempotency.md\",\n    \".claude/framework/templates/adr/trust-boundaries.md\",\n    \".claude/framework/templates/automation-handbook.md\",\n    \".claude/framework/templates/conflict-resolution.md\",\n    \".claude/framework/templates/documentation-guide.md\",\n    \".claude/framework/templates/handoff.json\",\n    \".claude/framework/templates/integration-test-plan.md\",\n    \".claude/framework/templates/iteration-review.md\",\n    \".claude/framework/templates/load-test-plan.md\",\n    \".claude/framework/templates/n8n-integration-plan.md\",\n    \".claude/framework/templates/performance-test-plan.md\",\n    \".claude/framework/templates/project/ROADMAP.md.seed.md\",\n    \".claude/framework/templates/project/STATE.md.seed.md\",\n    \".claude/framework/templates/project/adr.md\",\n    \".claude/framework/templates/project/brief.md\",\n    \".claude/framework/templates/project/config.example.json\",\n    \".claude/framework/templates/project/design.example.json\",\n    \".claude/framework/templates/project/spec.example.json\",\n    \".claude/framework/templates/project/state.md\",\n    \".claude/framework/templates/skill-evaluation.example.json\",\n    \".claude/framework/templates/unit-test-plan.md\",\n    \".claude/framework/testing.md\",\n    \".claude/framework/workflows/api.md\",\n    \".claude/framework/workflows/architecture.md\",\n    \".claude/framework/workflows/design.md\",\n    \".claude/framework/workflows/discovery.md\",\n    \".claude/framework/workflows/doctor.md\",\n    \".claude/framework/workflows/documentation.md\",\n    \".claude/framework/workflows/feature.md\",\n    \".claude/framework/workflows/fix.md\",\n    \".claude/framework/workflows/frontend.md\",\n    \".claude/framework/workflows/incident.md\",\n    \".claude/framework/workflows/init.md\",\n    \".claude/framework/workflows/migration.md\",\n    \".claude/framework/workflows/onboard.md\",\n    \".claude/framework/workflows/performance.md\",\n    \".claude/framework/workflows/plan.md\",\n    \".claude/framework/workflows/pr.md\",\n    \".claude/framework/workflows/refactor.md\",\n    \".claude/framework/workflows/release.md\",\n    \".claude/framework/workflows/review.md\",\n    \".claude/framework/workflows/security.md\",\n    \".claude/framework/workflows/status.md\",\n    \".claude/framework/workflows/test.md\",\n    \".claude/framework/workflows/upgrade.md\",\n    \".claude/framework/workspace.py\",\n    \".claude/settings.json\",\n    \".claude/skills/architecture-design/SKILL.md\",\n    \".claude/skills/architecture-design/references/workflow.md\",\n    \".claude/skills/backend-scaffold/SKILL.md\",\n    \".claude/skills/backend-scaffold/references/workflow.md\",\n    \".claude/skills/codebase-onboarding/SKILL.md\",\n    \".claude/skills/codebase-onboarding/references/workflow.md\",\n    \".claude/skills/design-interview/SKILL.md\",\n    \".claude/skills/design-interview/references/workflow.md\",\n    \".claude/skills/framework-audit/SKILL.md\",\n    \".claude/skills/framework-audit/references/workflow.md\",\n    \".claude/skills/implement-change/SKILL.md\",\n    \".claude/skills/implement-change/references/workflow.md\",\n    \".claude/skills/integration-testing/SKILL.md\",\n    \".claude/skills/integration-testing/references/workflow.md\",\n    \".claude/skills/iteration-review/SKILL.md\",\n    \".claude/skills/iteration-review/references/workflow.md\",\n    \".claude/skills/load-testing/SKILL.md\",\n    \".claude/skills/load-testing/references/workflow.md\",\n    \".claude/skills/n8n-workflow-integration/SKILL.md\",\n    \".claude/skills/n8n-workflow-integration/references/workflow.md\",\n    \".claude/skills/performance-testing/SKILL.md\",\n    \".claude/skills/performance-testing/references/workflow.md\",\n    \".claude/skills/project-kickoff/SKILL.md\",\n    \".claude/skills/project-kickoff/references/workflow.md\",\n    \".claude/skills/project-status/SKILL.md\",\n    \".claude/skills/project-status/references/workflow.md\",\n    \".claude/skills/resolve-conflicts/SKILL.md\",\n    \".claude/skills/resolve-conflicts/references/workflow.md\",\n    \".claude/skills/unit-testing/SKILL.md\",\n    \".claude/skills/unit-testing/references/workflow.md\",\n    \".gitattributes\",\n    \".gitignore\",\n    \"CHANGELOG.md\",\n    \"CLAUDE.md\",\n    \"LICENSE.md\",\n    \"README.md\",\n    \"ROADMAP.md\",\n    \"STATE.md\",\n    \"docs/engineering/PROVENANCE.json\",\n    \"docs/engineering/README.md\",\n    \"docs/engineering/automation.md\",\n    \"docs/engineering/skills/architecture-design.md\",\n    \"docs/engineering/skills/backend-scaffold.md\",\n    \"docs/engineering/skills/codebase-onboarding.md\",\n    \"docs/engineering/skills/design-interview.md\",\n    \"docs/engineering/skills/framework-audit.md\",\n    \"docs/engineering/skills/implement-change.md\",\n    \"docs/engineering/skills/integration-testing.md\",\n    \"docs/engineering/skills/iteration-review.md\",\n    \"docs/engineering/skills/load-testing.md\",\n    \"docs/engineering/skills/n8n-workflow-integration.md\",\n    \"docs/engineering/skills/performance-testing.md\",\n    \"docs/engineering/skills/project-kickoff.md\",\n    \"docs/engineering/skills/project-status.md\",\n    \"docs/engineering/skills/resolve-conflicts.md\",\n    \"docs/engineering/skills/unit-testing.md\",\n    \"docs/engineering/writing-docs.md\",\n    \"docs/project/README.md\",\n    \"docs/site/_files/.claude/framework/design-options.json.txt\",\n    \"docs/site/_files/.claude/framework/templates/project/config.example.json.txt\",\n    \"docs/site/_files/.claude/framework/templates/project/design.example.json.txt\",\n    \"docs/site/_files/.claude/framework/templates/project/spec.example.json.txt\",\n    \"docs/site/_files/.claude/framework/templates/skill-evaluation.example.json.txt\",\n    \"docs/site/_sources/engineering/README.html.txt\",\n    \"docs/site/_sources/engineering/automation.html.txt\",\n    \"docs/site/_sources/engineering/skills/architecture-design.html.txt\",\n    \"docs/site/_sources/engineering/skills/backend-scaffold.html.txt\",\n    \"docs/site/_sources/engineering/skills/codebase-onboarding.html.txt\",\n    \"docs/site/_sources/engineering/skills/design-interview.html.txt\",\n    \"docs/site/_sources/engineering/skills/framework-audit.html.txt\",\n    \"docs/site/_sources/engineering/skills/implement-change.html.txt\",\n    \"docs/site/_sources/engineering/skills/integration-testing.html.txt\",\n    \"docs/site/_sources/engineering/skills/iteration-review.html.txt\",\n    \"docs/site/_sources/engineering/skills/load-testing.html.txt\",\n    \"docs/site/_sources/engineering/skills/n8n-workflow-integration.html.txt\",\n    \"docs/site/_sources/engineering/skills/performance-testing.html.txt\",\n    \"docs/site/_sources/engineering/skills/project-kickoff.html.txt\",\n    \"docs/site/_sources/engineering/skills/project-status.html.txt\",\n    \"docs/site/_sources/engineering/skills/resolve-conflicts.html.txt\",\n    \"docs/site/_sources/engineering/skills/unit-testing.html.txt\",\n    \"docs/site/_sources/engineering/writing-docs.html.txt\",\n    \"docs/site/_sources/index.html.txt\",\n    \"docs/site/_sources/project/README.html.txt\",\n    \"docs/site/_sources/runtime/framework/LICENSE.html.txt\",\n    \"docs/site/_sources/runtime/framework/collaboration.html.txt\",\n    \"docs/site/_sources/runtime/framework/decision-records.html.txt\",\n    \"docs/site/_sources/runtime/framework/design-interview.html.txt\",\n    \"docs/site/_sources/runtime/framework/policy.html.txt\",\n    \"docs/site/_sources/runtime/framework/review-pattern.html.txt\",\n    \"docs/site/_sources/runtime/framework/skill-improvement.html.txt\",\n    \"docs/site/_sources/runtime/framework/templates/adr/concurrency.html.txt\",\n    \"docs/site/_sources/runtime/framework/templates/adr/contract-evolution.html.txt\",\n    \"docs/site/_sources/runtime/framework/templates/adr/delivery-recovery.html.txt\",\n    \"docs/site/_sources/runtime/framework/templates/adr/idempotency.html.txt\",\n    \"docs/site/_sources/runtime/framework/templates/adr/trust-boundaries.html.txt\",\n    \"docs/site/_sources/runtime/framework/templates/conflict-resolution.html.txt\",\n    \"docs/site/_sources/runtime/framework/templates/integration-test-plan.html.txt\",\n    \"docs/site/_sources/runtime/framework/templates/iteration-review.html.txt\",\n    \"docs/site/_sources/runtime/framework/templates/load-test-plan.html.txt\",\n    \"docs/site/_sources/runtime/framework/templates/n8n-integration-plan.html.txt\",\n    \"docs/site/_sources/runtime/framework/templates/performance-test-plan.html.txt\",\n    \"docs/site/_sources/runtime/framework/templates/project/adr.html.txt\",\n    \"docs/site/_sources/runtime/framework/templates/unit-test-plan.html.txt\",\n    \"docs/site/_sources/runtime/framework/testing.html.txt\",\n    \"docs/site/_sources/runtime/skills/architecture-design/SKILL.html.txt\",\n    \"docs/site/_sources/runtime/skills/architecture-design/references/workflow.html.txt\",\n    \"docs/site/_sources/runtime/skills/backend-scaffold/SKILL.html.txt\",\n    \"docs/site/_sources/runtime/skills/backend-scaffold/references/workflow.html.txt\",\n    \"docs/site/_sources/runtime/skills/codebase-onboarding/SKILL.html.txt\",\n    \"docs/site/_sources/runtime/skills/codebase-onboarding/references/workflow.html.txt\",\n    \"docs/site/_sources/runtime/skills/design-interview/SKILL.html.txt\",\n    \"docs/site/_sources/runtime/skills/design-interview/references/workflow.html.txt\",\n    \"docs/site/_sources/runtime/skills/framework-audit/SKILL.html.txt\",\n    \"docs/site/_sources/runtime/skills/framework-audit/references/workflow.html.txt\",\n    \"docs/site/_sources/runtime/skills/implement-change/SKILL.html.txt\",\n    \"docs/site/_sources/runtime/skills/implement-change/references/workflow.html.txt\",\n    \"docs/site/_sources/runtime/skills/integration-testing/SKILL.html.txt\",\n    \"docs/site/_sources/runtime/skills/integration-testing/references/workflow.html.txt\",\n    \"docs/site/_sources/runtime/skills/iteration-review/SKILL.html.txt\",\n    \"docs/site/_sources/runtime/skills/iteration-review/references/workflow.html.txt\",\n    \"docs/site/_sources/runtime/skills/load-testing/SKILL.html.txt\",\n    \"docs/site/_sources/runtime/skills/load-testing/references/workflow.html.txt\",\n    \"docs/site/_sources/runtime/skills/n8n-workflow-integration/SKILL.html.txt\",\n    \"docs/site/_sources/runtime/skills/n8n-workflow-integration/references/workflow.html.txt\",\n    \"docs/site/_sources/runtime/skills/performance-testing/SKILL.html.txt\",\n    \"docs/site/_sources/runtime/skills/performance-testing/references/workflow.html.txt\",\n    \"docs/site/_sources/runtime/skills/project-kickoff/SKILL.html.txt\",\n    \"docs/site/_sources/runtime/skills/project-kickoff/references/workflow.html.txt\",\n    \"docs/site/_sources/runtime/skills/project-status/SKILL.html.txt\",\n    \"docs/site/_sources/runtime/skills/project-status/references/workflow.html.txt\",\n    \"docs/site/_sources/runtime/skills/resolve-conflicts/SKILL.html.txt\",\n    \"docs/site/_sources/runtime/skills/resolve-conflicts/references/workflow.html.txt\",\n    \"docs/site/_sources/runtime/skills/unit-testing/SKILL.html.txt\",\n    \"docs/site/_sources/runtime/skills/unit-testing/references/workflow.html.txt\",\n    \"docs/site/assets/book.css\",\n    \"docs/site/assets/book.js\",\n    \"docs/site/assets/search.js\",\n    \"docs/site/engineering/README.html\",\n    \"docs/site/engineering/automation.html\",\n    \"docs/site/engineering/skills/architecture-design.html\",\n    \"docs/site/engineering/skills/backend-scaffold.html\",\n    \"docs/site/engineering/skills/codebase-onboarding.html\",\n    \"docs/site/engineering/skills/design-interview.html\",\n    \"docs/site/engineering/skills/framework-audit.html\",\n    \"docs/site/engineering/skills/implement-change.html\",\n    \"docs/site/engineering/skills/integration-testing.html\",\n    \"docs/site/engineering/skills/iteration-review.html\",\n    \"docs/site/engineering/skills/load-testing.html\",\n    \"docs/site/engineering/skills/n8n-workflow-integration.html\",\n    \"docs/site/engineering/skills/performance-testing.html\",\n    \"docs/site/engineering/skills/project-kickoff.html\",\n    \"docs/site/engineering/skills/project-status.html\",\n    \"docs/site/engineering/skills/resolve-conflicts.html\",\n    \"docs/site/engineering/skills/unit-testing.html\",\n    \"docs/site/engineering/writing-docs.html\",\n    \"docs/site/index.html\",\n    \"docs/site/manifest.json\",\n    \"docs/site/project/README.html\",\n    \"docs/site/runtime/framework/LICENSE.html\",\n    \"docs/site/runtime/framework/collaboration.html\",\n    \"docs/site/runtime/framework/decision-records.html\",\n    \"docs/site/runtime/framework/design-interview.html\",\n    \"docs/site/runtime/framework/policy.html\",\n    \"docs/site/runtime/framework/review-pattern.html\",\n    \"docs/site/runtime/framework/skill-improvement.html\",\n    \"docs/site/runtime/framework/templates/adr/concurrency.html\",\n    \"docs/site/runtime/framework/templates/adr/contract-evolution.html\",\n    \"docs/site/runtime/framework/templates/adr/delivery-recovery.html\",\n    \"docs/site/runtime/framework/templates/adr/idempotency.html\",\n    \"docs/site/runtime/framework/templates/adr/trust-boundaries.html\",\n    \"docs/site/runtime/framework/templates/conflict-resolution.html\",\n    \"docs/site/runtime/framework/templates/integration-test-plan.html\",\n    \"docs/site/runtime/framework/templates/iteration-review.html\",\n    \"docs/site/runtime/framework/templates/load-test-plan.html\",\n    \"docs/site/runtime/framework/templates/n8n-integration-plan.html\",\n    \"docs/site/runtime/framework/templates/performance-test-plan.html\",\n    \"docs/site/runtime/framework/templates/project/adr.html\",\n    \"docs/site/runtime/framework/templates/unit-test-plan.html\",\n    \"docs/site/runtime/framework/testing.html\",\n    \"docs/site/runtime/skills/architecture-design/SKILL.html\",\n    \"docs/site/runtime/skills/architecture-design/references/workflow.html\",\n    \"docs/site/runtime/skills/backend-scaffold/SKILL.html\",\n    \"docs/site/runtime/skills/backend-scaffold/references/workflow.html\",\n    \"docs/site/runtime/skills/codebase-onboarding/SKILL.html\",\n    \"docs/site/runtime/skills/codebase-onboarding/references/workflow.html\",\n    \"docs/site/runtime/skills/design-interview/SKILL.html\",\n    \"docs/site/runtime/skills/design-interview/references/workflow.html\",\n    \"docs/site/runtime/skills/framework-audit/SKILL.html\",\n    \"docs/site/runtime/skills/framework-audit/references/workflow.html\",\n    \"docs/site/runtime/skills/implement-change/SKILL.html\",\n    \"docs/site/runtime/skills/implement-change/references/workflow.html\",\n    \"docs/site/runtime/skills/integration-testing/SKILL.html\",\n    \"docs/site/runtime/skills/integration-testing/references/workflow.html\",\n    \"docs/site/runtime/skills/iteration-review/SKILL.html\",\n    \"docs/site/runtime/skills/iteration-review/references/workflow.html\",\n    \"docs/site/runtime/skills/load-testing/SKILL.html\",\n    \"docs/site/runtime/skills/load-testing/references/workflow.html\",\n    \"docs/site/runtime/skills/n8n-workflow-integration/SKILL.html\",\n    \"docs/site/runtime/skills/n8n-workflow-integration/references/workflow.html\",\n    \"docs/site/runtime/skills/performance-testing/SKILL.html\",\n    \"docs/site/runtime/skills/performance-testing/references/workflow.html\",\n    \"docs/site/runtime/skills/project-kickoff/SKILL.html\",\n    \"docs/site/runtime/skills/project-kickoff/references/workflow.html\",\n    \"docs/site/runtime/skills/project-status/SKILL.html\",\n    \"docs/site/runtime/skills/project-status/references/workflow.html\",\n    \"docs/site/runtime/skills/resolve-conflicts/SKILL.html\",\n    \"docs/site/runtime/skills/resolve-conflicts/references/workflow.html\",\n    \"docs/site/runtime/skills/unit-testing/SKILL.html\",\n    \"docs/site/runtime/skills/unit-testing/references/workflow.html\"\n  ],\n  \"available_profiles\": [\n    \"aspnet-core\",\n    \"go-echo\",\n    \"dotnet-angular\",\n    \"go-vue\",\n    \"react-next\",\n    \"nuxt\",\n    \"java-spring\",\n    \"node-typescript\",\n    \"python-fastapi\",\n    \"database\",\n    \"messaging\",\n    \"platform\"\n  ],\n  \"application_checks\": \"NOT_CONFIGURED\",\n  \"architecture\": \"NOT_DECIDED\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j/.claude/framework/workspace.py",
+        "--root",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j",
+        "configure",
+        "--mode",
+        "existing",
+        "--preset",
+        "team",
+        "--profiles",
+        "go-echo"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"configure\",\n  \"applied\": false,\n  \"configuration\": {\n    \"schema_version\": 1,\n    \"project_mode\": \"existing\",\n    \"preset\": \"team\",\n    \"guidance_profiles\": [\n      \"go-echo\"\n    ],\n    \"execution\": \"explicit\"\n  },\n  \"workflow\": {\n    \"handoff\": \"before shared-file work and at handoff\",\n    \"review\": \"significant changes and merge requests\"\n  },\n  \"paths\": [\n    \".claude/framework/automation.json\",\n    \".claude/framework/gates.json\",\n    \".claude/framework/setup-manifest.json\"\n  ],\n  \"checks\": \"NOT_CONFIGURED\",\n  \"gates\": [],\n  \"next_prompt\": \"/codebase-onboarding <existing code scope>\",\n  \"limits\": \"Guidance selection is not confirmed product architecture. No hook/permission changes, installation, model or check execution.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j/.claude/framework/workspace.py",
+        "--root",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j",
+        "configure",
+        "--mode",
+        "existing",
+        "--preset",
+        "team",
+        "--profiles",
+        "go-echo",
+        "--apply"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"configure\",\n  \"applied\": true,\n  \"configuration\": {\n    \"schema_version\": 1,\n    \"project_mode\": \"existing\",\n    \"preset\": \"team\",\n    \"guidance_profiles\": [\n      \"go-echo\"\n    ],\n    \"execution\": \"explicit\"\n  },\n  \"workflow\": {\n    \"handoff\": \"before shared-file work and at handoff\",\n    \"review\": \"significant changes and merge requests\"\n  },\n  \"paths\": [\n    \".claude/framework/automation.json\",\n    \".claude/framework/gates.json\",\n    \".claude/framework/setup-manifest.json\"\n  ],\n  \"checks\": \"NOT_CONFIGURED\",\n  \"gates\": [],\n  \"next_prompt\": \"/codebase-onboarding <existing code scope>\",\n  \"limits\": \"Guidance selection is not confirmed product architecture. No hook/permission changes, installation, model or check execution.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j/.claude/framework/workspace.py",
+        "--root",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j",
+        "status"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"INSPECTED_LOCAL\",\n  \"configuration\": {\n    \"schema_version\": 1,\n    \"project_mode\": \"existing\",\n    \"preset\": \"team\",\n    \"guidance_profiles\": [\n      \"go-echo\"\n    ],\n    \"execution\": \"explicit\"\n  },\n  \"readiness\": [\n    {\n      \"name\": \"Workspace setup\",\n      \"status\": \"CONFIGURED\",\n      \"detail\": \"Project-local choices only; no application decisions inferred.\"\n    },\n    {\n      \"name\": \"Native skills\",\n      \"status\": \"PRESENT\",\n      \"detail\": [\n        \"architecture-design\",\n        \"backend-scaffold\",\n        \"codebase-onboarding\",\n        \"design-interview\",\n        \"framework-audit\",\n        \"implement-change\",\n        \"integration-testing\",\n        \"iteration-review\",\n        \"load-testing\",\n        \"n8n-workflow-integration\",\n        \"performance-testing\",\n        \"project-kickoff\",\n        \"project-status\",\n        \"resolve-conflicts\",\n        \"unit-testing\"\n      ]\n    },\n    {\n      \"name\": \"Read-only agents\",\n      \"status\": \"PRESENT\",\n      \"detail\": [\n        \"eng-planner\",\n        \"eng-reviewer\"\n      ]\n    },\n    {\n      \"name\": \"Native hook registrations\",\n      \"status\": \"PRESENT_NOT_LIVE_VERIFIED\",\n      \"detail\": [\n        \"PreToolUse\",\n        \"SessionStart\"\n      ]\n    },\n    {\n      \"name\": \"Application checks\",\n      \"status\": \"NOT_CONFIGURED\",\n      \"detail\": []\n    },\n    {\n      \"name\": \"Application records\",\n      \"status\": \"PENDING\",\n      \"detail\": \"Records/architecture require the appropriate kickoff or onboarding workflow.\"\n    },\n    {\n      \"name\": \"Skill behavior\",\n      \"status\": \"NOT_MEASURED_BY_READINESS\",\n      \"detail\": \"Use skill_lab.py scan; readiness never infers evaluation success.\"\n    }\n  ],\n  \"next_prompt\": \"/codebase-onboarding <existing code scope>\",\n  \"limits\": \"Presence/configuration is not native activation, application success or production readiness.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j/.claude/framework/hooks/session_start.py"
+      ],
+      "exit": 0,
+      "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"SessionStart\", \"additionalContext\": \" Workspace choices are available through python3 .claude/framework/workspace.py status. Shared application checks are planned explicitly; none run at startup. Claude Project Foundry is available as project-local native skills and agents. This workspace is configured for existing code. Use codebase-onboarding to inspect it and preserve its established decisions; do not initialize over it. After significant implementation use iteration-review for security, evidence, local MR review and consequential ADR changes. Bound review rounds to two; unresolved findings block completion. No global installation or permission grants have occurred. Read only relevant skill/workflow context.\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j/.claude/framework/framework.py",
+        "gate",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j"
+      ],
+      "exit": 2,
+      "stdout": "{\n  \"gates\": [],\n  \"status\": \"NOT_CONFIGURED\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j/.claude/framework/workspace.py",
+        "--root",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j",
+        "configure",
+        "--mode",
+        "existing",
+        "--preset",
+        "team",
+        "--checks-file",
+        "checks.json",
+        "--apply"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"configure\",\n  \"applied\": true,\n  \"configuration\": {\n    \"schema_version\": 1,\n    \"project_mode\": \"existing\",\n    \"preset\": \"team\",\n    \"guidance_profiles\": [],\n    \"execution\": \"explicit\"\n  },\n  \"workflow\": {\n    \"handoff\": \"before shared-file work and at handoff\",\n    \"review\": \"significant changes and merge requests\"\n  },\n  \"paths\": [\n    \".claude/framework/automation.json\",\n    \".claude/framework/gates.json\",\n    \".claude/framework/setup-manifest.json\"\n  ],\n  \"checks\": \"CONFIGURED_NOT_RUN\",\n  \"gates\": [\n    {\n      \"name\": \"synthetic-helper-check\",\n      \"argv\": [\n        \"/Library/Frameworks/Python.framework/Versions/3.14/bin/python3\",\n        \"-c\",\n        \"print(\\\"helper fixture only; not application verification\\\")\"\n      ],\n      \"timeout\": 10\n    }\n  ],\n  \"next_prompt\": \"/codebase-onboarding <existing code scope>\",\n  \"limits\": \"Guidance selection is not confirmed product architecture. No hook/permission changes, installation, model or check execution.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j/.claude/framework/framework.py",
+        "gate",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"gates\": [\n    {\n      \"name\": \"synthetic-helper-check\",\n      \"status\": \"NOT_RUN\",\n      \"argv\": [\n        \"/Library/Frameworks/Python.framework/Versions/3.14/bin/python3\",\n        \"-c\",\n        \"print(\\\"helper fixture only; not application verification\\\")\"\n      ]\n    }\n  ],\n  \"status\": \"PLAN\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j/.claude/framework/framework.py",
+        "gate",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j",
+        "--execute"
+      ],
+      "exit": 0,
+      "stdout": "helper fixture only; not application verification\n{\n  \"gates\": [\n    {\n      \"name\": \"synthetic-helper-check\",\n      \"status\": \"PASS\",\n      \"exit_code\": 0,\n      \"blocking\": true\n    }\n  ],\n  \"status\": \"EXECUTED\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j/.claude/framework/framework.py",
+        "doctor",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j"
+      ],
+      "exit": 0,
+      "stdout": "INFO: hooks execute local code; inspect .claude/settings.json\n2.1.332 (Claude Code)\n{\n  \"status\": \"VERIFIED_LOCAL\",\n  \"issues\": [],\n  \"live_mcp\": \"NOT_TESTED\",\n  \"model_invocation\": \"NOT_TESTED\",\n  \"mode\": \"project-boilerplate\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j/.claude/framework/docs.py",
+        "--root",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"CURRENT\",\n  \"pages\": 71,\n  \"path\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j/docs/site/index.html\",\n  \"limits\": \"Restricted Markdown renderer; raw HTML escaped, no remote assets/deployment; unsupported Mermaid remains source.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "node",
+        "scripts/check_docs_browser.mjs",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j/docs/site/index.html",
+        "reports/evidence/automation-handbook-browser-boilerplate"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"browser\": \"Chrome/158.0.8127.91\",\n  \"checks\": [\n    \"Desktop heading/navigation rendered; six-step workflow verified when present\",\n    \"No document-level desktop overflow\",\n    \"Local search finds idempotency documentation\",\n    \"Skill required/optional contracts visible\",\n    \"Copy handler preserves command text (clipboard API stubbed; OS clipboard not asserted)\",\n    \"Clipboard denial selects exact code and reports manual-copy instructions\",\n    \"390px mobile menu opens/closes without document overflow\",\n    \"Keyboard / shortcut focuses search\"\n  ],\n  \"exceptions\": [],\n  \"limits\": \"Local headless DOM/interaction checks and screenshots; not a full accessibility audit, OS clipboard verification, hosted deployment or live Claude behavior.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j/.claude/framework/workspace.py",
+        "--root",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j",
+        "rollback"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"rollback-setup\",\n  \"applied\": false,\n  \"paths\": [\n    \".claude/framework/automation.json\",\n    \".claude/framework/gates.json\",\n    \".claude/framework/setup-manifest.json\"\n  ],\n  \"limits\": \"Only unchanged setup-owned automation/check configuration is removed. Native assets, project records and personal configuration are preserved.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j/.claude/framework/workspace.py",
+        "--root",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/foundry-professional-export-dqyr445j",
+        "rollback",
+        "--apply"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"operation\": \"rollback-setup\",\n  \"applied\": true,\n  \"paths\": [\n    \".claude/framework/automation.json\",\n    \".claude/framework/gates.json\",\n    \".claude/framework/setup-manifest.json\"\n  ],\n  \"limits\": \"Only unchanged setup-owned automation/check configuration is removed. Native assets, project records and personal configuration are preserved.\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "preserved_in_export": [
+    "Native settings bytes unchanged across setup/check execution/rollback",
+    "Application STATE bytes unchanged",
+    "Framework MIT notice retained after setup rollback",
+    "No source automation/gates/setup manifest copied"
+  ],
+  "source_sha256": {
+    "scripts/workspace.py": "c09e5b8ea1926ff3971c79ab3c935d592fd1a9961f3f52752e135899501478e4",
+    "scripts/framework.py": "f7903f9d74f44a206867a3b156703f8e013a1d4d94170cec1e82c1a7504b1bcf",
+    "scripts/review.py": "2b2de1d78d5d1de6d8c65e5260f8cf175955f25c63dcc95fe70aabb15609a3aa",
+    "scripts/create_project.py": "d246c899559beaa7beeb2f109b9c0ba04aada60b9219ac41fc258b5bf512b0a0",
+    ".claude/framework/hooks/session_start.py": "7675d3c691ad0de012c0f11d8f50b1c03cb3ecf1bed5b2002f7375ea3282c15c",
+    ".claude/framework/templates/automation-handbook.md": "7a553764d39f21e2935e3acbc35ed428415df3ccfdc450dfaa1c2174796c3e72"
+  },
+  "limits": "Synthetic helper gate is not application verification. No live model/native activation, final independent semantic review, remote setting/publication, third-party execution/install, or cross-platform/hosted qualification."
+}

@@ -1,0 +1,75 @@
+[
+  {
+    "requested": "gsd-build/get-shit-done",
+    "canonical": "https://github.com/gsd-build/get-shit-done",
+    "sha": "bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815",
+    "commit_date": "2026-05-31T13:34:35Z",
+    "license_metadata": "MIT",
+    "archived": true,
+    "date": "2026-12-01",
+    "files_fetched": [
+      "README.md",
+      "package.json"
+    ]
+  },
+  {
+    "requested": "open-gsd/gsd-core",
+    "canonical": "https://github.com/open-gsd/gsd-core",
+    "sha": "b3ca3c6a83f0bc6bbd5743842498afc72e4126da",
+    "commit_date": "2026-12-01T07:36:53Z",
+    "license_metadata": "MIT",
+    "archived": false,
+    "date": "2026-12-01",
+    "files_fetched": [
+      "README.md",
+      "package.json",
+      ".claude-plugin/plugin.json",
+      "bin/install.js"
+    ]
+  },
+  {
+    "requested": "obra/superpowers",
+    "canonical": "https://github.com/obra/superpowers",
+    "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "commit_date": "2026-11-03T22:17:07Z",
+    "license_metadata": "MIT",
+    "archived": false,
+    "date": "2026-12-01",
+    "files_fetched": [
+      "README.md",
+      "package.json",
+      ".claude-plugin/plugin.json",
+      "skills/requesting-code-review/SKILL.md",
+      "skills/verification-before-completion/SKILL.md",
+      "skills/using-superpowers/SKILL.md",
+      "hooks/hooks.json",
+      "hooks/session-start"
+    ]
+  },
+  {
+    "requested": "github/spec-kit",
+    "canonical": "https://github.com/github/spec-kit",
+    "sha": "c4732c3a831ac064fd436d51647f32ef34df6d50",
+    "commit_date": "2026-12-01T18:29:39Z",
+    "license_metadata": "MIT",
+    "archived": false,
+    "date": "2026-12-01",
+    "files_fetched": [
+      "README.md",
+      "pyproject.toml"
+    ]
+  },
+  {
+    "requested": "Fission-AI/OpenSpec",
+    "canonical": "https://github.com/Fission-AI/OpenSpec",
+    "sha": "5ef1c351f2e66fff6a15a39d61b352746afd57b0",
+    "commit_date": "2026-12-01T05:37:08Z",
+    "license_metadata": "MIT",
+    "archived": false,
+    "date": "2026-12-01",
+    "files_fetched": [
+      "README.md",
+      "package.json"
+    ]
+  }
+]

@@ -1,0 +1,89 @@
+# Changelog
+
+## Session handover
+
+- Added /session-handover to checkpoint current intent, source changes, verification and next steps before a fresh session.
+- Added usage documentation, dashboard prompt and unexecuted semantic scenario fixtures; no compaction hook is registered.
+
+## Engineering usage dashboard
+
+- Made task guides, editable copyable prompts, hooks, agents, orchestration and backend scaffolding the dashboard entry point.
+- Moved evaluation scores into a collapsed maintenance section and added browser interaction coverage.
+
+## Backend onboarding
+
+- Added a dependency-free local Python/SQLite task API with isolated HTTP integration tests.
+- Added a beginner backend guide and simplified the root README to two starting paths.
+- Added backend HTTP tests to CI; retained framework reference material outside the quickstart.
+
+## Local documentation preview — 2026-12-03
+- Fixed the reported localhost /docs/index.html path through a cwd-independent loopback preview helper, included in standalone exports.
+- Added handbook/dashboard routing and focused HTTP/export checks; preview serves only generated files.
+
+## claude-bootstrap entry skill — 2026-12-03
+- Added the explicit native entry point adapted from claude-bootstrap-prompt.md, with progressive mode, discovery, review, integration, feedback, evaluation, security and maintenance references.
+- Reused existing Foundry owners; added bounded discovery, source/span report validation and idempotent pending feedback storage.
+- Included the skill/helpers in clean and managed payloads, catalog, manuals and dashboard; recorded staged/global and live integration gaps explicitly.
+
+## Reusable automation workspace — 2026-12-03
+- Added preview-first new/existing and solo/team workspace setup, readiness, exact ownership and rollback without native permission changes or check execution.
+- Added shared application gates with additive personal checks and unified execution/doctor/review-receipt loading; duplicate names fail closed.
+- Added the owner-selected MIT license and exported framework notices; source workspace choices are excluded from clean payloads.
+- Reworked first-run/daily workflow documentation and exported runbook; added contribution, security reporting and GitHub issue/PR templates.
+
+## Skill lab preparation and comparisons — 2026-12-03
+- Added pinned, ungraded baseline/candidate result templates and dashboard downloads; missing grades/provenance remain null and cannot be imported.
+- Added concrete next actions, bookmarked skill/tabs, assertion-level comparisons, explicit blockers and separate token/time deltas.
+- Rejected unexpected result-envelope fields that could override displayed validated scores; hardened malformed suite/schema/provenance handling.
+- Validated with 166 regression tests and source/export desktop/mobile browser checks. Real source behavior remains unmeasured; no automatic promotion or model execution added.
+
+## Skill evidence dashboard — 2026-12-02
+- Added a searchable offline inventory with a versioned structural rubric, revision history, separate observed assertion results, local evidence and candidate diffs.
+- Added complete result imports, frozen-suite paired comparisons, two-candidate limits, explicit reviewed promotion and hash-bound rollback through the existing audit skill.
+- Included portable tools/assets in clean boilerplates; no source scores/history, model runner, new agents/hooks, external installation or automatic promotion.
+- Added lifecycle/security regression tests and installed-Chrome desktop/mobile checks. Actual source behavior evaluations remain 0/15; structural scores are not execution quality.
+
+## Unreleased — styled local documentation handbook (2026-12-02)
+Added a Markdown-driven static handbook with chapter/search/contents navigation, copyable examples, callouts, workflow sequence and responsive local styling. Clean boilerplates include the same builder/theme/handbook and writing guide. No package install, CDN, hosting or publication; restricted rendering and evidence boundaries are documented.
+
+## Unreleased — clean application boilerplate (2026-12-02)
+Added a preview-first/create-only boilerplate exporter with canonical tracked native assets, fresh application README/changelog/state, self-contained helper diagnostics, generated skill usage docs and source/content provenance. Excludes Git/private/local files and framework maintenance archives/tests/CI; no stack, account, remote or application success is preselected.
+
+## Unreleased — n8n integration and meaningful reliability ADRs (2026-12-02)
+Added n8n-workflow-integration for existing applications, explicit conditional version/access inputs, workflow/adaptor validation and controlled handoff. Added substantial proposed ADR templates for idempotency, cross-writer concurrency/races, delivery/recovery, contract evolution and trust boundaries, plus integration plan and selection guide. No n8n/node installation, credential use, workflow execution or publication.
+
+## Unreleased — official-guidance skill authoring and input contracts
+Reworked all fourteen native skills with third-person descriptions, argument-hint, explicit full-argument binding, structured inputs/omission behavior, minimal/full examples and directly linked detailed procedures. Added a complete argument reference, contract-drift checks and 42 NOT_RUN semantic evaluation scenarios. Hints are not native parsers; no arbitrary skill flags, tool grants or live compatibility guarantees were introduced.
+
+## Unreleased — four focused testing skills
+Added unit-testing, integration-testing, load-testing and performance-testing with distinct boundaries, version-aware existing-tool reuse, specific evidence templates, full manuals and selection guide. Load/performance execution requires explicit bounded scope; no runner is installed or traffic generated automatically.
+
+## Unreleased — collaboration and conflict resolution
+Added resolve-conflicts skill, read-only Git conflict inventory, collaboration/resolution templates and full skill documentation. Handles active merge/rebase state, unmerged stages, shared state/ADR/configuration reconciliation and post-integration verification without remote actions or blanket side selection.
+
+## Unreleased — role-neutral engineering workflow guides
+Renamed the cheat sheet, visual assets and renderer around engineering workflows so the template is not framed around a single role. Updated links, titles and navigation; preserved historical raw execution evidence.
+
+## Unreleased — combined review procedure (2026-12-01)
+Made GSD/Superpowers/Spec Kit/OpenSpec inspirations explicit in iteration-review: goal/specification coverage, separate quality/security pass, technical feedback validation, whole-branch MR risks, source mapping and reusable evidence matrix. Existing agent/helper/schema and two-round/three-lesson limits are reused; no upstream installation.
+
+## 0.5.0 — 2026-12-01
+Source-template SessionStart guidance and narrow path guard are registered after workspace trust. Optional managed installs keep hooks opt-in and merge/rollback both entries. Added iteration-review skill, source/config-bound gate receipts, bounded evidence/lesson records, delivery-strategy interview question, isolated runnable sample, fresh ecosystem pins and bootstrap walkthrough. Older design records need a delivery_strategy answer. Semantic/live model and independent final review remain unverified.
+
+## Unreleased — annotated engineering workflow cheat sheet (2026-12-01)
+Added two compact A4-ratio workflow/setup sheets with handwritten-style notes, precise reviewer/skill/hook examples, editable SVGs, PNGs, copy/paste Markdown and a reproducible native-render helper. Examples stay outside native activation paths and are linked from the handbook.
+
+## Unreleased — documentation handbook (2026-12-01)
+Added a source-linked manual for all eight skills/two agents, structure infographic (SVG/PNG), task/mechanism decision guides, configuration/CLI/workflow/profile references, walkthroughs, inactive examples and four synthetic design fixtures. Offline docs/CI checks cover inventory/metadata, links, fixture pins, native JSON alignment and the controlled SVG vocabulary. Optional private CLAUDE.local.md ignore protection is preserved on uninstall.
+
+## 0.4.0 — 2026-12-01
+Renamed six skills by responsibility; added design-interview and backend-scaffold. Added staged option catalog, value-bound confirmations, schema-artifact pins, read-only conditional question/check helper, backend-only ASP.NET Core/Go profiles, owned-skill rename migration regression and explicit no-validation/model-source behavior. Existing agents remain read-only. Live model interactions and actual generated stack compatibility remain unverified.
+
+## 0.3.0 — 2026-11-30
+Renamed to Claude Project Foundry (`claude-project-foundry`) while preserving Git history and stable /eng-* entry points. Added preview-first project initialization, exact-seed ownership, document-structure checks, compatible project metadata examples and stronger nested-settings diagnostics. No architecture, accepted ADR or application-success result is fabricated by initialization.
+
+## 0.2.0 — 2026-11-30
+User-aligned project template: canonical root .claude skills/agents, requirement-driven project-kickoff and architecture-design, model-selectable engineering skills, separate product/framework state and ADRs. Optional installer uses the same canonical files. Template diagnostics and regression coverage added. Plugin-first use is not implemented. Live model behavior remains unverified.
+
+## 0.1.0 — 2026-11-30
+Initial local framework candidate: transactional installer, ownership manifest, selective profiles, native skills/agents, optional path guard, deterministic routing and project gates, tests and evaluation protocol. No external integrations enabled. Live model invocation and cross-platform qualification remain open.

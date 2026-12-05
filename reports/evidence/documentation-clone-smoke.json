@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-01",
+  "implementation_revision": "4b97fd139257b9d9a2bd976b3dccff6304abf361",
+  "checks": [
+    {
+      "id": "local-clone",
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--no-hardlinks",
+        "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-project-foundry",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp3znxkyvg/foundry"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "cloned-handbook-check",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/check_docs.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"components\": {\n    \"skills\": 8,\n    \"agents\": 2\n  },\n  \"links_checked\": 259,\n  \"design_examples_checked\": 4,\n  \"native_examples_checked\": 3,\n  \"errors\": [],\n  \"limits\": \"offline structural/source-alignment checks only; no native activation, network, model calls or app tests\"\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "cloned-static-check",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/validate.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"counts\": {\n    \"skill\": 8,\n    \"agent\": 2\n  },\n  \"errors\": [],\n  \"limits\": \"static supported-subset checks; native validator and semantic review separate\"\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "cloned-doctor",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        ".claude/framework/framework.py",
+        "doctor"
+      ],
+      "exit_code": 0,
+      "stdout": "2.1.332 (Claude Code)\n{\n  \"status\": \"VERIFIED_LOCAL\",\n  \"issues\": [],\n  \"live_mcp\": \"NOT_TESTED\",\n  \"model_invocation\": \"NOT_TESTED\",\n  \"mode\": \"project-template\"\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "clone-status",
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "clone-clean",
+      "pass": true
+    },
+    {
+      "id": "user-documentation-commit-preserved",
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

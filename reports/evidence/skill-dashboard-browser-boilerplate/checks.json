@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "browser": "Chrome/158.0.8127.91",
+  "checks": [
+    "All 15 local skills and four evidence summaries render",
+    "Unexecuted behavior stays Not measured; structural rubric is visible",
+    "Search filters the actual table and selects matching skill details",
+    "Evidence tab shows missing-result explanation and scoped evaluation setup",
+    "Improvement brief download contains real selected skill and baseline digest; download API stubbed",
+    "JSON export contains complete actual inventory; download API stubbed",
+    "Empty candidate queue provides a clear empty state",
+    "Arrow keys navigate the skill detail tabs",
+    "Adversarial skill descriptions render as text",
+    "390px layout has no document overflow; skill selection and improvement action work"
+  ],
+  "exceptions": [],
+  "limits": "Local headless DOM/interaction checks; download APIs stubbed. Not model evaluation, OS download verification, full accessibility audit or hosted deployment."
+}

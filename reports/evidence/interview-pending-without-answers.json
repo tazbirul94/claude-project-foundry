@@ -1,0 +1,14 @@
+{
+  "id": "interview-pending-without-answers",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    ".claude/framework/design.py",
+    "check"
+  ],
+  "cwd": "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-project-foundry",
+  "expected_exit": 2,
+  "exit_code": 2,
+  "stdout": "{\n  \"status\": \"AWAITING_ANSWERS\",\n  \"pending\": [\n    {\n      \"id\": \"project_type\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"backend\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"deployment\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"module_architecture\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"domain_model\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"read_write\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"communication\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"transaction_boundary\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"database\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"model_source\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"validation\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"api\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"authentication\",\n      \"reason\": \"unanswered\"\n    },\n    {\n      \"id\": \"tests\",\n      \"reason\": \"unanswered\"\n    }\n  ],\n  \"choices\": {},\n  \"confirmed\": {},\n  \"confirmed_details\": {},\n  \"confirmation_scope\": \"self-reported value-bound records, not proof of actual user interaction\",\n  \"schema_evidence\": null,\n  \"omissions\": {},\n  \"semantic_design_review\": \"NOT_VERIFIED\",\n  \"application_correctness\": \"NOT_VERIFIED\"\n}\n",
+  "stderr": "",
+  "pass": true
+}

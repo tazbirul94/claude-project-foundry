@@ -1,0 +1,91 @@
+{
+  "at": "2026-12-05T20:24:07.073349+00:00",
+  "rubric": "foundry-structure-v1",
+  "skills": [
+    {
+      "name": "architecture-design",
+      "skill_sha256": "f0637988e85685d3e5572fb6be3cd84828dc524be4c9beaf1e326cab09e04849",
+      "structural_score": 80
+    },
+    {
+      "name": "backend-scaffold",
+      "skill_sha256": "adac4c2fb4dba2f30d8ab0ad3d2c025ca4cb36f4910e5c0c99db4d592b8d65e3",
+      "structural_score": 80
+    },
+    {
+      "name": "claude-bootstrap",
+      "skill_sha256": "af9698ab7f4cf99a1018173d414d4993d2b324e15e58ae9d681ce3559303aa11",
+      "structural_score": 80
+    },
+    {
+      "name": "codebase-onboarding",
+      "skill_sha256": "613e96f95c0f36f4d6ab0179140271a1fff33610e198d6bcc1f8d94fb34378ae",
+      "structural_score": 80
+    },
+    {
+      "name": "design-interview",
+      "skill_sha256": "b93b534d02d58dc76afbbcf1d3c0a63e30fc826e420191711acdf107de5df065",
+      "structural_score": 80
+    },
+    {
+      "name": "framework-audit",
+      "skill_sha256": "e165094547206ca237dc6e23b91d0443c68ca1094fac6cbef844a3b463e47c3f",
+      "structural_score": 80
+    },
+    {
+      "name": "implement-change",
+      "skill_sha256": "bc32cd338f9d849b834a1979984c368ae8348ebd09d02bb40740e5a2f28f7726",
+      "structural_score": 80
+    },
+    {
+      "name": "integration-testing",
+      "skill_sha256": "6813dd46502b98b08feba10fb92b0026383a0103f4fb5860ce23f4eee1b6138c",
+      "structural_score": 80
+    },
+    {
+      "name": "iteration-review",
+      "skill_sha256": "06306b4625d284876c4e108c3194108929ff708c1d66f7d47b73fb74415b64c0",
+      "structural_score": 80
+    },
+    {
+      "name": "load-testing",
+      "skill_sha256": "3677b81e2cbcc6abf9978c8fc6ba720daf2487e837c298f5874c8a7bfd2c447d",
+      "structural_score": 80
+    },
+    {
+      "name": "n8n-workflow-integration",
+      "skill_sha256": "cdd175c07839c7c54e37ea2f6d334a4ebbacae3c2528e5b27df81316c4eccf91",
+      "structural_score": 80
+    },
+    {
+      "name": "performance-testing",
+      "skill_sha256": "bcdf8127c30546ab46073e4ae197968624f233e5163d651515dc785614515830",
+      "structural_score": 80
+    },
+    {
+      "name": "project-kickoff",
+      "skill_sha256": "0780b4a58bce8ed21b9784c88ab1fa7c01aefe4096486ab329590a737ee10f00",
+      "structural_score": 80
+    },
+    {
+      "name": "project-status",
+      "skill_sha256": "1ad3c35525e4b689eaf30d424bb76fe43ad7c7dbdd77388641a5edef9f9eb459",
+      "structural_score": 80
+    },
+    {
+      "name": "resolve-conflicts",
+      "skill_sha256": "eb2da8dd7ae68753712668c49cea26e86c8fce90cc84873e7bde5511df4f84a8",
+      "structural_score": 80
+    },
+    {
+      "name": "session-handover",
+      "skill_sha256": "7250c47ba0befac4cf2193716b610ee213a4a6b3b08cfe915ea67dfdde48bff6",
+      "structural_score": 80
+    },
+    {
+      "name": "unit-testing",
+      "skill_sha256": "9b3dfaf798285126bceb6ef41d7448f6cd8c2b403cdbc48969e5bdb78f13239e",
+      "structural_score": 80
+    }
+  ]
+}

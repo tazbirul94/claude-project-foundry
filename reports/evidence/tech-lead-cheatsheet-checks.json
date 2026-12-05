@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-01",
+  "source_base": "2d7abdd",
+  "checks": [
+    {
+      "id": "cheatsheet-docs",
+      "command": [
+        "python3",
+        "scripts/check_docs.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"components\": {\n    \"skills\": 8,\n    \"agents\": 2\n  },\n  \"links_checked\": 269,\n  \"design_examples_checked\": 4,\n  \"native_examples_checked\": 4,\n  \"errors\": [],\n  \"limits\": \"offline structural/source-alignment checks only; no native activation, network, model calls or app tests\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "id": "cheatsheet-static",
+      "command": [
+        "python3",
+        "scripts/validate.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"counts\": {\n    \"skill\": 8,\n    \"agent\": 2\n  },\n  \"errors\": [],\n  \"limits\": \"static supported-subset checks; native validator and semantic review separate\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "id": "framework-regression-suite",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "observed_output": "Ran 83 tests in 7.234s\n\nOK",
+      "evidence_note": "Relevant completion output preserved from the executed suite; not a new model/live workflow test."
+    }
+  ],
+  "visual_evidence": "tech-lead-cheatsheet-visual.json",
+  "native_sources": [
+    "https://code.claude.com/docs/en/sub-agents",
+    "https://code.claude.com/docs/en/skills",
+    "https://code.claude.com/docs/en/hooks",
+    "https://code.claude.com/docs/en/permissions"
+  ],
+  "all_pass": true,
+  "not_run": [
+    "live native agent/skill/hook activation",
+    "application generation/build",
+    "PDF export",
+    "cross-platform font/render qualification"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "onboarding-install",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework/scripts/framework.py",
+    "install",
+    "--target",
+    "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp81ime6qc",
+    "--profiles",
+    "dotnet-angular",
+    "--hooks"
+  ],
+  "cwd": "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "status": "PASS",
+  "stdout": "{\n  \"operation\": \"install/update\",\n  \"dry_run\": false,\n  \"paths\": [\n    \".claude/agents/eng-planner.md\",\n    \".claude/agents/eng-reviewer.md\",\n    \".claude/framework/config.json\",\n    \".claude/framework/framework.py\",\n    \".claude/framework/hooks/protect.py\",\n    \".claude/framework/policy.md\",\n    \".claude/framework/profiles/dotnet-angular.md\",\n    \".claude/framework/templates/handoff.json\",\n    \".claude/framework/workflows/api.md\",\n    \".claude/framework/workflows/architecture.md\",\n    \".claude/framework/workflows/design.md\",\n    \".claude/framework/workflows/discovery.md\",\n    \".claude/framework/workflows/doctor.md\",\n    \".claude/framework/workflows/documentation.md\",\n    \".claude/framework/workflows/feature.md\",\n    \".claude/framework/workflows/fix.md\",\n    \".claude/framework/workflows/frontend.md\",\n    \".claude/framework/workflows/incident.md\",\n    \".claude/framework/workflows/init.md\",\n    \".claude/framework/workflows/migration.md\",\n    \".claude/framework/workflows/onboard.md\",\n    \".claude/framework/workflows/performance.md\",\n    \".claude/framework/workflows/plan.md\",\n    \".claude/framework/workflows/pr.md\",\n    \".claude/framework/workflows/refactor.md\",\n    \".claude/framework/workflows/release.md\",\n    \".claude/framework/workflows/review.md\",\n    \".claude/framework/workflows/security.md\",\n    \".claude/framework/workflows/status.md\",\n    \".claude/framework/workflows/test.md\",\n    \".claude/framework/workflows/upgrade.md\",\n    \".claude/settings.json\",\n    \".claude/skills/eng-audit/SKILL.md\",\n    \".claude/skills/eng-onboard/SKILL.md\",\n    \".claude/skills/eng-status/SKILL.md\",\n    \".claude/skills/eng-work/SKILL.md\",\n    \".gitignore\",\n    \"CLAUDE.md\",\n    \".claude/framework-manifest.json\"\n  ]\n}\n",
+  "stderr": ""
+}

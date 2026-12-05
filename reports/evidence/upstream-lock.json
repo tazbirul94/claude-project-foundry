@@ -1,0 +1,183 @@
+[
+  {
+    "requested_repository": "gsd-build/get-shit-done",
+    "verified_date": "2026-11-30",
+    "url": "https://github.com/gsd-build/get-shit-done",
+    "sha": "bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815",
+    "commit_date": "2026-05-31T13:34:35Z",
+    "license": "MIT",
+    "archived": true,
+    "pushed_at": "2026-05-31T17:46:54Z",
+    "description": "A light-weight and powerful meta-prompting, context engineering and spec-driven development system for Claude Code by T\u00c2CHES."
+  },
+  {
+    "requested_repository": "obra/superpowers",
+    "verified_date": "2026-11-30",
+    "url": "https://github.com/obra/superpowers",
+    "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "commit_date": "2026-11-03T22:17:07Z",
+    "license": "MIT",
+    "archived": false,
+    "pushed_at": "2026-11-28T05:13:56Z",
+    "description": "An agentic skills framework & software development methodology that works."
+  },
+  {
+    "requested_repository": "bmad-code-org/BMAD-METHOD",
+    "verified_date": "2026-11-30",
+    "url": "https://github.com/bmad-code-org/BMAD-METHOD",
+    "sha": "6f79ae327c59d65be3ee502c0fd0fd625caa7978",
+    "commit_date": "2026-11-30T06:29:39Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "pushed_at": "2026-11-30T13:51:25Z",
+    "description": "Breakthrough Method for Agile Ai Driven Development"
+  },
+  {
+    "requested_repository": "github/spec-kit",
+    "verified_date": "2026-11-30",
+    "url": "https://github.com/github/spec-kit",
+    "sha": "67f3e67f2ae2e59e43fed44bbaead65557a6edcc",
+    "commit_date": "2026-11-30T19:06:38Z",
+    "license": "MIT",
+    "archived": false,
+    "pushed_at": "2026-11-30T19:06:39Z",
+    "description": "\ud83d\udcab Toolkit to help you get started with SDD or any other process!"
+  },
+  {
+    "requested_repository": "Fission-AI/OpenSpec",
+    "verified_date": "2026-11-30",
+    "url": "https://github.com/Fission-AI/OpenSpec",
+    "sha": "d0ee451308f09992e6adbf1693c3d4f4c37424ed",
+    "commit_date": "2026-11-30T09:50:03Z",
+    "license": "MIT",
+    "archived": false,
+    "pushed_at": "2026-11-30T09:58:29Z",
+    "description": "Spec-driven development (SDD) for AI coding assistants."
+  },
+  {
+    "requested_repository": "ruvnet/claude-flow",
+    "verified_date": "2026-11-30",
+    "url": "https://github.com/ruvnet/ruflo",
+    "sha": "b610002c66a03dfd275a75f8c833cb4900593473",
+    "commit_date": "2026-11-30T20:37:24Z",
+    "license": "MIT",
+    "archived": false,
+    "pushed_at": "2026-11-30T20:37:33Z",
+    "description": "\ud83c\udf0a The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more Integrated"
+  },
+  {
+    "requested_repository": "affaan-m/everything-claude-code",
+    "verified_date": "2026-11-30",
+    "url": "https://github.com/affaan-m/ECC",
+    "sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "commit_date": "2026-11-20T01:13:45Z",
+    "license": "MIT",
+    "archived": false,
+    "pushed_at": "2026-11-30T04:56:54Z",
+    "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond."
+  },
+  {
+    "requested_repository": "rtk-ai/rtk",
+    "verified_date": "2026-11-30",
+    "url": "https://github.com/rtk-ai/rtk",
+    "sha": "bec5b70bfd19d0bcafec08ee5b30a026958aec28",
+    "commit_date": "2026-11-30T15:10:04Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed_at": "2026-11-30T15:26:09Z",
+    "description": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies"
+  },
+  {
+    "requested_repository": "PleasePrompto/caveman",
+    "verified_date": "2026-11-30",
+    "error": "Command '['curl', '--fail', '--silent', '--show-error', '--location', '--max-time', '30', 'https://api.github.com/repos/PleasePrompto/caveman']' returned non-zero exit status 56."
+  },
+  {
+    "requested_repository": "oraios/serena",
+    "verified_date": "2026-11-30",
+    "url": "https://github.com/oraios/serena",
+    "sha": "46f5dca7a0847be965bee988b4efa3ca14cedb3b",
+    "commit_date": "2026-11-27T15:49:38Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "pushed_at": "2026-11-27T15:52:21Z",
+    "description": "A powerful MCP toolkit for coding, providing semantic retrieval and editing capabilities  - the IDE for your agent"
+  },
+  {
+    "requested_repository": "upstash/context7",
+    "verified_date": "2026-11-30",
+    "url": "https://github.com/upstash/context7",
+    "sha": "4bd22b292aa48f37fb5789a36b4575bbc5cedf48",
+    "commit_date": "2026-11-30T12:54:08Z",
+    "license": "MIT",
+    "archived": false,
+    "pushed_at": "2026-11-30T12:54:56Z",
+    "description": "Context7 Platform -- Up-to-date docs for AI agents"
+  },
+  {
+    "requested_repository": "github/github-mcp-server",
+    "verified_date": "2026-11-30",
+    "url": "https://github.com/github/github-mcp-server",
+    "sha": "1a3b6a7a9151343200f3566ac24ea5db29f7319e",
+    "commit_date": "2026-11-27T12:59:00Z",
+    "license": "MIT",
+    "archived": false,
+    "pushed_at": "2026-11-30T16:37:17Z",
+    "description": "GitHub's official MCP Server"
+  },
+  {
+    "requested_repository": "microsoft/playwright-mcp",
+    "verified_date": "2026-11-30",
+    "url": "https://github.com/microsoft/playwright-mcp",
+    "sha": "5acc195d2e4ebb9283d3465e765082bbb7a6544c",
+    "commit_date": "2026-11-30T10:46:02Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed_at": "2026-11-30T10:46:06Z",
+    "description": "Playwright MCP server"
+  },
+  {
+    "requested_repository": "modelcontextprotocol/servers",
+    "verified_date": "2026-11-30",
+    "url": "https://github.com/modelcontextprotocol/servers",
+    "sha": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+    "commit_date": "2026-11-27T09:38:51Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "pushed_at": "2026-11-30T11:38:29Z",
+    "description": "Model Context Protocol Reference Servers"
+  },
+  {
+    "requested_repository": "JuliusBrussee/caveman",
+    "verified_date": "2026-11-30",
+    "url": "https://github.com/JuliusBrussee/caveman",
+    "sha": "41d4d9afb04a62a4ced3285326998b44895493b1",
+    "commit_date": "2026-11-30T06:19:03Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "pushed_at": "2026-11-30T06:19:05Z",
+    "description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable."
+  },
+  {
+    "requested_repository": "tohmsc/caveman-mode",
+    "verified_date": "2026-11-30",
+    "url": "https://github.com/tohmsc/caveman-mode",
+    "sha": "a588b611800def5f8357a2e77244668870073017",
+    "commit_date": "2026-04-04T07:22:11Z",
+    "license": "MIT",
+    "archived": false,
+    "pushed_at": "2026-04-04T07:22:11Z",
+    "description": "\ud83e\uddb4 A Claude skill that makes Claude talk like a caveman. Short sentences. No filler. Just answers."
+  },
+  {
+    "requested_repository": "open-gsd/gsd-core",
+    "verified_date": "2026-11-30",
+    "url": "https://github.com/open-gsd/gsd-core",
+    "sha": "bbf5e4981cc491d723c72818ecf0da81019dc8ac",
+    "commit_date": "2026-11-30T07:30:12Z",
+    "license": "MIT",
+    "archived": false,
+    "pushed_at": "2026-11-30T07:53:08Z",
+    "description": "Git. Ship. Done - Core"
+  }
+]

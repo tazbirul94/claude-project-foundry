@@ -1,0 +1,12 @@
+{
+  "id": "documentation-static",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "scripts/validate.py"
+  ],
+  "cwd": "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-project-foundry",
+  "exit_code": 0,
+  "stdout": "{\n  \"status\": \"PASS\",\n  \"counts\": {\n    \"skill\": 8,\n    \"agent\": 2\n  },\n  \"errors\": [],\n  \"limits\": \"static supported-subset checks; native validator and semantic review separate\"\n}\n",
+  "stderr": "",
+  "pass": true
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "repository_id": "REPLACE_WITH_DISCOVERY_REPOSITORY_ID",
+  "revision": "REPLACE_WITH_ACTUAL_REVISION",
+  "findings": [
+    {
+      "id": "F-001",
+      "category": "correctness",
+      "severity": "medium",
+      "file": "REPLACE_WITH_REVIEWED_SOURCE_PATH",
+      "start_line": 1,
+      "end_line": 1,
+      "source_sha256": "REPLACE_WITH_ACTUAL_SOURCE_SHA256",
+      "evidence": "REPLACE_WITH_EXACT_SOURCE_EXCERPT",
+      "explanation": "REPLACE_WITH_OBSERVABLE_DEFECT",
+      "execution_path": "REPLACE_WITH_INSPECTED_CALL_PATH",
+      "reproduction": "REPLACE_WITH_REPRODUCTION_OR_EXPLICIT_UNAVAILABLE_REASON",
+      "counterevidence": "REPLACE_WITH_SAFEGUARDS_OR_COUNTEREXAMPLES_INSPECTED",
+      "recommendation": "REPLACE_WITH_SCOPED_PROPOSAL",
+      "status": "UNCERTAIN",
+      "verification": "UNVERIFIED; replace with actual evidence/status",
+      "human_review_required": true,
+      "agent": "REPLACE_WITH_ACTUAL_REVIEWER",
+      "agent_version": "REPLACE_WITH_ACTUAL_VERSION"
+    }
+  ]
+}

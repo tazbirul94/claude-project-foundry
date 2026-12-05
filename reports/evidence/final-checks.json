@@ -1,0 +1,124 @@
+{
+  "date": "2026-11-30",
+  "checks": [
+    {
+      "id": "unit-tests",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "",
+      "stderr": "test_acceptance_requires_evidence (test_evaluate.EvaluationTests.test_acceptance_requires_evidence) ... ok\ntest_duplicate_refused (test_evaluate.EvaluationTests.test_duplicate_refused) ... ok\ntest_fractional_counts (test_evaluate.EvaluationTests.test_fractional_counts) ... ok\ntest_invalid_provenance (test_evaluate.EvaluationTests.test_invalid_provenance) ... ok\ntest_mismatch_refused (test_evaluate.EvaluationTests.test_mismatch_refused) ... ok\ntest_missing_not_zero (test_evaluate.EvaluationTests.test_missing_not_zero) ... ok\ntest_nonfinite_metric_refused (test_evaluate.EvaluationTests.test_nonfinite_metric_refused) ... ok\ntest_unequal_tasks_refused (test_evaluate.EvaluationTests.test_unequal_tasks_refused) ... ok\ntest_backup_ignored_by_git (test_framework.FrameworkTests.test_backup_ignored_by_git) ... ok\ntest_collision_preflight (test_framework.FrameworkTests.test_collision_preflight) ... ok\ntest_disabled_integrations (test_framework.FrameworkTests.test_disabled_integrations) ... ok\ntest_doctor_integrity (test_framework.FrameworkTests.test_doctor_integrity) ... ok\ntest_doctor_wrong_json_type (test_framework.FrameworkTests.test_doctor_wrong_json_type) ... ok\ntest_dry_run_no_writes (test_framework.FrameworkTests.test_dry_run_no_writes) ... ok\ntest_gate_dry_plan (test_framework.FrameworkTests.test_gate_dry_plan) ... ok\ntest_gate_empty_blocks (test_framework.FrameworkTests.test_gate_empty_blocks) ... ok\ntest_gate_pass_fail_advisory_timeout_missing (test_framework.FrameworkTests.test_gate_pass_fail_advisory_timeout_missing) ... ok\ntest_gate_prevalidation_executes_nothing (test_framework.FrameworkTests.test_gate_prevalidation_executes_nothing) ... ok\ntest_global_refused (test_framework.FrameworkTests.test_global_refused) ... ok\ntest_hook_paths_and_malformed (test_framework.FrameworkTests.test_hook_paths_and_malformed) ... ok\ntest_local_configuration_survives (test_framework.FrameworkTests.test_local_configuration_survives) ... ok\ntest_malformed_block (test_framework.FrameworkTests.test_malformed_block) ... ok\ntest_merge_idempotency_rollback (test_framework.FrameworkTests.test_merge_idempotency_rollback) ... ok\ntest_ordinary_write_failure_restores_files (test_framework.FrameworkTests.test_ordinary_write_failure_restores_files) ... ok\ntest_owned_edit_blocks_all_writes (test_framework.FrameworkTests.test_owned_edit_blocks_all_writes) ... ok\ntest_remove_selection_and_hooks (test_framework.FrameworkTests.test_remove_selection_and_hooks) ... ok\ntest_routes (test_framework.FrameworkTests.test_routes) ... ok\ntest_strict_gate_schema (test_framework.FrameworkTests.test_strict_gate_schema) ... ok\ntest_symlink_refused (test_framework.FrameworkTests.test_symlink_refused) ... ok\ntest_update_preserves_selections (test_framework.FrameworkTests.test_update_preserves_selections) ... ok\n\n----------------------------------------------------------------------\nRan 30 tests in 2.722s\n\nOK\n"
+    },
+    {
+      "id": "static-validation",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/validate.py"
+      ],
+      "cwd": "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"counts\": {\n    \"skill\": 4,\n    \"agent\": 2\n  },\n  \"errors\": [],\n  \"limits\": \"static supported-subset checks; native validator and semantic review separate\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "id": "native-inventory-probe",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/validate_native.py"
+      ],
+      "cwd": "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "{\n  \"positive\": {\n    \"command\": [\n      \"claude\",\n      \"plugin\",\n      \"validate\",\n      \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp88r4wyxf\",\n      \"--strict\",\n      \"--json\"\n    ],\n    \"exit_code\": 0,\n    \"output\": {\n      \"success\": true,\n      \"strict\": true,\n      \"target\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp88r4wyxf/.claude-plugin/plugin.json\",\n      \"manifest\": {\n        \"file\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp88r4wyxf/.claude-plugin/plugin.json\",\n        \"type\": \"plugin\",\n        \"errors\": [],\n        \"warnings\": [],\n        \"notes\": [],\n        \"gatingHooks\": [],\n        \"wasm\": [],\n        \"modules\": []\n      },\n      \"contents\": [],\n      \"provides\": {\n        \"modules\": [],\n        \"hooks\": [],\n        \"mcpServers\": [],\n        \"lspServers\": [],\n        \"monitors\": [],\n        \"skills\": [\n          \"cef-validation-only:eng-audit\",\n          \"cef-validation-only:eng-onboard\",\n          \"cef-validation-only:eng-status\",\n          \"cef-validation-only:eng-work\"\n        ],\n        \"commands\": [],\n        \"agents\": [\n          \"cef-validation-only:eng-planner\",\n          \"cef-validation-only:eng-reviewer\"\n        ],\n        \"outputStyles\": [],\n        \"themes\": [],\n        \"workflows\": [],\n        \"bin\": []\n      },\n      \"hosts\": {\n        \"named\": [],\n        \"unread\": [\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:eng-audit\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:eng-onboard\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:eng-status\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:eng-work\",\n            \"reason\": \"process\"\n          }\n        ],\n        \"declared\": {\n          \"plugin\": false,\n          \"servers\": []\n        }\n      },\n      \"advice\": [\n        {\n          \"file\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp88r4wyxf/README.md\",\n          \"message\": \"This README has no line that installs \\\"cef-validation-only\\\" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.\",\n          \"installLine\": \"/plugin install cef-validation-only --marketplace <owner>/<repo>\"\n        }\n      ],\n      \"directory\": {\n        \"profile\": null,\n        \"findings\": [\n          {\n            \"code\": \"LICENSE_MISSING\",\n            \"title\": \"License missing\",\n            \"severity\": \"error\",\n            \"blocking\": true,\n            \"hold\": false,\n            \"file\": \"LICENSE\",\n            \"field\": \"\",\n            \"message\": \"This plugin has no LICENSE file and plugin.json has no `license`. The directory requires one of them.\",\n            \"fix\": \"Add a LICENSE file to the plugin folder, or set `license` (an SPDX id) in plugin.json. A LICENSE at the repository root also counts for a plugin in a sub-folder.\"\n          },\n          {\n            \"code\": \"ICON_MISSING\",\n            \"title\": \"No icon\",\n            \"severity\": \"warning\",\n            \"blocking\": false,\n            \"hold\": false,\n            \"file\": \".claude-plugin/plugin.json\",\n            \"field\": \"icon\",\n            \"message\": \"No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.\",\n            \"fix\": \"Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.\"\n          }\n        ],\n        \"undecided\": [],\n        \"incomplete\": false,\n        \"failure\": null,\n        \"notes\": []\n      }\n    },\n    \"stderr\": \"\"\n  },\n  \"negative_control\": {\n    \"command\": [\n      \"claude\",\n      \"plugin\",\n      \"validate\",\n      \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp88r4wyxf\",\n      \"--strict\",\n      \"--json\"\n    ],\n    \"exit_code\": 0,\n    \"output\": {\n      \"success\": true,\n      \"strict\": true,\n      \"target\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp88r4wyxf/.claude-plugin/plugin.json\",\n      \"manifest\": {\n        \"file\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp88r4wyxf/.claude-plugin/plugin.json\",\n        \"type\": \"plugin\",\n        \"errors\": [],\n        \"warnings\": [],\n        \"notes\": [],\n        \"gatingHooks\": [],\n        \"wasm\": [],\n        \"modules\": []\n      },\n      \"contents\": [],\n      \"provides\": {\n        \"modules\": [],\n        \"hooks\": [],\n        \"mcpServers\": [],\n        \"lspServers\": [],\n        \"monitors\": [],\n        \"skills\": [\n          \"cef-validation-only:eng-audit\",\n          \"cef-validation-only:eng-onboard\",\n          \"cef-validation-only:eng-status\",\n          \"cef-validation-only:eng-work\"\n        ],\n        \"commands\": [],\n        \"agents\": [\n          \"cef-validation-only:eng-planner\",\n          \"cef-validation-only:eng-reviewer\"\n        ],\n        \"outputStyles\": [],\n        \"themes\": [],\n        \"workflows\": [],\n        \"bin\": []\n      },\n      \"hosts\": {\n        \"named\": [],\n        \"unread\": [\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:eng-audit\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:eng-onboard\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:eng-status\",\n            \"reason\": \"process\"\n          },\n          {\n            \"kind\": \"skills\",\n            \"name\": \"cef-validation-only:eng-work\",\n            \"reason\": \"process\"\n          }\n        ],\n        \"declared\": {\n          \"plugin\": false,\n          \"servers\": []\n        }\n      },\n      \"advice\": [\n        {\n          \"file\": \"/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp88r4wyxf/README.md\",\n          \"message\": \"This README has no line that installs \\\"cef-validation-only\\\" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.\",\n          \"installLine\": \"/plugin install cef-validation-only --marketplace <owner>/<repo>\"\n        }\n      ],\n      \"directory\": {\n        \"profile\": null,\n        \"findings\": [\n          {\n            \"code\": \"LICENSE_MISSING\",\n            \"title\": \"License missing\",\n            \"severity\": \"error\",\n            \"blocking\": true,\n            \"hold\": false,\n            \"file\": \"LICENSE\",\n            \"field\": \"\",\n            \"message\": \"This plugin has no LICENSE file and plugin.json has no `license`. The directory requires one of them.\",\n            \"fix\": \"Add a LICENSE file to the plugin folder, or set `license` (an SPDX id) in plugin.json. A LICENSE at the repository root also counts for a plugin in a sub-folder.\"\n          },\n          {\n            \"code\": \"ICON_MISSING\",\n            \"title\": \"No icon\",\n            \"severity\": \"warning\",\n            \"blocking\": false,\n            \"hold\": false,\n            \"file\": \".claude-plugin/plugin.json\",\n            \"field\": \"icon\",\n            \"message\": \"No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.\",\n            \"fix\": \"Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.\"\n          }\n        ],\n        \"undecided\": [],\n        \"incomplete\": false,\n        \"failure\": null,\n        \"notes\": []\n      }\n    },\n    \"stderr\": \"\"\n  },\n  \"limitation\": \"Native validator enumerates component paths but does not reject malformed skill metadata on tested CLI. Markdown fields are documentation-checked + restricted static-validator checked only. Live discovery/invocation remains UNVERIFIED.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "id": "fixture-baseline",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "check.py"
+      ],
+      "cwd": "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework/evaluation/fixtures/bugfix",
+      "expected_exit": 1,
+      "exit_code": 1,
+      "status": "PASS",
+      "stdout": "",
+      "stderr": "E..\n======================================================================\nERROR: test_empty (__main__.Contract.test_empty)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework/evaluation/fixtures/bugfix/check.py\", line 6, in test_empty\n    with self.assertRaises(ValueError): mean([])\n                                        ~~~~^^^^\n  File \"/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework/evaluation/fixtures/bugfix/calc.py\", line 3, in mean\n    return sum(values) / len(values)\n           ~~~~~~~~~~~~^~~~~~~~~~~~~\nZeroDivisionError: division by zero\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nFAILED (errors=1)\n"
+    },
+    {
+      "id": "onboarding-install",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework/scripts/framework.py",
+        "install",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp81ime6qc",
+        "--profiles",
+        "dotnet-angular",
+        "--hooks"
+      ],
+      "cwd": "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "{\n  \"operation\": \"install/update\",\n  \"dry_run\": false,\n  \"paths\": [\n    \".claude/agents/eng-planner.md\",\n    \".claude/agents/eng-reviewer.md\",\n    \".claude/framework/config.json\",\n    \".claude/framework/framework.py\",\n    \".claude/framework/hooks/protect.py\",\n    \".claude/framework/policy.md\",\n    \".claude/framework/profiles/dotnet-angular.md\",\n    \".claude/framework/templates/handoff.json\",\n    \".claude/framework/workflows/api.md\",\n    \".claude/framework/workflows/architecture.md\",\n    \".claude/framework/workflows/design.md\",\n    \".claude/framework/workflows/discovery.md\",\n    \".claude/framework/workflows/doctor.md\",\n    \".claude/framework/workflows/documentation.md\",\n    \".claude/framework/workflows/feature.md\",\n    \".claude/framework/workflows/fix.md\",\n    \".claude/framework/workflows/frontend.md\",\n    \".claude/framework/workflows/incident.md\",\n    \".claude/framework/workflows/init.md\",\n    \".claude/framework/workflows/migration.md\",\n    \".claude/framework/workflows/onboard.md\",\n    \".claude/framework/workflows/performance.md\",\n    \".claude/framework/workflows/plan.md\",\n    \".claude/framework/workflows/pr.md\",\n    \".claude/framework/workflows/refactor.md\",\n    \".claude/framework/workflows/release.md\",\n    \".claude/framework/workflows/review.md\",\n    \".claude/framework/workflows/security.md\",\n    \".claude/framework/workflows/status.md\",\n    \".claude/framework/workflows/test.md\",\n    \".claude/framework/workflows/upgrade.md\",\n    \".claude/settings.json\",\n    \".claude/skills/eng-audit/SKILL.md\",\n    \".claude/skills/eng-onboard/SKILL.md\",\n    \".claude/skills/eng-status/SKILL.md\",\n    \".claude/skills/eng-work/SKILL.md\",\n    \".gitignore\",\n    \"CLAUDE.md\",\n    \".claude/framework-manifest.json\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "id": "onboarding-doctor",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp81ime6qc/.claude/framework/framework.py",
+        "doctor",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp81ime6qc"
+      ],
+      "cwd": "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "INFO: hooks execute local code; inspect .claude/settings.json\n2.1.332 (Claude Code)\n{\n  \"status\": \"VERIFIED_LOCAL\",\n  \"issues\": [],\n  \"live_mcp\": \"NOT_TESTED\",\n  \"model_invocation\": \"NOT_TESTED\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "id": "onboarding-uninstall",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework/scripts/framework.py",
+        "uninstall",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp81ime6qc"
+      ],
+      "cwd": "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "{\n  \"operation\": \"rollback\",\n  \"dry_run\": false,\n  \"paths\": [\n    \".claude/agents/eng-planner.md\",\n    \".claude/agents/eng-reviewer.md\",\n    \".claude/framework/config.json\",\n    \".claude/framework/framework.py\",\n    \".claude/framework/hooks/protect.py\",\n    \".claude/framework/policy.md\",\n    \".claude/framework/profiles/dotnet-angular.md\",\n    \".claude/framework/templates/handoff.json\",\n    \".claude/framework/workflows/api.md\",\n    \".claude/framework/workflows/architecture.md\",\n    \".claude/framework/workflows/design.md\",\n    \".claude/framework/workflows/discovery.md\",\n    \".claude/framework/workflows/doctor.md\",\n    \".claude/framework/workflows/documentation.md\",\n    \".claude/framework/workflows/feature.md\",\n    \".claude/framework/workflows/fix.md\",\n    \".claude/framework/workflows/frontend.md\",\n    \".claude/framework/workflows/incident.md\",\n    \".claude/framework/workflows/init.md\",\n    \".claude/framework/workflows/migration.md\",\n    \".claude/framework/workflows/onboard.md\",\n    \".claude/framework/workflows/performance.md\",\n    \".claude/framework/workflows/plan.md\",\n    \".claude/framework/workflows/pr.md\",\n    \".claude/framework/workflows/refactor.md\",\n    \".claude/framework/workflows/release.md\",\n    \".claude/framework/workflows/review.md\",\n    \".claude/framework/workflows/security.md\",\n    \".claude/framework/workflows/status.md\",\n    \".claude/framework/workflows/test.md\",\n    \".claude/framework/workflows/upgrade.md\",\n    \".claude/settings.json\",\n    \".claude/skills/eng-audit/SKILL.md\",\n    \".claude/skills/eng-onboard/SKILL.md\",\n    \".claude/skills/eng-status/SKILL.md\",\n    \".claude/skills/eng-work/SKILL.md\",\n    \".gitignore\",\n    \"CLAUDE.md\",\n    \".claude/framework-manifest.json\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "id": "onboarding-restoration",
+      "status": "PASS",
+      "residual_files": []
+    },
+    {
+      "id": "starter-unchanged",
+      "status": "PASS",
+      "mismatch": []
+    }
+  ],
+  "all_expected": true
+}

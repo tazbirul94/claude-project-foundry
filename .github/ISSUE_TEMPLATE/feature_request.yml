@@ -1,0 +1,15 @@
+name: Workflow improvement
+description: Propose a focused skill, hook or template improvement.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Workflow problem and desired outcome
+      description: Describe the user task and how success can be verified.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Scope, dependencies and authorization
+      description: Note overlap with existing components, external services and reversible defaults.

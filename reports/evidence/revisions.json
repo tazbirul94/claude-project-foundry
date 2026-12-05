@@ -1,0 +1,7 @@
+{
+  "implementation_revision": "1a63bbb37d1779face9695930d96ea9211f9eb98",
+  "date": "2026-11-30",
+  "starter_revision": "No pre-existing Git repository; see starter-sha256.json",
+  "validation": "final-checks.json; 30 tests passed; static checks passed; native inventory + negative control recorded",
+  "delivery_metadata": "Subsequent documentation commit records this immutable implementation revision. Git HEAD identifies the complete delivery."
+}

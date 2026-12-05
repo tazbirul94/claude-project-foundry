@@ -1,0 +1,568 @@
+{
+  "skills": [
+    {
+      "name": "claude-bootstrap",
+      "source": ".claude/skills/claude-bootstrap/SKILL.md",
+      "guide": "docs/reference/skills/claude-bootstrap.md",
+      "invocation": "/claude-bootstrap",
+      "model_invocation": false,
+      "argument_hint": "[mode] [scope or goal]",
+      "inputs": [
+        {
+          "name": "mode",
+          "required": "Optional",
+          "when_omitted": "Discover safely, propose missing setup, then scope an initial review; never invent application code."
+        },
+        {
+          "name": "scope or goal",
+          "required": "Required before dependent changes",
+          "when_omitted": "Inspect repository/context; ask only unresolved material scope or product questions."
+        },
+        {
+          "name": "target and authorization",
+          "required": "Required before installation or publication",
+          "when_omitted": "Use the current repository; global/third-party/destructive/paid or remote actions require explicit authorization."
+        }
+      ],
+      "no_arguments": "Inspect the current repository and existing infrastructure, propose only missing setup, and review actual code when scope is clear. Empty projects receive setup guidance, not invented findings.",
+      "minimal_example": "/claude-bootstrap",
+      "full_example": "/claude-bootstrap review diff Inspect the current changes for authorization, idempotency and missing tests. Preserve application code and report only evidence-backed findings."
+    },
+    {
+      "name": "project-kickoff",
+      "source": ".claude/skills/project-kickoff/SKILL.md",
+      "guide": "docs/reference/skills/project-kickoff.md",
+      "invocation": "/project-kickoff",
+      "model_invocation": true,
+      "argument_hint": "<product goal> [users, constraints, stack]",
+      "inputs": [
+        {
+          "name": "product goal",
+          "required": "Required",
+          "when_omitted": "Reuse conversation; otherwise ask before initialization."
+        },
+        {
+          "name": "users and acceptance",
+          "required": "Required before design",
+          "when_omitted": "Ask only missing material details."
+        },
+        {
+          "name": "constraints and stack",
+          "required": "Optional",
+          "when_omitted": "Inspect repo; offer recommendations, never fabricate confirmations."
+        }
+      ],
+      "no_arguments": "Ask for the product goal; do not initialize an invented application.",
+      "minimal_example": "/project-kickoff Build an internal booking API.",
+      "full_example": "/project-kickoff Build an internal booking API for office staff. Prevent overlapping bookings. Prefer Go; ask about unresolved architecture and data choices before scaffolding."
+    },
+    {
+      "name": "design-interview",
+      "source": ".claude/skills/design-interview/SKILL.md",
+      "guide": "docs/reference/skills/design-interview.md",
+      "invocation": "/design-interview",
+      "model_invocation": true,
+      "argument_hint": "[goal] [existing preferences] [schema path]",
+      "inputs": [
+        {
+          "name": "project goal",
+          "required": "Required before recommendations",
+          "when_omitted": "Read brief/context; otherwise ask."
+        },
+        {
+          "name": "existing preferences",
+          "required": "Optional",
+          "when_omitted": "Reuse recorded choices; ask only unresolved questions."
+        },
+        {
+          "name": "schema artifact",
+          "required": "Required if schema mode",
+          "when_omitted": "Ask for a sanitized local file; block schema-dependent generation."
+        }
+      ],
+      "no_arguments": "Read project context and resume pending choices; ask for the goal if none exists.",
+      "minimal_example": "/design-interview",
+      "full_example": "/design-interview For the booking API, prefer layered modules and domain rules. Compare CQRS with CRUD. Use the sanitized schema at docs/project/schema.sql."
+    },
+    {
+      "name": "architecture-design",
+      "source": ".claude/skills/architecture-design/SKILL.md",
+      "guide": "docs/reference/skills/architecture-design.md",
+      "invocation": "/architecture-design",
+      "model_invocation": true,
+      "argument_hint": "<decision or goal> [constraints] [existing ADRs]",
+      "inputs": [
+        {
+          "name": "decision or goal",
+          "required": "Required",
+          "when_omitted": "Derive from current request/brief; otherwise ask."
+        },
+        {
+          "name": "constraints and ADRs",
+          "required": "Optional",
+          "when_omitted": "Inspect current decisions and manifests before proposing changes."
+        },
+        {
+          "name": "owner acceptance",
+          "required": "Required to mark accepted",
+          "when_omitted": "Keep ADR proposed until authorized; do not infer acceptance."
+        }
+      ],
+      "no_arguments": "Inspect the brief/current request; ask which material decision needs resolution if unclear.",
+      "minimal_example": "/architecture-design Choose boundaries for the booking API.",
+      "full_example": "/architecture-design Compare a modular monolith with services for the booking API. We have one team and one deployment; preserve accepted ADRs."
+    },
+    {
+      "name": "backend-scaffold",
+      "source": ".claude/skills/backend-scaffold/SKILL.md",
+      "guide": "docs/reference/skills/backend-scaffold.md",
+      "invocation": "/backend-scaffold",
+      "model_invocation": true,
+      "argument_hint": "<backend slice> [stack] [model source] [validation]",
+      "inputs": [
+        {
+          "name": "backend slice",
+          "required": "Required",
+          "when_omitted": "Reuse request/brief; otherwise ask."
+        },
+        {
+          "name": "stack and design choices",
+          "required": "Required before generation",
+          "when_omitted": "Inspect confirmed design.json; use design-interview for missing choices."
+        },
+        {
+          "name": "model source and validation",
+          "required": "Required before generation",
+          "when_omitted": "Ask rather than silently choose dummy entities or validation mode."
+        },
+        {
+          "name": "schema artifact",
+          "required": "Required if schema mode",
+          "when_omitted": "Inspect/pin the local artifact; block dependent entities if unavailable."
+        }
+      ],
+      "no_arguments": "Inspect project/design records; ask for the backend slice and any missing material choices.",
+      "minimal_example": "/backend-scaffold Create the first booking API slice.",
+      "full_example": "/backend-scaffold Create the booking API slice with ASP.NET Core, layered modules, dummy entities and request/domain validation; confirm unresolved choices first."
+    },
+    {
+      "name": "implement-change",
+      "source": ".claude/skills/implement-change/SKILL.md",
+      "guide": "docs/reference/skills/implement-change.md",
+      "invocation": "/implement-change",
+      "model_invocation": true,
+      "argument_hint": "<change request> [scope] [acceptance criteria]",
+      "inputs": [
+        {
+          "name": "change request",
+          "required": "Required",
+          "when_omitted": "Use current task; otherwise ask before editing."
+        },
+        {
+          "name": "acceptance criteria",
+          "required": "Required before declaring done",
+          "when_omitted": "Inspect requirements/tests; clarify material ambiguity."
+        },
+        {
+          "name": "paths and constraints",
+          "required": "Optional",
+          "when_omitted": "Inspect callers/current architecture; choose the smallest relevant scope."
+        }
+      ],
+      "no_arguments": "Resume a clear active task; otherwise ask what change is wanted without editing unrelated code.",
+      "minimal_example": "/implement-change Fix the booking overlap bug.",
+      "full_example": "/implement-change Fix the booking overlap bug in the existing service. Preserve API compatibility and add a regression for adjacent time ranges."
+    },
+    {
+      "name": "codebase-onboarding",
+      "source": ".claude/skills/codebase-onboarding/SKILL.md",
+      "guide": "docs/reference/skills/codebase-onboarding.md",
+      "invocation": "/codebase-onboarding",
+      "model_invocation": true,
+      "argument_hint": "[focus or paths] [constraints]",
+      "inputs": [
+        {
+          "name": "focus or paths",
+          "required": "Optional",
+          "when_omitted": "Inspect the current repository as a whole at a shallow level."
+        },
+        {
+          "name": "constraints",
+          "required": "Optional",
+          "when_omitted": "Preserve existing decisions; ask only about material ambiguity."
+        }
+      ],
+      "no_arguments": "Inventory the current repository without resetting or reinitializing existing application records.",
+      "minimal_example": "/codebase-onboarding",
+      "full_example": "/codebase-onboarding Focus on the API and persistence boundaries; identify actual build/test commands without installing dependencies."
+    },
+    {
+      "name": "project-status",
+      "source": ".claude/skills/project-status/SKILL.md",
+      "guide": "docs/reference/skills/project-status.md",
+      "invocation": "/project-status",
+      "model_invocation": true,
+      "argument_hint": "[focus or question]",
+      "inputs": [
+        {
+          "name": "focus or question",
+          "required": "Optional",
+          "when_omitted": "Summarize objective, evidence, blockers and next action."
+        }
+      ],
+      "no_arguments": "Read STATE/ROADMAP and current source status; do not invent progress or start implementation.",
+      "minimal_example": "/project-status",
+      "full_example": "/project-status Which booking checks are verified for the current source, and what became stale after the latest changes?"
+    },
+    {
+      "name": "framework-audit",
+      "source": ".claude/skills/framework-audit/SKILL.md",
+      "guide": "docs/reference/skills/framework-audit.md",
+      "invocation": "/framework-audit",
+      "model_invocation": false,
+      "argument_hint": "[area] [focus]",
+      "inputs": [
+        {
+          "name": "area",
+          "required": "Optional",
+          "when_omitted": "Default to local configuration/integrity."
+        },
+        {
+          "name": "focus",
+          "required": "Optional",
+          "when_omitted": "Bound the selected area; do not expand into every integration."
+        }
+      ],
+      "no_arguments": "Audit local configuration/integrity with doctor; report findings and limits.",
+      "minimal_example": "/framework-audit",
+      "full_example": "/framework-audit skills: check argument contracts, references and instruction overlap; do not install upstream tools."
+    },
+    {
+      "name": "iteration-review",
+      "source": ".claude/skills/iteration-review/SKILL.md",
+      "guide": "docs/reference/skills/iteration-review.md",
+      "invocation": "/iteration-review",
+      "model_invocation": true,
+      "argument_hint": "<scope or objective> [criteria] [local base/head]",
+      "inputs": [
+        {
+          "name": "scope or objective",
+          "required": "Required",
+          "when_omitted": "Inspect active task/diff; ask if ambiguous."
+        },
+        {
+          "name": "acceptance criteria",
+          "required": "Required before approval",
+          "when_omitted": "Read actual requirements; ask instead of inventing a specification."
+        },
+        {
+          "name": "local base/head",
+          "required": "Required for MR-range review",
+          "when_omitted": "Use verified supplied refs; ask if the intended range is unclear."
+        },
+        {
+          "name": "review id",
+          "required": "Optional",
+          "when_omitted": "Choose an unused safe local id; never overwrite another review."
+        }
+      ],
+      "no_arguments": "Inspect the active task/working changes, then ask for missing scope or acceptance criteria before approval.",
+      "minimal_example": "/iteration-review Review the booking overlap fix.",
+      "full_example": "/iteration-review Review the booking overlap fix against its acceptance criteria and local main...HEAD range; include security, ADR impact and regression lessons."
+    },
+    {
+      "name": "resolve-conflicts",
+      "source": ".claude/skills/resolve-conflicts/SKILL.md",
+      "guide": "docs/reference/skills/resolve-conflicts.md",
+      "invocation": "/resolve-conflicts",
+      "model_invocation": true,
+      "argument_hint": "[plan or resolve] [scope] [target/ownership]",
+      "inputs": [
+        {
+          "name": "plan or resolve",
+          "required": "Optional",
+          "when_omitted": "Inspect Git; address an active conflict, otherwise ask the collaboration goal."
+        },
+        {
+          "name": "scope and owners",
+          "required": "Required before semantic resolution",
+          "when_omitted": "Infer only from reliable task records; ask about contradictory intent."
+        },
+        {
+          "name": "integration target/strategy",
+          "required": "Required before starting integration",
+          "when_omitted": "Use verified team policy/refs; ask if absent."
+        }
+      ],
+      "no_arguments": "Run read-only inventory; if no conflict exists, ask for the intended collaboration task without starting a merge.",
+      "minimal_example": "/resolve-conflicts",
+      "full_example": "/resolve-conflicts Resolve the current booking merge conflicts, preserve both supported behaviors and unrelated edits, run relevant checks, and do not push."
+    },
+    {
+      "name": "unit-testing",
+      "source": ".claude/skills/unit-testing/SKILL.md",
+      "guide": "docs/reference/skills/unit-testing.md",
+      "invocation": "/unit-testing",
+      "model_invocation": true,
+      "argument_hint": "<unit or behavior> [expected cases] [paths]",
+      "inputs": [
+        {
+          "name": "unit or behavior",
+          "required": "Required",
+          "when_omitted": "Infer a clear active change; otherwise ask for scope."
+        },
+        {
+          "name": "expected behavior",
+          "required": "Required before assertions",
+          "when_omitted": "Inspect actual contracts; clarify material ambiguity."
+        },
+        {
+          "name": "paths, cases and runner",
+          "required": "Optional",
+          "when_omitted": "Discover existing layout/tooling; add only meaningful cases."
+        }
+      ],
+      "no_arguments": "Inspect an active change for a clear unit; otherwise ask what behavior needs coverage.",
+      "minimal_example": "/unit-testing Cover the booking overlap calculation.",
+      "full_example": "/unit-testing Cover the booking overlap calculation, including adjacent ranges and invalid intervals, using the existing runner and validation contract."
+    },
+    {
+      "name": "integration-testing",
+      "source": ".claude/skills/integration-testing/SKILL.md",
+      "guide": "docs/reference/skills/integration-testing.md",
+      "invocation": "/integration-testing",
+      "model_invocation": true,
+      "argument_hint": "<boundary> [environment] [scenarios]",
+      "inputs": [
+        {
+          "name": "boundary and expected behavior",
+          "required": "Required",
+          "when_omitted": "Inspect active contracts; ask if unclear."
+        },
+        {
+          "name": "real/fake topology",
+          "required": "Required before coverage claims",
+          "when_omitted": "Identify actual components; never substitute silently."
+        },
+        {
+          "name": "environment/access and fixture ownership",
+          "required": "Required before dependency execution",
+          "when_omitted": "Use existing authorized disposable setup or ask; missing access blocks execution."
+        },
+        {
+          "name": "scenarios and cleanup details",
+          "required": "Optional at invocation",
+          "when_omitted": "Derive relevant cases and confirm safe owned cleanup before running."
+        }
+      ],
+      "no_arguments": "Identify the active boundary; ask for missing real-dependency/environment details before execution.",
+      "minimal_example": "/integration-testing Test the booking persistence boundary.",
+      "full_example": "/integration-testing Test booking persistence constraints and rollback against the approved disposable database fixture; report real versus fake components and cleanup."
+    },
+    {
+      "name": "load-testing",
+      "source": ".claude/skills/load-testing/SKILL.md",
+      "guide": "docs/reference/skills/load-testing.md",
+      "invocation": "/load-testing",
+      "model_invocation": true,
+      "argument_hint": "<journey> [target] [workload and limits] [thresholds]",
+      "inputs": [
+        {
+          "name": "journey and target ownership",
+          "required": "Required before traffic",
+          "when_omitted": "Ask for the exact authorized environment; a URL alone is not consent."
+        },
+        {
+          "name": "traffic model and resource limits",
+          "required": "Required before traffic",
+          "when_omitted": "Ask for rate/concurrency, duration, worker/connection and resource ceilings."
+        },
+        {
+          "name": "thresholds, stop and cleanup",
+          "required": "Required before traffic",
+          "when_omitted": "Resolve latency/error goals, data effects and enforceable stop/cleanup."
+        },
+        {
+          "name": "runner and output location",
+          "required": "Optional",
+          "when_omitted": "Inspect existing tooling; plan only if prerequisites are missing."
+        }
+      ],
+      "no_arguments": "Ask what journey/target is intended; prepare a plan but send no traffic until execution inputs are resolved.",
+      "minimal_example": "/load-testing Plan a bounded booking API workload.",
+      "full_example": "/load-testing Plan GET /bookings on our authorized isolated local fixture: at most 5 requests/second for 30 seconds, 2 workers, timeout 1s; ask for remaining thresholds and stop criteria before traffic."
+    },
+    {
+      "name": "performance-testing",
+      "source": ".claude/skills/performance-testing/SKILL.md",
+      "guide": "docs/reference/skills/performance-testing.md",
+      "invocation": "/performance-testing",
+      "model_invocation": true,
+      "argument_hint": "<path and metric> [baseline/candidate] [dataset and budget]",
+      "inputs": [
+        {
+          "name": "path and metric",
+          "required": "Required",
+          "when_omitted": "Inspect a clear active performance question; otherwise ask."
+        },
+        {
+          "name": "dataset/environment and run budget",
+          "required": "Required before measurement",
+          "when_omitted": "Agree representative data, comparable conditions and bounded resource use."
+        },
+        {
+          "name": "baseline/candidate",
+          "required": "Required for improvement claims",
+          "when_omitted": "No baseline means candidate measurement only, never a speedup claim."
+        },
+        {
+          "name": "threshold and profiler",
+          "required": "Optional",
+          "when_omitted": "Use inspected tooling; report measurements without pass/fail if no budget is agreed."
+        }
+      ],
+      "no_arguments": "Ask for the path/metric unless clear from the task; do not invent a bottleneck or speedup.",
+      "minimal_example": "/performance-testing Investigate allocations in booking serialization.",
+      "full_example": "/performance-testing Compare booking serialization on baseline and candidate using the same representative fixture, release build and repeated samples; agree the time/memory budget before running."
+    },
+    {
+      "name": "n8n-workflow-integration",
+      "source": ".claude/skills/n8n-workflow-integration/SKILL.md",
+      "guide": "docs/reference/skills/n8n-workflow-integration.md",
+      "invocation": "/n8n-workflow-integration",
+      "model_invocation": true,
+      "argument_hint": "<automation goal> [project scope] [n8n version/export] [trigger and contracts]",
+      "inputs": [
+        {
+          "name": "automation goal and success criteria",
+          "required": "Required",
+          "when_omitted": "Read the existing task; otherwise ask before designing a workflow."
+        },
+        {
+          "name": "project scope and trigger/contracts",
+          "required": "Required before implementation",
+          "when_omitted": "Inspect the existing application; clarify material payload, auth and side effects."
+        },
+        {
+          "name": "n8n version/deployment and node contracts",
+          "required": "Required before executable workflow generation",
+          "when_omitted": "Ask for target version/sanitized export; produce a plan, not invented import-ready JSON."
+        },
+        {
+          "name": "instance access and credential mapping",
+          "required": "Required before remote import/test/publish",
+          "when_omitted": "Prepare local artifacts; do not connect, use credentials or activate anything."
+        },
+        {
+          "name": "artifact paths and existing export",
+          "required": "Optional",
+          "when_omitted": "Reuse repo conventions; otherwise propose automation/n8n/ and preserve existing files."
+        }
+      ],
+      "no_arguments": "Inspect existing project context and ask what automation is wanted; do not initialize a new application or connect to n8n.",
+      "minimal_example": "/n8n-workflow-integration Add booking-confirmation automation to the existing API.",
+      "full_example": "/n8n-workflow-integration Add booking-confirmation automation to the existing API using its event contract and a sanitized n8n export. Address idempotency, concurrent delivery and retries in proposed ADRs. Prepare local artifacts only; ask for missing target-version details."
+    },
+    {
+      "name": "session-handover",
+      "source": ".claude/skills/session-handover/SKILL.md",
+      "guide": "docs/reference/skills/session-handover.md",
+      "invocation": "/session-handover",
+      "model_invocation": true,
+      "argument_hint": "[focus or next task]",
+      "inputs": [
+        {
+          "name": "focus or next task",
+          "required": "Optional",
+          "when_omitted": "Capture the active objective, latest user constraints and next unfinished action."
+        }
+      ],
+      "no_arguments": "Checkpoint the current session and repository without starting new implementation.",
+      "minimal_example": "/session-handover",
+      "full_example": "/session-handover Prepare a new session to continue the backend dashboard. Preserve the latest user preferences, uncommitted changes, test results and exact next steps before compaction."
+    }
+  ],
+  "agents": [
+    {
+      "name": "eng-planner",
+      "source": ".claude/agents/eng-planner.md",
+      "guide": "docs/reference/agents/eng-planner.md",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "model": "inherit"
+    },
+    {
+      "name": "eng-reviewer",
+      "source": ".claude/agents/eng-reviewer.md",
+      "guide": "docs/reference/agents/eng-reviewer.md",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "model": "inherit"
+    }
+  ],
+  "required_pages": [
+    "docs/README.md",
+    "docs/when-to-use-what.md",
+    "docs/project-structure.md",
+    "docs/walkthroughs.md",
+    "docs/reference/native-mechanisms.md",
+    "docs/reference/configuration.md",
+    "docs/reference/helpers.md",
+    "docs/reference/workflows.md",
+    "docs/reference/profiles.md",
+    "docs/verification.md",
+    "docs/extending-foundry.md",
+    "docs/troubleshooting.md",
+    "docs/design-interview.md",
+    "docs/skill-migration.md",
+    "docs/cheatsheets/engineering-workflow.md",
+    "docs/walkthroughs/bootstrap-example.md",
+    "docs/research/combined-review.md",
+    "docs/testing-guide.md",
+    "docs/skill-usage.md",
+    "docs/adr-guide.md",
+    "docs/boilerplate.md",
+    "docs/documentation-style.md",
+    "docs/skill-dashboard.md",
+    "docs/automation-template.md"
+  ],
+  "assets": [
+    "docs/assets/project-structure.svg",
+    "docs/assets/project-structure.png",
+    "docs/cheatsheets/engineering-workflow.svg",
+    "docs/cheatsheets/engineering-workflow.png",
+    "docs/cheatsheets/engineering-setup.svg",
+    "docs/cheatsheets/engineering-setup.png"
+  ],
+  "schema_version": 1,
+  "examples": [
+    "docs/examples/design/demo-dummy.json",
+    "docs/examples/design/provided-schema.json",
+    "docs/examples/design/layered-ddd-cqrs.json",
+    "docs/examples/design/distributed-saga.json"
+  ],
+  "native_examples": [
+    {
+      "path": "docs/examples/native/settings.empty.json",
+      "kind": "empty-settings"
+    },
+    {
+      "path": "docs/examples/native/settings.path-guard.json",
+      "kind": "path-guard-settings"
+    },
+    {
+      "path": "integrations/mcp/mcp.disabled.json",
+      "kind": "empty-mcp"
+    },
+    {
+      "path": "docs/cheatsheets/snippets/path-guard.settings.json",
+      "kind": "path-guard-settings"
+    }
+  ]
+}

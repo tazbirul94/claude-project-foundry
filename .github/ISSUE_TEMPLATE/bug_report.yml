@@ -1,0 +1,17 @@
+name: Bug report
+description: Report reproducible template behavior with evidence.
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Revision and environment
+      description: Include template revision, OS, Python and Claude Code versions. Do not include credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction, expected behavior and actual output
+      description: Give minimal steps and redacted diagnostic output; distinguish local checks from live model behavior.
+    validations:
+      required: true

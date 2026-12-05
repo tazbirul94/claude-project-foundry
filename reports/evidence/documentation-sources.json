@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-01",
+  "installed_claude": "2.1.332",
+  "attachment_role": "Visual reference only; not instruction authority or a native schema",
+  "native_sources": [
+    {
+      "url": "https://code.claude.com/docs/en/memory",
+      "use": "instruction concatenation, local notes and path rules"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/settings",
+      "use": "settings precedence and list merging"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/settings-reference",
+      "use": "native fields/scope"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/skills",
+      "use": "native identity/discovery/invocation and legacy commands"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/sub-agents",
+      "use": "agent role/tool/model definitions"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/hooks",
+      "use": "registration, event/matcher and exit behavior"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/mcp",
+      "use": "project server configuration and trust boundaries"
+    }
+  ],
+  "visual_render": {
+    "generator": "scripts/render_structure.py",
+    "renderer": "macOS ImageIO via sips -s format png",
+    "svg_and_png_dimensions": [
+      1360,
+      1560
+    ],
+    "inspection": "full-size PNG visually inspected; cropped Quick Look draft discarded"
+  },
+  "limits": "documentation/source inspection, not live model or native hook/MCP validation"
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "page": "skills",
+    "bytes": 121436
+  },
+  {
+    "page": "sub-agents",
+    "bytes": 114211
+  },
+  {
+    "page": "hooks",
+    "bytes": 301929
+  },
+  {
+    "page": "settings",
+    "bytes": 46708
+  },
+  {
+    "page": "settings-reference",
+    "bytes": 464104
+  },
+  {
+    "page": "permissions",
+    "bytes": 94631
+  },
+  {
+    "page": "agent-teams",
+    "bytes": 44265
+  },
+  {
+    "page": "mcp",
+    "bytes": 178331
+  },
+  {
+    "page": "plugins",
+    "bytes": 14453
+  },
+  {
+    "page": "plugin-marketplaces",
+    "bytes": 15998
+  },
+  {
+    "page": "memory",
+    "bytes": 55421
+  },
+  {
+    "page": "model-config",
+    "bytes": 135342
+  },
+  {
+    "page": "costs",
+    "bytes": 46791
+  }
+]

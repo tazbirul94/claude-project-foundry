@@ -1,0 +1,14 @@
+# ADR-0011: Generate a styled local handbook from Markdown
+Date: 2026-12-02. Source base: cccc771. Status: implemented local design; hosted and live-model qualification not claimed.
+
+Context: the framework must be reusable boilerplate and its documentation should be browsable, readable and useful across roles. Plain Markdown pages provide versioned content but lack a common navigation/search/reading experience. No third-party installation, hosting account or paid service is authorized.
+
+Decision: maintain Markdown as source and provide a dependency-free Python handbook builder using a documented restricted Markdown subset. One canonical local CSS/JavaScript theme supplies chapters, search, contents, code copy, callouts, workflow sequence and responsive layout. Ship the same builder/theme/generated handbook in clean boilerplates; no new model skill or permission is needed. The source checkout includes full referenced framework evidence, while generated applications include only their own/native workflow documentation.
+
+The builder escapes raw HTML, rejects unsafe/private path links and external image loads, emits a local content-security policy and bundles linked local sources/attachments. It is not complete GitHub-flavored Markdown or an arbitrary SVG/content sanitizer. Review documentation/attachments before publication. Generated ownership metadata prevents accidental overwrite of modified/unowned files; writes use the existing per-file atomic/best-effort rollback engine. Trusted exclusive local access is assumed; no crash-safe/concurrent-writer transaction is claimed.
+
+Alternatives: install a documentation framework now (requires an additional dependency/install decision); hand-author HTML separately (content drift); leave only plain pages (does not meet requested experience); deploy to GitHub Pages automatically (external shared-setting/credential action outside this local scope).
+
+Consequences: deterministic generated HTML and a local JS search index increase on-disk files, but no documentation body enters startup model context automatically. Search is literal document matching, not AI answers. Native clipboard capability depends on browser permissions; failure selects text and explains manual copying. Simple linear Mermaid sequences render as semantic lists; unsupported diagrams remain code. Hosted publication/authentication remains an explicit future choice.
+
+Evidence: [documentation style guide](../../documentation-style.md), [qualification](../../../reports/DOCUMENTATION-SITE-VALIDATION.md), renderer/ownership tests, local Chrome desktop/mobile interactions and screenshots. OS clipboard delivery is not asserted because its success API is stubbed for deterministic UI checks; manual-selection fallback is exercised on denial. No live Claude, full accessibility audit or hosted deployment is claimed.

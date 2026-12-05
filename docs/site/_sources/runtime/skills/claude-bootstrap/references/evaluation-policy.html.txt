@@ -1,0 +1,6 @@
+# Evaluation and metrics
+Use skill_lab.py's existing case definition, pinned ungraded preparation, full observed result import and paired comparison. Candidate generation must not read protected holdout answers. Use fresh isolated executions when authorized; external model/scanner/cost jobs are not started by this skill's presence or deterministic helper.
+
+Define expected and forbidden findings with real code/context. Include true/false positives, missed defects, framework-specific edge cases, ambiguity and prompt-injection data. Separate development fixtures from protected holdouts, freeze expectations before comparison and repeat comparable runs to assess variability. Actual model, settings/context, cache, source and suite provenance matter.
+
+Precision, recall, false-negative/discovery rates need labelled datasets with denominators. A feedback count or accepted recommendation is not precision/recall. Unverified/duplicate rates and developer acceptance need documented populations; unavailable rates, tokens, cost and timing remain NOT_MEASURED. Structural fixture validation is not a live skill run. No automatic metric calculator, holdout grader, model runner or provider attestation is claimed by this package; reuse existing approved evaluation infrastructure and report missing capabilities.

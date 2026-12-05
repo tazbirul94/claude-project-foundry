@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "synthetic",
+  "skill": "unit-testing",
+  "skill_sha256": "REPLACE_WITH_FULL_SKILL_TREE_SHA256_FROM_SCAN",
+  "suite_sha256": "REPLACE_WITH_SHA256_OF_ACTUAL_EVALS_JSON_BYTES",
+  "model": "REPLACE_WITH_ACTUAL_MODEL_IDENTIFIER",
+  "settings_sha256": "REPLACE_WITH_DIGEST_OF_REVIEWED_EVAL_SETTINGS",
+  "cache_condition": "REPLACE_WITH_ACTUAL_CACHE_CONDITION",
+  "evaluator": "REPLACE_WITH_ACTUAL_REVIEWER_OR_GRADER_VERSION",
+  "tokens": null,
+  "latency_seconds": null,
+  "cases": [
+    {
+      "case_id": "REPLACE_WITH_CASE_ID",
+      "repetition": 1,
+      "assertion": "REPLACE_WITH_EXACT_ASSERTION_FROM_FROZEN_SUITE",
+      "passed": false,
+      "evidence": "docs/project/skill-lab/artifacts/REPLACE_WITH_REVIEWED_OUTPUT.txt",
+      "evidence_sha256": "REPLACE_WITH_SHA256_OF_ACTUAL_EVIDENCE_FILE"
+    }
+  ]
+}

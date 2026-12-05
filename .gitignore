@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.cef-task.json
+.claude/settings.local.json
+.env
+.env.*
+!.env.example
+.claude/framework.local.json
+.claude/framework-manifest.json
+CLAUDE.local.md
+
+.claude/review-evidence.json
+
+.cloudflare-dist/
+.wrangler/

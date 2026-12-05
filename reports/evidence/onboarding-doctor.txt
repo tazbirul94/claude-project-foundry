@@ -1,0 +1,16 @@
+{
+  "id": "onboarding-doctor",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp81ime6qc/.claude/framework/framework.py",
+    "doctor",
+    "--target",
+    "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmp81ime6qc"
+  ],
+  "cwd": "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-engineering-framework",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "status": "PASS",
+  "stdout": "INFO: hooks execute local code; inspect .claude/settings.json\n2.1.332 (Claude Code)\n{\n  \"status\": \"VERIFIED_LOCAL\",\n  \"issues\": [],\n  \"live_mcp\": \"NOT_TESTED\",\n  \"model_invocation\": \"NOT_TESTED\"\n}\n",
+  "stderr": ""
+}

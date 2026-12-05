@@ -1,0 +1,168 @@
+{
+  "date": "2026-11-30",
+  "implementation_revision": "970ba1efe5587918b4dfeeeccec933c9b16a155d",
+  "project": "Claude Project Foundry",
+  "checks": [
+    {
+      "id": "local-clone",
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--no-hardlinks",
+        "/Users/tazbirul/Downloads/Projects/Github/Claude Setup/claude-project-foundry",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpfcf2n_lv/application"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "clone-doctor",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpfcf2n_lv/application/.claude/framework/framework.py",
+        "doctor",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpfcf2n_lv/application"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "2.1.332 (Claude Code)\n{\n  \"status\": \"VERIFIED_LOCAL\",\n  \"issues\": [],\n  \"live_mcp\": \"NOT_TESTED\",\n  \"model_invocation\": \"NOT_TESTED\",\n  \"mode\": \"project-template\"\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "initial-clone-status",
+      "command": [
+        "git",
+        "-C",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpfcf2n_lv/application",
+        "status",
+        "--porcelain"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "initial-clone-clean",
+      "pass": true
+    },
+    {
+      "id": "uninitialized-project-check",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpfcf2n_lv/application/.claude/framework/project.py",
+        "check",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpfcf2n_lv/application"
+      ],
+      "expected_exit": 2,
+      "exit_code": 2,
+      "stdout": "{\n  \"status\": \"PLANNING_INCOMPLETE\",\n  \"issues\": [\n    \"project not initialized: missing docs/project/config.json\",\n    \"missing project document: brief.md\",\n    \"missing project document: architecture.md\",\n    \"missing project document: principles.md\"\n  ],\n  \"semantic_architecture_review\": \"NOT_VERIFIED\",\n  \"application_correctness\": \"NOT_VERIFIED\",\n  \"scope\": \"known config fields, available profiles, document presence and unresolved initialization markers only; additional project metadata is not validated\"\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "preview",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpfcf2n_lv/application/.claude/framework/project.py",
+        "init",
+        "--spec",
+        "docs/project-request.json",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpfcf2n_lv/application"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "{\n  \"operation\": \"project-init\",\n  \"mode\": \"plan\",\n  \"paths\": [\n    \"docs/project/config.json\",\n    \"docs/project/brief.md\",\n    \"docs/project/architecture.md\",\n    \"docs/project/principles.md\",\n    \"docs/project/adr/README.md\",\n    \"STATE.md\",\n    \"ROADMAP.md\"\n  ],\n  \"project\": \"Smoke fixture\",\n  \"architecture\": \"NOT_DECIDED\",\n  \"application_checks\": \"NOT_CONFIGURED\"\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "preview-no-writes",
+      "pass": true
+    },
+    {
+      "id": "apply-planning",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpfcf2n_lv/application/.claude/framework/project.py",
+        "init",
+        "--spec",
+        "docs/project-request.json",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpfcf2n_lv/application",
+        "--apply"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "{\n  \"operation\": \"project-init\",\n  \"mode\": \"apply\",\n  \"paths\": [\n    \"docs/project/config.json\",\n    \"docs/project/brief.md\",\n    \"docs/project/architecture.md\",\n    \"docs/project/principles.md\",\n    \"docs/project/adr/README.md\",\n    \"STATE.md\",\n    \"ROADMAP.md\"\n  ],\n  \"project\": \"Smoke fixture\",\n  \"architecture\": \"NOT_DECIDED\",\n  \"application_checks\": \"NOT_CONFIGURED\"\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "planning-remains-incomplete",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpfcf2n_lv/application/.claude/framework/project.py",
+        "check",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpfcf2n_lv/application"
+      ],
+      "expected_exit": 2,
+      "exit_code": 2,
+      "stdout": "{\n  \"status\": \"PLANNING_INCOMPLETE\",\n  \"issues\": [\n    \"incomplete project document: brief.md\",\n    \"incomplete project document: architecture.md\",\n    \"incomplete project document: principles.md\"\n  ],\n  \"semantic_architecture_review\": \"NOT_VERIFIED\",\n  \"application_correctness\": \"NOT_VERIFIED\",\n  \"scope\": \"known config fields, available profiles, document presence and unresolved initialization markers only; additional project metadata is not validated\"\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "repeat-idempotent",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpfcf2n_lv/application/.claude/framework/project.py",
+        "init",
+        "--spec",
+        "docs/project-request.json",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpfcf2n_lv/application",
+        "--apply"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "{\n  \"operation\": \"project-init\",\n  \"mode\": \"apply\",\n  \"paths\": [],\n  \"project\": \"Smoke fixture\",\n  \"architecture\": \"NOT_DECIDED\",\n  \"application_checks\": \"NOT_CONFIGURED\"\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "repeat-no-writes",
+      "pass": true
+    },
+    {
+      "id": "initialized-clone-doctor",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpfcf2n_lv/application/.claude/framework/framework.py",
+        "doctor",
+        "--target",
+        "/private/var/folders/76/cw76rqh113d8542kz6yg6k700000gn/T/tmpfcf2n_lv/application"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "2.1.332 (Claude Code)\n{\n  \"status\": \"VERIFIED_LOCAL\",\n  \"issues\": [],\n  \"live_mcp\": \"NOT_TESTED\",\n  \"model_invocation\": \"NOT_TESTED\",\n  \"mode\": \"project-template\"\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "id": "git-history-preserved",
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}
