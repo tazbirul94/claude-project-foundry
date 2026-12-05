@@ -19,8 +19,11 @@ class PreviewTests(unittest.TestCase):
   self.base='http://127.0.0.1:'+str(self.server.server_port)
  def get(self,path):return urllib.request.urlopen(self.base+path,timeout=3)
  def test_requested_alias_and_root_redirect_to_working_book(self):
-  for path in ('/','/docs/index.html','/index.html','/docs/'):
+  for path in ('/docs/index.html','/docs/'):
    with self.get(path) as r:self.assertTrue(r.url.endswith('/docs/site/index.html'));self.assertIn(b'Handbook',r.read())
+ def test_root_opens_dashboard(self):
+  for path in ('/','/index.html'):
+   with self.get(path) as r:self.assertTrue(r.url.endswith('/docs/skill-dashboard/index.html'));self.assertIn(b'Dashboard',r.read())
  def test_assets_and_dashboard_and_head(self):
   for path in ('/docs/site/assets/book.css','/docs/skill-dashboard/index.html'):
    with self.get(path) as r:self.assertEqual(r.status,200)

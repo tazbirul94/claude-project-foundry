@@ -60,6 +60,8 @@ Open the [engineering dashboard](docs/skill-dashboard/index.html) for searchable
 
 ## Keep working
 
+Before switching sessions or anticipated compaction, use `/session-handover` to save a checkpoint and fresh-session resume prompt.
+
 Use `/implement-change` for a feature or fix, `/project-status` to resume, and `/iteration-review` for a substantial change. Keep application decisions in `docs/project/` and progress in `STATE.md` and `ROADMAP.md`.
 
 [Handbook](docs/README.md) · [Skill reference](docs/skill-usage.md) · [Troubleshooting](docs/troubleshooting.md) · [Contributing and checks](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE.md)

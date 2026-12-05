@@ -22,7 +22,7 @@ class DocumentationHandler(SimpleHTTPRequestHandler):
         path=unquote(urlsplit(self.path).path)
         if path in ('/','/index.html','/docs/','/docs/index.html'):
             self.send_response(302)
-            self.send_header('Location','/docs/site/index.html')
+            self.send_header('Location','/docs/skill-dashboard/index.html' if path in ('/','/index.html') else '/docs/site/index.html')
             self.send_header('Content-Length','0')
             self.end_headers()
             return None
@@ -69,6 +69,7 @@ def main():
     a=p.parse_args()
     try:
         with make_server(a.root,a.port) as server:
+            print('Open dashboard: http://127.0.0.1:'+str(server.server_port)+'/',flush=True)
             print('Handbook: http://localhost:'+str(server.server_port)+'/docs/index.html',flush=True)
             print('Dashboard: http://localhost:'+str(server.server_port)+'/docs/skill-dashboard/index.html',flush=True)
             server.serve_forever()

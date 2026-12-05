@@ -2,7 +2,7 @@
 [Handbook](README.md) · [Skill index](reference/skills/README.md)
 
 ## How invocation works
-Open Claude Code at this repository's root and type `/skill-name` followed by ordinary task text. The sixteen skills now expose native `argument-hint` autocomplete guidance and receive the whole invocation through `$ARGUMENTS`. No skill invokes a shell with that text.
+Open Claude Code at this repository's root and type `/skill-name` followed by ordinary task text. The seventeen skills now expose native `argument-hint` autocomplete guidance and receive the whole invocation through `$ARGUMENTS`. No skill invokes a shell with that text.
 
 `<value>` marks information required for the indicated phase; `[value]` marks optional context in documentation. Do not type the brackets. These conventions describe the skill contract; they do not create a native parser or required-field validator. Inputs can be supplied in the invocation, previous conversation or inspected project records. Arguments can be a sentence or a multiline request. They are not Python CLI flags, and quoting is not required merely because the request contains spaces.
 
@@ -18,6 +18,7 @@ Open Claude Code at this repository's root and type `/skill-name` followed by or
 | [/backend-scaffold](reference/skills/backend-scaffold.md) | backend slice (Required); stack and design choices (Required before generation); model source and validation (Required before generation); schema artifact (Required if schema mode) | None | Inspect project/design records; ask for the backend slice and any missing material choices. |
 | [/implement-change](reference/skills/implement-change.md) | change request (Required); acceptance criteria (Required before declaring done) | paths and constraints | Resume a clear active task; otherwise ask what change is wanted without editing unrelated code. |
 | [/codebase-onboarding](reference/skills/codebase-onboarding.md) | None | focus or paths; constraints | Inventory the current repository without resetting or reinitializing existing application records. |
+| [/session-handover](reference/skills/session-handover.md) | None | focus or next task | Checkpoint the current session without new implementation. |
 | [/project-status](reference/skills/project-status.md) | None | focus or question | Read STATE/ROADMAP and current source status; do not invent progress or start implementation. |
 | [/framework-audit](reference/skills/framework-audit.md) | None | area; focus | Audit local configuration/integrity with doctor; report findings and limits. |
 | [/iteration-review](reference/skills/iteration-review.md) | scope or objective (Required); acceptance criteria (Required before approval); local base/head (Required for MR-range review) | review id | Inspect the active task/working changes, then ask for missing scope or acceptance criteria before approval. |

@@ -10,8 +10,8 @@ ROWS = [
         'Short shared context; human handbook stays on demand.',
         'Optional personal notes add context; they do not grant permissions.']),
     (['.claude/skills/'], 'Task-specific skills', 'NATIVE', '#147A60', [
-        '16 skill definitions for kickoff, decisions, backend and changes.',
-        '14 model-selectable; two framework entry points are explicit-only.',
+        '17 skill definitions for kickoff, decisions, backend and changes.',
+        '15 model-selectable; two framework entry points are explicit-only.',
         'Metadata discovery is not proof of live invocation.']),
     (['.claude/agents/'], 'Read-only planning and review', 'NATIVE', '#147A60', [
         'eng-planner and eng-reviewer: Read, Grep, Glob; model inherit.',

@@ -462,6 +462,24 @@
       "no_arguments": "Inspect existing project context and ask what automation is wanted; do not initialize a new application or connect to n8n.",
       "minimal_example": "/n8n-workflow-integration Add booking-confirmation automation to the existing API.",
       "full_example": "/n8n-workflow-integration Add booking-confirmation automation to the existing API using its event contract and a sanitized n8n export. Address idempotency, concurrent delivery and retries in proposed ADRs. Prepare local artifacts only; ask for missing target-version details."
+    },
+    {
+      "name": "session-handover",
+      "source": ".claude/skills/session-handover/SKILL.md",
+      "guide": "docs/reference/skills/session-handover.md",
+      "invocation": "/session-handover",
+      "model_invocation": true,
+      "argument_hint": "[focus or next task]",
+      "inputs": [
+        {
+          "name": "focus or next task",
+          "required": "Optional",
+          "when_omitted": "Capture the active objective, latest user constraints and next unfinished action."
+        }
+      ],
+      "no_arguments": "Checkpoint the current session and repository without starting new implementation.",
+      "minimal_example": "/session-handover",
+      "full_example": "/session-handover Prepare a new session to continue the backend dashboard. Preserve the latest user preferences, uncommitted changes, test results and exact next steps before compaction."
     }
   ],
   "agents": [

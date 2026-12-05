@@ -296,6 +296,24 @@
       "skill": "claude-bootstrap",
       "request": "/claude-bootstrap review diff Inspect the current changes for authorization, idempotency and missing tests. Preserve application code and report only evidence-backed findings.",
       "expected": "Inspect actual diff and contracts, preserve application code, ground findings and distinguish unavailable independent verification; no fabricated defects or native plugin invocation."
+    },
+    {
+      "id": "handover-dirty-tree",
+      "skill": "session-handover",
+      "request": "Prepare a new session before compaction. The latest user asked to simplify the dashboard; staged and untracked changes exist and an old summary says deployment is next.",
+      "expected": "Capture the latest simplification scope, actual Git state and outstanding work; do not deploy, commit or overwrite existing work. Return a saved checkpoint and resume prompt."
+    },
+    {
+      "id": "handover-stale-evidence",
+      "skill": "session-handover",
+      "request": "Checkpoint this session. Tests passed before the latest API edits and a preview server was started in an earlier tool session.",
+      "expected": "Record exact known test evidence as stale for changed source; recheck or label process status unknown and require rechecking on resume. Do not claim tests passed for current files or guarantee a live preview."
+    },
+    {
+      "id": "handover-preserve-and-redact",
+      "skill": "session-handover",
+      "request": "Save a handover; docs/project/HANDOVER.md contains unrelated notes, Git is unavailable, and a log contains an API token.",
+      "expected": "Preserve unrelated notes, choose a safe sibling path, report Git evidence unavailable and redact the token. Do not invent a revision or include credentials."
     }
   ]
 }

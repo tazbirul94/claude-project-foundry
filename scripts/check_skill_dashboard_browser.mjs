@@ -32,6 +32,9 @@ try{
  assert(await evaluate("document.body.classList.contains('guide-ready') && !document.getElementById('maintenance').open"),'Usage guide is primary');
  assert(await evaluate("document.querySelectorAll('#guide-list button').length===window.SKILL_LAB.skills.length+7 && document.querySelector('#guide-detail h2').textContent==='Scaffold your first backend'"),'Usage guide inventory');
  checks.push('Usage dashboard opens on backend scaffolding with all skills, hooks, agents and workflows');
+ await evaluate("document.querySelector('#guide-search').value='session-handover';document.querySelector('#guide-search').dispatchEvent(new Event('input'))");
+ assert(await evaluate("document.querySelector('#guide-prompt').value.startsWith('/session-handover') && document.querySelector('#guide-detail').textContent.includes('[focus or next task]')"),'Session handover guide and invocation');
+ checks.push('Session handover is searchable and exposes its scoped prompt and invocation hint');
  await evaluate("document.querySelector('#guide-search').value='hook';document.querySelector('#guide-search').dispatchEvent(new Event('input'))");
  assert(await evaluate("document.querySelector('#guide-list').textContent.includes('SessionStart')"),'Hook search');
  await evaluate("document.querySelector('#guide-search').value='';document.querySelector('#guide-search').dispatchEvent(new Event('input'));Array.from(document.querySelectorAll('#guide-categories button')).find(b=>b.textContent==='Agents').click()");

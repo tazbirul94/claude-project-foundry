@@ -2,8 +2,8 @@
   "generator": "foundry-skill-lab",
   "files": {
     "docs/skill-dashboard/dashboard.css": "ec439ea9e986a4f2b0cd2fa1e28b22205249a8478dea5ad4d532311247c48d6c",
-    "docs/skill-dashboard/dashboard.js": "9d445b3b309746e435b98ab8fe7701a3dc446e880bdca2b169cd5b718dd16d94",
-    "docs/skill-dashboard/data.js": "a3760f1516ff0f0b7b96edd79858da682d10b632da49ff9c6a2ab8f90fba8824",
+    "docs/skill-dashboard/dashboard.js": "c93b99c2858aecebc9fee567b652e36f50b88418d170e778d7c6400156d856a9",
+    "docs/skill-dashboard/data.js": "ccdafc13f44c261c8a4a011235b8b65fee5a6d1bfa5eb69b5707517d646d6fda",
     "docs/skill-dashboard/index.html": "bef80423b1202e305162447d71de76fa70b5234742e2e0db01d07215e02c8b7f"
   }
 }

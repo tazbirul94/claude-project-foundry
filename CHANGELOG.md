@@ -1,5 +1,10 @@
 # Changelog
 
+## Session handover
+
+- Added /session-handover to checkpoint current intent, source changes, verification and next steps before a fresh session.
+- Added usage documentation, dashboard prompt and unexecuted semantic scenario fixtures; no compaction hook is registered.
+
 ## Engineering usage dashboard
 
 - Made task guides, editable copyable prompts, hooks, agents, orchestration and backend scaffolding the dashboard entry point.

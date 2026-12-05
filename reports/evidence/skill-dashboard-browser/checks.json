@@ -3,6 +3,7 @@
   "browser": "Chrome/158.0.8127.108",
   "checks": [
     "Usage dashboard opens on backend scaffolding with all skills, hooks, agents and workflows",
+    "Session handover is searchable and exposes its scoped prompt and invocation hint",
     "Guide search, category filtering, editable prompt copying, clipboard fallback, empty state and desktop/mobile layout work",
     "All local skills and four evidence summaries render",
     "Unexecuted behavior stays Not measured; structural rubric is visible",
