@@ -2,7 +2,7 @@
 
 Start with the [backend guide](backend-start.md) to run a local API or plan your own backend. The [repository README](../README.md) contains the quickstart commands.
 
-For team rollout, follow the [step-by-step team guide](team-adoption.md).
+For team rollout, follow the [step-by-step team guide](team-adoption.md) and [shared engineering process](team-engineering-process.md).
 
 ## Build an application
 

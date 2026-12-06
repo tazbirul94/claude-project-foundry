@@ -5,6 +5,8 @@ team. AI may assist with implementation and analysis, but developers remain
 accountable for the work, evidence, and resulting changes. A human reviewer
 still approves every merge.
 
+Use the [shared engineering process](team-engineering-process.md) for ownership, coding standards, merge blockers, review packets and pilot metrics.
+
 ## 1. Introduce the workflow
 
 Open the [engineering dashboard](https://claude-project-foundry.pages.dev/) and

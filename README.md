@@ -87,6 +87,8 @@ Open the [engineering dashboard](docs/skill-dashboard/index.html) for searchable
 
 Follow the [team adoption guide](docs/team-adoption.md) for setup, daily ticket delivery, PR review, session handover and a two-week pilot.
 
+The [shared engineering process](docs/team-engineering-process.md) defines standards, ownership, merge gates and human review packets.
+
 ## Keep working
 
 Before switching sessions or anticipated compaction, use `/session-handover` to save a checkpoint and fresh-session resume prompt.

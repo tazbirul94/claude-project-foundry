@@ -52,6 +52,28 @@ class ReviewTests(unittest.TestCase):
         self.gates([{'name':'changed','argv':[sys.executable,'-c','pass']}])
         self.cli('check','--id','slice-1',code=2)
 
+    def test_report_exports_without_writing_or_approving(self):
+        self.prepare();self.cli('run','--execute')
+        before = {str(p.relative_to(self.root)): p.read_bytes()
+                  for p in self.root.rglob('*') if p.is_file()}
+        output = self.cli('report','--id','slice-1')
+        self.assertIn('Status: STRUCTURE_CHECKED', output)
+        self.assertIn('Human decision: REQUIRED', output)
+        self.assertIn('Synthetic test evidence', output)
+        self.assertIn('stdout_sha256', output)
+        self.assertEqual(before, {str(p.relative_to(self.root)): p.read_bytes()
+                                for p in self.root.rglob('*') if p.is_file()})
+        (self.root / 'app.py').write_text('value = 7\n')
+        output = self.cli('report','--id','slice-1',code=2)
+        self.assertIn('Status: BLOCKED', output)
+        self.assertIn('stale', output)
+
+    def test_report_pending_and_missing_receipt_are_blocked(self):
+        self.cli('prepare','--id','slice-1','--apply')
+        output = self.cli('report','--id','slice-1',code=2)
+        self.assertIn('independent review is UNVERIFIED', output)
+        self.assertIn('passing current-source gate receipt required', output)
+
     def test_no_blocking_success_without_real_checks(self):
         for gates in ([],[{'name':'bad','argv':[sys.executable,'-c','raise SystemExit(4)']}],
                       [{'name':'info','argv':[sys.executable,'-c','pass'],'blocking':False}]):

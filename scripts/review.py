@@ -102,7 +102,7 @@ def run(root, args):
     return 0 if passed else 1
 
 
-def check(root, args):
+def assessment(root, args):
     data = framework.read_json(record_path(root, args.id))
     receipt_path = framework.safe(root, RECEIPT)
     receipt = framework.read_json(receipt_path) if receipt_path.exists() else {}
@@ -130,8 +130,35 @@ def check(root, args):
             not isinstance(x, dict) or set(x) != {'finding', 'change', 'revalidation'} or
             any(not isinstance(v, str) or len(v.strip()) < 12 for v in x.values()) for x in lessons):
         issues.append('lessons: at most three finding/change/revalidation objects with evidence')
+    return data, receipt, current, issues
+
+
+def check(root, args):
+    _, _, _, issues = assessment(root, args)
     print(json.dumps({'status': 'BLOCKED' if issues else 'STRUCTURE_CHECKED', 'issues': issues,
                      'limits': 'Semantic evidence and reviewer identity are self-reported; inspect the linked artifacts.'}, indent=2))
+    return 2 if issues else 0
+
+
+def report(root, args):
+    """Export evidence to stdout only; never modify the source snapshot or approve a merge."""
+    data, receipt, current, issues = assessment(root, args)
+    status = 'BLOCKED' if issues else 'STRUCTURE_CHECKED'
+    lines = [f'# Human review packet: {args.id}', '', f'Status: {status}',
+             'Human decision: REQUIRED (not recorded by this command).', '',
+             'Local records are editable and self-reported. Verify reviewer identity, linked evidence and CI.',
+             'Ignored files and review journals are outside the source fingerprint.', '',
+             '## Current source', '', '```json', encoded(current).decode().strip(), '```', '',
+             '## Structural blockers', '']
+    lines.extend(['- ' + issue for issue in issues] or ['None detected; this is not semantic approval.'])
+    for key in ('scope', 'acceptance_evidence', 'security_evidence', 'claim_evidence',
+                'adr_impact', 'independent_review', 'review_evidence', 'rounds', 'blockers', 'lessons'):
+        lines.extend(['', '## ' + key.replace('_', ' ').capitalize(), '',
+                      '```json', json.dumps(data.get(key), ensure_ascii=True, indent=2), '```'])
+    lines.extend(['', '## Gate receipt', '', '```json',
+                  encoded(receipt).decode().strip(), '```', '',
+                  'Inspect raw diagnostics separately; hashes alone do not explain failures.'])
+    print('\n'.join(lines))
     return 2 if issues else 0
 
 
@@ -142,6 +169,7 @@ def main():
     s = commands.add_parser('prepare');s.add_argument('--id', required=True);s.add_argument('--apply', action='store_true')
     s = commands.add_parser('run');s.add_argument('--execute', action='store_true')
     s = commands.add_parser('check');s.add_argument('--id', required=True)
+    s = commands.add_parser('report');s.add_argument('--id', required=True)
     args = p.parse_args()
     try:
         return globals()[args.command](framework.target_path(args.target), args)

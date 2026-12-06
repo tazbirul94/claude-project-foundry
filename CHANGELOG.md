@@ -1,5 +1,11 @@
 # Changelog
 
+## Shared team engineering process — 2026-12-06
+
+- Added service ownership, practical SOLID/architecture/security standards, merge criteria, risk exceptions and measured adoption process.
+- Added read-only human review packet export with existing source/config freshness checks and blocking exit codes.
+- Connected onboarding and PR evidence to the shared process.
+
 ## Session handover
 
 - Added /session-handover to checkpoint current intent, source changes, verification and next steps before a fresh session.
