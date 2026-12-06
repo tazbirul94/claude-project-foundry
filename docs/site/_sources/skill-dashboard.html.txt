@@ -2,9 +2,9 @@
 
 [Open the dashboard](skill-dashboard/index.html)
 
-The main view is a practical usage guide. Search a task or choose **Workflows**, **Skills**, **Hooks**, **Agents** or **Orchestration**. Select a guide to see when to use it, the steps, an editable prompt and the expected result. The opening recipe walks through backend scaffolding; another covers reviewing changes before merging.
+The main view is a practical usage guide. Search a task or choose **Workflows**, **Skills**, **Hooks**, **Agents** or **Orchestration**. Select a guide to see when to use it, the steps, an editable prompt and the expected result. The opening recipe starts from one short task; other recipes cover sequential role delivery and review.
 
-All locally inventoried skills appear with task-specific starter prompts and invocation hints. Agent guides explain read-only planning and review handoffs. Hook guides explain the registered SessionStart and PreToolUse behavior, how to inspect it and its limits. Hooks run on registered events; they are not slash commands.
+All locally inventoried skills appear with task-specific starter prompts and invocation hints. Agent guides explain scoped delivery roles and read-only planning/review handoffs. Hook guides explain the registered SessionStart and PreToolUse behavior, how to inspect it and its limits. Hooks run on registered events; they are not slash commands.
 
 Edit a prompt to fit your project, then choose **Copy prompt** and paste it into Claude Code. If clipboard access is unavailable for local files, the prompt is selected for manual copying. The dashboard itself does not run prompts, start agents or change settings.
 
@@ -14,6 +14,8 @@ The previous score and improvement workspace remains under **Advanced: inspect s
 > **Structure is inspected. Behavior is measured.** The dashboard keeps them separate. With no imported evaluation, behavior says **Not measured**. The local tool starts no model, paid job, installation or background process.
 
 [Open the dashboard](skill-dashboard/index.html) · [Handbook](README.md) · [Native skill procedure](../.claude/framework/skill-improvement.md)
+
+For evidence captured during application work, use the [project learning queue](project-learning.md): it serializes improvement cycles and reuses the benchmark/promotion mechanics below.
 
 ## Start with your actual skills
 

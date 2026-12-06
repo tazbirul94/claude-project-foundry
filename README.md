@@ -72,6 +72,15 @@ For copy-and-paste use: `python3 scripts/foundry.py prompt orchestrate --task "Y
 
 Use actual application checks and inspect the resulting diff. Significant work gets bounded independent review when available and evidence for a human reviewer. Missing review or checks remain explicit; AI does not approve merges. [Team standards and review packets](docs/team-engineering-process.md)
 
+## Improve skills from project use
+
+Meaningful tasks can capture reviewed skill-use evidence locally. A sequential queue processes one skill at a time through frozen baseline/candidate benchmarks, existing promotion gates and refreshed reports. Application bugs are not automatically blamed on instructions; unexecuted benchmarks stay NOT_RUN. [Project-driven learning guide](docs/project-learning.md)
+
+```sh
+python3 .claude/framework/learning.py queue
+python3 .claude/framework/learning.py report
+```
+
 ## Check, update or remove
 
 From the application:

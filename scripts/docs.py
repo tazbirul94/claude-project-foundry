@@ -13,12 +13,13 @@ import sys
 
 ASSETS='.claude/framework/docs-assets/'
 OUTPUT='docs/site/'
+PRIVATE_LAB=('docs/project/skill-lab/artifacts/','docs/project/skill-lab/learning/')
 BLOCKED={'.git','node_modules','.venv','__pycache__','CLAUDE.local.md','settings.local.json','framework.local.json','framework-manifest.json','review-evidence.json'}
 
 
 def allowed(name):
     parts=PurePosixPath(name).parts
-    return not any(x in BLOCKED or x=='.env' or x.startswith('.env.') for x in parts) and not name.startswith(OUTPUT)
+    return not any(name==prefix.rstrip('/') or name.startswith(prefix) for prefix in PRIVATE_LAB) and not any(x in BLOCKED or x=='.env' or x.startswith('.env.') for x in parts) and not name.startswith(OUTPUT)
 
 
 def route(name,home):
@@ -124,7 +125,7 @@ def markdown(text,link):
 def groups_for(files,home):
     if 'docs/reference/catalog.json' in files:
         catalog=json.loads(files['docs/reference/catalog.json'])
-        return [('Start here',[home,'docs/everyday-work.md','docs/portable-toolkit.md','docs/prompt-library.md','docs/automation-template.md','docs/boilerplate.md','docs/project-setup.md','docs/skill-usage.md','docs/skill-dashboard.md','docs/when-to-use-what.md']),('Build and decide',['docs/sequential-delivery.md','docs/design-interview.md','docs/adr-guide.md','docs/testing-guide.md','docs/walkthroughs/bootstrap-example.md']),('Skills',[row['guide'] for row in catalog['skills']]),('Configuration',['docs/project-structure.md','docs/reference/native-mechanisms.md','docs/reference/configuration.md','docs/reference/helpers.md','docs/security.md']),('Review and evidence',['docs/verification.md','docs/reference/agents/eng-reviewer.md','docs/reference/agents/eng-planner.md',*[row['guide'] for row in catalog['agents'] if row['name'] not in ('eng-planner','eng-reviewer')],'docs/troubleshooting.md'])]
+        return [('Start here',[home,'docs/everyday-work.md','docs/portable-toolkit.md','docs/prompt-library.md','docs/automation-template.md','docs/boilerplate.md','docs/project-setup.md','docs/skill-usage.md','docs/skill-dashboard.md','docs/project-learning.md','docs/when-to-use-what.md']),('Build and decide',['docs/sequential-delivery.md','docs/design-interview.md','docs/adr-guide.md','docs/testing-guide.md','docs/walkthroughs/bootstrap-example.md']),('Skills',[row['guide'] for row in catalog['skills']]),('Configuration',['docs/project-structure.md','docs/reference/native-mechanisms.md','docs/reference/configuration.md','docs/reference/helpers.md','docs/security.md']),('Review and evidence',['docs/verification.md','docs/reference/agents/eng-reviewer.md','docs/reference/agents/eng-planner.md',*[row['guide'] for row in catalog['agents'] if row['name'] not in ('eng-planner','eng-reviewer')],'docs/troubleshooting.md'])]
     skills=sorted(x for x in files if x.startswith('docs/engineering/skills/') and x.endswith('.md'))
     return [('Start here',[home,'docs/engineering/automation.md','docs/engineering/README.md','docs/engineering/writing-docs.md','docs/project/README.md']),('Skills',skills)]
 

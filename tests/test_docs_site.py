@@ -13,6 +13,21 @@ class DocumentationSiteTests(unittest.TestCase):
     def fixture(self,body=b'# Example\n\nLocal handbook.'):
         return {'README.md':body,docs.ASSETS+'book.css':b'body{color:black}',docs.ASSETS+'book.js':b'/* local */'}
 
+    def test_private_learning_and_raw_artifacts_cannot_enter_the_handbook(self):
+        for prefix in ('docs/project/skill-lab/artifacts/', 'docs/project/skill-lab/learning/'):
+            with self.subTest(prefix=prefix):
+                files = self.fixture(('# Example\n\n[private](' + prefix + 'private.md)').encode())
+                files[prefix + 'private.md'] = b'# Private project transcript'
+                self.assertFalse(docs.allowed(prefix + 'private.md'))
+                with self.assertRaisesRegex(ValueError, 'unsafe documentation link'):
+                    docs.bundle(files)
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            secret = root / 'docs/project/skill-lab/learning/private.json'
+            secret.parent.mkdir(parents=True);secret.write_text('{"private":true}')
+            (root / 'README.md').write_text('# Public guide')
+            self.assertNotIn(secret.relative_to(root).as_posix(), docs.read_tree(root))
+
     def test_raw_html_and_dangerous_urls_are_not_executable(self):
         rendered,_=docs.markdown('# Example\n\n<script>alert(1)</script> [bad](javascript:alert)\n\n![remote](https://example.invalid/a.png)',lambda u,image=False: None if image or u.startswith('javascript:') else u)
         self.assertIn('&lt;script&gt;',rendered)

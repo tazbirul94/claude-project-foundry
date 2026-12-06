@@ -60,6 +60,10 @@ Omitting flags preserves previous hook/profile choices. `update` refuses targets
 
 Inspect application diffs and run relevant checks after upgrades. Keep normal Git recovery for application changes. `remove` previews restoring original owned bytes and removing unchanged managed additions; modified managed files block. It is not a migration tool for clean exports or full template clones. [Installer ownership and recovery limits](installation.md)
 
+## Project-driven improvement
+
+Use the [local learning queue](project-learning.md) to turn reviewed project evidence into sequential frozen-suite benchmark/update cycles. Observations/raw artifacts stay ignored by default; local promotion still affects installer ownership. No global updates or cross-project data collection occur automatically.
+
 ## Prompt maintenance
 
 Use `python3 .claude/framework/foundry.py status` for local readiness without running application checks.

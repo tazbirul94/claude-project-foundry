@@ -2,6 +2,8 @@
 
 Load only for framework-audit skills, benchmarks or improvement tasks. The local helper is `python3 .claude/framework/skill_lab.py`; run from the project root. This is a Foundry workflow, not an installed skill-creator plugin or a native background service.
 
+For continuous improvement from actual project tasks, use [the project learning procedure](project-learning.md) and learning.py. It supplies evidence-linked observations and one active cycle; this file remains the candidate/evaluation/promotion owner.
+
 ## Resolve scope
 Use the named skill(s), failure evidence, evaluation budget and promotion authorization in the current request. If no skill is named, scan the inventory first and report the highest-priority gaps. Do not equate section/keyword presence with semantic correctness. Do not install tools, invoke paid models, read credentials or create a recurring job without existing authorization. Reversible local inspection and candidate preparation can proceed.
 

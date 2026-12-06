@@ -291,9 +291,11 @@ def propose(root,name,source,reason):
     write(root,{folder+'/proposal.json':encode(obj),folder+'/SKILL.md':content,folder+'/baseline.md':original,folder+'/diff.patch':patch.encode()})
     return obj
 
-def compare(root,cid,baseline_id,candidate_id):
-    p,content,_=candidate(root,cid);current=inspect(root,p['skill']);new=inspect(root,p['skill'],content)
-    require(current['skill_sha256']==p['base_sha256'] and new['skill_sha256']==p['candidate_sha256'],'skill/resources changed; candidate is stale')
+def compare(root,cid,baseline_id,candidate_id,*,allow_promoted=False):
+    p,content,baseline=candidate(root,cid);current=inspect(root,p['skill']);new=inspect(root,p['skill'],content)
+    allowed={p['base_sha256'],p['candidate_sha256']} if allow_promoted else {p['base_sha256']}
+    require(current['skill_sha256'] in allowed and new['skill_sha256']==p['candidate_sha256']
+            and inspect(root,p['skill'],baseline)['skill_sha256']==p['base_sha256'],'skill/resources changed; candidate is stale')
     for eid in (baseline_id,candidate_id):require(re.fullmatch(r'[0-9a-f]{20}',eid),'invalid evaluation ID')
     a=load(root,f'{BASE}/evaluations/{baseline_id}.json')['record'];b=load(root,f'{BASE}/evaluations/{candidate_id}.json')['record']
     require(sha(encode(a))[:20]==baseline_id and sha(encode(b))[:20]==candidate_id,'evaluation identity changed')

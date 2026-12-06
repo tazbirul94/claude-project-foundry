@@ -30,6 +30,10 @@ Connect team knowledge with the [Jira and Confluence MCP guide](atlassian-mcp.md
 
 [Skills and arguments](skill-usage.md) · [Profiles](reference/profiles.md) · [Quality checks](verification.md) · [Security](security.md) · [Architecture decisions](adr-guide.md)
 
+## Learn from project use
+
+[Project-driven skill learning](project-learning.md) connects real task evidence to one-at-a-time benchmark/update cycles and refreshed reports. Local observations are private by default and do not become benchmark scores automatically.
+
 ## Maintain the framework
 
 [Contributing](../CONTRIBUTING.md) · [Extension guide](extending-foundry.md) · [Framework history](framework/README.md) · [Validation evidence](../reports/VALIDATION-STATUS.md) · [Skill dashboard](skill-dashboard.md)

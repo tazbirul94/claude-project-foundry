@@ -699,7 +699,8 @@
     "docs/everyday-work.md",
     "docs/prompt-library.md",
     "docs/portable-toolkit.md",
-    "docs/sequential-delivery.md"
+    "docs/sequential-delivery.md",
+    "docs/project-learning.md"
   ],
   "assets": [
     "docs/assets/project-structure.svg",

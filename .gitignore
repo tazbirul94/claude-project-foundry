@@ -13,3 +13,7 @@ CLAUDE.local.md
 
 .cloudflare-dist/
 .wrangler/
+
+# Project-specific learning observations and raw evidence stay local by default.
+docs/project/skill-lab/artifacts/
+docs/project/skill-lab/learning/

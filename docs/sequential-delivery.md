@@ -72,6 +72,10 @@ The final local report lives in the established review journal or `docs/project/
 
 Reuse [source-bound review helpers](team-engineering-process.md#generate-the-human-review-packet) where available. Local journals/identities are self-reported and editable. Empty gates stay NOT_CONFIGURED. Required failures, stale evidence or missing mandatory stages block readiness. No model claims human approval or automatically publishes the result.
 
+## Learn after delivery
+
+The coordinator can retain sanitized real skill-use evidence in the private [project learning queue](project-learning.md). Role agents do not modify their own instructions. Benchmarks and reviewed skill changes run as a separate one-at-a-time maintenance cycle, with matched conditions and refreshed reports; they do not reuse stale application receipts.
+
 ## Install and update
 
 The normal [managed setup/update](portable-toolkit.md) and [clean export](boilerplate.md) include these skills, role definitions and handoff template. Existing installations must receive the reviewed update before the new roles can be used; local modifications still block overwrite. Verify the roles in a fresh trusted session and inspect readiness. Native syntax is based on the [official subagent reference](https://code.claude.com/docs/en/sub-agents); local inventory checks do not prove live agent behavior.

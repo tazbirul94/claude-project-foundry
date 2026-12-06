@@ -1,5 +1,12 @@
 # Changelog
 
+## Project-driven skill learning — 2026-12-07
+
+- Added private, revision/evidence-linked skill-use observations and one-active-cycle learning queue.
+- Reused frozen-suite baseline/candidate evaluation and reviewed promotion; revalidate paired evidence after promotion and in history reports.
+- Added retained/blocked/promoted closure, evidence-loss recovery, dashboard refresh, and separate usage-versus-benchmark reporting.
+- Integrated bounded capture/maintenance guidance into work, sequential delivery and framework audit; project artifacts stay ignored by default.
+
 ## Windows dashboard fingerprint fix — 2026-12-07
 
 - Pinned extensionless VERSION files to LF so a Windows Git checkout preserves raw-byte skill fingerprints and dashboard freshness.

@@ -64,7 +64,7 @@ def payload(profiles, hooks, tracked=None):
     if tracked is None or rel in tracked:result[rel]=source_bytes(rel)
  result['.claude/framework/LICENSE.md']=source_bytes('LICENSE.md')
  result['.claude/framework/framework.py']=source_bytes('scripts/framework.py')
- for helper in ('project','design','review','collaboration','docs','skill_lab','workspace','bootstrap','serve_docs','foundry'):
+ for helper in ('project','design','review','collaboration','docs','skill_lab','workspace','bootstrap','serve_docs','foundry','learning'):
   helper_source=SOURCE/f'scripts/{helper}.py'
   if not helper_source.is_file():raise ValueError(helper+' helper missing from source distribution')
   result[f'.claude/framework/{helper}.py']=source_bytes(f'scripts/{helper}.py')
@@ -83,7 +83,7 @@ def install(args):
  args.hooks = args.hooks if args.hooks is not None else old.get('hooks', False)
  desired=payload(args.profiles,args.hooks)
  gp=safe(root,'.gitignore'); gi=gp.read_text() if gp.exists() else ''
- for line in ('.claude/framework-manifest.json','.claude/framework.local.json','.cef-task.json','CLAUDE.local.md','.claude/review-evidence.json'):
+ for line in ('.claude/framework-manifest.json','.claude/framework.local.json','.cef-task.json','CLAUDE.local.md','.claude/review-evidence.json','docs/project/skill-lab/artifacts/','docs/project/skill-lab/learning/'):
   if line not in gi.splitlines(): gi+=('' if not gi or gi.endswith('\n') else '\n')+line+'\n'
  desired['.gitignore']=gi.encode()
  block=START+'\n'+(SOURCE/'templates/CLAUDE.md').read_text().strip()+'\n'+END
@@ -144,6 +144,8 @@ def uninstall(args):
   plan[rel]=(before,base64.b64decode(rec['original']) if rec['original'] is not None else None)
  # Retained local state must remain ignored after removal.
  retained=[rel for rel in ('.claude/framework.local.json','.cef-task.json','CLAUDE.local.md','.claude/review-evidence.json') if safe(root,rel).exists()]
+ for rel in ('docs/project/skill-lab/artifacts/','docs/project/skill-lab/learning/'):
+  if safe(root,rel+'__ownership_guard__').parent.is_dir():retained.append(rel)
  if retained and '.gitignore' in plan:
   before,restored=plan['.gitignore'];text=(restored or b'').decode()
   for rel in retained:
@@ -166,6 +168,7 @@ def doctor(args):
   required += [f'.claude/framework/templates/{name}-test-plan.md' for name in ('unit','integration','load','performance')]
   required += [f'.claude/skills/{name}/references/workflow.md' for name in ('bugfix','qa','orchestrate','work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit')]
   required += ['.claude/framework/templates/sequential-handoff.json']
+  required += ['scripts/learning.py','.claude/framework/learning.py']
   required += ['scripts/foundry.py','.claude/framework/foundry.py','.claude/framework/prompts.json']
   required += ['.claude/framework/decision-records.md','.claude/framework/templates/n8n-integration-plan.md']
   required += [f'.claude/framework/templates/adr/{name}.md' for name in ('idempotency','concurrency','delivery-recovery','contract-evolution','trust-boundaries')]

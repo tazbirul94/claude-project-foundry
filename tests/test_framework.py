@@ -62,6 +62,16 @@ class FrameworkTests(unittest.TestCase):
   self.install('--hooks','--profiles','go-vue');self.cli('update','--no-hooks','--profiles');self.assertFalse((self.root/'.claude/settings.json').exists());self.assertFalse((self.root/'.claude/framework/profiles/go-vue.md').exists());self.cli('rollback');self.assertEqual(self.snapshot(),{})
  def test_local_configuration_survives(self):
   self.install();p=self.root/'.claude/framework.local.json';p.write_text('{"gates":[]}');self.cli('update');self.cli('uninstall');self.assertEqual(p.read_text(),'{"gates":[]}');self.assertIn('.claude/framework.local.json',(self.root/'.gitignore').read_text())
+ def test_private_learning_data_survives_uninstall_and_stays_ignored(self):
+  subprocess.run(['git','init','-q',str(self.root)],check=True)
+  self.install()
+  paths=['docs/project/skill-lab/artifacts/private.txt','docs/project/skill-lab/learning/uses/private.json']
+  for rel in paths:
+   path=self.root/rel;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b'Private local fixture')
+  self.cli('uninstall')
+  for rel in paths:self.assertEqual((self.root/rel).read_bytes(),b'Private local fixture')
+  result=subprocess.run(['git','check-ignore',*paths],cwd=self.root,capture_output=True,text=True)
+  self.assertEqual(result.returncode,0);self.assertEqual(len(result.stdout.splitlines()),2)
  def test_owned_edit_blocks_all_writes(self):
   self.install();p=self.root/'.claude/agents/eng-reviewer.md';p.write_text('user edit');before=self.snapshot();self.cli('update',code=1);self.cli('uninstall',code=1);self.assertEqual(before,self.snapshot())
  def test_collision_preflight(self):

@@ -124,4 +124,21 @@ Agents must not delegate further, work concurrently on the checkout, install dep
 Allow at most two total repair/retest/QA/reviewer rounds for the entire delivery. Do not reset the budget per role. At the limit, stop with unresolved blockers and next action. Do not pass a failed prerequisite to dependent stages as if it succeeded. Source/config changes invalidate affected verification/review; contract changes require both sides to be checked again.
 
 Produce a local human-review packet in the existing review-journal location, or docs/project/reviews/<safe-task-id>-orchestration.md. Include objective/criteria matrix, stage ledger, actual role identities, changed files/contracts, before/after defect evidence, automated and QA results, final reviewer findings/dispositions, source checkpoint, required gate results, skipped/unavailable coverage, rounds and remaining risks. Finalize intended source changes before current-source gates/evidence; reuse existing review helpers if present. No configured checks means NOT_CONFIGURED, not a pass. Local reports are editable evidence, not authenticated attestations. No unresolved required failures, stale evidence or missing mandatory stage may be labeled ready. Human review/merge remains pending.
+
+After a meaningful delivery, retain reviewed sanitized observations for skills actually used when project learning tooling is available. Role agents do not rewrite their own instructions. Run subsequent skill improvement and matched benchmarks as a separate one-at-a-time maintenance cycle, refresh the report after each cycle, and keep unexecuted benchmarks NOT_RUN. No automatic global update or private-data publication.
+```
+
+## Improve skills from project evidence, one at a time (`learn`)
+
+Example task: Use demonstrated QA/bugfix failures from this project to improve one skill at a time and update matched benchmarks.
+
+```text
+Improve the project skills from actual use: Inspect the reviewed project-use queue and process applicable skill improvements sequentially.
+Recover real task outcomes, used skill revisions, reviewed failure evidence and the existing evaluation/ownership rules. Capture only sanitized evidence for skills actually used. Do not equate application defects, environment problems or unknown causes with instruction gaps, and do not invent observations or measured improvements.
+
+If the project has learning.py and skill_lab.py, reuse them: prepare/record reviewed project-use observations, inspect the queue, freeze concrete regression/normal/adversarial/holdout cases, and begin one eligible skill cycle. Review older observation applicability explicitly before rebasing it. Only one improvement cycle and one benchmark arm run at a time; do not modify active instructions midway through application delivery.
+
+Draft at most two minimal candidates for the current baseline. Under existing execution/model/budget authorization, evaluate baseline and candidate in separate clean copies with the same suite, target fixture, model, context/settings/tool/permission digest, cache condition, evaluator and repetitions. Import actual complete outputs and compare. Missing execution is NOT_RUN, missing metrics are null, and lower tokens alone cannot justify promotion. Synthetic/stale/partial or mismatched results cannot establish improvement.
+
+Apply only an actually reviewed eligible update under user/team authorization using the existing promotion/rollback controls. Keep the scope project-local and preserve installer ownership. Close the cycle as promoted, retained or blocked with evidence; refresh dashboard and the revalidated benchmark report before taking the next queued skill. Evidence loss must block acceptance but permit a recorded blocked exit. Never silently rewrite global/shared skills, publish private data, reset budgets or claim human approval. Without the tooling or approved execution, prepare a reviewable proposal and document the limitation rather than simulate results.
 ```
