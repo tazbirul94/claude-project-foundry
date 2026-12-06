@@ -92,7 +92,7 @@ class BoilerplateTests(unittest.TestCase):
         self.assertEqual(doc_check.returncode,0,doc_check.stdout+doc_check.stderr)
         lab_run=subprocess.run([sys.executable,str(self.root/'.claude/framework/skill_lab.py'),'--root',str(self.root),'scan','--apply'],capture_output=True,text=True)
         self.assertEqual(lab_run.returncode,0,lab_run.stdout+lab_run.stderr)
-        lab_data=json.loads(lab_run.stdout);self.assertEqual(len(lab_data['skills']),17)
+        lab_data=json.loads(lab_run.stdout);self.assertEqual({row['name'] for row in lab_data['skills']}, {p.parent.name for p in (ROOT/'.claude/skills').glob('*/SKILL.md')})
         self.assertTrue(all(r['behavior'] is None for r in lab_data['skills']))
         self.assertTrue((self.root/'docs/skill-dashboard/index.html').is_file())
         workspace_run=subprocess.run([sys.executable,str(self.root/'.claude/framework/workspace.py'),'--root',str(self.root),'configure','--mode','new','--preset','team','--apply'],capture_output=True,text=True)

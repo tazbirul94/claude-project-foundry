@@ -1,127 +1,86 @@
 # Claude Project Foundry
 
-A reusable local Claude Code toolkit for new and existing repositories: engineering skills, focused workflows, coding standards, validation and AI review reports for human reviewers.
+A local engineering toolkit for Claude Code. Add it to a new or existing repository, then describe the task in one sentence. Foundry provides focused implementation, architecture, testing and review workflows with practical standards and evidence for human review.
 
-Use it in three ways:
+```text
+/work Fix expired-session handling.
+/work Add invoice CSV export and enforce tenant access.
+/work Review the current changes without editing code.
+```
 
-| What you want | Start here |
-|---|---|
-| Add skills and workflows to any repository | Local setup below |
-| Use Claude without installing this toolkit | [Copy-and-paste prompts](docs/prompt-library.md) |
-| Browse skills and copy prompts visually | [Local dashboard](#browse-the-local-dashboard) |
+The everyday entry point reads relevant repository context and selects an existing specialist. You supply the outcome and constraints the code cannot reveal. [How `/work` behaves](docs/everyday-work.md)
 
-## Add Foundry to your repository
+## Start in your repository
 
-Requires Python 3.10+ and an existing Claude Code installation. Keep one Foundry source checkout outside your application repositories:
+Requires Python 3.10+ and an existing Claude Code installation. Keep one source checkout outside your applications:
 
 ```sh
 git clone https://github.com/tazbirul94/claude-project-foundry.git
 cd claude-project-foundry
-```
-
-Preview setup for an existing repository, inspect the output, then apply:
-
-```sh
 python3 scripts/foundry.py setup --target /absolute/path/to/your-repo
 python3 scripts/foundry.py setup --target /absolute/path/to/your-repo --apply
 ```
 
-For a new repository, create an empty directory and use exactly the same setup:
+The first command previews; the second writes the reviewed setup. For a new project, create an empty directory and use the same commands. Setup preserves unrelated work and refuses conflicting files. It adds local skills/helpers and a marked `CLAUDE.md` block; hooks are off by default. No stack, global settings, account or external service is configured.
+
+Open Claude in your application and type `/work` followed by the task. For a new product, describe its users and first usable outcome. Material design choices are clarified before generation; existing services keep their decisions.
+
+[Installation and ownership](docs/installation.md) · [Local customization and updates](docs/portable-toolkit.md) · [New-project clean export](docs/boilerplate.md)
+
+## Prefer copy and paste?
+
+Use the [standalone prompt library](docs/prompt-library.md) without installing Foundry in your application. Start with **work** and change only the task line, or compose the prompt locally:
 
 ```sh
-mkdir ../my-application
-python3 scripts/foundry.py setup --target ../my-application
-python3 scripts/foundry.py setup --target ../my-application --apply
+python3 scripts/foundry.py prompt --task "Fix expired-session handling"
 ```
 
-Setup adds project-local `.claude/skills/`, read-only review/planning agents, framework helpers and a marked block in `CLAUDE.md`. It preserves unrelated files and refuses conflicting owned paths. It does not install Claude, select a stack, change global settings, connect external services or run hooks by default. Add `--profiles python-fastapi` or another available profile when useful; add `--hooks` only after reviewing the optional local hook code.
-
-From the application checkout, start Claude:
+Optional detail stays optional:
 
 ```sh
-claude
+python3 scripts/foundry.py prompt implement --task "Add invoice CSV export" \
+  --criteria "Users can export only their own tenant's invoices" \
+  --constraints "Preserve the current API"
 ```
 
-For an existing repository:
+These commands print text; they never call a model. `prompt list` shows the focused alternatives.
 
-```text
-/codebase-onboarding Understand this repository's architecture, conventions,
-tests and real check commands. Preserve existing decisions and report gaps.
-```
+## What the toolkit covers
 
-For a new repository:
-
-```text
-/project-kickoff Build <your product>.
-First slice: <observable outcome>.
-Constraints: <stack, users, security and deployment requirements>.
-Ask unresolved material questions, then implement and verify the first slice.
-```
-
-Commit the reviewed project setup through your normal workflow. Initialize Git if this is a new application; source-bound review helpers need a Git repository. The ignored ownership manifest stays local. Another developer can use the committed skills without running setup again; a managed update requires that installation's local manifest. [Detailed ownership and installation](docs/installation.md)
-
-## Use prompts without installation
-
-Open the [prompt library](docs/prompt-library.md), replace the marked fields and paste a prompt into Claude while working in your repository. Prompts are self-contained; they do not depend on slash skills, Python, the dashboard or a Foundry installation in the target repository.
-
-From a Foundry checkout you can also print them locally:
-
-```sh
-python3 scripts/foundry.py prompt list
-python3 scripts/foundry.py prompt implement
-python3 scripts/foundry.py prompt review
-```
-
-Available: `onboard`, `kickoff`, `implement`, `review`, `test`, `improve-skill`, `handover`.
-
-## Work, review and resume locally
-
-| Task | Installed skill |
+| Need | Everyday request or direct specialist |
 |---|---|
-| Implement a feature, fix or refactor | `/implement-change <objective and acceptance criteria>` |
-| Choose architecture and record tradeoffs | `/architecture-design <requirements>` |
-| Add focused behavior tests | `/unit-testing <scope>` or `/integration-testing <boundary>` |
-| Review requirements, quality and security | `/iteration-review <scope, criteria and base/head>` |
-| Check progress | `/project-status` |
-| Prepare a fresh session | `/session-handover` |
+| Understand code | `/work Explain authentication in this service` or `/codebase-onboarding` |
+| Build a new product | `/work Build a booking API for office staff` or `/project-kickoff` |
+| Features, fixes and refactors | `/work <task>` or `/implement-change` |
+| Architecture and material tradeoffs | `/architecture-design` |
+| Unit, integration, load and performance tests | [Testing skills](docs/testing-guide.md) |
+| Correctness, security and acceptance review | `/work Review current changes` or `/iteration-review` |
+| Resume or checkpoint | `/project-status` or `/session-handover` |
+| Improve local skills | [Customization and evaluation](docs/portable-toolkit.md#customize-skills-locally) |
 
-Configure actual application checks before claiming validation. The [shared engineering process](docs/team-engineering-process.md) supplies SOLID/architecture/security standards and human review expectations. Export a human-readable report after fresh review/check evidence:
+Use actual application checks and inspect the resulting diff. Significant work gets bounded independent review when available and evidence for a human reviewer. Missing review or checks remain explicit; AI does not approve merges. [Team standards and review packets](docs/team-engineering-process.md)
+
+## Check, update or remove
+
+From the application:
 
 ```sh
-python3 .claude/framework/review.py report --id ticket-123
+python3 .claude/framework/foundry.py status
 ```
 
-A packet is an evidence summary, not merge approval. See [the complete review sequence](docs/team-engineering-process.md#generate-the-human-review-packet).
-
-## Update, customize or remove
-
-Review a newer Foundry source revision in your separate checkout, then preview and apply it from there:
+From your separate source checkout, preview updates before applying:
 
 ```sh
 python3 scripts/foundry.py update --target /absolute/path/to/your-repo
 python3 scripts/foundry.py update --target /absolute/path/to/your-repo --apply
-python3 scripts/foundry.py doctor --target /absolute/path/to/your-repo
 ```
 
-Updates preserve profile/hook selections when flags are omitted. Managed local edits block replacement so customizations are not lost. Add your own uniquely named project skills under `.claude/skills/`; unowned files are preserved. For changes to shipped skills, use a reviewed source fork or explicitly reconcile local edits before updating. See [local customization and skill improvement](docs/portable-toolkit.md#customize-skills-locally).
+Local edits block replacement; omitted profile/hook flags preserve selections. `remove` follows the same preview/`--apply` pattern. Managed operations require the installation's ignored local ownership manifest. Committed skills work for teammates without that manifest; shared upgrades need deliberate maintainer ownership. [Lifecycle details](docs/portable-toolkit.md)
 
-Removal uses the same preview-first flow:
+## Explore further
 
-```sh
-python3 scripts/foundry.py remove --target /absolute/path/to/your-repo
-python3 scripts/foundry.py remove --target /absolute/path/to/your-repo --apply
-```
+Run `python3 scripts/serve_docs.py --port 8000` and open [localhost:8000](http://127.0.0.1:8000/) for the optional local dashboard and handbook.
 
-Removal refuses changed managed files and retains unrelated project work. Full template clones and clean application exports have a separate, application-owned lifecycle; they are not automatically managed installations.
+[Handbook](docs/README.md) · [All skills](docs/skill-usage.md) · [Team adoption](docs/team-adoption.md) · [Troubleshooting](docs/troubleshooting.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE.md)
 
-## Browse the local dashboard
-
-```sh
-python3 scripts/serve_docs.py --port 8000
-```
-
-Open [localhost:8000](http://127.0.0.1:8000/) for searchable skills, guides and copyable prompts. The dashboard is optional; setup, skills and prompt files work locally without hosting.
-
-[Portable toolkit guide](docs/portable-toolkit.md) · [All skills](docs/skill-usage.md) · [Team adoption](docs/team-adoption.md) · [Clean application export](docs/boilerplate.md) · [Runnable backend example](examples/backend-starter/README.md) · [Handbook](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE.md)
-
-The toolkit includes guidance and deterministic helpers, not a prebuilt production application. Test quality, native Claude behavior and token/cost improvement must be checked in your project; no universal productivity or savings guarantee is claimed.
+Framework tests qualify the toolkit, not your application's behavior. Native skill routing and improvements in token use or productivity require real-project evaluation; they are not guaranteed by prompt text.

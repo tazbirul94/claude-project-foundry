@@ -6,6 +6,7 @@ Each page is specific to the actual runtime implementation: purpose, use/non-use
 | Skill | Responsibility |
 |---|---|
 | [/claude-bootstrap](claude-bootstrap.md) | Explicit unified discovery, infrastructure setup/review and bounded improvement entry point. |
+| [/work](work.md) | Everyday entry point; routes a short task to an existing specialist. |
 | [/project-kickoff](project-kickoff.md) | Turn a new product description into project records, explicit design choices and the first authorized implementation slice. |
 | [/design-interview](design-interview.md) | Ask a staged set of material design questions and record the actual options and custom details chosen before dependent code generation. |
 | [/architecture-design](architecture-design.md) | Turn requirements and recorded choices into justified system boundaries, applicable design principles and consequential ADRs. |

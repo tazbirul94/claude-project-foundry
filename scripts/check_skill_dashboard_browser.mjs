@@ -30,8 +30,8 @@ try{
  await call('Emulation.setDeviceMetricsOverride',{width:1540,height:1100,deviceScaleFactor:1,mobile:false});
  await call('Page.navigate',{url:pathToFileURL(entry).href});await ready();
  assert(await evaluate("document.body.classList.contains('guide-ready') && !document.getElementById('maintenance').open"),'Usage guide is primary');
- assert(await evaluate("document.querySelectorAll('#guide-list button').length===window.SKILL_LAB.skills.length+20 && document.querySelector('#guide-detail h2').textContent==='Scaffold your first backend'"),'Usage guide inventory');
- checks.push('Usage dashboard opens on backend scaffolding with all skills, hooks, agents and workflows');
+ assert(await evaluate("document.querySelectorAll('#guide-list button').length===window.SKILL_LAB.skills.length+21 && document.querySelector('#guide-detail h2').textContent==='Start with one task'"),'Usage guide inventory');
+ checks.push('Usage dashboard opens on one-task workflow with all specialist skills, hooks, agents and workflows');
  await evaluate("Array.from(document.querySelectorAll('#guide-categories button')).find(b=>b.textContent==='Hooks').click()");
  assert(await evaluate("document.querySelectorAll('#guide-list button').length===6"),'Hook creation and existing hook guides');
  await evaluate("document.querySelector('#guide-list [data-recipe=precompact-hook]').click()");

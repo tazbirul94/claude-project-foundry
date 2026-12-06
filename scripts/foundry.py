@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local Foundry entry point. Preview setup/update/remove, check a repo, or print standalone prompts."""
+"""Use Foundry locally: preview setup/update/remove, inspect readiness, or compose a task prompt."""
 import argparse
 import json
 from pathlib import Path
@@ -12,37 +12,79 @@ if not CATALOG.is_file():
     CATALOG = BASE / 'prompts.json'
 
 
+def load_prompts(path=CATALOG):
+    """Reject incomplete catalogs rather than print broken task instructions."""
+    catalog = json.loads(path.read_text(encoding='utf-8'))
+    if not isinstance(catalog, dict) or not catalog or 'work' not in catalog:
+        raise ValueError('prompt catalog must include the everyday work prompt')
+    for name, item in catalog.items():
+        if (not isinstance(item, dict) or set(item) != {'title', 'prompt', 'default_task', 'example'}
+                or any(not isinstance(value, str) or not value.strip() for value in item.values())
+                or item['prompt'].count('{{task}}') != 1):
+            raise ValueError('invalid prompt catalog entry: ' + name)
+    return catalog
+
+
+def compose(item, task=None, criteria=None, constraints=None):
+    for name, value in (('task', task), ('criteria', criteria), ('constraints', constraints)):
+        if value is not None and not value.strip():
+            raise ValueError(name + ' cannot be empty')
+    if task is None and (criteria is not None or constraints is not None):
+        raise ValueError('--criteria and --constraints require --task')
+    result = item['prompt'].replace('{{task}}', item['default_task'] if task is None else task)
+    for title, value in (('Acceptance criteria', criteria), ('Constraints', constraints)):
+        if value is not None:
+            result += '\n\n' + title + ':\n' + value
+    return result
+
+
+def prompt_library(catalog):
+    parts = ['# Copy-and-paste prompt library',
+             'Start with **work**: replace only the task line, or paste it with the task already in your conversation. Specialist prompts are optional. No Foundry installation or Python is needed to copy these prompts.',
+             'Generated from `.claude/framework/prompts.json` with `python3 scripts/foundry.py prompt all`. To fill a task locally: `python3 scripts/foundry.py prompt --task "Fix expired-session handling"`. This only prints text; it never invokes a model.']
+    for name, item in catalog.items():
+        parts.extend([f'## {item["title"]} (`{name}`)',
+                      'Example task: ' + item['example'],
+                      '```text\n' + compose(item) + '\n```'])
+    return '\n\n'.join(parts) + '\n'
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
-    for name in ('setup', 'update', 'remove', 'doctor'):
+    for name in ('setup', 'update', 'remove', 'doctor', 'status'):
         command = commands.add_parser(name)
         command.add_argument('--target', default='.', help='existing repository or empty directory')
-        if name != 'doctor':
+        if name in ('setup', 'update', 'remove'):
             command.add_argument('--apply', action='store_true', help='apply the previewed changes')
         if name in ('setup', 'update'):
             command.add_argument('--profiles', nargs='*', default=None)
             command.add_argument('--hooks', action=argparse.BooleanOptionalAction, default=None)
-    command = commands.add_parser('prompt', help='print a prompt without installing Foundry or calling a model')
-    command.add_argument('name', nargs='?', default='list')
+    command = commands.add_parser('prompt', help='print a reusable prompt; defaults to everyday work')
+    command.add_argument('name', nargs='?', default='work', help='work, list, all, or a specialist name')
+    command.add_argument('--task', help='fill the task verbatim; never evaluated as code')
+    command.add_argument('--criteria', help='optional observable acceptance criteria')
+    command.add_argument('--constraints', help='optional compatibility, architecture or security constraints')
     args = parser.parse_args(argv)
     try:
         if args.command == 'prompt':
-            catalog = json.loads(CATALOG.read_text(encoding='utf-8'))
-            if args.name == 'list':
-                for name, item in catalog.items():
-                    print(f'{name}: {item["title"]}')
-            elif args.name == 'all':
-                print('# Copy-and-paste prompt library\n')
-                print('Replace angle-bracket fields before use. These prompts work without Foundry installation or slash commands. They need no Python when copied from this page.\n')
-                print('Generated from `.claude/framework/prompts.json` with `python3 scripts/foundry.py prompt all`.\n')
-                for name, item in catalog.items():
-                    print(f'## {item["title"]} (`{name}`)\n\n```text\n{item["prompt"]}\n```\n')
+            catalog = load_prompts()
+            if args.name in ('list', 'all'):
+                if any(value is not None for value in (args.task, args.criteria, args.constraints)):
+                    raise ValueError('task options apply to one prompt, not list/all')
+                if args.name == 'all':
+                    print(prompt_library(catalog), end='')
+                else:
+                    for name, item in catalog.items():
+                        print(f'{name}: {item["title"]}')
             elif args.name in catalog:
-                print(catalog[args.name]['prompt'])
+                print(compose(catalog[args.name], args.task, args.criteria, args.constraints))
             else:
                 parser.error('unknown prompt; use prompt list')
             return 0
+        if args.command == 'status':
+            return subprocess.run([sys.executable, str(BASE / 'workspace.py'), '--root', args.target,
+                                   'status'], check=False).returncode
         target = Path(args.target).absolute()
         manifest = target / '.claude/framework-manifest.json'
         if args.command == 'setup' and manifest.exists():
@@ -60,7 +102,14 @@ def main(argv=None):
                 command.append('--hooks' if args.hooks else '--no-hooks')
             elif args.command == 'setup':
                 command.append('--no-hooks')
-        return subprocess.run(command, check=False).returncode
+        result = subprocess.run(command, check=False).returncode
+        if result == 0 and args.command in ('setup', 'update'):
+            if args.apply:
+                print('\nReady: open Claude in ' + str(target) + ' and use /work <your task>.')
+                print('Inspect readiness: python3 .claude/framework/foundry.py status')
+            else:
+                print('\nPreview only. Inspect the paths, then repeat with --apply to write.')
+        return result
     except (OSError, ValueError) as exc:
         print('ERROR: ' + str(exc), file=sys.stderr)
         return 1

@@ -1,8 +1,20 @@
 # Skill usage and argument reference
 [Handbook](README.md) · [Skill index](reference/skills/README.md)
 
+## Start with one task
+
+Use `/work <task>` for everyday work. It recovers existing context and selects the relevant specialist; use the commands below when you want direct control.
+
+```text
+/work Fix expired-session handling.
+/work Review the current changes without editing code.
+/work Build a booking API for office staff.
+```
+
+Only describe the outcome and constraints the repository cannot reveal. The routing is model behavior, not a guaranteed scheduler.
+
 ## How invocation works
-Open Claude Code at this repository's root and type `/skill-name` followed by ordinary task text. The seventeen skills now expose native `argument-hint` autocomplete guidance and receive the whole invocation through `$ARGUMENTS`. No skill invokes a shell with that text.
+Open Claude Code at this repository's root and type `/skill-name` followed by ordinary task text. The project skills expose native `argument-hint` autocomplete guidance and receive the whole invocation through `$ARGUMENTS`. No skill invokes a shell with that text.
 
 `<value>` marks information required for the indicated phase; `[value]` marks optional context in documentation. Do not type the brackets. These conventions describe the skill contract; they do not create a native parser or required-field validator. Inputs can be supplied in the invocation, previous conversation or inspected project records. Arguments can be a sentence or a multiline request. They are not Python CLI flags, and quoting is not required merely because the request contains spaces.
 
@@ -12,6 +24,7 @@ Open Claude Code at this repository's root and type `/skill-name` followed by or
 
 | Skill | Required information | Optional information | If invoked without text |
 |---|---|---|---|
+| [/work](reference/skills/work.md) | task, recovered from context when clear | acceptance and constraints | Recover active task/handover or ask one outcome question. |
 | [/project-kickoff](reference/skills/project-kickoff.md) | product goal (Required); users and acceptance (Required before design) | constraints and stack | Ask for the product goal; do not initialize an invented application. |
 | [/design-interview](reference/skills/design-interview.md) | project goal (Required before recommendations); schema artifact (Required if schema mode) | existing preferences | Read project context and resume pending choices; ask for the goal if none exists. |
 | [/architecture-design](reference/skills/architecture-design.md) | decision or goal (Required); owner acceptance (Required to mark accepted) | constraints and ADRs | Inspect the brief/current request; ask which material decision needs resolution if unclear. |

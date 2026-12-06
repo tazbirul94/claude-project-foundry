@@ -67,6 +67,12 @@ for(const id of ['search','filter','sort'])byId(id).addEventListener(id==='searc
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const recipes=[];
 const add=(id,type,title,when,steps,prompt,result,link)=>recipes.push({id,type,title,when,steps,prompt,result,link});
+add('everyday-work','Workflows','Start with one task',
+ 'Use a short request and let Foundry choose the relevant specialist.',
+ ['Describe the outcome and any constraints the repository cannot reveal.','Recover relevant instructions and source context; clarify consequential ambiguity only.','Complete scoped work and report actual checks or read-only findings.'],
+ '/work Fix expired-session handling.',
+ 'A scoped change or requested analysis, actual check evidence and remaining findings. Review/status requests stay read-only.',
+ 'work');
 add('first-backend','Workflows','Scaffold your first backend',
  'Start a new API when you have a product goal but no application code.',
  ['Describe users, the first useful behavior and acceptance criteria with project-kickoff.','Use design-interview to settle stack, persistence, model source, validation, authentication and tests.','Use backend-scaffold after confirmed choices are recorded; verify startup and the first HTTP slice.'],
@@ -220,7 +226,7 @@ const usage={
 for(const row of window.SKILL_LAB.skills){const u=usage[row.name]||[row.name,row.description,'Help with the scoped task using existing project requirements.'];
  add(row.name,'Skills',u[0],u[1],['Open Claude Code in the application repository.','Provide the objective and relevant acceptance criteria. Reuse recorded choices; resolve missing material inputs.','Paste the prompt below, replacing its example task with your own. Inspect outputs and actual verification.'], '/'+row.name+' '+u[2], row.description, row.name);
 }
-let category='All', selected='first-backend';
+let category='All', selected=recipes[0]?.id;
 const categories=['All','Workflows','Skills','Hooks','Agents','Orchestration','Token savings','Integrations'];
 const categoryBox=document.getElementById('guide-categories'),list=document.getElementById('guide-list'),detail=document.getElementById('guide-detail'),search=document.getElementById('guide-search'),status=document.getElementById('guide-status');
 const referenceLinks=new Set(['https://code.claude.com/docs/en/hooks','https://code.claude.com/docs/en/statusline','https://code.claude.com/docs/en/costs','https://github.com/rtk-ai/rtk','https://github.com/upstash/context7/blob/master/docs/clients/claude-code.mdx']);

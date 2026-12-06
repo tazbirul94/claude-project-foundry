@@ -1,5 +1,13 @@
 # Changelog
 
+## Everyday task entry point — 2026-12-06
+
+- Added `/work` to recover repository context and route short requests to existing specialists; review/plan/status scope stays read-only.
+- Prompt CLI now defaults to work, accepts a literal --task and optional --criteria/--constraints, and validates catalog entries before rendering. Use prompt list for the previous list view.
+- Added local readiness through foundry.py status and next-action guidance after setup/update.
+- Simplified application instructions/README, corrected shared gate guidance, and removed stale skill counts from generated structure metadata.
+- Connected the dashboard, source checks, export inventory and scenario definitions to the same entry point.
+
 ## Portable local toolkit — 2026-12-06
 
 - Made repository-local setup and standalone prompts the primary onboarding paths.

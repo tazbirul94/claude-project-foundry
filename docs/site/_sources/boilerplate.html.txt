@@ -40,7 +40,7 @@ Profile inclusion is not project selection: docs/project/config.json is absent a
 README.md / CHANGELOG.md        owned by your application
 CLAUDE.md / STATE.md / ROADMAP.md
 .claude/
-  skills/                      all 15 native skills + direct procedures
+  skills/                      native skills + direct procedures
   agents/                      existing read-only planner/reviewer
   framework/                   standalone helpers, profiles and ADR/test/integration templates
   settings.json                only if hooks enabled

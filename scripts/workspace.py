@@ -81,7 +81,7 @@ def status(root):
     item('Application checks','CONFIGURED_NOT_RUN' if gates else 'NOT_CONFIGURED',[g['name'] for g in gates])
     item('Application records','PRESENT_NOT_REVIEWED' if engine.safe(root,'docs/project/config.json').exists() else 'PENDING','Records/architecture require the appropriate kickoff or onboarding workflow.')
     item('Skill behavior','NOT_MEASURED_BY_READINESS','Use skill_lab.py scan; readiness never infers evaluation success.')
-    return {'status':'INSPECTED_LOCAL','configuration':config,'readiness':ready,'next_prompt':'/codebase-onboarding <existing code scope>' if config and config['project_mode']=='existing' else '/project-kickoff <actual product goal>' if not engine.safe(root,'docs/project/config.json').exists() else '/project-status','limits':'Presence/configuration is not native activation, application success or production readiness.'}
+    return {'status':'INSPECTED_LOCAL','configuration':config,'readiness':ready,'next_prompt':'/work <your task>' if 'work' in skills else '/project-status' if skills else 'Install Foundry or use a standalone prompt; no project mode inferred.','limits':'Presence/configuration is not native activation, application success or production readiness.'}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',default='.')

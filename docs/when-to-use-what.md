@@ -1,6 +1,8 @@
 # When to use what
 [Handbook](README.md) · [Skill reference](reference/skills/README.md)
 
+Start with `/work <task>` when you want Foundry to recover context and choose the existing specialist. Use the table below for direct control. [Everyday task guide](everyday-work.md)
+
 ## Choose the task entry point
 | Situation | Use | Why / avoid |
 |---|---|---|

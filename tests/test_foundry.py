@@ -1,6 +1,7 @@
 """Exercise the portable entry point against real disposable application directories."""
 from pathlib import Path
 import json
+import importlib.util
 import subprocess
 import sys
 import tempfile
@@ -66,8 +67,51 @@ class FoundryTests(unittest.TestCase):
         self.assertEqual(config['profiles'], ['python-fastapi'])
         self.assertTrue(config['hooks'])
 
+    def test_task_composition_preserves_text_without_executing_it(self):
+        task = 'Fix café export. Keep {{task}} literal; $(touch injected) `touch injected`'
+        output = self.cli('prompt', '--task', task, '--criteria', 'Tenant A cannot read tenant B.\nCSV is valid.',
+                          '--constraints', 'Preserve API v1.')
+        self.assertIn(task, output)
+        self.assertIn('Tenant A cannot read tenant B.\nCSV is valid.', output)
+        self.assertIn('Preserve API v1.', output)
+        self.assertNotIn('<describe the outcome', output)
+        self.assertEqual(list(self.target.iterdir()), [])
+        output = self.cli('prompt', 'review', '--task', 'Review the current changes only.')
+        self.assertIn('Review read-only: Review the current changes only.', output)
+
+    def test_invalid_prompt_options_fail_without_writes(self):
+        for args in (('--task', '   '), ('--criteria', 'missing task'),
+                     ('list', '--task', 'bad scope'), ('all', '--constraints', 'bad scope')):
+            with self.subTest(args=args):
+                self.cli('prompt', *args, code=1)
+        self.assertEqual(list(self.target.iterdir()), [])
+
+    def test_readiness_uses_installed_router_without_inventing_project_mode(self):
+        self.cli('setup', '--target', str(self.target), '--apply')
+        app = self.target / 'app.py';app.write_text('existing_service = True\n')
+        helper = self.target / '.claude/framework/foundry.py'
+        result = json.loads(self.cli('status', script=helper))
+        self.assertEqual(result['status'], 'INSPECTED_LOCAL')
+        self.assertEqual(result['next_prompt'], '/work <your task>')
+        self.assertIsNone(result['configuration'])
+        self.assertEqual(app.read_text(), 'existing_service = True\n')
+        self.assertFalse((self.target / 'docs/project/config.json').exists())
+        self.assertIn('NOT_CONFIGURED', {row['status'] for row in result['readiness']})
+
+    def test_catalog_rejects_broken_template_before_use(self):
+        spec = importlib.util.spec_from_file_location('foundry_cli', ROOT / 'scripts/foundry.py')
+        module = importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        path = self.target / 'catalog.json'
+        for data in ({}, {'work': {'title': 'Broken'}},
+                     {'work': {'title': 'Broken', 'prompt': 'No task slot', 'default_task': 'task', 'example': 'example'}}):
+            with self.subTest(data=data):
+                path.write_text(json.dumps(data))
+                with self.assertRaises(ValueError):
+                    module.load_prompts(path)
+
     def test_prompts_need_no_install_or_model_and_library_is_current(self):
-        self.assertIn('improve-skill:', self.cli('prompt'))
+        self.assertIn('Handle this repository task:', self.cli('prompt'))
+        self.assertIn('improve-skill:', self.cli('prompt', 'list'))
         self.assertIn('UNVERIFIED', self.cli('prompt', 'implement'))
         self.cli('prompt', 'unknown', code=2)
         self.assertEqual(self.cli('prompt', 'all'), (ROOT / 'docs/prompt-library.md').read_text())

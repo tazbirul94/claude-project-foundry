@@ -28,7 +28,7 @@ For committed team installations, check the project-local skills, agents and fra
 
 ## Day-to-day use
 
-Open Claude in the application and provide a bounded objective with acceptance criteria. Use onboarding for an existing service or kickoff for a new product, then implementation, focused tests and iteration review as needed. [Skill inputs and examples](skill-usage.md)
+Open Claude in the application and type `/work` followed by a short task. Existing requirements, contracts and tests provide acceptance context; clarify only consequential gaps. The router selects onboarding, kickoff, implementation, testing or review as needed. [Everyday task guide](everyday-work.md) [Skill inputs and examples](skill-usage.md)
 
 When skills are not installed, paste a matching standalone prompt from the library. Those prompts recover conventions from the actual repository; they do not assume Foundry's private state or commands. Neither installed skills nor prompt text can guarantee enforcement. Run real project checks and retain human review for merging significant changes.
 
@@ -62,7 +62,9 @@ Inspect application diffs and run relevant checks after upgrades. Keep normal Gi
 
 ## Prompt maintenance
 
-The standalone prompt source is `.claude/framework/prompts.json`. `python3 scripts/foundry.py prompt list` lists names; `prompt <name>` prints one; `prompt all` renders the entire library. Installed repositories can also run `python3 .claude/framework/foundry.py prompt <name>` offline. None of these commands invokes Claude.
+Use `python3 .claude/framework/foundry.py status` for local readiness without running application checks.
+
+The standalone prompt source is `.claude/framework/prompts.json`. `python3 scripts/foundry.py prompt list` lists names; `prompt` defaults to the everyday work prompt; `prompt <name>` prints a specialist; `prompt all` renders the library. Fill a single task with `prompt --task "Fix expired sessions"`, adding --criteria/--constraints only when useful. Installed repositories can also run `python3 .claude/framework/foundry.py prompt <name>` offline. None of these commands invokes Claude.
 
 When changing the catalog, regenerate its copyable documentation:
 

@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """Generate the editable static handbook SVG. No network or third-party renderer."""
 from html import escape
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+CATALOG = json.loads((ROOT / 'docs/reference/catalog.json').read_text())
+SKILL_COUNT = len(CATALOG['skills'])
+SELECTABLE_COUNT = sum(row['model_invocation'] for row in CATALOG['skills'])
 ROWS = [
     (['CLAUDE.md'], 'Essential project guidance', 'NATIVE', '#147A60', [
         'Project purpose, essential commands and boundaries.',
         'Short shared context; human handbook stays on demand.',
         'Optional personal notes add context; they do not grant permissions.']),
     (['.claude/skills/'], 'Task-specific skills', 'NATIVE', '#147A60', [
-        '17 skill definitions for kickoff, decisions, backend and changes.',
-        '15 model-selectable; two framework entry points are explicit-only.',
+        f'{SKILL_COUNT} skill definitions for everyday work and specialist tasks.',
+        f'{SELECTABLE_COUNT} model-selectable; two framework entry points are explicit-only.',
         'Metadata discovery is not proof of live invocation.']),
     (['.claude/agents/'], 'Read-only planning and review', 'NATIVE', '#147A60', [
         'eng-planner and eng-reviewer: Read, Grep, Glob; model inherit.',

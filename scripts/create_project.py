@@ -77,7 +77,7 @@ claude
 ```
 Then describe the product, users, constraints and first acceptance criteria:
 ```text
-/project-kickoff Describe the application to build and its first usable slice.
+/work Describe the application to build and its first usable slice.
 ```
 That line is a prompt template, not actual product requirements. Required skill inputs can come from the conversation; missing material choices must be asked. {hook_note}
 

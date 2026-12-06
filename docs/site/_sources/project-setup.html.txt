@@ -4,7 +4,7 @@ Claude Project Foundry lives inside the application you build from it. Root `.cl
 
 ## Describe the application
 
-Start with `/project-kickoff` and include users, principal flows, the first usable slice, constraints and any stack preference. The skill distinguishes actual version evidence from your preferences, compares suitable architectures, records applicable principles and only consequential ADRs, then implements authorized work. Ask for design only if you do not want implementation yet.
+Start with `/work` and describe the product, users and first usable outcome. Add constraints or a stack preference only when they are not established. `/project-kickoff` remains the direct specialist. The skill distinguishes actual version evidence from your preferences, compares suitable architectures, records applicable principles and only consequential ADRs, then implements authorized work. Ask for design only if you do not want implementation yet.
 
 For an existing application, use `/codebase-onboarding`. Existing code, state and ADRs are authoritative evidence to inspect; they are not replaced with the template's construction history.
 

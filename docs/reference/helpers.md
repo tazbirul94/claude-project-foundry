@@ -3,6 +3,16 @@
 
 These are Python CLI commands, not slash skills. Run from the project root; commands operating on project files accept --target. Stateless route and source-maintenance scripts do not share that target flag. Helpers require Python 3.10+; local execution is qualified only on the documented platform. Template entry points forward to scripts/; optional installation ships standalone helper files. Use `--help` on the actual command before scripting it.
 
+## Everyday local entry point
+
+```sh
+python3 .claude/framework/foundry.py status
+python3 .claude/framework/foundry.py prompt --task "Fix expired sessions"
+python3 .claude/framework/foundry.py prompt review --task "Review current changes"
+```
+
+Status delegates to local workspace readiness and runs no application commands. Prompt defaults to work, prints text only, and accepts optional --criteria/--constraints with --task. Use prompt list for names. Setup/update/remove run from the separate source checkout and preview unless --apply is supplied.
+
 ## Project preparation
 ```sh
 python3 .claude/framework/project.py init --spec docs/project-request.json
@@ -36,7 +46,7 @@ route accepts the implemented intent enum (see --help). High risk or architectur
 python3 .claude/framework/framework.py gate
 python3 .claude/framework/framework.py gate --execute
 ```
-Reads ignored .claude/framework.local.json. Required top-level field: gates array. Each gate: unique nonempty name, nonempty string argv array, optional integer timeout 1–600 seconds (default 60), optional boolean blocking (default true). Unknown fields/types fail before any command runs.
+Reads shared .claude/framework/gates.json and additive ignored .claude/framework.local.json. Names must be distinct across both. Required top-level field: gates array. Each gate: unique nonempty name, nonempty string argv array, optional integer timeout 1–600 seconds (default 60), optional boolean blocking (default true). Unknown fields/types fail before any command runs.
 
 Without --execute it lists commands without running them. With --execute argv runs in the target directory under user privileges, with stdout/stderr preserved. Empty gates return 2 even for a plan. Blocking failure/missing executable/timeout returns 1; advisory failures stay visible without blocking an otherwise successful run. Exit 0 does not imply omitted checks or semantic acceptance. No implicit shell is added, but the selected executable can do anything its user can do.
 

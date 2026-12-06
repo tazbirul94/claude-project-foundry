@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "browser": "Chrome/158.0.8127.108",
+  "checks": [
+    "Usage dashboard opens on one-task workflow with all specialist skills, hooks, agents and workflows",
+    "Hook creation prompts cover custom hooks, pre-compaction checkpoints, post-edit checks and completion reminders without automatic activation",
+    "Atlassian integration guides expose setup, ticket implementation and Confluence review with separate authentication and remote-write boundaries",
+    "All local recipe guide links resolve to generated handbook files instead of blocked source paths",
+    "PR review recipe includes ticket traceability, bounded GSD/Superpowers use and a local report",
+    "Token savings guides distinguish built-in habits, optional plugins, overhead and unmeasured savings",
+    "Session handover is searchable and exposes its scoped prompt and invocation hint",
+    "Status line setup prompt is searchable, copyable and links to official field documentation",
+    "Wide, narrow and high-context terminal previews render with example labels and no mobile document overflow",
+    "Guide search, category filtering, editable prompt copying, clipboard fallback, empty state and desktop/mobile layout work",
+    "All local skills and four evidence summaries render",
+    "Unexecuted behavior stays Not measured; structural rubric is visible",
+    "Search filters the actual table and selects matching skill details",
+    "Evidence tab shows missing-result explanation and scoped evaluation setup",
+    "Improvement brief download contains real selected skill and baseline digest; download API stubbed",
+    "JSON export contains complete actual inventory; download API stubbed",
+    "Selected skill gives a concrete stage and scoped next command",
+    "Evaluation template download preserves null grades (synthetic DOM fixture)",
+    "Candidate view shows paired assertion changes and missing metrics honestly (synthetic DOM fixture)",
+    "Mismatched comparison explains its blocker (synthetic DOM fixture)",
+    "Empty candidate queue provides a clear empty state",
+    "Arrow keys navigate the skill detail tabs",
+    "Adversarial skill descriptions render as text",
+    "390px layout has no document overflow; skill selection and improvement action work"
+  ],
+  "exceptions": [],
+  "limits": "Local headless DOM/interaction checks; download APIs stubbed. Not model evaluation, OS download verification, full accessibility audit or hosted deployment."
+}

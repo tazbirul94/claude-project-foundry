@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "browser": "Chrome/158.0.8127.108",
+  "checks": [
+    "Desktop heading/navigation rendered; six-step workflow verified when present",
+    "No document-level desktop overflow",
+    "Header and sidebar expose a dashboard return link",
+    "Local search finds idempotency documentation",
+    "Skill required/optional contracts visible",
+    "Copy handler preserves command text (clipboard API stubbed; OS clipboard not asserted)",
+    "Clipboard denial selects exact code and reports manual-copy instructions",
+    "390px mobile menu opens/closes without document overflow",
+    "Dashboard return remains visible on mobile without opening the menu",
+    "Keyboard / shortcut focuses search"
+  ],
+  "exceptions": [],
+  "limits": "Local headless DOM/interaction checks and screenshots; not a full accessibility audit, OS clipboard verification, hosted deployment or live Claude behavior."
+}

@@ -23,14 +23,14 @@ class FrameworkTests(unittest.TestCase):
   self.install();self.assertFalse((self.root/'.claude/settings.json').exists());self.assertFalse((self.root/'.mcp.json').exists());self.assertFalse(json.loads((self.root/'.claude/framework/config.json').read_text())['hooks'])
  def copy_template(self):
   shutil.copytree(ROOT/'.claude',self.root/'.claude',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-  (self.root/'scripts').mkdir();shutil.copyfile(ROOT/'scripts/framework.py',self.root/'scripts/framework.py');shutil.copyfile(ROOT/'scripts/project.py',self.root/'scripts/project.py');shutil.copyfile(ROOT/'scripts/design.py',self.root/'scripts/design.py');shutil.copyfile(ROOT/'scripts/review.py',self.root/'scripts/review.py');shutil.copyfile(ROOT/'scripts/collaboration.py',self.root/'scripts/collaboration.py');shutil.copyfile(ROOT/'scripts/docs.py',self.root/'scripts/docs.py');shutil.copyfile(ROOT/'scripts/skill_lab.py',self.root/'scripts/skill_lab.py');shutil.copyfile(ROOT/'scripts/workspace.py',self.root/'scripts/workspace.py');shutil.copyfile(ROOT/'scripts/bootstrap.py',self.root/'scripts/bootstrap.py')
+  shutil.copytree(ROOT/'scripts',self.root/'scripts',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
  def test_template_doctor_and_helper(self):
   self.copy_template();self.cli('doctor')
   p=subprocess.run([sys.executable,str(self.root/'.claude/framework/framework.py'),'doctor','--target',str(self.root)],capture_output=True,text=True)
   self.assertEqual(p.returncode,0,p.stderr);self.assertIn('project-template',p.stdout)
  def test_template_doctor_missing_components(self):
   self.copy_template()
-  for rel in ('.claude/skills/implement-change/SKILL.md','.claude/skills/architecture-design/SKILL.md','.claude/agents/eng-planner.md','.claude/framework/config.json','.claude/framework/policy.md'):
+  for rel in ('.claude/skills/work/SKILL.md','.claude/framework/prompts.json','scripts/foundry.py','.claude/skills/implement-change/SKILL.md','.claude/skills/architecture-design/SKILL.md','.claude/agents/eng-planner.md','.claude/framework/config.json','.claude/framework/policy.md'):
    p=self.root/rel;data=p.read_bytes();p.unlink();self.cli('doctor',code=1);p.write_bytes(data)
  def test_template_project_profile_validation(self):
   self.copy_template();p=self.root/'docs/project/config.json';p.parent.mkdir(parents=True);p.write_text('{"profiles":["go-vue"]}');self.cli('doctor')

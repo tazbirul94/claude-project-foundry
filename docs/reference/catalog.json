@@ -1,6 +1,29 @@
 {
   "skills": [
     {
+      "name": "work",
+      "source": ".claude/skills/work/SKILL.md",
+      "guide": "docs/reference/skills/work.md",
+      "invocation": "/work",
+      "model_invocation": true,
+      "argument_hint": "[task in plain language]",
+      "inputs": [
+        {
+          "name": "task",
+          "required": "Required before changes",
+          "when_omitted": "Recover the active request or current handover; otherwise ask one concise question."
+        },
+        {
+          "name": "acceptance and constraints",
+          "required": "Optional",
+          "when_omitted": "Recover relevant requirements, contracts and tests; clarify only consequential uncertainty."
+        }
+      ],
+      "no_arguments": "Resume a clear active request after checking current source and evidence; otherwise ask what outcome is wanted. A dirty tree alone is not a task.",
+      "minimal_example": "/work Fix expired-session handling.",
+      "full_example": "/work Add invoice CSV export. Keep the existing API and enforce tenant access."
+    },
+    {
       "name": "claude-bootstrap",
       "source": ".claude/skills/claude-bootstrap/SKILL.md",
       "guide": "docs/reference/skills/claude-bootstrap.md",
@@ -530,7 +553,10 @@
     "docs/boilerplate.md",
     "docs/documentation-style.md",
     "docs/skill-dashboard.md",
-    "docs/automation-template.md"
+    "docs/automation-template.md",
+    "docs/everyday-work.md",
+    "docs/prompt-library.md",
+    "docs/portable-toolkit.md"
   ],
   "assets": [
     "docs/assets/project-structure.svg",

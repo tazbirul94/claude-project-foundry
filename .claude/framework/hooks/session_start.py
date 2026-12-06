@@ -20,12 +20,12 @@ def context(root):
         action = "Read STATE.md and the relevant project decisions; resume the user's scoped task."
     elif mode == "existing":
         action = "This workspace is configured for existing code. Use codebase-onboarding to inspect it and preserve its established decisions; do not initialize over it."
+    elif mode == "new":
+        action = "Use /work with the product and first usable outcome; project-kickoff resolves material choices before generation."
     else:
-        action = ("For a new application request use project-kickoff and ask for the product, users, "
-                  "constraints and first acceptance criteria. Use design-interview in small batches: "
-                  "vertical versus horizontal delivery, deployment, module architecture, domain model, "
-                  "CQRS/events/sagas when justified, stack, validation, entity/schema source, auth and tests. "
-                  "Never silently choose or confirm answers. Framework maintenance requests must not initialize a product.")
+        action = ("Use /work with the user's task and inspect relevant existing source first. "
+                  "Missing Foundry records do not imply a new product or require initialization. "
+                  "A bare /work resumes only a clear current task; otherwise ask one concise outcome question.")
     setup = (" Workspace choices are available through python3 .claude/framework/workspace.py status. "
              "Shared application checks are planned explicitly; none run at startup. ")
     return (setup + "Claude Project Foundry is available as project-local native skills and agents. " + action +

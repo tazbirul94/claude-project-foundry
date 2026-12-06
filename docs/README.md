@@ -4,6 +4,10 @@ Start with the [portable toolkit guide](portable-toolkit.md) to use local skills
 
 For team rollout, follow the [step-by-step team guide](team-adoption.md) and [shared engineering process](team-engineering-process.md).
 
+## Everyday work
+
+Use `/work <task>` after setup. It recovers existing context, selects the appropriate specialist and reports actual evidence. [Short task guide](everyday-work.md) · [Copyable prompts](prompt-library.md)
+
 ## Build an application
 
 | Need | Guide |

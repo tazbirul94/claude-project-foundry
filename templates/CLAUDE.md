@@ -1,14 +1,9 @@
 # Claude Project Foundry
-This repository is the workspace for the user's actual application. Preserve existing project files.
-Project initializer/checker: `python3 .claude/framework/project.py` (preview by default; never overwrites existing project work).
-For a new product use project-kickoff (`/project-kickoff <project description>`); derive architecture, principles and necessary ADRs from its requirements.
-Read STATE.md and relevant docs/project/ decisions; keep them current. Framework build history is under docs/framework/, not project state.
-For missing choices use design-interview in small batches; save confirmations and schema hashes in docs/project/design.json. Use backend-scaffold for a backend skeleton.
-Use architecture-design for material decisions, implement-change for implementation/fixes/tests, codebase-onboarding for existing code and project-status for resuming. Skills can be selected by description; slash commands are also available.
-Use iteration-review after significant slices or for local MR/security review.
-Read .claude/framework/policy.md for engineering work; load only the relevant workflow/profile. Keep substantial reviews independent and bounded.
-Helper: `python3 .claude/framework/framework.py doctor`; `gate` plans configured checks, `gate --execute` runs reviewed commands.
-Verify actual project behavior; framework self-tests do not prove the application works. Never invent passing checks.
-Ask before global changes, installs, paid services, credential use or destructive operations.
-Use resolve-conflicts for parallel-work planning and local Git conflict resolution; preserve unrelated work and verify integrated behavior.
-Use session-handover before a requested session switch.
+This is the user's application workspace. Preserve existing source, conventions and unrelated changes.
+Use `/work <task>` as the everyday entry point; recover relevant repository context and route to the existing specialist. Explicit specialist requests keep their scope. Ask only unresolved questions that materially affect the outcome.
+Read applicable instructions, existing STATE.md and relevant docs/project/ decisions when present. Their absence in existing code does not require initialization. Framework build history is under docs/framework/, not project state.
+For new products use project-kickoff; obtain material choices before generation. For ordinary changes use established architecture. Apply practical SOLID, validation and applicable authorization without speculative layers.
+Load only the selected workflow/profile from .claude/framework/. Read its policy for engineering work. Use iteration-review after significant changes; independent review unavailable means UNVERIFIED. Humans approve merges.
+Local helpers: `python3 .claude/framework/foundry.py status`; `framework.py gate` previews project checks, `gate --execute` runs reviewed commands. No configured checks means NOT_CONFIGURED, not success.
+Verify actual application behavior and report real commands/results, findings and limits. Never invent passing checks. Reuse existing authorization; global/destructive actions, installs, credentials, paid services and publication need authorization.
+Use session-handover for a requested session switch; preserve source/evidence and next action.
