@@ -1,5 +1,11 @@
 # Changelog
 
+## Portable local toolkit — 2026-12-06
+
+- Made repository-local setup and standalone prompts the primary onboarding paths.
+- Added `foundry.py` as a preview-first entry point over the existing installer, updater and removal engine.
+- Added seven standalone task prompts, installed offline access, and local customization/update ownership guidance.
+
 ## Shared team engineering process — 2026-12-06
 
 - Added service ownership, practical SOLID/architecture/security standards, merge criteria, risk exceptions and measured adoption process.

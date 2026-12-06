@@ -64,7 +64,7 @@ def payload(profiles, hooks, tracked=None):
     if tracked is None or rel in tracked:result[rel]=source_bytes(rel)
  result['.claude/framework/LICENSE.md']=source_bytes('LICENSE.md')
  result['.claude/framework/framework.py']=source_bytes('scripts/framework.py')
- for helper in ('project','design','review','collaboration','docs','skill_lab','workspace','bootstrap','serve_docs'):
+ for helper in ('project','design','review','collaboration','docs','skill_lab','workspace','bootstrap','serve_docs','foundry'):
   helper_source=SOURCE/f'scripts/{helper}.py'
   if not helper_source.is_file():raise ValueError(helper+' helper missing from source distribution')
   result[f'.claude/framework/{helper}.py']=source_bytes(f'scripts/{helper}.py')

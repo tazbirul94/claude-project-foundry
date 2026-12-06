@@ -1,6 +1,6 @@
 # Handbook
 
-Start with the [backend guide](backend-start.md) to run a local API or plan your own backend. The [repository README](../README.md) contains the quickstart commands.
+Start with the [portable toolkit guide](portable-toolkit.md) to use local skills in any new or existing repository, or use the [standalone prompt library](prompt-library.md) without installation. The [repository README](../README.md) contains quickstart commands. The [backend guide](backend-start.md) is an optional runnable learning example.
 
 For team rollout, follow the [step-by-step team guide](team-adoption.md) and [shared engineering process](team-engineering-process.md).
 
