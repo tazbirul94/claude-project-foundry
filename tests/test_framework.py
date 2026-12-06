@@ -30,7 +30,7 @@ class FrameworkTests(unittest.TestCase):
   self.assertEqual(p.returncode,0,p.stderr);self.assertIn('project-template',p.stdout)
  def test_template_doctor_missing_components(self):
   self.copy_template()
-  for rel in ('.claude/skills/work/SKILL.md','.claude/framework/prompts.json','scripts/foundry.py','.claude/skills/implement-change/SKILL.md','.claude/skills/architecture-design/SKILL.md','.claude/agents/eng-planner.md','.claude/framework/config.json','.claude/framework/policy.md'):
+  for rel in ('.claude/skills/bugfix/SKILL.md','.claude/skills/qa/SKILL.md','.claude/skills/orchestrate/SKILL.md','.claude/agents/eng-qa.md','.claude/framework/templates/sequential-handoff.json','.claude/skills/work/SKILL.md','.claude/framework/prompts.json','scripts/foundry.py','.claude/skills/implement-change/SKILL.md','.claude/skills/architecture-design/SKILL.md','.claude/agents/eng-planner.md','.claude/framework/config.json','.claude/framework/policy.md'):
    p=self.root/rel;data=p.read_bytes();p.unlink();self.cli('doctor',code=1);p.write_bytes(data)
  def test_template_project_profile_validation(self):
   self.copy_template();p=self.root/'docs/project/config.json';p.parent.mkdir(parents=True);p.write_text('{"profiles":["go-vue"]}');self.cli('doctor')

@@ -6,4 +6,5 @@ For new products use project-kickoff; obtain material choices before generation.
 Load only the selected workflow/profile from .claude/framework/. Read its policy for engineering work. Use iteration-review after significant changes; independent review unavailable means UNVERIFIED. Humans approve merges.
 Local helpers: `python3 .claude/framework/foundry.py status`; `framework.py gate` previews project checks, `gate --execute` runs reviewed commands. No configured checks means NOT_CONFIGURED, not success.
 Verify actual application behavior and report real commands/results, findings and limits. Never invent passing checks. Reuse existing authorization; global/destructive actions, installs, credentials, paid services and publication need authorization.
+Use /bugfix for defects, /qa for acceptance and /orchestrate for requested sequential role agents.
 Use session-handover for a requested session switch; preserve source/evidence and next action.

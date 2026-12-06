@@ -24,6 +24,9 @@ Open Claude Code at this repository's root and type `/skill-name` followed by or
 
 | Skill | Required information | Optional information | If invoked without text |
 |---|---|---|---|
+| [/bugfix](reference/skills/bugfix.md) | defect and expected behavior | reproduction/path evidence | Recover a concrete active defect or ask what is broken. |
+| [/qa](reference/skills/qa.md) | scope/criteria before a verdict | environment and test evidence | Recover current change or clarify scope. |
+| [/orchestrate](reference/skills/orchestrate.md) | delivery goal, criteria and real delegation | constraints and paths | Recover task and verify agent availability. |
 | [/work](reference/skills/work.md) | task, recovered from context when clear | acceptance and constraints | Recover active task/handover or ask one outcome question. |
 | [/project-kickoff](reference/skills/project-kickoff.md) | product goal (Required); users and acceptance (Required before design) | constraints and stack | Ask for the product goal; do not initialize an invented application. |
 | [/design-interview](reference/skills/design-interview.md) | project goal (Required before recommendations); schema artifact (Required if schema mode) | existing preferences | Read project context and resume pending choices; ask for the goal if none exists. |

@@ -1,0 +1,21 @@
+{
+  "task_id": "",
+  "stage": "",
+  "agent_name": "",
+  "agent_session_id": "UNAVAILABLE",
+  "status": "UNVERIFIED",
+  "objective": "",
+  "acceptance_criteria": [],
+  "source_before": "",
+  "source_after": "",
+  "allowed_paths": [],
+  "files_inspected": [],
+  "files_changed": [],
+  "contracts_and_decisions": [],
+  "checks": [],
+  "findings": [],
+  "coverage_gaps": [],
+  "blockers": [],
+  "repair_review_rounds_used": 0,
+  "next_action": ""
+}

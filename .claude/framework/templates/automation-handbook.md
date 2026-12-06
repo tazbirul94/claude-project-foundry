@@ -20,7 +20,7 @@ New product: `/project-kickoff <product, users, constraints, first acceptance cr
 4. Use iteration-review for scoped security, claim-evidence, local merge-request review and ADR impact. Keep significant reviews independent and bounded to two rounds.
 5. Update application STATE/ROADMAP with actual checks, findings and next action. Use resolve-conflicts before concurrent shared-file changes and during integration.
 
-The main Claude session implements. eng-planner compares material design alternatives; eng-reviewer independently inspects changes. Both agents are read-only and use inherited model preferences. Agent availability/selection remains a live capability to verify; no automatic agent swarm is configured.
+The main Claude session implements. eng-planner compares material design alternatives; eng-reviewer independently inspects changes. Planner/reviewer are read-only and all agents use inherited model preferences. Explicit orchestrate requests may use scoped delivery role agents sequentially, with one active agent and no nested delegation. Agent availability/selection remains a live capability to verify; no automatic agent swarm is configured.
 
 ## Shared application checks
 Put reviewed team commands in `.claude/framework/gates.json` as `{"gates": [...]}`. Each gate has `name`, an `argv` string array, optional `timeout` (1..600 seconds, default 60), and optional `blocking` boolean (default true). Shared commands are not executed just because they are committed or configured.

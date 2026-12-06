@@ -1,5 +1,5 @@
 # Architecture
-The native main conversation owns implementation. Two read-only agents own planning and independent review; domain expertise is selected profile data, avoiding an agent per stack. Eight native skills own kickoff, design interview, architecture, backend scaffold, implementation, onboarding, status and audit; all except audit may be selected by matching descriptions. Deterministic Python owns installation, routing suggestions, diagnostics and gate execution. No external orchestrator is enabled.
+The main conversation owns ordinary implementation and coordination. Planner/reviewer retain read-only roles; explicitly requested sequential delivery adds backend, frontend, tester, QA and bugfix roles with scoped tools and no nested delegation. Native skills own task procedures and profiles supply relevant stack guidance. Python owns installation, diagnostics, evidence and gate helpers; no external orchestrator is enabled. See [sequential delivery](../sequential-delivery.md).
 
 ```mermaid
 flowchart LR

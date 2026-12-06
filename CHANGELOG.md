@@ -1,5 +1,12 @@
 # Changelog
 
+## Bugfix, QA and sequential delivery — 2026-12-06
+
+- Added bugfix and QA skills plus orchestrate for explicitly requested separate-agent delivery.
+- Added scoped backend/frontend/tester/QA/bugfix agent definitions, compact handoffs and a two-round sequential repair/retest workflow.
+- Added standalone bugfix, QA and orchestration prompts, human-review packet guidance and native/catalog/export qualification checks.
+- Kept ordinary work in the main conversation and read-only planner/reviewer tool limits intact.
+
 ## Everyday task entry point — 2026-12-06
 
 - Added `/work` to recover repository context and route short requests to existing specialists; review/plan/status scope stays read-only.

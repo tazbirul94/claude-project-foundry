@@ -35,8 +35,8 @@
 <rect x="600" y="378" width="5" height="126" rx="2" fill="#147A60"/>
 <text x="624" y="410" font-size="23" font-weight="700">Task-specific skills</text>
 <text x="1272" y="407" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.7" fill="#147A60">NATIVE</text>
-<text x="624" y="437" font-size="16" fill="#425671">18 skill definitions for everyday work and specialist tasks.</text>
-<text x="624" y="460" font-size="16" fill="#425671">16 model-selectable; two framework entry points are explicit-only.</text>
+<text x="624" y="437" font-size="16" fill="#425671">21 skill definitions for everyday work and specialist tasks.</text>
+<text x="624" y="460" font-size="16" fill="#425671">19 model-selectable; two framework entry points are explicit-only.</text>
 <text x="624" y="483" font-size="16" fill="#425671">Metadata discovery is not proof of live invocation.</text>
 <line x1="76" y1="589" x2="100" y2="589" stroke="#BBC9DA" stroke-width="2"/>
 <circle cx="76" cy="589" r="7" fill="#147A60"/>
@@ -45,10 +45,10 @@
 <text x="112" y="596" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="600">.claude/agents/</text>
 <rect x="600" y="526" width="696" height="126" rx="13" fill="#FFFFFF" stroke="#D4DDE8"/>
 <rect x="600" y="526" width="5" height="126" rx="2" fill="#147A60"/>
-<text x="624" y="558" font-size="23" font-weight="700">Read-only planning and review</text>
+<text x="624" y="558" font-size="23" font-weight="700">Scoped engineering roles</text>
 <text x="1272" y="555" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.7" fill="#147A60">NATIVE</text>
-<text x="624" y="585" font-size="16" fill="#425671">eng-planner and eng-reviewer: Read, Grep, Glob; model inherit.</text>
-<text x="624" y="608" font-size="16" fill="#425671">Bounded planning and review. Main conversation implements.</text>
+<text x="624" y="585" font-size="16" fill="#425671">Planner/reviewer read only; opted-in delivery roles use scoped tools.</text>
+<text x="624" y="608" font-size="16" fill="#425671">One role at a time for sequential delivery; no nested delegation.</text>
 <text x="624" y="631" font-size="16" fill="#425671">Separate work context is not a filesystem sandbox.</text>
 <line x1="76" y1="737" x2="100" y2="737" stroke="#BBC9DA" stroke-width="2"/>
 <circle cx="76" cy="737" r="7" fill="#245CB3"/>

@@ -17,9 +17,9 @@ ROWS = [
         f'{SKILL_COUNT} skill definitions for everyday work and specialist tasks.',
         f'{SELECTABLE_COUNT} model-selectable; two framework entry points are explicit-only.',
         'Metadata discovery is not proof of live invocation.']),
-    (['.claude/agents/'], 'Read-only planning and review', 'NATIVE', '#147A60', [
-        'eng-planner and eng-reviewer: Read, Grep, Glob; model inherit.',
-        'Bounded planning and review. Main conversation implements.',
+    (['.claude/agents/'], 'Scoped engineering roles', 'NATIVE', '#147A60', [
+        'Planner/reviewer read only; opted-in delivery roles use scoped tools.',
+        'One role at a time for sequential delivery; no nested delegation.',
         'Separate work context is not a filesystem sandbox.']),
     (['.claude/framework/'], 'Helpers, policy and reference data', 'EXPLICIT', '#245CB3', [
         'Run helpers/read selected policy, workflows and profiles explicitly.',

@@ -41,7 +41,7 @@ README.md / CHANGELOG.md        owned by your application
 CLAUDE.md / STATE.md / ROADMAP.md
 .claude/
   skills/                      native skills + direct procedures
-  agents/                      existing read-only planner/reviewer
+  agents/                      planner/reviewer plus scoped delivery roles
   framework/                   standalone helpers, profiles and ADR/test/integration templates
   settings.json                only if hooks enabled
 docs/

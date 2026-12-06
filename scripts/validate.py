@@ -7,7 +7,7 @@ def validate():
  errors=[]; counts={};names=set()
  for kind,pattern,allowed in [('skill','.claude/skills/*/SKILL.md',{'name','description','argument-hint','disable-model-invocation'}),('agent','.claude/agents/*.md',{'name','description','tools','model'})]:
   paths=list(ROOT.glob(pattern));counts[kind]=len(paths)
-  expected={'work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit'} if kind=='skill' else {'eng-planner','eng-reviewer'}
+  expected={'bugfix','qa','orchestrate','work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit'} if kind=='skill' else {'eng-planner','eng-reviewer','eng-backend','eng-frontend','eng-tester','eng-qa','eng-bugfix'}
   actual={p.parent.name if kind=='skill' else p.stem for p in paths}
   if actual!=expected:errors.append(f'{kind}: missing or unexpected component names')
   for p in paths:
@@ -37,7 +37,8 @@ def validate():
    if name in names:errors.append(f'{p}: duplicate name')
    names.add(name)
    if kind=='skill' and (fields.get('disable-model-invocation')!=('true' if name in ('framework-audit','claude-bootstrap') else 'false') or name!=p.parent.name):errors.append(f'{p}: skill contract')
-   if kind=='agent' and (fields.get('tools')!='Read, Grep, Glob' or fields.get('model')!='inherit' or name!=p.stem):errors.append(f'{p}: agent contract')
+   agent_tools='Read, Grep, Glob, Edit, Write, Bash' if name in ('eng-backend','eng-frontend','eng-tester','eng-bugfix') else 'Read, Grep, Glob, Bash' if name=='eng-qa' else 'Read, Grep, Glob'
+   if kind=='agent' and (fields.get('tools')!=agent_tools or fields.get('model')!='inherit' or name!=p.stem):errors.append(f'{p}: agent contract')
    if len(text.encode())>4000:errors.append(f'{p}: context byte budget exceeded')
  if len((ROOT/'templates/CLAUDE.md').read_bytes())>1800:errors.append('generated CLAUDE byte budget exceeded')
  for p in ROOT.rglob('*.md'):

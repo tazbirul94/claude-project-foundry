@@ -24,6 +24,80 @@
       "full_example": "/work Add invoice CSV export. Keep the existing API and enforce tenant access."
     },
     {
+      "name": "bugfix",
+      "source": ".claude/skills/bugfix/SKILL.md",
+      "guide": "docs/reference/skills/bugfix.md",
+      "invocation": "/bugfix",
+      "model_invocation": true,
+      "argument_hint": "<defect or failing behavior> [expected outcome] [evidence]",
+      "inputs": [
+        {
+          "name": "defect or failing behavior",
+          "required": "Required",
+          "when_omitted": "Recover a clear active defect or finding; otherwise ask what is broken."
+        },
+        {
+          "name": "expected behavior and evidence",
+          "required": "Required before claiming a fix",
+          "when_omitted": "Inspect contracts, callers and actual failures; clarify consequential ambiguity."
+        }
+      ],
+      "no_arguments": "Recover an active defect and expected behavior; otherwise ask one concise defect question before editing.",
+      "minimal_example": "/bugfix Expired sessions return 500 instead of 401.",
+      "full_example": "/bugfix Fix duplicate booking creation on retry. Preserve the API and prove idempotency with a regression."
+    },
+    {
+      "name": "qa",
+      "source": ".claude/skills/qa/SKILL.md",
+      "guide": "docs/reference/skills/qa.md",
+      "invocation": "/qa",
+      "model_invocation": true,
+      "argument_hint": "[scope or user journey] [acceptance criteria] [environment]",
+      "inputs": [
+        {
+          "name": "scope and acceptance criteria",
+          "required": "Required before a QA verdict",
+          "when_omitted": "Recover the task, requirements and actual diff; ask only about material ambiguity."
+        },
+        {
+          "name": "environment and test evidence",
+          "required": "Required for executed validation",
+          "when_omitted": "Inspect available local tools and supplied results; report inaccessible coverage as UNVERIFIED."
+        }
+      ],
+      "no_arguments": "Inspect the active change and requirements; ask for scope if unclear and do not invent a release verdict.",
+      "minimal_example": "/qa Check the invoice export journey.",
+      "full_example": "/qa Validate invoice export for tenant isolation, empty/error states, keyboard access and narrow screens using the local app."
+    },
+    {
+      "name": "orchestrate",
+      "source": ".claude/skills/orchestrate/SKILL.md",
+      "guide": "docs/reference/skills/orchestrate.md",
+      "invocation": "/orchestrate",
+      "model_invocation": true,
+      "argument_hint": "<delivery goal> [acceptance criteria] [constraints]",
+      "inputs": [
+        {
+          "name": "delivery goal",
+          "required": "Required",
+          "when_omitted": "Recover the current delivery request; otherwise ask for the desired outcome."
+        },
+        {
+          "name": "criteria and constraints",
+          "required": "Required before dependent implementation",
+          "when_omitted": "Recover contracts and existing decisions; clarify material product or security gaps."
+        },
+        {
+          "name": "delegation capability",
+          "required": "Required for separate-agent execution",
+          "when_omitted": "Verify actual agent tools/availability; report BLOCKED rather than impersonate separate agents."
+        }
+      ],
+      "no_arguments": "Recover a clear delivery task and inspect delegation availability; otherwise ask for the goal before starting agents.",
+      "minimal_example": "/orchestrate Add tenant-scoped invoice CSV export.",
+      "full_example": "/orchestrate Add invoice CSV export in the existing API and UI. Preserve contracts, check tenant isolation and run each role agent one at a time."
+    },
+    {
       "name": "claude-bootstrap",
       "source": ".claude/skills/claude-bootstrap/SKILL.md",
       "guide": "docs/reference/skills/claude-bootstrap.md",
@@ -527,6 +601,74 @@
         "Glob"
       ],
       "model": "inherit"
+    },
+    {
+      "name": "eng-backend",
+      "source": ".claude/agents/eng-backend.md",
+      "guide": "docs/reference/agents/eng-backend.md",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "model": "inherit"
+    },
+    {
+      "name": "eng-frontend",
+      "source": ".claude/agents/eng-frontend.md",
+      "guide": "docs/reference/agents/eng-frontend.md",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "model": "inherit"
+    },
+    {
+      "name": "eng-tester",
+      "source": ".claude/agents/eng-tester.md",
+      "guide": "docs/reference/agents/eng-tester.md",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "model": "inherit"
+    },
+    {
+      "name": "eng-qa",
+      "source": ".claude/agents/eng-qa.md",
+      "guide": "docs/reference/agents/eng-qa.md",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "inherit"
+    },
+    {
+      "name": "eng-bugfix",
+      "source": ".claude/agents/eng-bugfix.md",
+      "guide": "docs/reference/agents/eng-bugfix.md",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "model": "inherit"
     }
   ],
   "required_pages": [
@@ -556,7 +698,8 @@
     "docs/automation-template.md",
     "docs/everyday-work.md",
     "docs/prompt-library.md",
-    "docs/portable-toolkit.md"
+    "docs/portable-toolkit.md",
+    "docs/sequential-delivery.md"
   ],
   "assets": [
     "docs/assets/project-structure.svg",
