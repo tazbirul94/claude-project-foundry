@@ -4,6 +4,7 @@ import copy
 import importlib.util
 import json
 import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -40,6 +41,26 @@ class SkillLabTests(unittest.TestCase):
         crlf=lab.inspect(self.root,self.name,self.original.replace(b'\n',b'\r\n'))
         self.assertEqual(crlf['structural_score'],baseline['structural_score'])
         self.assertEqual([c['passed'] for c in crlf['checks']],[c['passed'] for c in baseline['checks']])
+    def test_dashboard_stays_current_after_windows_style_git_checkout(self):
+        # Preserve raw-byte evidence binding: Git must retain LF even for extensionless VERSION.
+        shutil.copyfile(ROOT / '.gitattributes', self.root / '.gitattributes')
+        lab.render(self.root, lab.collect(self.root))
+        subprocess.run(['git', 'init', '-q', str(self.root)], check=True, capture_output=True)
+        subprocess.run(['git', '-c', 'core.autocrlf=false', 'add', '.'], cwd=self.root, check=True, capture_output=True)
+        subprocess.run(['git', '-c', 'user.name=Local validation',
+                        '-c', 'user.email=validation@example.invalid',
+                        'commit', '-qm', 'Fixture with current dashboard'],
+                       cwd=self.root, check=True, capture_output=True)
+        with tempfile.TemporaryDirectory() as name:
+            checkout = Path(name).resolve() / 'windows checkout'
+            subprocess.run(['git', 'clone', '--quiet', '--no-local', '--no-checkout',
+                            str(self.root), str(checkout)], check=True, capture_output=True)
+            subprocess.run(['git', '-c', 'core.autocrlf=true', 'checkout', '--quiet', '--force', 'HEAD'],
+                           cwd=checkout, check=True, capture_output=True)
+            version = checkout / '.claude/skills/claude-bootstrap/VERSION'
+            self.assertEqual(version.read_bytes(), (self.root / '.claude/skills/claude-bootstrap/VERSION').read_bytes())
+            self.assertEqual(lab.check_dashboard(checkout)['status'], 'CURRENT')
+
     def test_fingerprint_covers_procedure_resources(self):
         before=lab.inspect(self.root,self.name)['skill_sha256'];p=self.root/'.claude/skills/unit-testing/references/workflow.md';p.write_text(p.read_text()+'\nChanged\n');self.assertNotEqual(before,lab.inspect(self.root,self.name)['skill_sha256'])
     def test_seed_does_not_overwrite_existing_suite(self):

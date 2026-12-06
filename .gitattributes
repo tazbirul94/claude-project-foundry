@@ -17,3 +17,6 @@ docs/examples/design/*.json text eol=lf
 *.yaml text eol=lf
 *.yml text eol=lf
 *.example text eol=lf
+
+# Extensionless version files participate in source/evidence fingerprints.
+VERSION text eol=lf

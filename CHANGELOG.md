@@ -1,5 +1,10 @@
 # Changelog
 
+## Windows dashboard fingerprint fix — 2026-12-07
+
+- Pinned extensionless VERSION files to LF so a Windows Git checkout preserves raw-byte skill fingerprints and dashboard freshness.
+- Added a regression using a real core.autocrlf=true checkout and refreshed the generated inventory.
+
 ## Bugfix, QA and sequential delivery — 2026-12-06
 
 - Added bugfix and QA skills plus orchestrate for explicitly requested separate-agent delivery.
