@@ -6,6 +6,9 @@ Each page is specific to the actual runtime implementation: purpose, use/non-use
 | Skill | Responsibility |
 |---|---|
 | [/claude-bootstrap](claude-bootstrap.md) | Explicit unified discovery, infrastructure setup/review and bounded improvement entry point. |
+| [/bugfix](bugfix.md) | Reproduce, diagnose, repair and verify a defect. |
+| [/qa](qa.md) | Acceptance/user-journey QA without application fixes. |
+| [/orchestrate](orchestrate.md) | Sequential separate-agent delivery and bounded repair. |
 | [/work](work.md) | Everyday entry point; routes a short task to an existing specialist. |
 | [/project-kickoff](project-kickoff.md) | Turn a new product description into project records, explicit design choices and the first authorized implementation slice. |
 | [/design-interview](design-interview.md) | Ask a staged set of material design questions and record the actual options and custom details chosen before dependent code generation. |

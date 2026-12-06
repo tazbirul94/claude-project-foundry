@@ -45,6 +45,18 @@ python3 scripts/foundry.py prompt implement --task "Add invoice CSV export" \
 
 These commands print text; they never call a model. `prompt list` shows the focused alternatives.
 
+## Bugfix, QA and sequential agents
+
+```text
+/bugfix Expired sessions return 500 instead of 401.
+/qa Check invoice export against tenant isolation and UI acceptance criteria.
+/orchestrate Add tenant-scoped invoice CSV export to the API and UI.
+```
+
+The orchestrator uses separate backend → frontend → tester → QA agents, with bugfix → tester → QA cycles for supported defects and final independent code review. One agent works at a time, with two total repair rounds and a human review packet. [Roles, permissions and handoffs](docs/sequential-delivery.md)
+
+For copy-and-paste use: `python3 scripts/foundry.py prompt orchestrate --task "Your delivery goal"`.
+
 ## What the toolkit covers
 
 | Need | Everyday request or direct specialist |

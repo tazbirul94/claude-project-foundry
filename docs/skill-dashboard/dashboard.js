@@ -73,6 +73,12 @@ add('everyday-work','Workflows','Start with one task',
  '/work Fix expired-session handling.',
  'A scoped change or requested analysis, actual check evidence and remaining findings. Review/status requests stay read-only.',
  'work');
+add('sequential-delivery','Workflows','Deliver with sequential role agents',
+ 'Use separate backend, frontend, tester, QA and bugfix agents one stage at a time.',
+ ['Provide the delivery outcome and reuse current contracts and constraints.','Wait for each real agent handoff before the next stage; no parallel writers or nested agents.','After supported repairs, rerun tester and QA within two total rounds, then obtain independent code review.'],
+ '/orchestrate Add tenant-scoped invoice CSV export to the existing API and UI.',
+ 'Integrated changes, actual agent handoffs, current-source test and QA evidence, and a human review packet.',
+ 'orchestrate');
 add('first-backend','Workflows','Scaffold your first backend',
  'Start a new API when you have a product goal but no application code.',
  ['Describe users, the first useful behavior and acceptance criteria with project-kickoff.','Use design-interview to settle stack, persistence, model source, validation, authentication and tests.','Use backend-scaffold after confirmed choices are recorded; verify startup and the first HTTP slice.'],
@@ -205,6 +211,9 @@ add('path-hook','Hooks','Understand the credential-path guard',
  'Inspect the registered PreToolUse path guard and explain its protected paths, allowed example files and failure behavior. Identify its scope limitations from the code. Do not read credentials or change permissions.',
  'A narrow credential-path check. It is not a sandbox and does not intercept shell commands or every tool.', 'hook:protect');
 const usage={
+ 'bugfix':['Diagnose and repair a defect','Reproduce broken behavior, establish cause and verify a focused repair.','Fix expired sessions returning 500 instead of 401; report reproduction, regression and before/after checks.'],
+ 'qa':['Assess acceptance and user journeys','Evaluate observable outcomes without repairing application code.','Validate invoice export against acceptance criteria, tenant isolation and empty/error states; report defects and coverage gaps.'],
+ 'orchestrate':['Coordinate sequential role agents','Use real separate agents one stage at a time, with bounded repair and human review.','Add tenant-scoped invoice CSV export in the existing API and UI; run backend, frontend, tester, QA and conditional bugfix sequentially.'],
  'project-kickoff':['Start a new application','Describe your product, users and first acceptance criteria.','Build a backend booking API for office staff. First slice: create and cancel bookings with authorization and conflict tests. Ask unresolved stack and data choices before implementation.'],
  'design-interview':['Resolve design choices','Settle material choices before generating dependent code.','Resolve the missing backend stack, persistence, model-source, validation, authentication and testing choices for our first slice. Ask small batches and preserve settled answers.'],
  'backend-scaffold':['Scaffold an agreed backend slice','Use after relevant design choices have been confirmed.','Implement our first backend API slice from saved design choices. Preserve existing source and chosen model source. Include startup instructions and selected integration tests. Run installed checks and report blockers.'],

@@ -8,6 +8,8 @@ For team rollout, follow the [step-by-step team guide](team-adoption.md) and [sh
 
 Use `/work <task>` after setup. It recovers existing context, selects the appropriate specialist and reports actual evidence. [Short task guide](everyday-work.md) · [Copyable prompts](prompt-library.md)
 
+Use `/bugfix` for concrete defects, `/qa` for acceptance checks and `/orchestrate` for explicitly requested separate-agent delivery. [Sequential role guide](sequential-delivery.md)
+
 ## Build an application
 
 | Need | Guide |
