@@ -1,107 +1,150 @@
 # Claude Project Foundry
 
-A local engineering toolkit for Claude Code. Add it to a new or existing repository, then describe the task in one sentence. Foundry provides focused implementation, architecture, testing and review workflows with practical standards and evidence for human review.
+**Project-local engineering workflows for Claude Code.** Install once in a new or existing repository, then describe your work through slash commands.
 
-```text
-/work Fix expired-session handling.
-/work Add invoice CSV export and enforce tenant access.
-/work Review the current changes without editing code.
-```
+[Get started](#get-started) · [Commands](#choose-your-command) · [Agent workflow](#deliver-with-sequential-agents) · [Learning](#improve-skills-from-real-work) · [Guides](#find-the-right-guide)
 
-The everyday entry point reads relevant repository context and selects an existing specialist. You supply the outcome and constraints the code cannot reveal. [How `/work` behaves](docs/everyday-work.md)
+![Foundry connects a short slash-command task with repository conventions, local skills, scoped agents and review evidence.](docs/assets/readme/overview.svg)
 
-## Start in your repository
+## What you get
 
-Requires Python 3.10+ and an existing Claude Code installation. Keep one source checkout outside your applications:
+- **A short everyday request.** `/work` recovers relevant code, conventions, decisions and tests before choosing a workflow.
+- **Focused specialists.** Dedicated bugfix, QA, architecture, testing and review skills stay available when you need direct control.
+- **Sequential agent delivery.** Separate backend, frontend, tester and QA agents hand work off one at a time, with bounded defect repair.
+- **Evidence for human review.** Actual check results, acceptance coverage, supported findings and missing verification remain visible.
+- **Project-driven improvement.** Review real skill-use evidence, benchmark candidates under matched conditions and update one skill at a time.
+
+Claude handles internal helpers, evidence files and candidate IDs. You supply the outcome and material decisions the repository cannot reveal.
+
+## Get started
+
+**Prerequisites:** Claude Code and Python 3.10+ as the internal runtime. Git is needed to clone the source; no marketplace, Node package or global Foundry installation is required.
+
+### 1. Install into your project
+
+Keep the Foundry checkout separate from your application:
 
 ```sh
 git clone https://github.com/tazbirul94/claude-project-foundry.git
 cd claude-project-foundry
-python3 scripts/foundry.py setup --target /absolute/path/to/your-repo
-python3 scripts/foundry.py setup --target /absolute/path/to/your-repo --apply
+bash install.sh --target /absolute/path/to/your-project --apply
 ```
 
-The first command previews; the second writes the reviewed setup. For a new project, create an empty directory and use the same commands. Setup preserves unrelated work and refuses conflicting files. It adds local skills/helpers and a marked `CLAUDE.md` block; hooks are off by default. No stack, global settings, account or external service is configured.
+For a new project, create its directory first and use the same installer. Omit `--apply` to preview the changes. Setup preserves unrelated work and refuses conflicting files; hooks are off by default.
 
-Open Claude in your application and type `/work` followed by the task. For a new product, describe its users and first usable outcome. Material design choices are clarified before generation; existing services keep their decisions.
+**Windows PowerShell:**
 
-[Installation and ownership](docs/installation.md) · [Local customization and updates](docs/portable-toolkit.md) · [New-project clean export](docs/boilerplate.md)
+```powershell
+.\install.ps1 -Target C:\projects\your-project -Apply
+```
 
-## Prefer copy and paste?
+The installer adds local skills, agents and framework files plus a managed instruction block. It does not generate your application. Review and commit the installed project files so teammates share the same conventions; the local ownership manifest and private evidence stay ignored.
 
-Use the [standalone prompt library](docs/prompt-library.md) without installing Foundry in your application. Start with **work** and change only the task line, or compose the prompt locally:
+[Installation, ownership and recovery](docs/installation.md)
+
+### 2. Open Claude in the application
 
 ```sh
-python3 scripts/foundry.py prompt --task "Fix expired-session handling"
+cd /absolute/path/to/your-project
+claude
 ```
 
-Optional detail stays optional:
+### 3. Describe the outcome
 
-```sh
-python3 scripts/foundry.py prompt implement --task "Add invoice CSV export" \
-  --criteria "Users can export only their own tenant's invoices" \
-  --constraints "Preserve the current API"
-```
-
-These commands print text; they never call a model. `prompt list` shows the focused alternatives.
-
-## Bugfix, QA and sequential agents
+For an existing service:
 
 ```text
-/bugfix Expired sessions return 500 instead of 401.
-/qa Check invoice export against tenant isolation and UI acceptance criteria.
-/orchestrate Add tenant-scoped invoice CSV export to the API and UI.
+/work Add invoice CSV export. Preserve the existing API and enforce tenant access.
 ```
 
-The orchestrator uses separate backend → frontend → tester → QA agents, with bugfix → tester → QA cycles for supported defects and final independent code review. One agent works at a time, with two total repair rounds and a human review packet. [Roles, permissions and handoffs](docs/sequential-delivery.md)
+For a new application:
 
-For copy-and-paste use: `python3 scripts/foundry.py prompt orchestrate --task "Your delivery goal"`.
+```text
+/work Build a booking API for office staff. First slice: create and cancel bookings without overlaps.
+```
 
-## What the toolkit covers
+Foundry follows existing project decisions and clarifies consequential gaps before dependent work. You do not need to repeat the engineering checklist or invoke helper files manually.
 
-| Need | Everyday request or direct specialist |
+## Choose your command
+
+| You want to… | Use |
 |---|---|
-| Understand code | `/work Explain authentication in this service` or `/codebase-onboarding` |
-| Build a new product | `/work Build a booking API for office staff` or `/project-kickoff` |
-| Features, fixes and refactors | `/work <task>` or `/implement-change` |
-| Architecture and material tradeoffs | `/architecture-design` |
-| Unit, integration, load and performance tests | [Testing skills](docs/testing-guide.md) |
-| Correctness, security and acceptance review | `/work Review current changes` or `/iteration-review` |
-| Resume or checkpoint | `/project-status` or `/session-handover` |
-| Improve local skills | [Customization and evaluation](docs/portable-toolkit.md#customize-skills-locally) |
+| Implement, refactor or understand code | `/work <task>` |
+| Diagnose and repair a concrete defect | `/bugfix <broken behavior>` |
+| Validate acceptance criteria and user journeys | `/qa <scope>` |
+| Deliver through separate sequential agents | `/orchestrate <delivery goal>` |
+| Improve skills from reviewed project evidence | `/learn` or `/learn <skill or goal>` |
+| Measure a skill under matched conditions | `/benchmark <skill or scope>` |
+| Inspect learning or benchmark evidence read-only | `/learn status` or `/benchmark status` |
+| Review a substantial change | `/iteration-review <scope>` |
+| Check progress or prepare a fresh session | `/project-status` or `/session-handover` |
+| Inspect toolkit health or update its installation | `/claude-bootstrap doctor` or `/foundry-update` |
 
-Use actual application checks and inspect the resulting diff. Significant work gets bounded independent review when available and evidence for a human reviewer. Missing review or checks remain explicit; AI does not approve merges. [Team standards and review packets](docs/team-engineering-process.md)
+Architecture and testing specialists are also available. [All skills and inputs](docs/skill-usage.md) · [Daily workflow](docs/everyday-work.md)
 
-## Improve skills from project use
+## Deliver with sequential agents
 
-Meaningful tasks can capture reviewed skill-use evidence locally. A sequential queue processes one skill at a time through frozen baseline/candidate benchmarks, existing promotion gates and refreshed reports. Application bugs are not automatically blamed on instructions; unexecuted benchmarks stay NOT_RUN. [Project-driven learning guide](docs/project-learning.md)
-
-```sh
-python3 .claude/framework/learning.py queue
-python3 .claude/framework/learning.py report
+```text
+/orchestrate Add tenant-scoped invoice CSV export to the existing API and UI.
 ```
 
-## Check, update or remove
+![Backend, frontend, tester, QA, independent reviewer and human run in sequence. Supported findings go through bugfix, then tester and QA again.](docs/assets/readme/delivery.svg)
 
-From the application:
+The main conversation coordinates actual separate agents and inspects each handoff before starting the next. Supported defects trigger **bugfix → tester → QA** within two total repair/review rounds. Inapplicable roles are skipped with a reason; unavailable agents are reported explicitly.
 
-```sh
-python3 .claude/framework/foundry.py status
+The result includes scoped changes, current-source checks, acceptance coverage, findings and a human review packet. **A human approves the merge.**
+
+[Role responsibilities, tool boundaries and handoffs](docs/sequential-delivery.md)
+
+## Improve skills from real work
+
+```text
+/learn Improve bugfix from this project's reviewed failures.
+/benchmark bugfix
 ```
 
-From your separate source checkout, preview updates before applying:
+![Real project use leads to reviewed instruction-gap evidence, matched benchmarks, a reviewed update and refreshed reports before the next skill.](docs/assets/readme/learning.svg)
 
-```sh
-python3 scripts/foundry.py update --target /absolute/path/to/your-repo
-python3 scripts/foundry.py update --target /absolute/path/to/your-repo --apply
-```
+Observations stay distinct from benchmark results. A candidate needs real matched evidence and reviewed promotion; unknown metrics stay unknown, and unexecuted work stays `NOT_RUN`. Private learning records and raw artifacts remain local by default.
 
-Local edits block replacement; omitted profile/hook flags preserve selections. `remove` follows the same preview/`--apply` pattern. Managed operations require the installation's ignored local ownership manifest. Committed skills work for teammates without that manifest; shared upgrades need deliberate maintainer ownership. [Lifecycle details](docs/portable-toolkit.md)
+`/learn` improves this project's skills. `/foundry-update` updates toolkit infrastructure from the reviewed source checkout while protecting local customizations.
 
-## Explore further
+[Learning and benchmarking](docs/project-learning.md) · [Updates and ownership](docs/portable-toolkit.md)
 
-Run `python3 scripts/serve_docs.py --port 8000` and open [localhost:8000](http://127.0.0.1:8000/) for the optional local dashboard and handbook.
+## Explore the local dashboard
 
-[Handbook](docs/README.md) · [All skills](docs/skill-usage.md) · [Team adoption](docs/team-adoption.md) · [Troubleshooting](docs/troubleshooting.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE.md)
+![Actual Foundry dashboard preview showing searchable task guides, slash-command examples and copyable prompts.](docs/assets/readme/dashboard.png)
 
-Framework tests qualify the toolkit, not your application's behavior. Native skill routing and improvements in token use or productivity require real-project evaluation; they are not guaranteed by prompt text.
+The optional dashboard helps you browse task guides, inspect available skills and copy prompts. It does not start agents or run benchmarks. Daily development stays inside Claude through slash commands.
+
+[Dashboard guide](docs/skill-dashboard.md) · [Handbook](docs/README.md)
+
+## Where things live
+
+| Location | Purpose |
+|---|---|
+| `.claude/skills/` and `.claude/agents/` | Task instructions and agent roles |
+| `.claude/framework/` | Shared procedures, selected profiles and internal helpers |
+| `docs/project/` | Your application decisions and project records |
+| `docs/` | User guides and component reference |
+| `scripts/`, `tests/`, `reports/` | Toolkit maintenance and dated validation evidence |
+
+Normal tasks load relevant instructions, rather than the entire handbook or historical evidence. See [context practices](docs/best-practices/context.md) for keeping requests and handoffs focused.
+
+## Find the right guide
+
+| Situation | Start here |
+|---|---|
+| First day using Foundry | [Everyday workflow](docs/everyday-work.md) |
+| Bring Foundry into an existing team | [Team adoption](docs/team-adoption.md) and [engineering standards](docs/team-engineering-process.md) |
+| Customize skills or maintain the installation | [Portable toolkit and ownership](docs/portable-toolkit.md) |
+| Prefer a prompt without installation | [Standalone prompt library](docs/prompt-library.md) |
+| Start from a clean application workspace | [Clean export](docs/boilerplate.md) |
+| Resolve setup or evidence problems | [Troubleshooting](docs/troubleshooting.md) |
+| Contribute to the toolkit | [Contributing and checks](CONTRIBUTING.md) |
+
+## Scope and trust
+
+Foundry provides workflows and deterministic helpers; actual tool availability, permissions, project checks and human decisions still govern the work. Framework tests do not establish application correctness, and structural scores do not establish measured model quality. Productivity and token improvements require actual project evidence.
+
+[Security](SECURITY.md) · [MIT license](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Maintainer helper reference](docs/reference/helpers.md)

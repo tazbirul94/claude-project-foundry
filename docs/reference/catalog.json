@@ -24,6 +24,75 @@
       "full_example": "/work Add invoice CSV export. Keep the existing API and enforce tenant access."
     },
     {
+      "name": "learn",
+      "source": ".claude/skills/learn/SKILL.md",
+      "guide": "docs/reference/skills/learn.md",
+      "invocation": "/learn",
+      "model_invocation": true,
+      "argument_hint": "[status | skill or improvement goal]",
+      "inputs": [
+        {
+          "name": "scope or goal",
+          "required": "Optional",
+          "when_omitted": "Inspect the active cycle and reviewed queue, then process the next eligible skill within existing authorization."
+        },
+        {
+          "name": "evidence and review",
+          "required": "Required before an update",
+          "when_omitted": "Recover actual task evidence and attribution; leave uncertain causes unknown and do not invent observations."
+        }
+      ],
+      "no_arguments": "Inspect the active cycle and queue; continue the next eligible skill when evidence and authorization suffice, otherwise explain the missing prerequisite.",
+      "minimal_example": "/learn",
+      "full_example": "/learn Improve bugfix from the reviewed failures in this project, one cycle at a time."
+    },
+    {
+      "name": "benchmark",
+      "source": ".claude/skills/benchmark/SKILL.md",
+      "guide": "docs/reference/skills/benchmark.md",
+      "invocation": "/benchmark",
+      "model_invocation": true,
+      "argument_hint": "[status | skill or benchmark scope]",
+      "inputs": [
+        {
+          "name": "scope",
+          "required": "Required before execution",
+          "when_omitted": "Recover the active learning cycle or used skills; otherwise report available evidence and ask for scope."
+        },
+        {
+          "name": "fixture and conditions",
+          "required": "Required for a measured run",
+          "when_omitted": "Inspect frozen cases, target fixture and approved model/tool/budget context; clarify only missing material conditions."
+        }
+      ],
+      "no_arguments": "Recover an active cycle or clear skill scope; with none, show existing benchmark status and ask which skill to evaluate before execution.",
+      "minimal_example": "/benchmark status",
+      "full_example": "/benchmark bugfix using the active learning cycle and approved model context."
+    },
+    {
+      "name": "foundry-update",
+      "source": ".claude/skills/foundry-update/SKILL.md",
+      "guide": "docs/reference/skills/foundry-update.md",
+      "invocation": "/foundry-update",
+      "model_invocation": true,
+      "argument_hint": "[status | update scope] [reviewed source]",
+      "inputs": [
+        {
+          "name": "update scope",
+          "required": "Optional",
+          "when_omitted": "Inspect distribution and source metadata, preview an available reviewed local update, then apply within the update request authorization."
+        },
+        {
+          "name": "reviewed source",
+          "required": "Required before updater execution",
+          "when_omitted": "Use the ignored installer source hint when valid; ask once only if the checkout cannot be recovered safely."
+        }
+      ],
+      "no_arguments": "Inspect the installation and remembered source, preview a reviewed update and apply when ownership and existing authorization permit; report conflicts without overwriting.",
+      "minimal_example": "/foundry-update",
+      "full_example": "/foundry-update Use the reviewed local Foundry checkout and preserve my custom skills."
+    },
+    {
       "name": "bugfix",
       "source": ".claude/skills/bugfix/SKILL.md",
       "guide": "docs/reference/skills/bugfix.md",
@@ -700,7 +769,8 @@
     "docs/prompt-library.md",
     "docs/portable-toolkit.md",
     "docs/sequential-delivery.md",
-    "docs/project-learning.md"
+    "docs/project-learning.md",
+    "docs/reference/learning-cli.md"
   ],
   "assets": [
     "docs/assets/project-structure.svg",

@@ -7,7 +7,7 @@ def validate():
  errors=[]; counts={};names=set()
  for kind,pattern,allowed in [('skill','.claude/skills/*/SKILL.md',{'name','description','argument-hint','disable-model-invocation'}),('agent','.claude/agents/*.md',{'name','description','tools','model'})]:
   paths=list(ROOT.glob(pattern));counts[kind]=len(paths)
-  expected={'bugfix','qa','orchestrate','work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit'} if kind=='skill' else {'eng-planner','eng-reviewer','eng-backend','eng-frontend','eng-tester','eng-qa','eng-bugfix'}
+  expected={'learn','benchmark','foundry-update','bugfix','qa','orchestrate','work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit'} if kind=='skill' else {'eng-planner','eng-reviewer','eng-backend','eng-frontend','eng-tester','eng-qa','eng-bugfix'}
   actual={p.parent.name if kind=='skill' else p.stem for p in paths}
   if actual!=expected:errors.append(f'{kind}: missing or unexpected component names')
   for p in paths:

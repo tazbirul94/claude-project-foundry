@@ -1,5 +1,24 @@
 # Changelog
 
+## Documentation cleanup — 2026-12-08
+
+- Removed eleven obsolete framework-construction prompts; canonical task instructions remain in .claude.
+- Corrected architecture distribution, agent tools, shared gate ownership and contributor entry instructions.
+- Clarified installed files, team sharing, repository navigation and documentation maintenance.
+
+## Visual README and onboarding — 2026-12-07
+
+- Added local SVG overview, sequential-delivery and learning diagrams plus a real dashboard screenshot.
+- Reorganized README around benefits, one-time setup, first requests, command selection and guide navigation.
+- Aligned the dashboard sidebar with slash-command usage and verified README images, anchors, copy control and mobile bounds.
+
+## Install once, slash-command daily workflow — 2026-12-07
+
+- Added /learn, /benchmark and /foundry-update to handle internal helper execution and records for the user.
+- Added one-time Bash/PowerShell installers over the existing setup engine; remembered source metadata stays in the ignored ownership manifest.
+- Added a minimal internal source-metadata query that does not expose original-file backups.
+- Rewrote README, learning and daily guides around slash commands; retained helper schemas in maintainer references.
+
 ## Project-driven skill learning — 2026-12-07
 
 - Added private, revision/evidence-linked skill-use observations and one-active-cycle learning queue.

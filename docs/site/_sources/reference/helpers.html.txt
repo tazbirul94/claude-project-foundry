@@ -1,4 +1,6 @@
-# Helper command reference
+# Maintainer helper command reference
+
+Daily use is through /work, /bugfix, /qa, /orchestrate, /learn, /benchmark and /foundry-update. Claude executes the internal commands below; users need not type them.
 [Handbook](../README.md) · [Verification](../verification.md) · [Configuration](configuration.md)
 
 These are Python CLI commands, not slash skills. Run from the project root; commands operating on project files accept --target. Stateless route and source-maintenance scripts do not share that target flag. Helpers require Python 3.10+; local execution is qualified only on the documented platform. Template entry points forward to scripts/; optional installation ships standalone helper files. Use `--help` on the actual command before scripting it.
@@ -107,3 +109,7 @@ python3 .claude/framework/learning.py refresh
 ```
 
 Record/begin/close preview unless --apply is supplied. Queue/report inspect local records; refresh rebuilds the owned dashboard using existing lab evidence. No model/test/promotion/Git operation is executed by this helper. [Full schemas and lifecycle](../project-learning.md).
+
+## Internal source hint for /foundry-update
+
+`foundry.py source --target PATH` returns only distribution/version/source-checkout/update-mode metadata. It does not expose original-file backups. Source hints live in the ignored installer manifest; legacy installs may have no hint until a reviewed update records it. The slash workflow validates the checkout rather than treating a path as execution authority.

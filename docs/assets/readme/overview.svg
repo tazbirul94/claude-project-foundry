@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-labelledby="title description">
+<title id="title">Claude Project Foundry: install once, work through slash commands</title>
+<desc id="description">A short task in Claude connects project instructions, local skills and scoped agents to reviewable changes and actual evidence.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#17699E"/></marker><marker id="repair" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#A45D20"/></marker></defs>
+<rect width="1280" height="520" fill="#F7FAFC"/>
+<rect width="1280" height="6" fill="#087C73"/>
+<text x="64" y="69" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" fill="#087C73">Claude Project Foundry</text>
+<text x="64" y="150" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="50" font-weight="650" fill="#173C4C">From a short task</text>
+<text x="64" y="211" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="50" font-weight="650" fill="#173C4C">to a reviewable change.</text>
+<text x="64" y="265" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#425D6B">Install once. Use Claude inside your project.</text>
+<rect x="64" y="312" width="650" height="144" rx="8" fill="#173C4C" stroke="#173C4C"/>
+<text x="88" y="347" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#BCD5DF">Example request in Claude Code</text>
+<text x="88" y="391" font-family="Menlo, Consolas, monospace" font-size="23" font-weight="400" fill="#FFFFFF">/work Add tenant-scoped CSV export.</text>
+<text x="88" y="430" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#D4E5EB">Existing conventions. Scoped work. Real check evidence.</text>
+<rect x="766" y="64" width="450" height="392" rx="8" fill="#FFFFFF" stroke="#CFDEE5"/>
+<text x="794" y="111" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="27" font-weight="600" fill="#173C4C">Your repository</text>
+<path d="M794 133 H1188" stroke="#CFDEE5" stroke-width="1"/>
+<text x="794" y="172" font-family="Menlo, Consolas, monospace" font-size="22" font-weight="500" fill="#173C4C">CLAUDE.md</text>
+<text x="794" y="200" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#425D6B">Purpose, conventions and boundaries</text>
+<text x="794" y="247" font-family="Menlo, Consolas, monospace" font-size="22" font-weight="500" fill="#173C4C">.claude/skills/</text>
+<text x="794" y="275" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#425D6B">Task workflows and slash commands</text>
+<text x="794" y="322" font-family="Menlo, Consolas, monospace" font-size="22" font-weight="500" fill="#173C4C">.claude/agents/</text>
+<text x="794" y="350" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#425D6B">Scoped engineering specialists</text>
+<text x="794" y="397" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="22" font-weight="500" fill="#173C4C">Review evidence</text>
+<text x="794" y="425" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#425D6B">Actual checks and human decisions</text>
+<text x="64" y="492" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#425D6B">New or existing projects</text>
+<text x="766" y="492" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#425D6B">Project-local skills. Human-reviewed delivery.</text>
+</svg>

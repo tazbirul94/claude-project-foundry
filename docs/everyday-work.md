@@ -37,19 +37,24 @@ Repository instructions, actual commands, architecture decisions and relevant te
 
 These are guidance locations, not a demand to migrate an established repository. A small change does not require a document pack or a new architectural abstraction.
 
-## Without installation
+## Learn, benchmark and update
 
-Open the [work prompt](prompt-library.md#everyday-work-one-task-the-appropriate-workflow-work), change its single task line and paste it into Claude. Or print a filled prompt from your separate Foundry checkout:
-
-```sh
-python3 scripts/foundry.py prompt --task "Fix expired-session handling"
-python3 scripts/foundry.py prompt review --task "Review current working changes only"
+```text
+/learn
+/learn Improve bugfix from reviewed project failures.
+/benchmark bugfix
+/benchmark status
+/foundry-update
 ```
 
-Use `--criteria` and `--constraints` only for additional information. Text is inserted literally, never evaluated as shell or Python. Optional criteria/constraints require `--task`. `prompt list` lists names and `prompt all` renders the library. Prompt commands do not call a model, install anything or inspect private application files.
+Claude handles internal helpers, record files, hashes and candidate IDs. You supply only material scope and decisions that cannot be recovered. [Learning workflow](project-learning.md) · [Ownership and updates](portable-toolkit.md)
+
+## Without installation
+
+Copy the [standalone work prompt](prompt-library.md#everyday-work-one-task-the-appropriate-workflow-work), change its task line and paste it into Claude. The source checkout also has optional maintainer prompt-generation tools; no helper command is required to copy a prompt.
 
 ## Readiness and completion are different
 
-Run `python3 .claude/framework/foundry.py status` inside the application to inspect available skills, setup and configured checks. Missing check configuration stays NOT_CONFIGURED. Status does not infer a new project from missing Foundry records and never runs application tests.
+Use `/claude-bootstrap status` inside the application to inspect available skills, setup and configured checks. Missing check configuration stays NOT_CONFIGURED. Status does not infer a new project from missing Foundry records and never runs application tests.
 
 Use actual relevant tests and required gates for completion. Independent AI review may be unavailable; report UNVERIFIED rather than inventing it. Human reviewers inspect the diff, evidence and unresolved findings before merge. [Review process](team-engineering-process.md) · [Direct skill inputs](skill-usage.md)

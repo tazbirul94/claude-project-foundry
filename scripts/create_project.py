@@ -68,11 +68,8 @@ def build(name, profiles, hooks):
 A fresh application workspace based on Claude Project Foundry. No backend stack, business source or accepted architecture has been generated.
 
 ## Start
-Requires Claude Code and Python 3.10+ as python3. Initialize your own local Git history before source-bound review/collaboration, then open Claude here:
+Requires Claude Code and Python 3.10+ as its internal runtime. Open Claude here; routine work uses slash commands rather than helper files:
 ```sh
-git init
-python3 .claude/framework/workspace.py configure --mode new --preset solo
-python3 .claude/framework/workspace.py configure --mode new --preset solo --apply
 claude
 ```
 Then describe the product, users, constraints and first acceptance criteria:
@@ -84,13 +81,16 @@ That line is a prompt template, not actual product requirements. Required skill 
 ## Engineering workflow
 [Workspace setup and daily workflow](docs/engineering/automation.md) · [Open the styled handbook](docs/site/index.html) · [Skill usage and input contracts](docs/engineering/README.md) · [Project records](docs/project/README.md)
 
-```sh
-python3 .claude/framework/framework.py doctor
-python3 .claude/framework/framework.py gate
+```text
+/bugfix Describe the broken behavior.
+/qa Check the current change against its acceptance criteria.
+/learn
+/benchmark status
+/claude-bootstrap doctor
 ```
-Rebuild the styled handbook after editing Markdown with `python3 .claude/framework/docs.py`; check freshness with the same command plus `--check`. Open docs/site/index.html locally; no server or package install is needed.
+Claude handles internal helpers, evidence and reports. Ask it to refresh the handbook after documentation changes. Open docs/site/index.html locally; no server or package install is needed.
 
-Doctor checks local framework structure, not application correctness. Empty application gates return 2 (NOT_CONFIGURED); inspect actual project commands before configuring ignored .claude/framework.local.json. No application CI, build or test result is preconfigured or claimed.
+Doctor checks local framework structure, not application correctness. Empty application gates remain NOT_CONFIGURED; Claude must inspect real project commands before configuring reviewed shared or personal checks. Source-bound review requires local Git history; resolve that through the actual requested workflow rather than invent evidence. No application CI, build or test result is preconfigured or claimed.
 
 This README/CHANGELOG and root STATE/ROADMAP belong to your application. Framework maintenance history and its regression suite are not copied. This workspace has not been Git-initialized, connected to a remote, installed or published. Source revision/content provenance is recorded in docs/engineering/PROVENANCE.json. Manage future changes through your project's Git workflow; review upstream changes separately, never blindly overwrite project files.
 '''.encode()

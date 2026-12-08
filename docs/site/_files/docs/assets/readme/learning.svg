@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="370" viewBox="0 0 1280 370" role="img" aria-labelledby="title description">
+<title id="title">Project-driven skill learning and sequential benchmarks</title>
+<desc id="description">Actual project use produces reviewed evidence. One skill is benchmarked against frozen matched conditions, reviewed for an update, and its report refreshed before the next cycle. No measured improvement is assumed.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#17699E"/></marker><marker id="repair" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#A45D20"/></marker></defs>
+<rect width="1280" height="370" fill="#F7FAFC"/>
+<text x="48" y="57" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="33" font-weight="650" fill="#173C4C">Improve from evidence, one skill at a time</text>
+<text x="48" y="96" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#425D6B">/learn coordinates the cycle; /benchmark handles actual measurements.</text>
+<rect x="48" y="151" width="208" height="122" rx="8" fill="#FFFFFF" stroke="#CFDEE5"/>
+<text x="65" y="189" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" fill="#173C4C">Actual use</text>
+<text x="65" y="224" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#425D6B">Task outcomes</text>
+<text x="65" y="250" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#425D6B">Raw check evidence</text>
+<path d="M256 211 H287" fill="none" stroke="#17699E" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="292" y="151" width="208" height="122" rx="8" fill="#FFFFFF" stroke="#CFDEE5"/>
+<text x="309" y="189" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" fill="#173C4C">Review the gap</text>
+<text x="309" y="224" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#425D6B">Instruction issue?</text>
+<text x="309" y="250" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#425D6B">Preserve unknowns</text>
+<path d="M500 211 H531" fill="none" stroke="#17699E" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="536" y="151" width="208" height="122" rx="8" fill="#FFFFFF" stroke="#CFDEE5"/>
+<text x="553" y="189" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" fill="#173C4C">Benchmark</text>
+<text x="553" y="224" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#425D6B">Matched conditions</text>
+<text x="553" y="250" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#425D6B">One arm at a time</text>
+<path d="M744 211 H775" fill="none" stroke="#17699E" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="780" y="151" width="208" height="122" rx="8" fill="#FFFFFF" stroke="#CFDEE5"/>
+<text x="797" y="189" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" fill="#173C4C">Review update</text>
+<text x="797" y="224" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#425D6B">Proven improvement</text>
+<text x="797" y="250" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#425D6B">No prior regressions</text>
+<path d="M988 211 H1019" fill="none" stroke="#17699E" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1024" y="151" width="208" height="122" rx="8" fill="#FFFFFF" stroke="#CFDEE5"/>
+<text x="1041" y="189" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" fill="#173C4C">Refresh</text>
+<text x="1041" y="224" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#425D6B">Current report</text>
+<text x="1041" y="250" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#425D6B">Then the next skill</text>
+<text x="48" y="333" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#425D6B">One active learning cycle. Unexecuted work stays NOT_RUN. Private evidence stays local.</text>
+</svg>

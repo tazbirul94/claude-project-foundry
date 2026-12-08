@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start with `python3 .claude/framework/foundry.py status` for local readiness. Use `prompt list` to list prompt names; bare `prompt` now prints the everyday work prompt.
+Start with `/claude-bootstrap status` for local readiness. Use `/learn status` or `/benchmark status` for evidence. Internal helpers and prompt-generation commands are maintainer tools.
 
 - Collision or modified managed file: inspect Git diff, export edits, restore known installed bytes after review, then retry dry-run. No force flag exists.
 - Missing skill: restart a trusted Claude session at the target root; inspect `.claude/skills/*/SKILL.md` and use native component validation. Do not assume arbitrary profile folders are discovered.

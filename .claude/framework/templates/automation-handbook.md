@@ -1,5 +1,7 @@
 # Your Claude automation workspace
 
+For daily use, invoke /work, /learn, /benchmark and /foundry-update in Claude. Claude runs helpers internally; explicit configuration commands below are maintainer references.
+
 ## First run
 Inspect the native hook scripts/settings, then use the project-local helpers from this directory. They require Python 3.10+ and do not install dependencies or call models.
 

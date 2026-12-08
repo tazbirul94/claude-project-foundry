@@ -6,6 +6,9 @@ Each page is specific to the actual runtime implementation: purpose, use/non-use
 | Skill | Responsibility |
 |---|---|
 | [/claude-bootstrap](claude-bootstrap.md) | Explicit unified discovery, infrastructure setup/review and bounded improvement entry point. |
+| [/learn](learn.md) | Project feedback, sequential learning cycles and reviewed updates. |
+| [/benchmark](benchmark.md) | Actual matched skill measurements and reports. |
+| [/foundry-update](foundry-update.md) | Reviewed project-local toolkit updates. |
 | [/bugfix](bugfix.md) | Reproduce, diagnose, repair and verify a defect. |
 | [/qa](qa.md) | Acceptance/user-journey QA without application fixes. |
 | [/orchestrate](orchestrate.md) | Sequential separate-agent delivery and bounded repair. |

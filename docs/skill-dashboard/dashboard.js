@@ -211,6 +211,9 @@ add('path-hook','Hooks','Understand the credential-path guard',
  'Inspect the registered PreToolUse path guard and explain its protected paths, allowed example files and failure behavior. Identify its scope limitations from the code. Do not read credentials or change permissions.',
  'A narrow credential-path check. It is not a sandbox and does not intercept shell commands or every tool.', 'hook:protect');
 const usage={
+ 'learn':['Learn from reviewed project use','Claude manages learning records and sequential cycles internally.','Improve applicable skills from reviewed project evidence, one at a time; keep benchmark and promotion gates.'],
+ 'benchmark':['Measure a skill through Claude','Claude handles actual conditions, isolated runs and result records.','Evaluate bugfix under the active cycle and approved model/tool scope; report real results and missing evidence.'],
+ 'foundry-update':['Update the local toolkit','Claude uses the remembered reviewed source and protects local customizations.','Use the reviewed local Foundry checkout to update this toolkit, preserving local skills and ownership.'],
  'bugfix':['Diagnose and repair a defect','Reproduce broken behavior, establish cause and verify a focused repair.','Fix expired sessions returning 500 instead of 401; report reproduction, regression and before/after checks.'],
  'qa':['Assess acceptance and user journeys','Evaluate observable outcomes without repairing application code.','Validate invoice export against acceptance criteria, tenant isolation and empty/error states; report defects and coverage gaps.'],
  'orchestrate':['Coordinate sequential role agents','Use real separate agents one stage at a time, with bounded repair and human review.','Add tenant-scoped invoice CSV export in the existing API and UI; run backend, frontend, tester, QA and conditional bugfix sequentially.'],

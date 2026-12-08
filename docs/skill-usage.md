@@ -24,6 +24,9 @@ Open Claude Code at this repository's root and type `/skill-name` followed by or
 
 | Skill | Required information | Optional information | If invoked without text |
 |---|---|---|---|
+| [/learn](reference/skills/learn.md) | actual evidence before updates | skill or goal | Inspect active cycle/queue; process only eligible evidence. |
+| [/benchmark](reference/skills/benchmark.md) | actual scope/fixture/conditions before execution | status or selected skills | Recover cycle/scope or report evidence and ask which skill. |
+| [/foundry-update](reference/skills/foundry-update.md) | reviewed source before updater execution | status or update scope | Recover remembered source/ownership and preserve conflicts. |
 | [/bugfix](reference/skills/bugfix.md) | defect and expected behavior | reproduction/path evidence | Recover a concrete active defect or ask what is broken. |
 | [/qa](reference/skills/qa.md) | scope/criteria before a verdict | environment and test evidence | Recover current change or clarify scope. |
 | [/orchestrate](reference/skills/orchestrate.md) | delivery goal, criteria and real delegation | constraints and paths | Recover task and verify agent availability. |

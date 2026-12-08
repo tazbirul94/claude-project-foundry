@@ -1,118 +1,53 @@
-# Project-driven skill improvement and sequential benchmarks
+# Skill learning and benchmarking through slash commands
 
-Skills can improve from real project work without treating every failure as an instruction defect. The lifecycle is:
-
-**Use → capture evidence → review the cause → queue one skill → freeze tests → benchmark baseline/candidate → review/update or retain → refresh reports → next skill.**
-
-The existing skill lab owns comparison, promotion and rollback. The learning helper connects project observations to that lab and permits one active cycle at a time. Neither helper invokes a model automatically or claims that project use alone is a benchmark.
-
-A copyable maintenance prompt is also available with `python3 scripts/foundry.py prompt learn`. It does not start models or apply changes by itself.
-
-## Daily use: short requests stay short
-
-Use `/work` or `/orchestrate` normally. At meaningful task closure, the workflow can capture reviewed, sanitized evidence for the skills actually used. An author/observer classifies the outcome, leaving uncertain causes unknown. Do not create a large documentation pack for a tiny change or upload raw conversations.
-
-For maintenance, ask:
+Install Foundry once in the project, open Claude there, and use:
 
 ```text
-/framework-audit improvement: process the project's reviewed skill-use queue one skill at a time. Benchmark the baseline and candidate under matched conditions, retain failures, apply only reviewed eligible updates within existing authorization, and refresh the report after each cycle.
+/learn
+/learn Improve bugfix from this project's reviewed failures.
+/benchmark bugfix
+/benchmark status
 ```
 
-This is synchronous work in the existing session, not a scheduled background job. Extra model execution requires an existing approved model/tool/budget scope. Without it, prepare the candidate/evaluation plan and close blocked with NOT_RUN rather than manufacture a measured result.
+Claude handles the local helpers, records, hashes, candidate IDs and reports. You provide the outcome and any decisions the repository cannot reveal; routine use does not require Python commands or manual JSON editing.
 
-## Record a real project observation
+## Learn from real work
 
-From the application checkout:
+After meaningful `/work`, `/bugfix`, `/qa` or `/orchestrate` work, the main conversation can retain sanitized actual observations for skills used. It preserves the failure/check/review evidence and leaves unknown causes unknown. It does not invent a skill defect from every application bug or change instructions in the middle of delivery.
 
-```sh
-python3 .claude/framework/learning.py prepare --skill bugfix
+`/learn` inspects existing observations and the active cycle, then processes an eligible reviewed instruction gap. If no real evidence exists, it explains that rather than create fake examples. Use `/learn status` to inspect the queue and report without writes or model runs.
+
+The sequence is:
+
+**Actual use → reviewed evidence → one skill cycle → frozen cases → matched benchmarks → reviewed update or retention → refreshed report → next skill.**
+
+Only one cycle runs at a time. Historical observations need an explicit applicability review before use against a newer baseline. Local identities and grades remain self-reported rather than authenticated provider receipts.
+
+## Benchmark through Claude
+
+`/benchmark bugfix` recovers the active cycle, skill and concrete fixture. Claude prepares the result records, runs actually available authorized isolated evaluation, grades actual outputs against frozen assertions, imports complete results and refreshes the report. Baseline/candidate runs use separate clean copies and execute sequentially under the same actual model, fixture, context/settings/tools/permissions, cache condition, evaluator and repetitions.
+
+Use `/benchmark status` for a read-only view of current measured, invalid/stale and unexecuted evidence. With no clear execution scope, Claude shows available evidence and asks which skill/fixture to evaluate. Unknown metrics stay null; an unavailable real executor or missing provenance yields NOT_RUN/BLOCKED. No command can manufacture measurements from structural scores or expected outputs.
+
+The request reuses an existing approved model/tool/budget scope. A different provider, dependency, credentials, production access or unbounded additional cost requires a material decision. Native skill instructions are workflows for the model, not a guaranteed scheduler or permission bypass.
+
+## Reviewed updates and reports
+
+A candidate needs improved passing assertions without previously passing regressions, actual matching evidence and the existing named review/promotion authorization. `/learn` performs the eligible local update and report refresh internally when those prerequisites are met; otherwise it retains the baseline or records a concrete blocker. `/benchmark` alone does not promote instructions.
+
+There are at most two candidates per baseline. Failed/missing evidence blocks acceptance, while a blocked cycle can close with diagnostics so later work is not stuck. Source/suite/artifact changes and rollback invalidate current benchmark status; stale metrics are suppressed in the report. Missing execution is NOT_RUN, never a zero score or an invented improvement.
+
+Claude returns the outcome in plain language and a local human-review report when requested. Humans still approve merge. No automatic commit, push or deployment is introduced.
+
+## Local learning versus toolkit updates
+
+```text
+/learn Improve this project's QA skill from verified failures.
+/foundry-update
 ```
 
-Save the printed JSON under `docs/project/skill-lab/artifacts/`, then fill it from inspected evidence. The template is intentionally ungraded and cannot be recorded until complete. Do not substitute example data for actual use.
+`/learn` improves this project's skills from its evidence. `/foundry-update` updates toolkit infrastructure from the reviewed source checkout. Local skill edits remain protected: the updater reports conflicts instead of overwriting learning or fabricating ownership.
 
-| Field | Meaning |
-|---|---|
-| kind | observed for an actual project use; synthetic for fixtures, which never enter the improvement queue |
-| skill / skill_sha256 | Actual used skill and full directory digest supplied by prepare |
-| project_revision | Current Git commit or UNVERSIONED; dirty working changes require a precise diff/receipt reference in the raw evidence |
-| outcome | passed, failed, blocked or unverified; passed cannot hide failed/unrun checks |
-| category | instruction_gap only after technical review; otherwise application_defect, environment or unknown |
-| summary / reviewer | Finding-backed explanation and actual observer/reviewer attribution; not authenticated identity |
-| evidence | Reviewed local artifact paths plus exact SHA-256, under the lab artifacts directory |
-| checks | Actual argv, PASS/FAIL/NOT_RUN and consistent exit code; these entries do not execute commands |
-| metrics | Actual tokens, latency_seconds, cost_usd or null; no estimates or missing-as-zero |
+Observations and raw artifacts stay private/ignored by default and are excluded from the generated handbook. There is no automatic global skill rewrite, cross-project data collection or background schedule. Share general corrections only through a reviewed source/fork change with sanitized evidence.
 
-Use a new evidence path per real attempt. Reimporting the same record is idempotent rather than inflating usage counts.
-
-```sh
-python3 .claude/framework/learning.py record --file docs/project/skill-lab/artifacts/use.json
-python3 .claude/framework/learning.py record --file docs/project/skill-lab/artifacts/use.json --apply
-python3 .claude/framework/learning.py queue
-```
-
-Only valid observed **failed instruction_gap** records become candidates for improvement. Failure can include a demonstrated missed quality or resource-budget criterion even when application tests pass; the agreed threshold and actual measurements must be in the reviewed evidence. Application bugs, environment failures, unknown causes and synthetic fixtures remain diagnostics, not automatically blamed on the skill. Usage outcomes and costs are observations; they are not paired benchmark scores.
-
-## Begin one cycle
-
-First define/freeze concrete `evals/evals.json` cases using the [existing lab contract](skill-dashboard.md#define-and-run-an-evaluation). A missing suite blocks cycle creation. Add the demonstrated failure plus representative normal, missing-input/adversarial and holdout cases. Generic seed cases alone do not measure useful behavior.
-
-```sh
-python3 .claude/framework/learning.py begin --skill bugfix --reviewer "Actual reviewer" --reason "Reviewed failure and frozen regression coverage"
-python3 .claude/framework/learning.py begin --skill bugfix --reviewer "Actual reviewer" --reason "Reviewed failure and frozen regression coverage" --apply
-```
-
-The output supplies the cycle id and baseline/suite digests. If adding tests or other changes made the usage observation older than the current skill digest, inspect applicability and add `--allow-stale`. That records a reviewed rebase, not permission to reuse old benchmark results. Another cycle cannot start until this one closes. Run one maintenance writer; the journal is not a process lock.
-
-## Benchmark and update sequentially
-
-Use the existing commands, replacing IDs with actual output:
-
-```sh
-python3 .claude/framework/skill_lab.py propose --skill bugfix --file docs/project/skill-lab/artifacts/bugfix-candidate.md --reason "Correction grounded in the reviewed failure"
-python3 .claude/framework/skill_lab.py prepare-eval --skill bugfix --repetitions 3
-python3 .claude/framework/skill_lab.py prepare-eval --skill bugfix --candidate CANDIDATE_ID --repetitions 3
-```
-
-Run the baseline in a clean disposable copy, then the candidate in a separate clean copy, one arm/run at a time. Use the same frozen task/fixture, model, settings/context/tool/permission digest, cache condition, evaluator and repetitions. For repeated runs, record actual ordering and warm-up/cache effects; use counterbalanced order when feasible. No benchmark process is launched by preparing a template.
-
-Fill grades and hashes only from actual reviewed run artifacts. Import both complete result envelopes, compare, then inspect the diff and evidence:
-
-```sh
-python3 .claude/framework/skill_lab.py import-eval --record docs/project/skill-lab/artifacts/baseline-result.json
-python3 .claude/framework/skill_lab.py import-eval --record docs/project/skill-lab/artifacts/candidate-result.json
-python3 .claude/framework/skill_lab.py compare --candidate CANDIDATE_ID --baseline-eval BASELINE_EVAL_ID --candidate-eval CANDIDATE_EVAL_ID
-```
-
-An increased assertion pass count with no previously passing assertion regression is required; ties fail closed. The lab rejects synthetic/partial/stale results and mismatched conditions. Missing token/time data stays null; lower tokens alone cannot justify promotion. At most two candidate proposals are allowed per baseline.
-
-When the update and actual named review are authorized, preview then apply existing lab promotion. The cycle manager does not promote anything itself:
-
-```sh
-python3 .claude/framework/skill_lab.py promote --candidate CANDIDATE_ID --baseline-eval BASELINE_EVAL_ID --candidate-eval CANDIDATE_EVAL_ID --reviewer "Actual reviewer"
-python3 .claude/framework/skill_lab.py promote --candidate CANDIDATE_ID --baseline-eval BASELINE_EVAL_ID --candidate-eval CANDIDATE_EVAL_ID --reviewer "Actual reviewer" --apply
-```
-
-## Close, refresh and report before the next skill
-
-```sh
-python3 .claude/framework/learning.py close --id CYCLE_ID --decision promoted --reviewer "Actual reviewer" --reason "Reviewed matched benchmark improvement without regressions" --candidate CANDIDATE_ID --baseline-eval BASELINE_EVAL_ID --candidate-eval CANDIDATE_EVAL_ID --apply
-python3 .claude/framework/learning.py refresh
-python3 .claude/framework/learning.py report
-python3 .claude/framework/learning.py queue
-```
-
-Close previews without --apply. A promoted closure requires the matching actual promotion and revalidates the observed comparison, not merely a supplied approval string.
-
-Use retained for an unchanged baseline, supplying the pair if evaluated. Use blocked when execution is unavailable, evidence is lost or prerequisites cannot be met. Without an executed pair the result is NOT_RUN. Blocked closure records evidence problems and releases the cycle so the queue does not wedge; retained/promoted outcomes require intact use evidence. Closed observations are consumed rather than immediately requeued. New actual evidence can begin a subsequent cycle.
-
-The report shows sequential cycle decisions and revalidated paired scores/token/time deltas. If source, suite or raw benchmark evidence changed, the row becomes INVALID_OR_STALE and current metrics are suppressed. No actual observations/evaluations means no measured improvement is reported. The report is an editable local journal, not a signed attestation.
-
-## Privacy, source freshness and distribution
-
-Raw artifacts and `docs/project/skill-lab/learning/` are ignored by default in source/export/managed installs. Removal retains their ignore rules when local data remains. The handbook generator also rejects links to these private directories and excludes their contents, even if a public page accidentally references them. Do not force-add logs, private prompts, credentials or customer data. Share only explicitly reviewed sanitized results; there is no automatic cross-project collection or global learning store.
-
-Capture private observations at meaningful delivery closure. Updating a tracked dashboard, suite or skill is a subsequent maintenance change: finalize it before taking final source-bound evidence and rerun relevant checks. Do not alter instructions midway through a task and reuse an earlier receipt as current.
-
-A local promotion changes only that project's SKILL.md. Managed installations will detect the customization and refuse overwrite. For general improvements, review a change in the shared Foundry source/fork, qualify it and distribute through ordinary update PRs. Never rewrite the installer manifest to bypass ownership. Separate projects retain separate observations and baselines; incomparable project outcomes are not pooled as a single benchmark.
-
-See the [runtime learning procedure](../.claude/framework/project-learning.md), [candidate lifecycle](../.claude/framework/skill-improvement.md), [evaluation protocol](../evaluation/README.md) and [ownership guide](installation.md).
+[Daily slash workflow](everyday-work.md) · [Toolkit update and ownership](portable-toolkit.md) · [Maintainer helper reference](reference/learning-cli.md) · [Runtime learning procedure](../.claude/framework/project-learning.md)

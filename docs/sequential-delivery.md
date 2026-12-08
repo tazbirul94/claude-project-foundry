@@ -6,11 +6,7 @@ Use this opt-in workflow when you want separate agents to deliver a cross-layer 
 /orchestrate Add tenant-scoped invoice CSV export to the existing API and UI.
 ```
 
-Or print a self-contained prompt to paste into an agent-capable environment:
-
-```sh
-python3 scripts/foundry.py prompt orchestrate --task "Add tenant-scoped invoice CSV export to the API and UI"
-```
+Without installation, copy the **orchestrate** entry from the [prompt library](prompt-library.md) and change only its task line.
 
 Printing a prompt does not start agents. Native execution requires the actual available delegation tool and role definitions in a trusted Claude session. If the role definitions are not installed, the standalone prompt can use separate workers through an available delegation interface with equivalent role/scope limits. With no delegation capability, it reports BLOCKED; one session role-playing several people is not separate-agent execution.
 

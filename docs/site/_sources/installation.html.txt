@@ -1,4 +1,27 @@
-# Optional installation and ownership
+# Install once, then use slash commands
+
+Keep a separate reviewed Foundry checkout. From it, install into any existing repository or new empty project directory:
+
+```sh
+bash install.sh --target /absolute/path/to/project --apply
+```
+
+Omit --apply for a read-only preview. Python 3.10+ is the internal runtime; the wrapper and later Claude workflows invoke it. No third-party/global installation or hook registration is enabled by default.
+
+In PowerShell:
+
+```powershell
+.\install.ps1 -Target C:\projects\my-project -Apply
+```
+
+Open Claude in the application and use `/work`, `/bugfix`, `/qa`, `/orchestrate`, `/learn`, `/benchmark` and `/foundry-update`. You do not need to run helper scripts manually. [Daily command guide](everyday-work.md)
+
+Managed setup/update remembers the source checkout in the ignored ownership manifest. `/foundry-update` reads only selected metadata, verifies the reviewed source and performs the existing preview/apply workflow. Legacy or moved source paths may require one source choice. Teammates can use committed skills directly; a clone without the local manifest cannot fabricate managed update ownership.
+
+## Maintainer ownership reference
+
+The rest of this page documents installation internals and recovery for maintainers.
+
 Use the [portable toolkit quickstart](portable-toolkit.md) to add project-local skills to any new or existing repository. `python3 scripts/foundry.py setup --target PATH` previews; add `--apply` to install. Keep a separate source checkout. The full template and clean application exporter are optional alternatives with different ownership. Root .claude assets are canonical; the source template marker is not copied. Do not run this installer into the source template itself.
 
 The source distribution is a Git repository; no marketplace, package manager or external runtime dependency is needed. Use CLI flags for noninteractive and interactive-terminal use; there is no separate wizard. The default target is the current directory; prefer an explicit absolute path. Existing target directories only. Home, root, global Claude directories and symlink target ancestry are refused. No user-level installer exists.

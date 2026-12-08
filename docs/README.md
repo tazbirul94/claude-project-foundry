@@ -1,8 +1,10 @@
 # Handbook
 
-Start with the [portable toolkit guide](portable-toolkit.md) to use local skills in any new or existing repository, or use the [standalone prompt library](prompt-library.md) without installation. The [repository README](../README.md) contains quickstart commands. The [backend guide](backend-start.md) is an optional runnable learning example.
+Start with the [installation guide](installation.md) to use local skills in any new or existing repository, or use the [standalone prompt library](prompt-library.md) without installation. The [repository README](../README.md) contains quickstart commands. The [backend guide](backend-start.md) is an optional runnable learning example.
 
 For team rollout, follow the [step-by-step team guide](team-adoption.md) and [shared engineering process](team-engineering-process.md).
+
+Install once with the wrapper, then use Claude slash commands; helper files are implementation details. [Setup](installation.md)
 
 ## Everyday work
 
@@ -32,10 +34,10 @@ Connect team knowledge with the [Jira and Confluence MCP guide](atlassian-mcp.md
 
 ## Learn from project use
 
-[Project-driven skill learning](project-learning.md) connects real task evidence to one-at-a-time benchmark/update cycles and refreshed reports. Local observations are private by default and do not become benchmark scores automatically.
+`/learn` and `/benchmark` handle [project-driven skill learning](project-learning.md), connecting real task evidence to one-at-a-time benchmark/update cycles and refreshed reports. Local observations are private by default and do not become benchmark scores automatically.
 
 ## Maintain the framework
 
 [Contributing](../CONTRIBUTING.md) · [Extension guide](extending-foundry.md) · [Framework history](framework/README.md) · [Validation evidence](../reports/VALIDATION-STATUS.md) · [Skill dashboard](skill-dashboard.md)
 
-These maintenance tools are optional for someone starting a backend. They are documented here so the quickstart stays focused.
+These maintenance tools are optional for application development. They are documented here so the quickstart stays focused.

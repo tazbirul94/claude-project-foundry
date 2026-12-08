@@ -16,7 +16,10 @@ Choose the specialist below; read its SKILL.md and direct procedure, not the who
 | Review code or a change | [iteration-review](../../iteration-review/SKILL.md); no code edits unless separately requested |
 | Add behavior/boundary tests | [unit-testing](../../unit-testing/SKILL.md) or [integration-testing](../../integration-testing/SKILL.md) |
 | Show progress / checkpoint | [project-status](../../project-status/SKILL.md) / [session-handover](../../session-handover/SKILL.md) |
-| Set up/update Claude infrastructure | [claude-bootstrap](../../claude-bootstrap/SKILL.md), only when infrastructure work is requested |
+| Skill-use learning / feedback | [learn](../../learn/SKILL.md) |
+| Measured skill benchmarks / status | [benchmark](../../benchmark/SKILL.md) |
+| Update the installed toolkit | [foundry-update](../../foundry-update/SKILL.md) |
+| Set up Claude infrastructure | [claude-bootstrap](../../claude-bootstrap/SKILL.md), only when infrastructure work is requested |
 
 Respect explicit planning, review-only and status-only instructions. In read-only mode, use only the specialist inspection steps and return findings in chat: skip state/journal writes and gate execution even if its normal procedure includes them. A requested report file or explicitly requested check run authorizes that scoped output/action, not application code edits. For mixed requests, follow the dependency order and preserve the original outcome; do not turn a simple fix into architecture discovery. Clarify contradictory contracts, missing security/ownership decisions or a materially ambiguous review range before dependent actions. Never infer merge/deploy approval.
 

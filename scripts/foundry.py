@@ -2,6 +2,7 @@
 """Use Foundry locally: preview setup/update/remove, inspect readiness, or compose a task prompt."""
 import argparse
 import json
+import importlib.util
 from pathlib import Path
 import subprocess
 import sys
@@ -49,10 +50,32 @@ def prompt_library(catalog):
     return '\n\n'.join(parts) + '\n'
 
 
+def source_info(target):
+    """Expose update metadata only; never print original-file backups from the manifest."""
+    spec = importlib.util.spec_from_file_location('foundry_source_engine', BASE / 'framework.py')
+    engine = importlib.util.module_from_spec(spec);spec.loader.exec_module(engine)
+    root = engine.target_path(target)
+    path = engine.safe(root, engine.MANIFEST)
+    if path.exists():
+        data = engine.read_json(path)
+        hint = data.get('source_checkout')
+        if hint is not None and (not isinstance(hint, str) or not hint.strip()):
+            raise ValueError('invalid source checkout hint')
+        return {'distribution': 'managed', 'version': data.get('version'),
+                'source_checkout': hint, 'update_mode': 'ownership-aware update from reviewed source'}
+    marker = engine.safe(root, '.claude/framework/template.json')
+    if marker.exists():
+        mode = engine.read_json(marker).get('mode')
+        return {'distribution': mode, 'source_checkout': str(root) if mode == 'project-template' else None,
+                'update_mode': 'reviewed Git changes; do not fabricate managed ownership'}
+    return {'distribution': 'not-managed', 'source_checkout': None,
+            'update_mode': 'inspect existing assets and reconcile ownership before setup/update'}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
-    for name in ('setup', 'update', 'remove', 'doctor', 'status'):
+    for name in ('setup', 'update', 'remove', 'doctor', 'status', 'source'):
         command = commands.add_parser(name)
         command.add_argument('--target', default='.', help='existing repository or empty directory')
         if name in ('setup', 'update', 'remove'):
@@ -82,6 +105,8 @@ def main(argv=None):
             else:
                 parser.error('unknown prompt; use prompt list')
             return 0
+        if args.command == 'source':
+            print(json.dumps(source_info(args.target), indent=2));return 0
         if args.command == 'status':
             return subprocess.run([sys.executable, str(BASE / 'workspace.py'), '--root', args.target,
                                    'status'], check=False).returncode

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "browser": "Chrome/158.0.8127.108",
+  "checks": [
+    "All three SVG diagrams and the actual dashboard screenshot load with descriptive alt text",
+    "README section links resolve",
+    "Desktop README has no document overflow",
+    "Installer copy control preserves the one-time setup command",
+    "390px README and all images stay within the viewport"
+  ],
+  "exceptions": [],
+  "limits": "Local headless README rendering/interaction checks; clipboard API stubbed. Not live GitHub rendering or a full accessibility audit."
+}
