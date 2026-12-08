@@ -148,3 +148,5 @@ Normal tasks load relevant instructions, rather than the entire handbook or hist
 Foundry provides workflows and deterministic helpers; actual tool availability, permissions, project checks and human decisions still govern the work. Framework tests do not establish application correctness, and structural scores do not establish measured model quality. Productivity and token improvements require actual project evidence.
 
 [Security](SECURITY.md) · [MIT license](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Maintainer helper reference](docs/reference/helpers.md)
+
+Copyright © 2026 [Md Tazbirul Haque](https://github.com/tazbirul94). Distributed under the [MIT license](LICENSE.md).

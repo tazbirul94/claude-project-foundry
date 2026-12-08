@@ -1,5 +1,6 @@
 MIT License
 
+Copyright (c) 2026 Md Tazbirul Haque
 Copyright (c) 2026 Claude Project Foundry contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
