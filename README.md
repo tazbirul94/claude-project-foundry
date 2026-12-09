@@ -34,7 +34,7 @@ Example: `/autonomous-project implement Add integer addition. Acceptance: add(2,
 
 The agent performs actual code/setup work; a portable helper records checkpoints, checks, two-round repair limits and an exact resume command. Plan writes nothing. Resume rejects branch/source drift. Hooks remain opt-in, secrets stay out of checkpoints, and external writes require authorization.
 
-[Workflow and commands](docs/autonomous-project-workflow.md) · [Complete base capability inventory](docs/autonomous-capabilities.md)
+[Workflow and commands](docs/autonomous-project-workflow.md) · [Complete base capability inventory](docs/autonomous-capabilities.md) · [Feature branch scope](docs/autonomous-branch-scope.md)
 
 ## What you get
 

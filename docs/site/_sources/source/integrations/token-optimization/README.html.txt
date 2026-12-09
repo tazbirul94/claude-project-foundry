@@ -1,4 +1,0 @@
-# Compression experiments
-RTK and JuliusBrussee/caveman are pinned research candidates, not installed. RTK Cargo.toml describes an optional default BUSL-1.1 engine; Apache-2.0 API metadata does not establish full-binary licensing. Caveman now includes proxy/application components as well as a style skill; do not assume a prompt-only install. Setup/lifecycle and hook interactions need review.
-
-Evaluate native baseline, core, RTK-only, concise-only, selective MCP and combined arms using evaluation/README.md with approved spend and fixed model/revision/cache conditions. Preserve failed assertions, compiler errors and security diagnostics; compare raw commands directly as bypass. Reject a compression mode if correctness/evidence deteriorates even when output shrinks. All savings here: NOT_MEASURED.

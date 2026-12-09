@@ -69,3 +69,5 @@ No new hook, service, external write, dependency install or paid model call is e
 [Capability inventory](autonomous-capabilities.md) · [Skill reference](reference/skills/autonomous-project.md) · [Verification modes](verification-modes.md) · [Validation evidence](../reports/AUTONOMOUS-WORKFLOW-VALIDATION.md)
 
 Maintainer E2E smoke: `python3 scripts/check_workflow.py` runs disposable CLI fixtures under both runtime parameters without model calls. `--helper PATH` exercises an installed helper instead. These are portable helper runs, not live native skill/model sessions.
+
+[Branch scope: additions versus inherited main](autonomous-branch-scope.md)
