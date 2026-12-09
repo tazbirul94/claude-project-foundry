@@ -17,6 +17,8 @@ Start with `/work <task>` when you want Foundry to recover context and choose th
 | Significant planning alternative | [eng-planner](reference/agents/eng-planner.md) | Bounded read-only inspection; implementation stays in the main conversation. |
 | Significant diff or proposed design needs another inspection | [eng-reviewer](reference/agents/eng-reviewer.md) | Read-only findings; actual tests are run by the main conversation. |
 | Isolated task checkout or parallel sessions | [worktree](reference/skills/worktree.md) | Create/select a distinct branch and path; verify real session targeting. |
+| Existing checks need execution | [verify](reference/skills/verify.md) | Fast is partial feedback; full runs all configured gates. |
+| Failed CI run/job/log | [ci-fix](reference/skills/ci-fix.md) | Match source/environment before repair; local success is not hosted green. |
 | Concrete defect with expected behavior | [bugfix](reference/skills/bugfix.md) | Diagnose, repair and verify a focused regression. |
 | Acceptance criteria and user journeys | [qa](reference/skills/qa.md) | Independent validation; missing execution stays unverified. |
 | Separate backend/frontend/test/QA handoffs | [orchestrate](reference/skills/orchestrate.md) | Sequential agents with bounded repairs, not concurrent editing. |

@@ -60,7 +60,7 @@ def payload(profiles, hooks, tracked=None):
  for folder in ('agents','skills','framework'):
   for p in (SOURCE/'.claude'/folder).rglob('*'):
    rel=p.relative_to(SOURCE).as_posix()
-   if p.is_file() and '__pycache__' not in p.parts and not rel.startswith('.claude/framework/profiles/') and p.name not in ('template.json','config.json','automation.json','gates.json','setup-manifest.json'):
+   if p.is_file() and '__pycache__' not in p.parts and not rel.startswith('.claude/framework/profiles/') and p.name not in ('template.json','config.json','automation.json','gates.json','readiness.json','setup-manifest.json'):
     if tracked is None or rel in tracked:result[rel]=source_bytes(rel)
  result['.claude/framework/LICENSE.md']=source_bytes('LICENSE.md')
  result['.claude/framework/framework.py']=source_bytes('scripts/framework.py')
@@ -165,9 +165,9 @@ def doctor(args):
   if mode not in ('project-template','project-boilerplate') or metadata.get('version')!=VERSION:issues.append('invalid template metadata')
   required=['scripts/bootstrap.py','.claude/framework/bootstrap.py','scripts/workspace.py','.claude/framework/workspace.py','scripts/skill_lab.py','.claude/framework/skill_lab.py','.claude/framework/skill-improvement.md','.claude/framework/dashboard-assets/dashboard.css','.claude/framework/dashboard-assets/dashboard.js','scripts/docs.py','.claude/framework/docs.py','.claude/framework/docs-assets/book.css','.claude/framework/docs-assets/book.js','.claude/framework/testing.md','scripts/collaboration.py','.claude/framework/collaboration.py','.claude/framework/collaboration.md','scripts/review.py','.claude/framework/review.py','.claude/framework/review-pattern.md','.claude/framework/hooks/session_start.py','scripts/design.py','.claude/framework/design.py','.claude/framework/design-options.json','.claude/framework/design-interview.md','.claude/framework/templates/project/design.example.json','scripts/project.py','.claude/framework/project.py','scripts/framework.py','.claude/framework/framework.py','.claude/framework/config.json','.claude/framework/policy.md','.claude/framework/templates/project/adr.md']
   required += ['scripts/worktrees.py', '.claude/framework/worktrees.py']
-  required += [f'.claude/skills/{name}/SKILL.md' for name in ('worktree','learn','benchmark','foundry-update','bugfix','qa','orchestrate','work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit')]
+  required += [f'.claude/skills/{name}/SKILL.md' for name in ('verify','ci-fix','worktree','learn','benchmark','foundry-update','bugfix','qa','orchestrate','work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit')]
   required += [f'.claude/framework/templates/{name}-test-plan.md' for name in ('unit','integration','load','performance')]
-  required += [f'.claude/skills/{name}/references/workflow.md' for name in ('worktree','learn','benchmark','foundry-update','bugfix','qa','orchestrate','work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit')]
+  required += [f'.claude/skills/{name}/references/workflow.md' for name in ('verify','ci-fix','worktree','learn','benchmark','foundry-update','bugfix','qa','orchestrate','work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit')]
   required += ['.claude/framework/templates/sequential-handoff.json']
   required += ['scripts/learning.py','.claude/framework/learning.py']
   required += ['scripts/foundry.py','.claude/framework/foundry.py','.claude/framework/prompts.json']
@@ -243,6 +243,13 @@ def project_gates(root):
 def gate(args):
  root=target_path(args.target);results=[]
  gates=project_gates(root)
+ mode=getattr(args,'mode','full');selected=getattr(args,'checks',None);all_gate_names=[g['name'] for g in gates]
+ if mode=='full' and selected is not None:raise ValueError('full mode always runs every configured gate; --checks is fast-only')
+ if mode=='fast' and gates:
+  if not selected or len(set(selected))!=len(selected):raise ValueError('fast mode requires unique explicit --checks gate names')
+  unknown=set(selected)-{g['name'] for g in gates}
+  if unknown:raise ValueError('unknown gate names: '+', '.join(sorted(unknown)))
+  gates=[g for g in gates if g['name'] in selected]
  for g in gates:
   if not args.execute:results.append({'name':g['name'],'status':'NOT_RUN','argv':g['argv']});continue
   try:
@@ -251,7 +258,7 @@ def gate(args):
    print(p.stdout,end='');print(p.stderr,end='',file=sys.stderr)
   except (subprocess.TimeoutExpired,OSError) as ex:status='FAIL';code=None;print(str(ex),file=sys.stderr)
   results.append({'name':g['name'],'status':status,'exit_code':code,'blocking':g.get('blocking',True)})
- print(json.dumps({'gates':results,'status':'NOT_CONFIGURED' if not results else ('EXECUTED' if args.execute else 'PLAN')},indent=2))
+ print(json.dumps({'gates':results,'mode':mode,'omitted_checks':[name for name in all_gate_names if name not in {g['name'] for g in gates}],'completion_eligible':bool(results) and mode=='full' and args.execute and not any(x.get('blocking',True) and x['status']!='PASS' for x in results),'status':'NOT_CONFIGURED' if not results else ('EXECUTED' if args.execute else 'PLAN'),'limits':'Fast mode is partial feedback, never completion evidence. Full mode covers configured gates only; inspect meaningful test discovery and source freshness.'},indent=2))
  if not results:return 2
  return int(any(x.get('blocking',True) and x['status']!='PASS' for x in results)) if args.execute else 0
 
@@ -261,7 +268,10 @@ def main():
   s=sub.add_parser(cmd);s.add_argument('--target',default='.');s.set_defaults(func=install if cmd in ('install','update') else uninstall if cmd in ('rollback','uninstall') else doctor if cmd=='doctor' else gate)
   if cmd in ('install','update'):s.add_argument('--profiles',nargs='*',choices=PROFILES,default=None);s.add_argument('--hooks',action=argparse.BooleanOptionalAction,default=None)
   if cmd in ('install','update','rollback','uninstall'):s.add_argument('--dry-run',action='store_true')
-  if cmd=='gate':s.add_argument('--execute',action='store_true',help='execute reviewed project commands')
+  if cmd=='gate':
+   s.add_argument('--execute',action='store_true',help='execute reviewed project commands')
+   s.add_argument('--mode',choices=('fast','full'),default='full')
+   s.add_argument('--checks',nargs='+',help='explicit configured gate names; fast mode only')
  s=sub.add_parser('route');s.add_argument('intent',choices=['init','onboard','plan','design','feature','fix','review','test','security','refactor','release','status','doctor','architecture','migration','api','frontend','performance','upgrade','pr','incident','documentation','discovery']);s.add_argument('--risk',choices=['normal','high'],default='normal');s.add_argument('--small',action='store_true');s.set_defaults(func=route)
  args=p.parse_args()
  try:return args.func(args) or 0

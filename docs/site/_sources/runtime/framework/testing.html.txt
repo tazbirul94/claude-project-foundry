@@ -32,3 +32,7 @@ Define metric/units and comparable baseline/candidate conditions. Use representa
 
 ## Reference sources
 Checked 2026-12-01: [Python unittest](https://docs.python.org/3/library/unittest.html), [.NET unit-test practices](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices), [k6 thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/), [k6 load models](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/), [Python timeit](https://docs.python.org/3/library/timeit.html). These support general fixture/assertion/workload/measurement concepts; they do not prove a runner is installed or authorize running it. Version-specific syntax must match the actual project and installed versions. No load or benchmark tool was installed/executed while authoring these skills.
+
+## Fast feedback versus full gates
+
+Use verify for running existing checks, and testing specialists for authoring or investigating tests. Fast mode explicitly selects named configured gates based on inspected changes; it is partial feedback, never completion evidence. Full mode runs every configured gate and refuses a subset. Shared commands live in .claude/framework/gates.json; private additions live in .claude/framework.local.json. The helper does not infer a dependency graph or invent runner flags. Preview commands before executing within the task's authorization. Missing configuration remains NOT_CONFIGURED; source/gate changes invalidate older results. Use the existing review helper for full source-bound completion receipts.

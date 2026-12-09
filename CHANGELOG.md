@@ -1,5 +1,11 @@
 # Changelog
 
+## Faster feedback and CI repair — 2026-12-09
+
+- Added configured, read-only worktree readiness checks for tools, prerequisite paths, environment presence and local IPv4 ports.
+- Added /verify and CLI fast/full execution over existing reviewed gates; fast selections remain partial and full mode refuses subsets.
+- Added /ci-fix for source-matched CI diagnosis and bounded local repair with explicit hosted-validation gaps.
+
 ## Worktree sessions — 2026-12-09
 
 - Added /worktree to create/select linked task checkouts and verify session context for parallel feature, bugfix and modernization sessions.

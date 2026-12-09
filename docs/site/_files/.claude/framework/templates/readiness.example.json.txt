@@ -1,0 +1,7 @@
+{
+  "tools": ["python3"],
+  "files": ["pyproject.toml"],
+  "directories": [".venv"],
+  "environment": ["DATABASE_URL"],
+  "ports": [8000]
+}

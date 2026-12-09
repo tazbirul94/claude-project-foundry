@@ -11,6 +11,9 @@ This is the current capability map. Historical reports and ADRs retain the scope
 | Profile/hook selection and updates | CLI init/update with `--profiles`, `--hooks`, `--no-hooks` | Omitted update options preserve selections; explicit options change them. Tool upgrades and application updates are separate. |
 | Removal/restoration | Managed installer manifest and original-byte restoration | Modified managed paths block removal; private data and unrelated files are preserved. No force recovery. |
 | Parallel-session worktrees | `/worktree`, standalone worktrees helper, linked Git checkout verification | Tested real Git creation/reuse/collision behavior. Session switching uses host tools when available; the helper cannot change caller context. |
+| Worktree readiness | Configured tools/files/directories/environment/port checks | Read-only presence diagnostics; no .env load, installs or port reservation. |
+| Fast/full verification | /verify, CLI verify and existing gate engine | Explicit fast selections are partial; full refuses subsets and runs every configured gate. |
+| CI repair | /ci-fix and existing bugfix/review procedures | Source-matched causal diagnosis; hosted results need actual observation. |
 | Everyday task routing | `/work` and specialist skill procedures | Definitions and helper tests exist. Model selection and successful application delivery require actual task evidence. |
 | Sequential agents | `/orchestrate`, role definitions and bounded handoff procedure | Separate native roles are defined; no custom scheduler or proof of a live end-to-end agent run. |
 | Engineering and review standards | Runtime policy, profiles, test/review skills and source-bound review helper | Instructions guide behavior; actual checks and humans establish whether a change meets its requirements. |

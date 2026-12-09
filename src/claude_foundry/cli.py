@@ -23,6 +23,11 @@ def main(argv=None):
         if name == 'update':
             command.add_argument('--profiles', nargs='*')
             command.add_argument('--hooks', action=argparse.BooleanOptionalAction, default=None)
+    command = commands.add_parser('verify', help='preview or execute configured fast/full checks')
+    command.add_argument('--target', default='.')
+    command.add_argument('--mode', choices=('fast', 'full'), default='full')
+    command.add_argument('--checks', nargs='+')
+    command.add_argument('--execute', action='store_true')
     args = parser.parse_args(argv)
     runtime = Path(__file__).resolve().parent / '_payload' / 'scripts' / 'foundry.py'
     if not runtime.is_file():
@@ -62,6 +67,12 @@ def main(argv=None):
             command += ['--profiles', *args.profiles]
         if args.hooks is not None:
             command += ['--hooks' if args.hooks else '--no-hooks']
+    if args.command == 'verify':
+        command += ['--mode', args.mode]
+        if args.checks is not None:
+            command += ['--checks', *args.checks]
+        if args.execute:
+            command.append('--execute')
     if getattr(args, 'apply', False):
         command.append('--apply')
     return subprocess.run([sys.executable, str(runtime), *command], check=False).returncode

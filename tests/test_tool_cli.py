@@ -66,3 +66,9 @@ class ToolCLI(unittest.TestCase):
             run.return_value.returncode = 0
             self.assertEqual(cli.main(['update', '--profiles', 'go-echo', '--no-hooks', '--apply']), 0)
         self.assertEqual(run.call_args.args[0][-4:], ['--profiles', 'go-echo', '--no-hooks', '--apply'])
+
+    def test_verify_forwards_mode_selection_and_execution(self):
+        with patch.object(cli.subprocess, 'run') as run:
+            run.return_value.returncode = 1
+            self.assertEqual(cli.main(['verify', '--mode', 'fast', '--checks', 'unit', '--execute']), 1)
+        self.assertEqual(run.call_args.args[0][-5:], ['--mode', 'fast', '--checks', 'unit', '--execute'])

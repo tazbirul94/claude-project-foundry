@@ -53,6 +53,16 @@ def check(wheel):
         (existing/'keep.txt').write_text('keep', encoding='utf-8')
         (existing/'CLAUDE.md').write_bytes(b'# Existing instructions\n')
         run('init', '--here', '--apply', cwd=existing)
+        gates = existing/'.claude/framework/gates.json'
+        gates.write_text(json.dumps({'gates':[
+            {'name':'unit','argv':[str(python),'-c','pass']},
+            {'name':'broad','argv':[str(python),'-c','raise SystemExit(1)']}
+        ]}))
+        fast = json.loads(run('verify', '--mode', 'fast', '--checks', 'unit', '--execute', cwd=existing))
+        assert fast['omitted_checks'] == ['broad'] and not fast['completion_eligible']
+        run('verify', '--mode', 'full', '--execute', cwd=existing, expected=1)
+        readiness = existing/'.claude/framework/readiness.json'
+        readiness.write_text(json.dumps({'tools':['git'], 'files':['keep.txt']}))
         # Commit the shared toolkit: ignored ownership/local files must not cross checkouts.
         for args in (['init', '-b', 'main'], ['add', '.'],
                      ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
@@ -66,7 +76,11 @@ def check(wheel):
         assert not (checkout/'.claude/framework-manifest.json').exists()
         subprocess.run([str(python), str(checkout/'.claude/framework/worktrees.py'), 'list'],
                        cwd=checkout, capture_output=True, check=True)
+        ready = subprocess.run([str(python), str(checkout/'.claude/framework/worktrees.py'), 'ready'],
+                               cwd=checkout, capture_output=True, text=True, check=True)
+        assert json.loads(ready.stdout)['status'] == 'READY'
         run('remove', '--apply', cwd=existing)
+        assert readiness.exists(), 'user-owned readiness configuration removed'
         assert (existing/'keep.txt').read_text() == 'keep'
         assert (existing/'CLAUDE.md').read_bytes() == b'# Existing instructions\n'
         assert not (existing/'.claude/skills/work/SKILL.md').exists()
@@ -74,6 +88,7 @@ def check(wheel):
             'checks': ['console entry point', 'preview is read-only', 'profile preflight',
                        'new and existing project installation', 'profile update', 'hooks default off',
                        'modified-file protection', 'standalone worktree helper and private-file exclusion',
+                       'configured readiness and user-owned config retention', 'fast/full CLI gate execution',
                        'removal and original-byte restoration'],
             'limits': 'Local built-package behavior only; no remote Git install, native agents or model calls.'}
 

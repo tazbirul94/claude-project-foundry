@@ -14,7 +14,7 @@ Ordinary branch switching in a shared checkout, automatic integration/cleanup, c
 ```text
 /worktree Add invoice export.
 ```
-Autocomplete hint: `[task | list | enter branch/path] [base or existing branch]`. Arguments are task text, not helper CLI flags.
+Autocomplete hint: `[task | list | ready | enter branch/path] [base or existing branch]`. Arguments are task text, not helper CLI flags.
 
 **Minimal example:**
 ```text
@@ -56,6 +56,8 @@ python3 .claude/framework/worktrees.py create --branch feature/invoice-export --
 ```
 
 Global --target precedes the subcommand. Creation previews unless --apply is given. Use create --existing for an existing local branch; omit --base in that mode. Enter --path verifies a registered checkout but never switches the session. Exit 0 means the helper operation succeeded, 1 means refusal/error; neither proves native session activation or application correctness. Verify actual top-level path, branch and HEAD through the tools used for subsequent edits.
+
+Readiness is inspected by the ready subcommand against shared .claude/framework/readiness.json. It checks configured presence prerequisites and momentary local IPv4 port availability without installs, .env loading or environment-value output. Missing config/prerequisites return 2; passing configured checks return 0. Readiness is distinct from session switching and application checks.
 
 ## Failure and recovery
 Busy branch: show its path and select another branch, or explicitly reuse after confirming session ownership. Invalid/existing/nested/symlink destination: choose an unused separate path. Unborn repository: a committed base is required. Failed checkout: inspect Git's result and inventory; do not delete, prune or reset automatically. Missing tracked toolkit files or dependencies: report the setup gap; never copy ignored state or claim readiness. Native switch unavailable: provide the exact directory/new-session handoff; refused switching stays blocked.

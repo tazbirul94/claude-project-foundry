@@ -116,3 +116,51 @@ class Worktrees(unittest.TestCase):
         with self.assertRaises(ValueError):
             wt.create(unborn, 'feature/no-base', apply=True)
         self.assertFalse((self.base/'unborn.worktrees').exists())
+
+    def readiness_config(self, value):
+        path = self.repo/'.claude/framework/readiness.json'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(__import__('json').dumps(value))
+
+    def test_readiness_absent_is_not_configured_and_does_not_write(self):
+        result = wt.readiness(self.repo)
+        self.assertEqual(result['status'], 'NOT_CONFIGURED')
+        self.assertFalse((self.repo/'.claude').exists())
+
+    def test_readiness_checks_presence_without_disclosing_secret_values(self):
+        import json
+        import os
+        from unittest.mock import patch
+        (self.repo/'dependencies').mkdir()
+        self.readiness_config({'files':['file.txt'],'directories':['dependencies'],
+                               'environment':['FOUNDRY_FIXTURE_SECRET'],'tools':['git']})
+        with patch.dict(os.environ, {'FOUNDRY_FIXTURE_SECRET':'do-not-disclose'}):
+            result = wt.readiness(self.repo)
+        self.assertEqual(result['status'], 'READY')
+        self.assertNotIn('do-not-disclose', json.dumps(result))
+
+    def test_readiness_reports_missing_prerequisites(self):
+        self.readiness_config({'files':['missing.env'],'directories':['missing-deps'],
+                               'tools':['foundry-fixture-nonexistent-executable']})
+        result = wt.readiness(self.repo)
+        self.assertEqual(result['status'], 'NOT_READY')
+        self.assertTrue(all(c['status']=='MISSING_OR_UNAVAILABLE' for c in result['checks']))
+        self.assertFalse((self.repo/'missing-deps').exists())
+
+    def test_readiness_detects_an_occupied_port_without_running_a_service(self):
+        import socket
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
+            if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
+                server.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+            server.bind(('127.0.0.1', 0))
+            server.listen(1)
+            self.readiness_config({'ports':[server.getsockname()[1]]})
+            result = wt.readiness(self.repo)
+        self.assertEqual(result['status'], 'NOT_READY')
+        self.assertEqual(result['checks'][0]['kind'], 'ports')
+
+    def test_readiness_rejects_bad_schema_and_traversal(self):
+        for value in ({}, {'ports':[True]}, {'ports':[0]}, {'files':['../outside']},
+                      {'tools':['python -c evil']}, {'environment':['bad=name']}, {'extra':[]}, {'ports':[80,80]}):
+            with self.assertRaises(ValueError):
+                wt.validate_readiness(self.repo, value)

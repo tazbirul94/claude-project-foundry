@@ -52,6 +52,18 @@ claude
 
 The path above is illustrative; use the actual returned path and appropriate shell quoting. A shell `cd` alone is not proof that all conversation tools switched. Do not resume the same live conversation concurrently. Claude's native worktree and hook behavior is version/tool dependent; see [native worktrees](https://code.claude.com/docs/en/worktrees).
 
+## Check readiness before starting services
+
+```text
+/worktree ready
+```
+
+The helper inspects the current/selected checkout without executing project commands. Shared `.claude/framework/readiness.json` can declare executable names, required files/directories, environment variable names and local IPv4 ports. The [inactive example](../.claude/framework/templates/readiness.example.json) is illustrative; choose checks from your actual project. Ask `/work` to configure reviewed readiness checks when needed; ready-only requests do not create configuration.
+
+The check reports READY only when configured prerequisites pass. Missing configuration is NOT_CONFIGURED; missing prerequisites or an unavailable port produce NOT_READY. It checks dependency-directory presence, not package/version integrity, and does not load .env, read prerequisite file contents or print environment values. Variables must already be present in the helper's environment. Ports are briefly bound on 127.0.0.1 and released; this is a momentary check, not a reservation or guarantee about IPv6, containers or databases.
+
+No dependency installation, private-file copying or service startup occurs. The configuration is user-owned and retained through managed update/removal. Missing prerequisites block dependent execution, not independent code inspection. Maintainer helper: `python3 .claude/framework/worktrees.py ready`; exit 0 means configured prerequisites passed, 2 means NOT_CONFIGURED/NOT_READY, 1 means invalid input/operational error.
+
 ## What to avoid
 
 - Do not use forced checkout, auto-stash, reset, prune or branch deletion to free a busy branch.

@@ -83,6 +83,11 @@ def main(argv=None):
         if name in ('setup', 'update'):
             command.add_argument('--profiles', nargs='*', default=None)
             command.add_argument('--hooks', action=argparse.BooleanOptionalAction, default=None)
+    command = commands.add_parser('verify', help='preview or run configured fast/full gates')
+    command.add_argument('--target', default='.')
+    command.add_argument('--mode', choices=('fast', 'full'), default='full')
+    command.add_argument('--checks', nargs='+')
+    command.add_argument('--execute', action='store_true')
     command = commands.add_parser('prompt', help='print a reusable prompt; defaults to everyday work')
     command.add_argument('name', nargs='?', default='work', help='work, list, all, or a specialist name')
     command.add_argument('--task', help='fill the task verbatim; never evaluated as code')
@@ -90,6 +95,13 @@ def main(argv=None):
     command.add_argument('--constraints', help='optional compatibility, architecture or security constraints')
     args = parser.parse_args(argv)
     try:
+        if args.command == 'verify':
+            command = [sys.executable, str(BASE / 'framework.py'), 'gate', '--target', args.target, '--mode', args.mode]
+            if args.checks is not None:
+                command.extend(['--checks', *args.checks])
+            if args.execute:
+                command.append('--execute')
+            return subprocess.run(command, check=False).returncode
         if args.command == 'prompt':
             catalog = load_prompts()
             if args.name in ('list', 'all'):

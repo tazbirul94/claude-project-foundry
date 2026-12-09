@@ -14,6 +14,7 @@
 | .claude/framework/template.json | Distinguishes template mode | Present | Track; not copied into optional installs |
 | docs/project/config.json | Known product fields and extra user metadata | Created after actual initialization | Track, no credentials |
 | docs/project/design.json | Choice/confirmation/detail/schema pins | Created after actual choices | Track sanitized decisions |
+| .claude/framework/readiness.json | Shared prerequisite presence checks; no secret values | Absent until configured | Track after review; user-owned |
 | .claude/framework/gates.json | Shared reviewed project gate argv commands | Absent until configured | Track |
 | .claude/framework.local.json | Personal reviewed gate argv additions | Absent | Ignore |
 | .claude/framework-manifest.json | Original-byte backups/hash ownership | Managed CLI/source installer | Ignore; may contain sensitive original settings |

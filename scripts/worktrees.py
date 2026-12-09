@@ -3,6 +3,9 @@
 import argparse
 import json
 import os
+import re
+import shutil
+import socket
 from pathlib import Path
 import subprocess
 import sys
@@ -108,11 +111,82 @@ def create(root, branch, base=None, path=None, existing=False, apply=False):
     return result
 
 
+def relative_path(root, value):
+    if (not isinstance(value, str) or not value or '\\' in value or ':' in value
+            or Path(value).is_absolute() or '..' in Path(value).parts or value == '.'):
+        raise ValueError('readiness paths must be project-relative without traversal')
+    path = root/value
+    if any(p.is_symlink() for p in (path, *path.parents)):
+        raise ValueError('readiness path has a symlink ancestor')
+    return path
+
+
+def validate_readiness(root, value):
+    keys = {'tools', 'files', 'directories', 'environment', 'ports'}
+    if not isinstance(value, dict) or set(value)-keys:
+        raise ValueError('invalid readiness configuration keys')
+    for key, items in value.items():
+        if not isinstance(items, list) or len(items)>100:
+            raise ValueError('readiness fields must be bounded arrays')
+        if key == 'ports':
+            if any(type(x) is not int or not 1<=x<=65535 for x in items):
+                raise ValueError('ports must be integers from 1 to 65535')
+        else:
+            if any(not isinstance(x, str) or not x or len(x)>500 for x in items):
+                raise ValueError('readiness fields require nonempty strings')
+            if key in ('files', 'directories'):
+                for item in items:
+                    relative_path(root, item)
+            elif key == 'environment' and any(not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', x) for x in items):
+                raise ValueError('invalid environment variable name')
+            elif key == 'tools' and any(not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.+-]*', x) for x in items):
+                raise ValueError('tools must be executable names, not commands or paths')
+        if len(set(items)) != len(items):
+            raise ValueError('duplicate readiness check')
+    if not any(value.values()):
+        raise ValueError('at least one readiness check is required')
+    return value
+
+
+def readiness(root):
+    state = source_state(root)
+    config = relative_path(root, '.claude/framework/readiness.json')
+    result = {'status': 'NOT_CONFIGURED', 'path': str(root), 'source': state, 'checks': [],
+              'limits': 'Presence checks only; no project commands or installs. Prerequisite contents and environment values are never emitted. Environment presence uses this helper process, not automatic .env loading. Ports are momentary IPv4 loopback bind checks, not reservations. No service connectivity or application verification.'}
+    if not config.exists():
+        return result
+    if config.stat().st_size>64000:
+        raise ValueError('readiness configuration is too large')
+    value = validate_readiness(root, json.loads(config.read_text(encoding='utf-8')))
+    for kind in ('tools', 'files', 'directories', 'environment', 'ports'):
+        for item in value.get(kind, []):
+            if kind == 'tools':
+                passed = shutil.which(item) is not None
+            elif kind in ('files', 'directories'):
+                path = relative_path(root, item)
+                passed = path.is_file() if kind == 'files' else path.is_dir()
+            elif kind == 'environment':
+                passed = bool(os.environ.get(item))
+            else:
+                try:
+                    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+                        if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
+                            probe.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+                        probe.bind(('127.0.0.1', item))
+                    passed = True
+                except OSError:
+                    passed = False
+            result['checks'].append({'kind': kind, 'name': item, 'status': 'PASS' if passed else 'MISSING_OR_UNAVAILABLE'})
+    result['status'] = 'READY' if all(c['status']=='PASS' for c in result['checks']) else 'NOT_READY'
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--target', default='.', help='existing repository worktree root')
     commands = parser.add_subparsers(dest='command', required=True)
     commands.add_parser('list')
+    commands.add_parser('ready', help='inspect configured tools, local prerequisites and ports without executing commands')
     command = commands.add_parser('create')
     command.add_argument('--branch', required=True)
     command.add_argument('--base')
@@ -126,12 +200,14 @@ def main(argv=None):
         root = root_path(args.target)
         if args.command == 'list':
             result = {'status': 'INVENTORY', 'worktrees': inventory(root), 'source': source_state(root)}
+        elif args.command == 'ready':
+            result = readiness(root)
         elif args.command == 'enter':
             result = enter(root, args.path)
         else:
             result = create(root, args.branch, args.base, args.path, args.existing, args.apply)
         print(json.dumps(result, indent=2))
-        return 0
+        return 2 if result['status'] in ('NOT_CONFIGURED', 'NOT_READY') else 0
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print('ERROR: '+str(exc), file=sys.stderr)
         return 1

@@ -34,6 +34,7 @@ Status delegates to local workspace readiness and runs no application commands. 
 
 ```sh
 python3 .claude/framework/worktrees.py list
+python3 .claude/framework/worktrees.py ready
 python3 .claude/framework/worktrees.py create --branch feature/invoice-export --base main
 python3 .claude/framework/worktrees.py create --branch feature/invoice-export --base main --apply
 python3 .claude/framework/worktrees.py create --branch bugfix/auth --existing --apply
@@ -41,6 +42,12 @@ python3 .claude/framework/worktrees.py enter --path /absolute/path/to/checkout
 ```
 
 Global --target precedes the subcommand. Create previews unless --apply is given; --path overrides the sibling default. --existing requires an existing local branch not checked out elsewhere and cannot combine with --base. List/enter are read-only; enter verifies membership/branch/HEAD but cannot switch a conversation's cwd. Exit 0 means helper success, 1 means refusal/error. No fetch, stash, secret copy, install, cleanup, commit or push. See [parallel sessions](../worktrees.md).
+
+## Fast/full verification
+
+`claude-foundry verify --mode fast --checks NAME ...` previews selected named gates; append --execute for authorized execution. `claude-foundry verify --mode full` previews all configured gates and refuses --checks. --target selects another project. The installed internal foundry.py verify and framework.py gate entry points have equivalent mode/selection options. Fast reports omitted checks and never qualifies completion. [Mode semantics and exits](../verification-modes.md)
+
+Worktree readiness reads shared .claude/framework/readiness.json without running project commands. Its fields are tools/files/directories/environment string arrays and integer ports. Configured paths must stay project-relative without symlinks; no values or prerequisite file contents are emitted. Exit 2 means missing config/prerequisites; readiness is not application verification. [Readiness contract](../worktrees.md#check-readiness-before-starting-services)
 
 ## Project preparation
 ```sh

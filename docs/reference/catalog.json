@@ -653,7 +653,7 @@
       "guide": "docs/reference/skills/worktree.md",
       "invocation": "/worktree",
       "model_invocation": true,
-      "argument_hint": "[task | list | enter branch/path] [base or existing branch]",
+      "argument_hint": "[task | list | ready | enter branch/path] [base or existing branch]",
       "inputs": [
         {
           "name": "task or mode",
@@ -674,6 +674,62 @@
       "no_arguments": "Inspect current branch and worktrees. Create for a clear active task; otherwise remain read-only and ask the intended task.",
       "minimal_example": "/worktree Add invoice export.",
       "full_example": "/worktree Create bugfix/expired-session from main in a separate worktree, switch this session there and fix the 500 response. Keep my current edits untouched."
+    },
+    {
+      "name": "verify",
+      "source": ".claude/skills/verify/SKILL.md",
+      "guide": "docs/reference/skills/verify.md",
+      "invocation": "/verify",
+      "model_invocation": true,
+      "argument_hint": "[fast or full] [scope or configured check names]",
+      "inputs": [
+        {
+          "name": "mode",
+          "required": "Optional",
+          "when_omitted": "Use full mode; preview commands before executing within the task's authorization."
+        },
+        {
+          "name": "scope or check names",
+          "required": "Required for fast mode",
+          "when_omitted": "Inspect changed code and configured commands; select relevant named checks explicitly or explain missing coverage."
+        },
+        {
+          "name": "execution prerequisites",
+          "required": "Required before commands run",
+          "when_omitted": "Inspect tooling, command side effects and existing authorization; report unavailable prerequisites."
+        }
+      ],
+      "no_arguments": "Inspect current source and configured gates, then run full verification when authorized and feasible; missing configuration remains NOT_CONFIGURED.",
+      "minimal_example": "/verify",
+      "full_example": "/verify fast for the changed billing code. Use the existing unit and typecheck gates; do not repair code."
+    },
+    {
+      "name": "ci-fix",
+      "source": ".claude/skills/ci-fix/SKILL.md",
+      "guide": "docs/reference/skills/ci-fix.md",
+      "invocation": "/ci-fix",
+      "model_invocation": true,
+      "argument_hint": "[failed run/job URL or local log] [expected checks]",
+      "inputs": [
+        {
+          "name": "failed run, job or log",
+          "required": "Required for diagnosis",
+          "when_omitted": "Recover the active failure; otherwise ask for the failing run or local evidence."
+        },
+        {
+          "name": "source revision and environment",
+          "required": "Required before claiming a repair",
+          "when_omitted": "Match repository, job SHA, matrix and failing command against current source; label gaps explicitly."
+        },
+        {
+          "name": "expected behavior",
+          "required": "Required before changing checks",
+          "when_omitted": "Inspect the actual contract and CI policy; do not weaken checks to obtain green."
+        }
+      ],
+      "no_arguments": "Inspect an active supplied failure and relevant local CI configuration; otherwise ask which failing run to diagnose without starting unrelated work.",
+      "minimal_example": "/ci-fix",
+      "full_example": "/ci-fix Diagnose the failed Windows deterministic-check job from the supplied run URL. Reproduce the cause, fix minimally and report local versus hosted validation separately."
     }
   ],
   "agents": [

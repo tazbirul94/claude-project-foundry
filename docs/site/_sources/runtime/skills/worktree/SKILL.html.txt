@@ -1,7 +1,7 @@
 ---
 name: worktree
 description: "Creates or selects a linked Git worktree and binds the session to its path. Use to isolate feature, bugfix or modernization work across separate branches and sessions."
-argument-hint: "[task | list | enter branch/path] [base or existing branch]"
+argument-hint: "[task | list | ready | enter branch/path] [base or existing branch]"
 disable-model-invocation: false
 ---
 # worktree
@@ -27,7 +27,7 @@ Follow [the detailed procedure](references/workflow.md); these are its checkpoin
 
 1. Inventory source and registered worktrees; preserve dirty work and distinguish new-branch creation from existing-branch reuse.
 2. Preview the helper plan, then apply authorized creation without forcing a busy branch or copying private files.
-3. Bind subsequent operations to the verified target or hand off to a fresh session there; verify actual cwd/branch/HEAD before continuing the task.
+3. Inspect configured readiness in the target without installs or private-file copying. Bind subsequent operations to the verified target or hand off to a fresh session there; verify actual cwd/branch/HEAD before continuing the task.
 
 ## Output
 Absolute worktree path, branch/base, source-dirty warning, verified session target or explicit handoff, checks and next task action.

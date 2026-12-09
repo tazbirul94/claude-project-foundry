@@ -12,6 +12,8 @@ Each page is specific to the actual runtime implementation: purpose, use/non-use
 | [/bugfix](bugfix.md) | Reproduce, diagnose, repair and verify a defect. |
 | [/qa](qa.md) | Acceptance/user-journey QA without application fixes. |
 | [/orchestrate](orchestrate.md) | Sequential separate-agent delivery and bounded repair. |
+| [/verify](verify.md) | Run reviewed fast/full project checks with explicit coverage. |
+| [/ci-fix](ci-fix.md) | Diagnose and repair source-matched CI failures. |
 | [/worktree](worktree.md) | Create/select isolated task checkouts and verify session context. |
 | [/work](work.md) | Everyday entry point; routes a short task to an existing specialist. |
 | [/project-kickoff](project-kickoff.md) | Turn a new product description into project records, explicit design choices and the first authorized implementation slice. |

@@ -18,6 +18,8 @@ Use `/bugfix` for concrete defects, `/qa` for acceptance checks and `/orchestrat
 
 Use `/worktree <task>` for [separate branches and checkouts across parallel sessions](worktrees.md).
 
+Use `/verify` for [fast/full checks](verification-modes.md), `/worktree ready` for configured prerequisites and `/ci-fix` for [failed jobs](ci-repair.md).
+
 ## Build an application
 
 | Need | Guide |

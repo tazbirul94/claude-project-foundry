@@ -78,6 +78,9 @@ Foundry follows existing project decisions and clarifies consequential gaps befo
 |---|---|
 | Implement, refactor or understand code | `/work <task>` |
 | Isolate a task in another branch and checkout | `/worktree <task>` |
+| Check worktree prerequisites | `/worktree ready` |
+| Run fast feedback or all configured checks | `/verify fast <scope>` or `/verify full` |
+| Diagnose and repair a failed CI job | `/ci-fix <run URL or log>` |
 | Diagnose and repair a concrete defect | `/bugfix <broken behavior>` |
 | Validate acceptance criteria and user journeys | `/qa <scope>` |
 | Deliver through separate sequential agents | `/orchestrate <delivery goal>` |

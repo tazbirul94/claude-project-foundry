@@ -28,3 +28,5 @@ Use the smallest relevant test set while iterating and required project checks a
 Finish with behavior, checks/results and remaining findings. A current-source review packet is useful for substantial work; no gate or packet alone establishes semantic correctness. Save a handover when requested or needed to resume, using existing project locations.
 
 At meaningful application-task closure, use [project learning](../../../framework/project-learning.md) to capture sanitized actual observations for skills used, without extra model calls or instruction changes mid-task. Unknown/application/environment failures do not become instruction gaps automatically. Process reviewed improvement/benchmark cycles separately, one skill at a time.
+
+For a request to run existing checks use verify: fast selects inspected named gates for feedback, full runs all configured gates. Use ci-fix for an actual supplied failed job/log; missing hosted evidence is not an inferred local defect. Both preserve the current task scope.
