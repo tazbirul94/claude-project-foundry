@@ -1,5 +1,10 @@
 # Changelog
 
+## Practical usage guidance — 2026-12-09
+
+- Added best practices and concrete anti-patterns for team installation, requests, agent selection, engineering, human review and skill learning.
+- Linked the guide from the README and handbook; kept detailed guidance outside runtime context.
+
 ## Installable CLI — 2026-12-09
 
 - Added a dependency-free runtime wheel and claude-foundry command for tool-based Git installation without a manual clone.

@@ -6,6 +6,8 @@ For team rollout, follow the [step-by-step team guide](team-adoption.md) and [sh
 
 Install once with the wrapper, then use Claude slash commands; helper files are implementation details. [Setup](installation.md)
 
+[Best practices and what to avoid](best-practices/README.md) covers requests, engineering standards, review evidence, updates and learning.
+
 ## Everyday work
 
 Use `/work <task>` after setup. It recovers existing context, selects the appropriate specialist and reports actual evidence. [Short task guide](everyday-work.md) · [Copyable prompts](prompt-library.md)

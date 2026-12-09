@@ -150,6 +150,17 @@ Normal tasks load relevant instructions, rather than the entire handbook or hist
 | Resolve setup or evidence problems | [Troubleshooting](docs/troubleshooting.md) |
 | Contribute to the toolkit | [Contributing and checks](CONTRIBUTING.md) |
 
+## Best practices and common mistakes
+
+- Describe one outcome with acceptance criteria; let `/work` recover existing conventions.
+- Keep changes small, test important failure paths, and inspect current evidence before merging.
+- Use sequential agents for work that benefits from role handoffs; improve one skill at a time from reviewed failures.
+- Pin reviewed tool revisions for teams and preview project updates. Keep manifests, secrets and raw learning evidence private.
+
+Avoid broad rewrites for narrow fixes, oversized repeated prompts, bypassing ownership conflicts, and accepting unmeasured quality or token-saving claims.
+
+[Practical examples and what to avoid](docs/best-practices/README.md)
+
 ## Scope and trust
 
 Foundry provides workflows and deterministic helpers; actual tool availability, permissions, project checks and human decisions still govern the work. Framework tests do not establish application correctness, and structural scores do not establish measured model quality. Productivity and token improvements require actual project evidence.
