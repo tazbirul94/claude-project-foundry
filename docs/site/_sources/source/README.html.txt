@@ -15,9 +15,26 @@ This checkout includes shared workflows with thin native entry points:
 | Evidence-led read-only review | `/unified-review <scope>` | `$unified-review <scope>` |
 | Save state for a fresh session | `/handoff [focus]` | `$handoff [focus]` |
 
-Existing Claude commands remain available. This first pass supports these two Codex skills in the source checkout; it does not translate other agents/hooks or turn the general installer into a Codex installer.
+Existing Claude commands remain available. Managed setup and clean exports now carry three native Codex skills (autonomous-project, unified-review and handoff) plus shared project instructions. Other Claude agents/skills/hooks are not automatically translated.
 
 [Runtime scope and verification](docs/cross-runtime-workflows.md) · [Reusable onboarding prompt](docs/prompts/dual-runtime-onboarding.md)
+
+## Autonomous setup and feature delivery
+
+Use one runtime-native entry for four modes:
+
+| Mode | Claude Code | Codex |
+|---|---|---|
+| Read-only plan | `/autonomous-project plan` | `$autonomous-project plan` |
+| Prepare existing stack | `/autonomous-project setup <goal>` | `$autonomous-project setup <goal>` |
+| Deliver a task | `/autonomous-project implement <task and acceptance>` | `$autonomous-project implement <task and acceptance>` |
+| Revalidate and resume | `/autonomous-project resume <id>` | `$autonomous-project resume <id>` |
+
+Example: `/autonomous-project implement Add integer addition. Acceptance: add(2, 3) returns 5; preserve existing behavior. Use run id addition.` In Codex, start the same request with `$autonomous-project`.
+
+The agent performs actual code/setup work; a portable helper records checkpoints, checks, two-round repair limits and an exact resume command. Plan writes nothing. Resume rejects branch/source drift. Hooks remain opt-in, secrets stay out of checkpoints, and external writes require authorization.
+
+[Workflow and commands](docs/autonomous-project-workflow.md) · [Complete base capability inventory](docs/autonomous-capabilities.md)
 
 ## What you get
 

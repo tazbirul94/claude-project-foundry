@@ -62,9 +62,12 @@ def payload(profiles, hooks, tracked=None):
    rel=p.relative_to(SOURCE).as_posix()
    if p.is_file() and '__pycache__' not in p.parts and not rel.startswith('.claude/framework/profiles/') and p.name not in ('template.json','config.json','automation.json','gates.json','readiness.json','setup-manifest.json'):
     if tracked is None or rel in tracked:result[rel]=source_bytes(rel)
+ for p in (SOURCE/'.agents/skills').rglob('*'):
+  rel=p.relative_to(SOURCE).as_posix()
+  if p.is_file() and '__pycache__' not in p.parts and (tracked is None or rel in tracked):result[rel]=source_bytes(rel)
  result['.claude/framework/LICENSE.md']=source_bytes('LICENSE.md')
  result['.claude/framework/framework.py']=source_bytes('scripts/framework.py')
- for helper in ('project','design','review','collaboration','worktrees','docs','skill_lab','workspace','bootstrap','serve_docs','foundry','learning'):
+ for helper in ('project','design','review','collaboration','worktrees','workflow','docs','skill_lab','workspace','bootstrap','serve_docs','foundry','learning'):
   helper_source=SOURCE/f'scripts/{helper}.py'
   if not helper_source.is_file():raise ValueError(helper+' helper missing from source distribution')
   result[f'.claude/framework/{helper}.py']=source_bytes(f'scripts/{helper}.py')
@@ -93,6 +96,13 @@ def install(args):
   current=current[:current.index(START)]+block+current[current.index(END)+len(END):]
  else: current=current+ ('\n\n' if current else '')+block+'\n'
  desired['CLAUDE.md']=current.encode()
+ ap=safe(root,'AGENTS.md'); existing=ap.read_bytes().decode('utf-8') if ap.exists() else ''
+ agent_block=START+'\n'+(SOURCE/'templates/AGENTS.md').read_text().strip()+'\n'+END
+ if START in existing or END in existing:
+  if existing.count(START)!=1 or existing.count(END)!=1 or existing.index(END)<existing.index(START):raise ValueError('malformed managed AGENTS block')
+  existing=existing[:existing.index(START)]+agent_block+existing[existing.index(END)+len(END):]
+ else:existing+=('\n\n' if existing else '')+agent_block+'\n'
+ desired['AGENTS.md']=existing.encode()
  if args.hooks:
   sp=safe(root,'.claude/settings.json'); settings=validate_settings_subset(read_json(sp)) if sp.exists() else {}
   for event,entry in (('PreToolUse',path_guard_entry()),('SessionStart',session_start_entry())):
@@ -107,7 +117,7 @@ def install(args):
   if rec and (digest(before) if before is not None else None)!=rec['sha256']: raise ValueError('modified managed file; preserve edits before proceeding: '+rel)
   after=desired.get(rel)
   if rel not in desired: after=base64.b64decode(rec['original']) if rec['original'] is not None else None
-  if not rec and before is not None and before!=after and rel not in ('CLAUDE.md','.claude/settings.json','.gitignore'): raise ValueError('unowned file collision: '+rel)
+  if not rec and before is not None and before!=after and rel not in ('CLAUDE.md','AGENTS.md','.claude/settings.json','.gitignore'): raise ValueError('unowned file collision: '+rel)
   if rel in desired and after is not None:
    records[rel]={'original':rec['original'] if rec else (base64.b64encode(before).decode() if before is not None else None),'sha256':digest(after)}
   if before!=after: plan[rel]=(before,after)
@@ -164,10 +174,10 @@ def doctor(args):
   mode=metadata.get('mode')
   if mode not in ('project-template','project-boilerplate') or metadata.get('version')!=VERSION:issues.append('invalid template metadata')
   required=['scripts/bootstrap.py','.claude/framework/bootstrap.py','scripts/workspace.py','.claude/framework/workspace.py','scripts/skill_lab.py','.claude/framework/skill_lab.py','.claude/framework/skill-improvement.md','.claude/framework/dashboard-assets/dashboard.css','.claude/framework/dashboard-assets/dashboard.js','scripts/docs.py','.claude/framework/docs.py','.claude/framework/docs-assets/book.css','.claude/framework/docs-assets/book.js','.claude/framework/testing.md','scripts/collaboration.py','.claude/framework/collaboration.py','.claude/framework/collaboration.md','scripts/review.py','.claude/framework/review.py','.claude/framework/review-pattern.md','.claude/framework/hooks/session_start.py','scripts/design.py','.claude/framework/design.py','.claude/framework/design-options.json','.claude/framework/design-interview.md','.claude/framework/templates/project/design.example.json','scripts/project.py','.claude/framework/project.py','scripts/framework.py','.claude/framework/framework.py','.claude/framework/config.json','.claude/framework/policy.md','.claude/framework/templates/project/adr.md']
-  required += ['scripts/worktrees.py', '.claude/framework/worktrees.py']
-  required += [f'.claude/skills/{name}/SKILL.md' for name in ('unified-review','handoff','verify','ci-fix','worktree','learn','benchmark','foundry-update','bugfix','qa','orchestrate','work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit')]
+  required += ['scripts/worktrees.py', '.claude/framework/worktrees.py','scripts/workflow.py','.claude/framework/workflow.py']
+  required += [f'.claude/skills/{name}/SKILL.md' for name in ('autonomous-project','unified-review','handoff','verify','ci-fix','worktree','learn','benchmark','foundry-update','bugfix','qa','orchestrate','work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit')]
   required += [f'.claude/framework/templates/{name}-test-plan.md' for name in ('unit','integration','load','performance')]
-  required += [f'.claude/skills/{name}/references/workflow.md' for name in ('unified-review','handoff','verify','ci-fix','worktree','learn','benchmark','foundry-update','bugfix','qa','orchestrate','work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit')]
+  required += [f'.claude/skills/{name}/references/workflow.md' for name in ('autonomous-project','unified-review','handoff','verify','ci-fix','worktree','learn','benchmark','foundry-update','bugfix','qa','orchestrate','work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit')]
   required += ['.claude/framework/templates/sequential-handoff.json']
   required += ['scripts/learning.py','.claude/framework/learning.py']
   required += ['scripts/foundry.py','.claude/framework/foundry.py','.claude/framework/prompts.json']

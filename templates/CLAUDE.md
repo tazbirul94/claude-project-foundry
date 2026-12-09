@@ -8,3 +8,5 @@ Use /learn for feedback, /benchmark for measured evaluation and /foundry-update 
 Verify actual application behavior and report real commands/results, findings and limits. Never invent passing checks. Reuse existing authorization; global/destructive actions, installs, credentials, paid services and publication need authorization.
 Use /bugfix for defects, /qa for acceptance; /orchestrate for sequential agents.
 Use session-handover for a requested session switch; preserve source/evidence and next action.
+
+@AGENTS.md

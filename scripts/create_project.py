@@ -50,6 +50,7 @@ def build(name, profiles, hooks):
     claude=read('templates/CLAUDE.md').decode().replace('# Claude Project Foundry','# Application engineering instructions',1)
     claude=claude.replace('Framework build history is under docs/framework/, not project state.','Framework origin is in docs/engineering/PROVENANCE.json; this state belongs to the application.')
     files['CLAUDE.md']=claude.encode()
+    files['AGENTS.md']=read('templates/AGENTS.md')
     for doc in ('STATE.md','ROADMAP.md'):
         seed=read(f'.claude/framework/templates/project/{doc}.seed.md').decode()
         seed=seed.replace('This clone is a template','This workspace is a template')

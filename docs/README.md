@@ -12,6 +12,8 @@ Install once with the wrapper, then use Claude slash commands; helper files are 
 
 [Claude Code and Codex review/handoff](cross-runtime-workflows.md) documents the two shared source-checkout workflows and the [reusable onboarding prompt](prompts/dual-runtime-onboarding.md).
 
+[Autonomous plan/setup/implement/resume](autonomous-project-workflow.md) reuses the [complete pinned capability inventory](autonomous-capabilities.md) and existing project conventions.
+
 ## Everyday work
 
 Use `/work <task>` after setup. It recovers existing context, selects the appropriate specialist and reports actual evidence. [Short task guide](everyday-work.md) · [Copyable prompts](prompt-library.md)

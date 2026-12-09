@@ -73,6 +73,9 @@ def check(wheel):
                                  cwd=existing, capture_output=True, text=True, check=True)
         checkout = Path(json.loads(created.stdout)['path'])
         assert (checkout/'.claude/skills/worktree/SKILL.md').is_file()
+        assert (checkout/'.agents/skills/autonomous-project/SKILL.md').is_file()
+        assert (checkout/'AGENTS.md').is_file()
+        subprocess.run([str(python),str(checkout/'.claude/framework/workflow.py'),'--target',str(checkout),'plan'],capture_output=True,check=True)
         assert not (checkout/'.claude/framework-manifest.json').exists()
         subprocess.run([str(python), str(checkout/'.claude/framework/worktrees.py'), 'list'],
                        cwd=checkout, capture_output=True, check=True)
@@ -88,7 +91,7 @@ def check(wheel):
             'checks': ['console entry point', 'preview is read-only', 'profile preflight',
                        'new and existing project installation', 'profile update', 'hooks default off',
                        'modified-file protection', 'standalone worktree helper and private-file exclusion',
-                       'configured readiness and user-owned config retention', 'fast/full CLI gate execution',
+                       'configured readiness and user-owned config retention', 'fast/full CLI gate execution', 'dual-runtime autonomous workflow payload',
                        'removal and original-byte restoration'],
             'limits': 'Local built-package behavior only; no remote Git install, native agents or model calls.'}
 

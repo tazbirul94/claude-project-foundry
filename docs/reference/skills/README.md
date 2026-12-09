@@ -16,6 +16,7 @@ Each page is specific to the actual runtime implementation: purpose, use/non-use
 | [/ci-fix](ci-fix.md) | Diagnose and repair source-matched CI failures. |
 | [/unified-review](unified-review.md) | Shared Claude/Codex unified-review procedure; existing equivalents remain available. |
 | [/handoff](handoff.md) | Shared Claude/Codex handoff procedure; existing equivalents remain available. |
+| [/autonomous-project](autonomous-project.md) | Agent-led plan/setup/implement/resume with checkpoints and bounded repairs. |
 | [/worktree](worktree.md) | Create/select isolated task checkouts and verify session context. |
 | [/work](work.md) | Everyday entry point; routes a short task to an existing specialist. |
 | [/project-kickoff](project-kickoff.md) | Turn a new product description into project records, explicit design choices and the first authorized implementation slice. |

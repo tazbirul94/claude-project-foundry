@@ -49,6 +49,10 @@ Global --target precedes the subcommand. Create previews unless --apply is given
 
 Worktree readiness reads shared .claude/framework/readiness.json without running project commands. Its fields are tools/files/directories/environment string arrays and integer ports. Configured paths must stay project-relative without symlinks; no values or prerequisite file contents are emitted. Exit 2 means missing config/prerequisites; readiness is not application verification. [Readiness contract](../worktrees.md#check-readiness-before-starting-services)
 
+## Autonomous workflow checkpoints
+
+Use /autonomous-project or $autonomous-project for actual agent-led work. The portable workflow.py helper supports plan/setup/implement/resume plus checkpoint, verify, review and handoff operations. It records work; it does not implement features or execute an LLM. Plan writes nothing. Run state lives in private per-worktree Git administration. [Exact commands, stage order and limits](../autonomous-project-workflow.md)
+
 ## Project preparation
 ```sh
 python3 .claude/framework/project.py init --spec docs/project-request.json

@@ -33,7 +33,7 @@ Codex `/skills` lists skills; restart the runtime if newly added files are not v
 
 ## First-pass boundaries
 
-Codex support is limited to these two skills in this checkout. Other Foundry skills/agents remain Claude-specific. The existing managed installer, clean exporter and package are not advertised as Codex installers: they do not yet deploy `.agents/` or merge AGENTS.md in consuming projects. Existing Claude distribution can carry the new Claude entry points and common procedures through its normal payload rules. A broader dual-runtime installer requires a separate ownership-aware change.
+The autonomous-workflow extension now ships three Codex entry folders (autonomous-project, unified-review and handoff) in managed setup and clean exports, with a concise managed project AGENTS.md. Existing instructions are preserved and original bytes remain recoverable through ownership-aware removal. Other Claude skills/agents/hooks remain runtime-specific. See the [autonomous workflow](autonomous-project-workflow.md) for mode, checkpoint and installation semantics. Historical first-pass reports retain their original scope.
 
 Pre-commit review and model-driven skill evaluations remain optional follow-ups. No hook is enabled, CI/application behavior is unchanged, and no new service, library or paid call is required for this pass. Shared procedures use existing testing, bugfix, verification and review owners where relevant.
 

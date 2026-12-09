@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class PortableWorkflows(unittest.TestCase):
     def test_native_entries_have_supported_metadata_and_common_source(self):
-        for name in ('unified-review', 'handoff'):
+        for name in ('unified-review', 'handoff', 'autonomous-project'):
             shared = ROOT/f'.claude/framework/portable-workflows/{name}.md'
             self.assertTrue(shared.is_file())
             for runtime in ('.agents', '.claude'):

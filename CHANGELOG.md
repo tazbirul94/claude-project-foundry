@@ -1,5 +1,12 @@
 # Changelog
 
+## Autonomous project workflow — 2026-12-09
+
+- Added native Claude/Codex plan/setup/implement/resume entries over shared agent-led instructions and a portable checkpoint driver.
+- Added full pinned capability inventory, source/config-aware resume, private per-worktree state, explicit verification failures and two total repair rounds.
+- Extended ownership-aware setup/exports to carry three Codex skills and preserve existing AGENTS.md through a managed block; hooks remain opt-in.
+- Added disposable fixture coverage and source/native discovery limits; no implicit LLM executor or external writes.
+
 ## Shared review and handoff — 2026-12-09
 
 - Added thin Claude Code and Codex unified-review/handoff entries with one shared procedure source.

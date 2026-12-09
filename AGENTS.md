@@ -14,3 +14,5 @@ Relevant source checks:
 - `python3 .claude/framework/docs.py --check`
 
 Packaging/CLI changes also use the existing wheel build and scripts/check_package.py. Regenerate owned docs/dashboard outputs through their helpers. Clean exports require tracked source; test uncommitted additions in a disposable committed snapshot without staging the user's work. Local checks do not prove native/model behavior. No hooks, installs, credential use, remote changes, commit or push are implied by review/handoff.
+
+Use $autonomous-project (Codex) or /autonomous-project (Claude) for plan/setup/implement/resume. Load only relevant capability inventory entries. The agent performs real edits/review; workflow.py records checkpoints and reviewed check results, with two total repair rounds and strict resume validation.
