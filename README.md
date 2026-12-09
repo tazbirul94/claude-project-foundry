@@ -18,29 +18,36 @@ Claude handles internal helpers, evidence files and candidate IDs. You supply th
 
 ## Get started
 
-**Prerequisites:** Claude Code and Python 3.10+ as the internal runtime. Git is needed to clone the source; no marketplace, Node package or global Foundry installation is required.
+**Prerequisites:** Claude Code, Python 3.10+ and [uv](https://docs.astral.sh/uv/). Installing directly from GitHub also requires Git. Python remains the internal runtime; daily work uses slash commands.
 
-### 1. Install into your project
+### 1. Install the tool and initialize your project
 
-Keep the Foundry checkout separate from your application:
+No manual clone is needed:
 
 ```sh
-git clone https://github.com/tazbirul94/claude-project-foundry.git
-cd claude-project-foundry
-bash install.sh --target /absolute/path/to/your-project --apply
+uv tool install git+https://github.com/tazbirul94/claude-project-foundry.git
 ```
 
-For a new project, create its directory first and use the same installer. Omit `--apply` to preview the changes. Setup preserves unrelated work and refuses conflicting files; hooks are off by default.
+For an existing repository, run inside it:
 
-**Windows PowerShell:**
-
-```powershell
-.\install.ps1 -Target C:\projects\your-project -Apply
+```sh
+claude-foundry init --here --apply
 ```
+
+For a new project:
+
+```sh
+claude-foundry init my-project --apply
+cd my-project
+```
+
+Omit `--apply` to preview. The tool preserves unrelated work and refuses conflicting files; hooks are off by default. These commands work in PowerShell too.
 
 The installer adds local skills, agents and framework files plus a managed instruction block. It does not generate your application. Review and commit the installed project files so teammates share the same conventions; the local ownership manifest and private evidence stay ignored.
 
-[Installation, ownership and recovery](docs/installation.md)
+**Availability:** the GitHub tool-install command requires a revision containing the CLI package. This change must be pushed before the remote command can install it. No PyPI release is claimed. Teams can pin the Git URL to a reviewed commit with `@<commit>`.
+
+[Tool installation and updates](docs/installation.md) · [Source-checkout alternative](docs/portable-toolkit.md)
 
 ### 2. Open Claude in the application
 

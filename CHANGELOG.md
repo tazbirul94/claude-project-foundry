@@ -1,5 +1,11 @@
 # Changelog
 
+## Installable CLI — 2026-12-09
+
+- Added a dependency-free runtime wheel and claude-foundry command for tool-based Git installation without a manual clone.
+- Added preview-first initialization for new/existing projects and ownership-aware update/removal commands.
+- Documented tool upgrades separately from application updates; PyPI publication is not implied.
+
 ## Documentation cleanup — 2026-12-08
 
 - Removed eleven obsolete framework-construction prompts; canonical task instructions remain in .claude.

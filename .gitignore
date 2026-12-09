@@ -17,3 +17,8 @@ CLAUDE.local.md
 # Project-specific learning observations and raw evidence stay local by default.
 docs/project/skill-lab/artifacts/
 docs/project/skill-lab/learning/
+
+# Python distribution build outputs.
+build/
+dist/
+*.egg-info/

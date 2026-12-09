@@ -1,4 +1,34 @@
-# Install once, then use slash commands
+# Install the CLI, then use slash commands
+
+## Recommended: install as a tool
+
+Install [uv](https://docs.astral.sh/uv/) first. With Python 3.10+, Git and Claude Code available:
+
+```sh
+uv tool install git+https://github.com/tazbirul94/claude-project-foundry.git
+claude-foundry init --here --apply
+```
+
+Run init in your existing repository. For a new directory use `claude-foundry init my-project --apply`. Without --apply, initialization previews only and creates no directory. Git is used by the package installer; users do not maintain a separate checkout. The package bundles canonical skills, agents, profiles and helpers without third-party runtime dependencies. It does not install Claude Code.
+
+The remote command becomes available after this packaging change is pushed. This is Git-based distribution, not a published PyPI package. Pin a reviewed revision by appending `@<commit>` to the Git URL. Contributors can test unpublished code with `uv tool install .` from this source directory; avoid editable installs because the runtime is assembled at build time.
+
+### Inspect, update and remove
+
+```sh
+claude-foundry status
+claude-foundry doctor
+claude-foundry update
+claude-foundry update --apply
+claude-foundry remove
+claude-foundry remove --apply
+```
+
+These operate on the current project; use --target PATH for another project. Update and removal preview by default. First update the CLI package with `uv tool upgrade claude-project-foundry` (or reinstall a reviewed pinned Git URL), then preview/apply the project update. Modified managed files remain conflicts, including local learned skill changes; reconcile them explicitly. A tool upgrade alone does not modify applications. Keep the tool installed while projects depend on its remembered bundled source; if it moves, use the CLI update command to record the current source path. `/foundry-update` can use the trusted bundled source for the installed version, but does not upgrade the tool globally.
+
+`uv tool uninstall claude-project-foundry` removes the CLI, not installed project files. Use project removal first if desired. Neither path removes user learning evidence. A teammate's clone lacks your ignored ownership manifest and cannot claim ownership through update; installed slash commands still work.
+
+## Alternative: source-checkout installer
 
 Keep a separate reviewed Foundry checkout. From it, install into any existing repository or new empty project directory:
 

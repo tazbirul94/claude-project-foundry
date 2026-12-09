@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-project-foundry"
+version = "0.5.0"
+description = "Project-local Claude Code engineering workflows and skills"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Md Tazbirul Haque"}]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/tazbirul94/claude-project-foundry"
+
+[project.scripts]
+claude-foundry = "claude_foundry.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,7 @@
+include LICENSE.md VERSION
+recursive-include .claude/agents *.md
+recursive-include .claude/skills *
+recursive-include .claude/framework *
+recursive-include templates *
+recursive-include scripts *.py
+recursive-exclude * __pycache__ *.pyc
