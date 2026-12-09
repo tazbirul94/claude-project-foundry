@@ -10,6 +10,8 @@ Install once with the wrapper, then use Claude slash commands; helper files are 
 
 [Best practices and what to avoid](best-practices/README.md) covers requests, engineering standards, review evidence, updates and learning.
 
+[Claude Code and Codex review/handoff](cross-runtime-workflows.md) documents the two shared source-checkout workflows and the [reusable onboarding prompt](prompts/dual-runtime-onboarding.md).
+
 ## Everyday work
 
 Use `/work <task>` after setup. It recovers existing context, selects the appropriate specialist and reports actual evidence. [Short task guide](everyday-work.md) · [Copyable prompts](prompt-library.md)

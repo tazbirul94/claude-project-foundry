@@ -1,5 +1,12 @@
 # Changelog
 
+## Shared review and handoff — 2026-12-09
+
+- Added thin Claude Code and Codex unified-review/handoff entries with one shared procedure source.
+- Preserved existing review/handover names; existing session-handover now reads the common checkpoint procedure.
+- Added concise source AGENTS.md instructions and a CLAUDE.md import without settings/hook or CI changes.
+- Documented source-checkout Codex scope, inaccessible setup material and a sanitized reusable onboarding prompt.
+
 ## Faster feedback and CI repair — 2026-12-09
 
 - Added configured, read-only worktree readiness checks for tools, prerequisite paths, environment presence and local IPv4 ports.

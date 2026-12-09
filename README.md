@@ -6,6 +6,19 @@
 
 ![Foundry connects a short slash-command task with repository conventions, local skills, scoped agents and review evidence.](docs/assets/readme/overview.svg)
 
+## Claude Code and Codex: review and handoff
+
+This checkout includes shared workflows with thin native entry points:
+
+| Task | Claude Code | Codex |
+|---|---|---|
+| Evidence-led read-only review | `/unified-review <scope>` | `$unified-review <scope>` |
+| Save state for a fresh session | `/handoff [focus]` | `$handoff [focus]` |
+
+Existing Claude commands remain available. This first pass supports these two Codex skills in the source checkout; it does not translate other agents/hooks or turn the general installer into a Codex installer.
+
+[Runtime scope and verification](docs/cross-runtime-workflows.md) · [Reusable onboarding prompt](docs/prompts/dual-runtime-onboarding.md)
+
 ## What you get
 
 - **A short everyday request.** `/work` recovers relevant code, conventions, decisions and tests before choosing a workflow.

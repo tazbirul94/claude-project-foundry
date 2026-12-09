@@ -19,7 +19,7 @@ Invocation text: $ARGUMENTS
 **No arguments:** Checkpoint the current session and repository without starting new implementation.
 
 ## Workflow
-Follow [the detailed procedure](references/workflow.md).
+Follow [the common handoff procedure](../../framework/portable-workflows/handoff.md).
 
 1. Recover the actual objective and latest steering from conversation; inspect Git state and relevant project records.
 2. Save a concise handover to docs/project/HANDOVER.md, preserving unrelated existing content and clearly separating facts, assumptions and pending work.

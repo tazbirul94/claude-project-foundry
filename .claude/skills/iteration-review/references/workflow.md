@@ -1,5 +1,7 @@
 # Detailed procedure
 
+For a read-only findings pass, use the [common unified-review procedure](../../../framework/portable-workflows/unified-review.md). This iteration procedure retains ownership of explicitly requested repairs, review journals and source-bound completion receipts; do not run both as duplicate reviews.
+
 Use the input contract in SKILL.md; resolve its required information before dependent actions.
 
 Input: the resolved request: objective, acceptance criteria and local MR base/head or scoped changes. Read STATE.md, applicable project decisions and `.claude/framework/review-pattern.md`; use `.claude/framework/templates/iteration-review.md` for the detailed evidence matrix. This is Foundry's combined GSD/Superpowers/Spec Kit/OpenSpec-inspired procedure, not invocation of installed upstream tools.

@@ -730,6 +730,42 @@
       "no_arguments": "Inspect an active supplied failure and relevant local CI configuration; otherwise ask which failing run to diagnose without starting unrelated work.",
       "minimal_example": "/ci-fix",
       "full_example": "/ci-fix Diagnose the failed Windows deterministic-check job from the supplied run URL. Reproduce the cause, fix minimally and report local versus hosted validation separately."
+    },
+    {
+      "name": "unified-review",
+      "source": ".claude/skills/unified-review/SKILL.md",
+      "guide": "docs/reference/skills/unified-review.md",
+      "invocation": "/unified-review",
+      "model_invocation": true,
+      "argument_hint": "[review scope or local base/head]",
+      "inputs": [
+        {
+          "name": "scope or focus",
+          "required": "Optional",
+          "when_omitted": "Inspect current changes and the active review goal; ask for a consequential missing range or contract."
+        }
+      ],
+      "no_arguments": "Inspect current changes and the active review goal; ask for a consequential missing range or contract.",
+      "minimal_example": "/unified-review Review the current diff.",
+      "full_example": "/unified-review Review staged and unstaged changes for regressions and authorization defects. Do not edit code."
+    },
+    {
+      "name": "handoff",
+      "source": ".claude/skills/handoff/SKILL.md",
+      "guide": "docs/reference/skills/handoff.md",
+      "invocation": "/handoff",
+      "model_invocation": true,
+      "argument_hint": "[focus or next step]",
+      "inputs": [
+        {
+          "name": "scope or focus",
+          "required": "Optional",
+          "when_omitted": "Capture the current session and actual repository state without new implementation."
+        }
+      ],
+      "no_arguments": "Capture the current session and actual repository state without new implementation.",
+      "minimal_example": "/handoff",
+      "full_example": "/handoff Capture the current task, checks and next action without starting new work."
     }
   ],
   "agents": [
