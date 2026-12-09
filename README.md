@@ -45,7 +45,7 @@ Omit `--apply` to preview. The tool preserves unrelated work and refuses conflic
 
 The installer adds local skills, agents and framework files plus a managed instruction block. It does not generate your application. Review and commit the installed project files so teammates share the same conventions; the local ownership manifest and private evidence stay ignored.
 
-**Availability:** the GitHub tool-install command requires a revision containing the CLI package. This change must be pushed before the remote command can install it. No PyPI release is claimed. Teams can pin the Git URL to a reviewed commit with `@<commit>`.
+**Versioning:** install a revision containing the CLI package. Teams can pin the Git URL to a reviewed commit with `@<commit>`. No PyPI release is claimed.
 
 [Tool installation and updates](docs/installation.md) · [Source-checkout alternative](docs/portable-toolkit.md)
 
@@ -165,6 +165,6 @@ Avoid broad rewrites for narrow fixes, oversized repeated prompts, bypassing own
 
 Foundry provides workflows and deterministic helpers; actual tool availability, permissions, project checks and human decisions still govern the work. Framework tests do not establish application correctness, and structural scores do not establish measured model quality. Productivity and token improvements require actual project evidence.
 
-[Security](SECURITY.md) · [MIT license](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Maintainer helper reference](docs/reference/helpers.md)
+[Implementation status](docs/implementation-status.md) · [Security](SECURITY.md) · [MIT license](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Maintainer helper reference](docs/reference/helpers.md)
 
 Copyright © 2026 [Md Tazbirul Haque](https://github.com/tazbirul94). Distributed under the [MIT license](LICENSE.md).

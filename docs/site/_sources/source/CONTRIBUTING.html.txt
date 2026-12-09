@@ -5,6 +5,8 @@ Use a branch and scoped changes. Read CLAUDE.md and the relevant source, tests a
 
 ```sh
 python3 -m unittest discover -s tests
+python3 -m pip wheel --no-deps --wheel-dir dist .
+python3 scripts/check_package.py --wheel-dir dist
 python3 scripts/validate.py
 python3 scripts/check_docs.py
 python3 .claude/framework/skill_lab.py check
@@ -30,3 +32,5 @@ python3 .claude/framework/docs.py
 ```
 
 Run the freshness checks above after regeneration. Routine users use slash commands; these commands are for contributors.
+
+The package check installs only the built local wheel into a temporary environment and exercises console entry, initialization, profile updates, modification protection and removal. Build in an empty wheel output directory; keep build outputs out of Git. CI runs this lifecycle on each configured OS. Hosted results and native Claude behavior remain separate evidence.

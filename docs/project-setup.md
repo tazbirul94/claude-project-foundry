@@ -8,9 +8,9 @@ Start with `/work` and describe the product, users and first usable outcome. Add
 
 For an existing application, use `/codebase-onboarding`. Existing code, state and ADRs are authoritative evidence to inspect; they are not replaced with the template's construction history.
 
-## Deterministic initialization
+## Maintainer reference: deterministic initialization
 
-Prepare a JSON request **inside** the project, for example `docs/project-request.json`:
+During normal use, Claude handles these helpers through `/work` or `/project-kickoff`. For direct maintenance, prepare a JSON request **inside** the project, for example `docs/project-request.json`:
 
 ```json
 {
@@ -45,7 +45,7 @@ Exit 2 means planning records are missing/incomplete; 1 means an invalid config/
 
 ## Configure actual application checks
 
-Use `.claude/framework.local.json` (already ignored) for inspected argv commands:
+Use `.claude/framework/gates.json` for shared inspected commands and ignored `.claude/framework.local.json` for personal additions:
 
 ```json
 {

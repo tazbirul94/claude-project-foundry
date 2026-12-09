@@ -51,3 +51,18 @@ class ToolCLI(unittest.TestCase):
     def test_global_target_rejected_before_creation(self):
         with self.assertRaises(SystemExit):
             cli.main(['init', str(Path.home()), '--apply'])
+
+    def test_unknown_profile_rejected_without_new_directory(self):
+        target = self.root/'new'
+        with self.assertRaises(SystemExit):
+            cli.main(['init', str(target), '--profiles', 'typo', '--apply'])
+        self.assertFalse(target.exists())
+
+    def test_update_forwards_explicit_profile_and_hook_selection(self):
+        profiles = self.root/'_payload/.claude/framework/profiles'
+        profiles.mkdir(parents=True)
+        (profiles/'go-echo.md').write_text('profile')
+        with patch.object(cli.subprocess, 'run') as run:
+            run.return_value.returncode = 0
+            self.assertEqual(cli.main(['update', '--profiles', 'go-echo', '--no-hooks', '--apply']), 0)
+        self.assertEqual(run.call_args.args[0][-4:], ['--profiles', 'go-echo', '--no-hooks', '--apply'])

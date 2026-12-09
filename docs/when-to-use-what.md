@@ -16,6 +16,12 @@ Start with `/work <task>` when you want Foundry to recover context and choose th
 | Explicit review of the engineering template itself | [framework-audit](reference/skills/framework-audit.md) | Findings/evidence; not automatic package updates or paid benchmarks. |
 | Significant planning alternative | [eng-planner](reference/agents/eng-planner.md) | Bounded read-only inspection; implementation stays in the main conversation. |
 | Significant diff or proposed design needs another inspection | [eng-reviewer](reference/agents/eng-reviewer.md) | Read-only findings; actual tests are run by the main conversation. |
+| Concrete defect with expected behavior | [bugfix](reference/skills/bugfix.md) | Diagnose, repair and verify a focused regression. |
+| Acceptance criteria and user journeys | [qa](reference/skills/qa.md) | Independent validation; missing execution stays unverified. |
+| Separate backend/frontend/test/QA handoffs | [orchestrate](reference/skills/orchestrate.md) | Sequential agents with bounded repairs, not concurrent editing. |
+| Reviewed project-use instruction gaps | [learn](reference/skills/learn.md) | One skill improvement cycle at a time. |
+| Matched measurement | [benchmark](reference/skills/benchmark.md) | Real observations and benchmark results remain distinct. |
+| Toolkit infrastructure update | [foundry-update](reference/skills/foundry-update.md) | Ownership-aware project update; no implicit global upgrade. |
 
 ## Choose the right mechanism
 | Need | Mechanism | Foundry use |
@@ -23,10 +29,10 @@ Start with `/work <task>` when you want Foundry to recover context and choose th
 | Essential purpose/commands/boundaries in project context | CLAUDE.md | Keep short; point to selected runtime policy. |
 | Personal project notes | CLAUDE.local.md | Optional, ignored; not a place for secrets or permission bypasses. |
 | Stable path-scoped convention | rules | Optional example only; do not duplicate the whole architecture or selected validation policy. |
-| Reusable task/reference behavior | Skill | Eight native definitions; detailed human guides live here. |
-| Separate read-only planning/review responsibility | Agent | Two roles with Read/Grep/Glob and inherited model. |
+| Reusable task/reference behavior | Skill | Project-local task definitions; see the current skill reference for the complete inventory. |
+| Separate scoped responsibility | Agent | Read-only planner/reviewer plus sequential delivery roles; tool limits vary by role. |
 | Deterministic scoped file/check operation | Python helper | Preview initialization, validate choices, run reviewed gates. |
-| Native configuration/permissions/hooks | Settings | No project settings shipped by default; inherited settings still matter. |
+| Native configuration/permissions/hooks | Settings | Source/clean-export settings register two hooks; managed installation leaves hooks off unless selected. Inherited settings still matter. |
 | External tool/service access | MCP | Disabled by default; approve named integration/auth/install separately. |
 | Hook an event | Registered command hook | Optional limited path guard; not an entire security sandbox. |
 | Recover/reason across sessions | Project state, roadmap, ADRs | Evidence/revision-linked application records, not framework build history. |

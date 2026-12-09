@@ -20,10 +20,18 @@ def main(argv=None):
         command.add_argument('--target', default='.')
         if name in ('update', 'remove'):
             command.add_argument('--apply', action='store_true')
+        if name == 'update':
+            command.add_argument('--profiles', nargs='*')
+            command.add_argument('--hooks', action=argparse.BooleanOptionalAction, default=None)
     args = parser.parse_args(argv)
     runtime = Path(__file__).resolve().parent / '_payload' / 'scripts' / 'foundry.py'
     if not runtime.is_file():
         parser.error('bundled runtime missing; install the built package rather than editable mode')
+    if args.command in ('init', 'update') and args.profiles is not None:
+        available = {p.stem for p in (runtime.parents[1]/'.claude/framework/profiles').glob('*.md')}
+        unknown = set(args.profiles) - available
+        if unknown:
+            parser.error('unknown profiles: ' + ', '.join(sorted(unknown)))
     if args.command == 'init':
         if bool(args.path) == args.here:
             parser.error('choose a project path or --here')
@@ -42,14 +50,18 @@ def main(argv=None):
             if not args.apply:
                 print(f'Preview only: would create {target} and install Foundry (hooks off by default). Repeat with --apply.')
                 return 0
-            target.mkdir(parents=True)
+            try:
+                target.mkdir(parents=True)
+            except OSError as exc:
+                parser.error('cannot create project directory: ' + str(exc))
         command = ['setup', '--target', str(target)]
+    else:
+        command = [args.command, '--target', args.target]
+    if args.command in ('init', 'update'):
         if args.profiles is not None:
             command += ['--profiles', *args.profiles]
         if args.hooks is not None:
             command += ['--hooks' if args.hooks else '--no-hooks']
-    else:
-        command = [args.command, '--target', args.target]
     if getattr(args, 'apply', False):
         command.append('--apply')
     return subprocess.run([sys.executable, str(runtime), *command], check=False).returncode

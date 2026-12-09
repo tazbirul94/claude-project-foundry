@@ -1,0 +1,2843 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "source_base": "6f5bdd532f1aa25f59613300b284fe99c06294f5",
+  "source_state": "working tree with audit fixes; hashes bind individual Markdown inputs",
+  "method": "Read every Git-visible Markdown file; inventory scope and unfinished-work markers. Source/command semantic cross-checks are recorded in the audit report. A marker is not automatically a missing feature.",
+  "excluded": [
+    "ignored files and build outputs",
+    "audit report itself to avoid self-referential hashes"
+  ],
+  "files_scanned": 335,
+  "scopes": {
+    "runtime-instructions": 109,
+    "intentional-template": 23,
+    "current-guide-or-reference": 108,
+    "historical-or-research": 58,
+    "teaching-example": 5,
+    "archived-source-evidence": 32
+  },
+  "files": [
+    {
+      "path": ".claude/agents/eng-backend.md",
+      "sha256": "d068908a9fdc35d69379126e3154c5a5d757ce280d6f5cd36b4126f2a160b46d",
+      "bytes": 1834,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/agents/eng-bugfix.md",
+      "sha256": "619d16d58da984e99de9206370ff49897183b2e31a3886ee4274d87d22b89413",
+      "bytes": 1817,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/agents/eng-frontend.md",
+      "sha256": "d0d3690ad510543ea579c514e4d92a305d620279f5076f30d852a5f436300911",
+      "bytes": 1839,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/agents/eng-planner.md",
+      "sha256": "18b09ab6cd67226a0a60f5b951e239e34be067cafc7851a3c5231c224f3f8860",
+      "bytes": 1043,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/agents/eng-qa.md",
+      "sha256": "b97dcebf6635b89c13cdefbcb6eb795a451de74dd08b2a9c706b03a647f98db5",
+      "bytes": 2118,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/agents/eng-reviewer.md",
+      "sha256": "19e140cc16b6fb5c3c8faa117b599dcfac4bc76262fdc8d96e61ca46869bdcf2",
+      "bytes": 1479,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/agents/eng-tester.md",
+      "sha256": "00a20c874456dac73727e0d4dfeaf1b43f5f63512c8f3ccb6e6c1e5a87af5040",
+      "bytes": 1830,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/collaboration.md",
+      "sha256": "e473eaddecf7705c6ddcedaf0c84a7528ed714f7e5c1ad75953cdc12b4cdda20",
+      "bytes": 8246,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/decision-records.md",
+      "sha256": "0f319af08145ea81e4c9b236355e412fe632c6ea30614fa452a93120e5bf8cf6",
+      "bytes": 3436,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/design-interview.md",
+      "sha256": "c57e746496d92288d19e3c7adef1ee5427c21c22993f4cb538aecddeb58d2c27",
+      "bytes": 3928,
+      "scope": "runtime-instructions",
+      "markers": [
+        {
+          "line": 9,
+          "text": "6. Validation choices include request+domain, request-only, domain-only or no generated application validation. Preserve the chosen scope and report omissions; never silently disable authentication, authorization, parsing safety or existing"
+        }
+      ]
+    },
+    {
+      "path": ".claude/framework/policy.md",
+      "sha256": "ea9883a0fc35005a58ba31791c712f2b9a5750ab38eff8c931c751373111b0fc",
+      "bytes": 4338,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/profiles/aspnet-core.md",
+      "sha256": "02693c842c5be9f9e9265975bf6caae9bb82b3c96aca0c89a512f01e226dcb5d",
+      "bytes": 780,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/profiles/database.md",
+      "sha256": "dd876edbcad47b785efc09d4d54d0b3d161e9c558a75c8bc78d1f1ac29abd679",
+      "bytes": 1230,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/profiles/dotnet-angular.md",
+      "sha256": "45122be9c7ffb7d2120a11f8e6a0e84019f1c5ae734526962dc773b5cd890f47",
+      "bytes": 1383,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/profiles/go-echo.md",
+      "sha256": "d49bb6e3e72efab0f7e546a4107d41d9bb85360ee9a06e7ca140a4dddf2aa154",
+      "bytes": 754,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/profiles/go-vue.md",
+      "sha256": "6bbe3585d9f3979d9de3c9a42f3dec7c50fa15b47d0296555c8ba50244ceeb10",
+      "bytes": 1279,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/profiles/java-spring.md",
+      "sha256": "97827d59d6228f09184fbc59aa6eb45d6e91e023501b8c21c24a92edc189a2e1",
+      "bytes": 1096,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/profiles/messaging.md",
+      "sha256": "e71241848b727fc7951979f2249825bb43ecd62490890d1caa1b023bc779fb9d",
+      "bytes": 1176,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/profiles/node-typescript.md",
+      "sha256": "af263b369b956b94d4c360a43fb3b9e02ecaa3a93111268d35da29c575928caa",
+      "bytes": 1066,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/profiles/nuxt.md",
+      "sha256": "988b19c30b25743fb29e085fd81e40c1b77eba1501c888fff30b1d34bfdddcf6",
+      "bytes": 1041,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/profiles/platform.md",
+      "sha256": "aab3cd3edb84414125433ba85cf027ed2826bcd7f630ba7ff158a02bb4cd3ee8",
+      "bytes": 1242,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/profiles/python-fastapi.md",
+      "sha256": "45603e1c7b408e1cfaf81e691f17973d3d8bc662899278a4adfadc769dd3f939",
+      "bytes": 1075,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/profiles/react-next.md",
+      "sha256": "8680fcd3c225d9015b9a61cd62fb7c58393d0f3eaa612146927b3ce7dbf45e20",
+      "bytes": 1065,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/project-learning.md",
+      "sha256": "9937a004b5e2a825ea3f27f840a894bd7e8b75540251f6f6ea3834896b6c9abf",
+      "bytes": 6350,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/review-pattern.md",
+      "sha256": "a1968a27f0ddc5fb1016ef5eb2837107f9d6952213595ee0779cc7e97446394b",
+      "bytes": 7806,
+      "scope": "runtime-instructions",
+      "markers": [
+        {
+          "line": 14,
+          "text": "- Is the implementation substantive, rather than a placeholder, dead code or unconditional success?"
+        }
+      ]
+    },
+    {
+      "path": ".claude/framework/skill-improvement.md",
+      "sha256": "64095a9d4a7bd907fc0760a4d119b5eaad0717ce0afe35b04b9252aa773c50a6",
+      "bytes": 5974,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/adr/concurrency.md",
+      "sha256": "d646838937d8ee890e28d422ff8b49d2c7ea937aee90e3053d4f7c0f47e83251",
+      "bytes": 3555,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/adr/contract-evolution.md",
+      "sha256": "36e9a669662f1d0128697003b6baa92acb18b1356e6cdd7acc42b5a4770e9619",
+      "bytes": 2192,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/adr/delivery-recovery.md",
+      "sha256": "7013aa5b75bfd0c0f60dc12836fd1d67099c78dda6b9d53f96fa578fb175d874",
+      "bytes": 3000,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/adr/idempotency.md",
+      "sha256": "54ed46e29ad0e1fe4cc570ec39a4f2773191cb4eb9edc21cca4bdd943dc27f21",
+      "bytes": 3565,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/adr/trust-boundaries.md",
+      "sha256": "6c2092af387d270c01aaf6e1481ac25eb5dc8f5fd6b1834955f259572c1f24dd",
+      "bytes": 2461,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/automation-handbook.md",
+      "sha256": "7db85c0c6f2bb724894d1d533768cd7d5cb4f03742ac7bd4519f13a51ed74748",
+      "bytes": 5333,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/conflict-resolution.md",
+      "sha256": "fa691ca8f00edd0890ddcd58ab15006cbea3a9f8afa5a6ae9a3417925103dc5a",
+      "bytes": 965,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/documentation-guide.md",
+      "sha256": "6c1172f71600463bdb682c6f1ca99da37fe5592d7c3845a5faa1bf8a27936435",
+      "bytes": 2791,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/integration-test-plan.md",
+      "sha256": "bdeb29bf4cdb1032dee806cc93ae78d00939ecd06a58ab2aef8177122f558661",
+      "bytes": 733,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/iteration-review.md",
+      "sha256": "d49bba99df35903abf2e82208023e9ca3c0b2f0b25b50048f59aaf60dac89e6e",
+      "bytes": 2009,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/load-test-plan.md",
+      "sha256": "447bfd5fff3fde27a2ea0b76d936912bd0f7a778e711e5b27fbd39d6a84c4047",
+      "bytes": 1008,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/n8n-integration-plan.md",
+      "sha256": "d62e37368cf477161c7498f817c5f6d8d4a91b9199ff9377ced24d8f2b6735b6",
+      "bytes": 1582,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/performance-test-plan.md",
+      "sha256": "affeb4328591c86a33bb7526851fd395318fe881bfbeca3a1fdb2d6953e19c21",
+      "bytes": 866,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/project/ROADMAP.md.seed.md",
+      "sha256": "4c4e3bc7395106dafc6e881630b3a0dd03e8f23082b29c25e8b296e41cdf3cbc",
+      "bytes": 575,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/project/STATE.md.seed.md",
+      "sha256": "1466214de6fb48beab07b2e0b7643b8cf375cf676f2cb9c20e5793ac92039348",
+      "bytes": 657,
+      "scope": "intentional-template",
+      "markers": [
+        {
+          "line": 5,
+          "text": "Architecture, design principles and project ADRs: not yet chosen; project-kickoff records them under docs/project/."
+        },
+        {
+          "line": 6,
+          "text": "Application source and project tests: not yet created; no application checks have passed."
+        }
+      ]
+    },
+    {
+      "path": ".claude/framework/templates/project/adr.md",
+      "sha256": "2de54239f7098503ba25429471f1a452466c94db6899eaea75a632a608208c21",
+      "bytes": 1706,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/project/brief.md",
+      "sha256": "7f37acb9f0e4551d19687aa6edeb520d7df24fd884d9166202a02e180e116023",
+      "bytes": 324,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/project/state.md",
+      "sha256": "ea6e81b913eb132ba755f392885abf89885766ba0009e6e1df24003dcc4913bc",
+      "bytes": 258,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/templates/unit-test-plan.md",
+      "sha256": "3eab3a19be07a1e21626941e8e04ec812a196a75d697c392c3990f00b69bc764",
+      "bytes": 666,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/testing.md",
+      "sha256": "2fec2e5e332ec3e25aadd39ec45f66362c63b60ec7ed835458ed12a16bd6a37a",
+      "bytes": 6988,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/api.md",
+      "sha256": "959868947b48b327f7c9c53b35b167e288d27b15856aef09d9d6de14937b5d09",
+      "bytes": 974,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/architecture.md",
+      "sha256": "6b864abbd169f7c0e1924c092261d5e89b2d90e29593a54004d1ce0bc1584525",
+      "bytes": 969,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/design.md",
+      "sha256": "d278922a1554123b4f8bc45e042a7833090866f54c83ded7c803e1d0a93e67e6",
+      "bytes": 956,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/discovery.md",
+      "sha256": "dfcba9dac4ad9d1bd91425ddd7fee2de7c233a20c560e16b66b5bfe13511f485",
+      "bytes": 946,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/doctor.md",
+      "sha256": "d3e14e89d8759616f7b7d703d26631f1cc3b75e45f3b3f4451eafb0553bc15d9",
+      "bytes": 989,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/documentation.md",
+      "sha256": "0c5cd425259dbf09da5f88a9e2357250b28aea02537bdfcea1e2f9b14ab1a46a",
+      "bytes": 975,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/feature.md",
+      "sha256": "d35d8a67e979e44d866c9ee682a716e333b03ef39a67062dd159c5f2dd760975",
+      "bytes": 977,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/fix.md",
+      "sha256": "5c11e8507f2a6784d8853d7f2707f991dd903ee744f912619d25f4b22915a636",
+      "bytes": 969,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/frontend.md",
+      "sha256": "cf7dceff72e077b2e894d9a517b866a4630c42f9450f6d57366ee4be1b09cd1d",
+      "bytes": 959,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/incident.md",
+      "sha256": "8dbb9a64f4a4a3d5b159f7514403f6409785e7f8c954d4470254cd59659088a7",
+      "bytes": 974,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/init.md",
+      "sha256": "f0daffb666f01ba4b88817239f9bb30e071fc86188730c853049ec7147d4276b",
+      "bytes": 1815,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/migration.md",
+      "sha256": "8477b586c9a56e53794aeb5308d4c79f5262803755643768cdc795d8eb16c7b6",
+      "bytes": 1011,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/onboard.md",
+      "sha256": "95d580836150b32a6b4eab227df8010533afec84d900ca438e7ee12221b60cad",
+      "bytes": 979,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/performance.md",
+      "sha256": "84d7af2a1b32b79eaf65e22dedf5e95c63dfcb0bb2c640eea4b1fe13ad688926",
+      "bytes": 1266,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/plan.md",
+      "sha256": "0550f2933a7d655df9060bb196b31b426978a13f1877611b989781b2e52ab3f8",
+      "bytes": 942,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/pr.md",
+      "sha256": "d33c090d29e99e617b2956b92c5a593e0905c3102b3e1c32c4e34265390d1e31",
+      "bytes": 1263,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/refactor.md",
+      "sha256": "ee9ee35621b3859d82ba69445c70c5dac4452bbc0a20833984eb577c42bc0a2c",
+      "bytes": 962,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/release.md",
+      "sha256": "2e1a6b429b4771f616d994a8a9dbf6d0f53d698dcc35f537b5b9194ce0e73667",
+      "bytes": 1027,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/review.md",
+      "sha256": "6d681159e3fcb5f4ddedf499ba92988efa4b0780f579239243adcab2a7874ea8",
+      "bytes": 1277,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/security.md",
+      "sha256": "d2c40f56190bbfdff033d0db1507744fd219ef5f322c54b2b342d7f048068f7a",
+      "bytes": 1297,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/status.md",
+      "sha256": "72d153fc475f3399860cadc49561d926d595af839938d844f418942337815085",
+      "bytes": 940,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/test.md",
+      "sha256": "73f1a150cbab922d5763586c36ecec26beae16f9ae9d28a26b193495a85db9e5",
+      "bytes": 1240,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/framework/workflows/upgrade.md",
+      "sha256": "4115814153726bf77ddc7a72ca06117224d81e340494aa3abe10c7a35e0e354c",
+      "bytes": 990,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/architecture-design/SKILL.md",
+      "sha256": "5763a327ed7c55bc3b89da2e640a3a3fe84abfb681017d1746eaf5ce49310776",
+      "bytes": 3129,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/architecture-design/references/workflow.md",
+      "sha256": "19c7800ed9325705c80092cad9325197cba92fb0267eb19d65dc7d55b5c59de1",
+      "bytes": 1921,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/backend-scaffold/SKILL.md",
+      "sha256": "3771d109cbde74841c6f2ddd19d11f9149029c14a55d081d7512c0a300628002",
+      "bytes": 2900,
+      "scope": "runtime-instructions",
+      "markers": [
+        {
+          "line": 31,
+          "text": "3. Run authorized builds/tests, record omitted/deferred checks, seek significant-change review and update setup/state."
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/backend-scaffold/references/workflow.md",
+      "sha256": "a34019e82c1090945bc36d6c78e35613512c87b8be21d07f78cb3fde781a00a4",
+      "bytes": 2864,
+      "scope": "runtime-instructions",
+      "markers": [
+        {
+          "line": 9,
+          "text": "Generate the smallest usable slice in the agreed structure, with contracts, persistence boundaries and failure handling as applicable. Implement only selected CQRS/event/saga mechanisms, including real compensation/idempotency/retry semanti"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/benchmark/SKILL.md",
+      "sha256": "f554194e764c81d4c756833de8ea005fdfc1da381d3c33285fdb4c81d32c6936",
+      "bytes": 2467,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/benchmark/references/workflow.md",
+      "sha256": "6a5bf7b1b7dae519d18d8fcd999a334ae9738302dd030bc388bd0e7938a1975e",
+      "bytes": 3064,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/bugfix/SKILL.md",
+      "sha256": "7cc70b78087ad31c5115b8b2d1276613f4f944596ebb184423866e83bd264713",
+      "bytes": 2321,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/bugfix/references/workflow.md",
+      "sha256": "40452188ff824a479366995c144a22fb406db7f3f7917a5511d372727b90d424",
+      "bytes": 2199,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/claude-bootstrap/CHANGELOG.md",
+      "sha256": "f3d49a494f8cd3c499ab3f5b92253b94143720eb5228ad2e91dda9c42b0afc73",
+      "bytes": 570,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/claude-bootstrap/README.md",
+      "sha256": "38fe99ee5e1ad2c1d50e9ad4681d5a4066f5a2b93a69121d952b03b28f03ae1d",
+      "bytes": 908,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/claude-bootstrap/SKILL.md",
+      "sha256": "5386b007693d14f5fbe75de814da1186f1c2f100453b4fa094d2338c8b1c1036",
+      "bytes": 3773,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/claude-bootstrap/references/architecture.md",
+      "sha256": "e709012b67d87b19ba1b821decadb268fa107fd0d31bac9c721349fe00565c45",
+      "bytes": 1463,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/claude-bootstrap/references/discovery.md",
+      "sha256": "a064ffd2eb14f2a923179b945cf0d9247feb14c6d2ae08981bb605a60542b2c8",
+      "bytes": 1070,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/claude-bootstrap/references/evaluation-policy.md",
+      "sha256": "ba58b18db264f8dbac7e450790af472db0de5bc656b55da972d4f90371950698",
+      "bytes": 1312,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/claude-bootstrap/references/gsd-integration.md",
+      "sha256": "326906cab23ef8cdcd4d261a82a5369ec1ab1602929d53acee148bc1825a7b87",
+      "bytes": 1086,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/claude-bootstrap/references/learning-workflow.md",
+      "sha256": "f21cf4b6633675931327d049ea1cfc5e3ef04b15d543e2663bb2cf0b115d9338",
+      "bytes": 1807,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/claude-bootstrap/references/maintenance-policy.md",
+      "sha256": "c6728f30bd63a2e8918568542d3c0614c0ad805cee0c130743431ee5292a7b4d",
+      "bytes": 1316,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/claude-bootstrap/references/review-workflow.md",
+      "sha256": "36f1f9a13a4728b994dc383166b545f23768a7d552fb50f4319a752280af9947",
+      "bytes": 1917,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/claude-bootstrap/references/security-policy.md",
+      "sha256": "be46936c440517cf3f7d6c0a541700bbc92bc28dcde5983d38f96fc8b4cbd9e6",
+      "bytes": 1228,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/claude-bootstrap/references/superpowers-integration.md",
+      "sha256": "16fcf73eeaf6def6c5b70a468551731aff00f69dc50f74b32cc47e8277e31648",
+      "bytes": 1038,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/claude-bootstrap/references/workflow.md",
+      "sha256": "701892e7d9a222079c0547790d5c7e718af68131773f0f3bb2a8cf31e7963a55",
+      "bytes": 5077,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/codebase-onboarding/SKILL.md",
+      "sha256": "eb1ca039a0fb65b434f3fc1e7b97abc0ec7b4080198473300e1983f2c7b52612",
+      "bytes": 2471,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/codebase-onboarding/references/workflow.md",
+      "sha256": "80d88f253ddcf2ba4df0a66de19432fcf0cc4d5c49b6e392f46b360e25a2c95f",
+      "bytes": 1237,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/design-interview/SKILL.md",
+      "sha256": "e895fc838d46b9d90360d8a5753b85bef5c8ae4da45678151f84fdf51b95eb86",
+      "bytes": 2716,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/design-interview/references/workflow.md",
+      "sha256": "a72422f30713381537759bca71814e93f576545c7836d61c4d35a0a4fe39ffe4",
+      "bytes": 3554,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/foundry-update/SKILL.md",
+      "sha256": "0e2532cb9cdfc3a8767814f666fb32776fbb3f46fe9992b7ad180dd2cead4f7b",
+      "bytes": 2410,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/foundry-update/references/workflow.md",
+      "sha256": "3d2a329d509ec00bf79b0b8c8846f208682f3fb1ac0bc9a71c8f09c39292cda0",
+      "bytes": 2865,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/framework-audit/SKILL.md",
+      "sha256": "bfd16cbf3f908ddd1c87a59fa1a20172671822b7021e0b8aefcaf0f9a2e92d6a",
+      "bytes": 2368,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/framework-audit/references/workflow.md",
+      "sha256": "aca6704bbd86b49426059700127ebf257892aa7859c27d74629c92ac940872e4",
+      "bytes": 1704,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/implement-change/SKILL.md",
+      "sha256": "998aa317188b232eae4b41e7431e152d7be67e0cbe30741e59a3824c04449f1a",
+      "bytes": 2550,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/implement-change/references/workflow.md",
+      "sha256": "6b9c2a13dacf9c70b96caf55a842814426c0a05e8abddcf9cc897a50d407897e",
+      "bytes": 2889,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/integration-testing/SKILL.md",
+      "sha256": "59577ceff8eba1af9374165a75ffaf7a40fabedca8bd6ebf592d51c9cb57f122",
+      "bytes": 2998,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/integration-testing/references/workflow.md",
+      "sha256": "97b3f54dc8ba4ab824f3fb547f28b5e658782da45b4590bc186afbb432a81531",
+      "bytes": 2698,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/iteration-review/SKILL.md",
+      "sha256": "388319c218178cc2922f3138ca58f6e7b1a820013f2b8d37450687cf49562810",
+      "bytes": 3450,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/iteration-review/references/workflow.md",
+      "sha256": "94dbc31b4f60967542490be060e5e6f05f68e5938512d8a884fac200ac9d861e",
+      "bytes": 3524,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/learn/SKILL.md",
+      "sha256": "c03dfbb3a0f3b026c768cee5b29204cb0371e760f862ccf93e7f65b759dcca76",
+      "bytes": 2449,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/learn/references/workflow.md",
+      "sha256": "7e4ff1088321875a804395e486515dff7a656cdcb764efb4f4a2c22e49089b61",
+      "bytes": 2974,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/load-testing/SKILL.md",
+      "sha256": "3be21161870f2fbc9c51fdb5468532822b09a712a487573bc57362cda84c6df5",
+      "bytes": 3105,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/load-testing/references/workflow.md",
+      "sha256": "acc9074b9bcba6ef4c317a82b075d311076bc8410e3f0f2f89b4fa52253c24a8",
+      "bytes": 2821,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/n8n-workflow-integration/SKILL.md",
+      "sha256": "770e86693ae225cc6f2f21674a13a2ed09cee38b6def4759576314460c009384",
+      "bytes": 3820,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/n8n-workflow-integration/references/workflow.md",
+      "sha256": "a2e7dbeff157b18a0726a4a9b3e06ff0e025660fe0a4f3906e5876df83666dce",
+      "bytes": 8515,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/orchestrate/SKILL.md",
+      "sha256": "14caadefb6212e0859d88575e5360510b8b7a98084f7d811b684c3156997f5dd",
+      "bytes": 2694,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/orchestrate/references/workflow.md",
+      "sha256": "183513bb4225eefa558e388722b1db0aa667e5232cb61c9f3d536e83fdc5882d",
+      "bytes": 5451,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/performance-testing/SKILL.md",
+      "sha256": "b20f18b1513bf1423033d2e1876ddf2fbab866f96ae208f62b50b38433a58a98",
+      "bytes": 3139,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/performance-testing/references/workflow.md",
+      "sha256": "b8c13335d4f0048a7d28f319e23f555c92fbb0bc522435aa79c2f45775b5ee95",
+      "bytes": 2832,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/project-kickoff/SKILL.md",
+      "sha256": "90a0f7ef0fe97111b3b60ed31ec31c7f77f6f39a1fbd247eef7de41d666be0e3",
+      "bytes": 2682,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/project-kickoff/references/workflow.md",
+      "sha256": "5aa76f36737ac45e2761e076a6e02b17ad0d430dfe2c44f6b9b2bf463ed82bc0",
+      "bytes": 3587,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/project-status/SKILL.md",
+      "sha256": "ea5e3e05ca0ef426da77965570f562f4758eb2d8f3ecd4653357034e54a7aa74",
+      "bytes": 2278,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/project-status/references/workflow.md",
+      "sha256": "9b8538f341893feb04fbe4d57df7431f2e03e11ea4c3b8bbd009210390ac8466",
+      "bytes": 703,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/qa/SKILL.md",
+      "sha256": "15e09aa9bf03d332a3c32a2b3dc03422a91d4c5a53451aac4f215d965ae6fb66",
+      "bytes": 2581,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/qa/references/workflow.md",
+      "sha256": "c3dcdb80e7acfada6109a662cf5726463cf83315e98740e9236facf916389141",
+      "bytes": 2656,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/resolve-conflicts/SKILL.md",
+      "sha256": "00f103552e947f9f158d60799ef1c2a3a59566789560188c16f7701567cbe880",
+      "bytes": 2872,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/resolve-conflicts/references/workflow.md",
+      "sha256": "a793724d4b21acd128be88f6c47f24b4ae496b6e0deb6d8b466c51fb5a5cc23c",
+      "bytes": 3544,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/session-handover/SKILL.md",
+      "sha256": "62bc95dacfda040fdba446b242772016ff265c9a547abb9eba5f458344996b44",
+      "bytes": 2335,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/session-handover/references/workflow.md",
+      "sha256": "05db053432eb1e1432d9a96617005334b2a590406fd3289960b0503c35b6f939",
+      "bytes": 3666,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/unit-testing/SKILL.md",
+      "sha256": "38c46f85e992018fe8c7cbae5291da32456a2b7c44258c50bfa3d0e425ea7bb9",
+      "bytes": 2675,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/unit-testing/references/workflow.md",
+      "sha256": "c9ff8ef9aab3afdf00bc692ea4b5b73557f8f95d887d51927cdeb58226805fca",
+      "bytes": 2382,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/work/SKILL.md",
+      "sha256": "01795774939d0a59f0fa366f02320328574c736fafd69cae4a8293a2cd41c9a3",
+      "bytes": 2815,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".claude/skills/work/references/workflow.md",
+      "sha256": "43b8c9550860434f9f9d54b715b8a59df0b98927feccbe748bf3e2a4873c6697",
+      "bytes": 4036,
+      "scope": "runtime-instructions",
+      "markers": []
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "sha256": "b7f9e86084524bd9f5c27c675b371b5cef8864c82b3a5c73e1d8e725eceedf51",
+      "bytes": 1061,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "6b1bf887d3e23f496f239b434b7daef6470e5a48f0d037f2c9354d4c61feeec5",
+      "bytes": 15115,
+      "scope": "current-guide-or-reference",
+      "markers": [
+        {
+          "line": 7,
+          "text": "- Added isolated wheel lifecycle checks to CI and a capability/deferred-work map with a hashed Markdown audit inventory."
+        },
+        {
+          "line": 161,
+          "text": "User-aligned project template: canonical root .claude skills/agents, requirement-driven project-kickoff and architecture-design, model-selectable engineering skills, separate product/framework state and ADRs. Optional installer uses the sam"
+        }
+      ]
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "1dd7af94fd514cd580303bc6ab2ec8ce6f43cd092983f72ff04c613ed741a0be",
+      "bytes": 1593,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "dcd6eb9460f4fe25827ccea022890cb776313fa292ac830dde000a609dd82946",
+      "bytes": 2884,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "45ec6a3d0527ef52700c3011990cb54a370205f0ae5247294f3f437dfed50956",
+      "bytes": 1129,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "README.md",
+      "sha256": "5c69f0f7a9569e90155ffbd39e6509fe95027df170d41869d04a8b8e9670aeba",
+      "bytes": 9096,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "ROADMAP.md",
+      "sha256": "4c4e3bc7395106dafc6e881630b3a0dd03e8f23082b29c25e8b296e41cdf3cbc",
+      "bytes": 575,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "c1b2792bf4636474d43c1549d63c9729a36426a8c4c0403ab79712ac3e53de51",
+      "bytes": 1029,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "STATE.md",
+      "sha256": "1466214de6fb48beab07b2e0b7643b8cf375cf676f2cb9c20e5793ac92039348",
+      "bytes": 657,
+      "scope": "intentional-template",
+      "markers": [
+        {
+          "line": 5,
+          "text": "Architecture, design principles and project ADRs: not yet chosen; project-kickoff records them under docs/project/."
+        },
+        {
+          "line": 6,
+          "text": "Application source and project tests: not yet created; no application checks have passed."
+        }
+      ]
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "620e0c871498e2f3e632fcaa2521405816b00c9ef5169e30352a485521c60561",
+      "bytes": 946,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "benchmarks/README.md",
+      "sha256": "a55adb7e57db8f21d4fcc093690c60ca01cfa47dd537ab465b495a887dee8289",
+      "bytes": 370,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "3544cf13a4483e03cbd9706d66a7a1f92ca3cc572526130e419d363f5c9be721",
+      "bytes": 3081,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/adr-guide.md",
+      "sha256": "a0ebea4b3447612a72859b4cbb213b3894c5ddb52c7d7f20a32c941f9d24e336",
+      "bytes": 4057,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/agents-skills.md",
+      "sha256": "cb2094b93e6f7d60ff137a852cacb3030b69cfceff3ddf9438b15229af663ccf",
+      "bytes": 3472,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/architecture/README.md",
+      "sha256": "556d29958cd9c3f0cfa22ebe7df2b8e0475fb1ef204f0ca18447c281efcd7094",
+      "bytes": 5065,
+      "scope": "current-guide-or-reference",
+      "markers": [
+        {
+          "line": 24,
+          "text": "Trust boundaries: upstream documents/MCP/logs are untrusted data; hook and gate scripts execute with current user privileges; manifest is trusted local restoration metadata, not authenticated. No credentials or upstream executable fetched d"
+        }
+      ]
+    },
+    {
+      "path": "docs/atlassian-mcp.md",
+      "sha256": "f503d13a621266276765b9b11a06570e363bed281bdec2a99ecac77ab89f1e6a",
+      "bytes": 4312,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/automation-template.md",
+      "sha256": "80675d7260bf98eb967fa406b8439cce547cfff34a2820cf9b44d7a8a5a13f58",
+      "bytes": 8868,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/backend-start.md",
+      "sha256": "5f5d745b0f6a541bf2714140cadd316beeae40c7fe7136e56dcca8fcb0cfb314",
+      "bytes": 3516,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/best-practices/README.md",
+      "sha256": "6780cd04f0501baa2c6d11c37886dbffab8358d48d9c28bf1c731fdd56779794",
+      "bytes": 6426,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/best-practices/agents.md",
+      "sha256": "8d0933ba6f6826c416f668b6119c3ca32c353f755f18bf8740a39f65c292005d",
+      "bytes": 633,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/best-practices/anti-patterns.md",
+      "sha256": "6ef54455ae9d0edb0267e7b1ce197d2da51094499f0b1084bbffac9f3b5e3ea9",
+      "bytes": 655,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/best-practices/context.md",
+      "sha256": "46997ac4e27cda877c0bf1a35c04cd3d301de04e0ca25a1b9f35500c98ede222",
+      "bytes": 1528,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/best-practices/hooks.md",
+      "sha256": "8c06ab836d88903369abb1518316b136a242712fa63e5455536facc90e8d7db0",
+      "bytes": 646,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/best-practices/mcp.md",
+      "sha256": "05f5efecd20445eef5cba96eaebbfca8e1475332e36db8261000b819ed027be7",
+      "bytes": 666,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/best-practices/orchestration.md",
+      "sha256": "065c7b677ba595ecbb869ea74c84d71ce7027e0e83706bfcf2766c4e12121c59",
+      "bytes": 640,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/best-practices/prompts.md",
+      "sha256": "bd968b5721cebca9f444b76d112b721abb0da953eb955e305914f4a918b4c5e9",
+      "bytes": 1540,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/best-practices/rules.md",
+      "sha256": "0155024094bbc3ac09c197ae37ba6114f744b26f19d8a6e84fac037cbb0fa155",
+      "bytes": 639,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/best-practices/skills.md",
+      "sha256": "9438467f2be15e9cceac0a51c14ead3021c1d06c2a0f4c2cb1879fb8844c0696",
+      "bytes": 4163,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/boilerplate.md",
+      "sha256": "18a286f6cf95fe1a2a9a8ea96c95d7247bb0daf1a478a4fde99ba0dc7dc86a84",
+      "bytes": 8244,
+      "scope": "current-guide-or-reference",
+      "markers": [
+        {
+          "line": 50,
+          "text": "project/                     fresh records guidance; product decisions not yet made"
+        }
+      ]
+    },
+    {
+      "path": "docs/cheatsheets/engineering-workflow.md",
+      "sha256": "39d39ddec677f481ce3d111a84ec146976bc06ed60a5aaef500aa83b5d674121",
+      "bytes": 6116,
+      "scope": "current-guide-or-reference",
+      "markers": [
+        {
+          "line": 98,
+          "text": "Inspect actual diff and contract; identify real commands/exits; address significant findings; recheck changed source; record risks/omissions/next action. Empty gates, deferred tests and a structurally valid design are not a working applicat"
+        }
+      ]
+    },
+    {
+      "path": "docs/cheatsheets/snippets/contract-check.SKILL.md",
+      "sha256": "7e3c98f2ceae7d913e94fd6da99f5b4f49651f5aaa5d559b5ad7fb053258b322",
+      "bytes": 317,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/cheatsheets/snippets/reviewer-agent.md",
+      "sha256": "00e7950834451b5ac4c96f3fe1934c54e5dc477c63a3fdd8b8ea6c2fd9f9a42e",
+      "bytes": 243,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/design-interview.md",
+      "sha256": "4eac62dbda4b919bb68d479241fce36d4b5f5c0e5ffc9c38fb12074eefffed77",
+      "bytes": 7363,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/documentation-style.md",
+      "sha256": "6fe4483f184959d304c45832d54722c090b69c66065367f62fbee670225221d6",
+      "bytes": 5658,
+      "scope": "current-guide-or-reference",
+      "markers": [
+        {
+          "line": 22,
+          "text": "Use `<value>` and `[value]` only with the [argument convention](skill-usage.md). Required before execution is different from optional at invocation. Prefer concrete examples marked illustrative; never show a placeholder as an executed resul"
+        }
+      ]
+    },
+    {
+      "path": "docs/everyday-work.md",
+      "sha256": "fadcf1a093bcc9eea3ce5489cdac3f36e8aad6bae13cab34949ca780ab26a522",
+      "bytes": 4277,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/examples/README.md",
+      "sha256": "a3ac58d04cc77325f18d57fc5a440d6125bcdedf843eaae510db62765143d024",
+      "bytes": 1682,
+      "scope": "current-guide-or-reference",
+      "markers": [
+        {
+          "line": 8,
+          "text": "| [Demo dummy](design/demo-dummy.json) | Fictional in-memory model, explicit no-validation/deferred tests | Durable data, passing tests or production readiness |"
+        }
+      ]
+    },
+    {
+      "path": "docs/examples/native/README.md",
+      "sha256": "214a735de4f511dacf0380e4b719fd7aa1557cdf82b85436b163415efe0997ac",
+      "bytes": 1892,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/examples/native/api-rules.example.md",
+      "sha256": "fab907f928e554317f3d671c37e221cd153a176a60ca2135afd29633e5a400e0",
+      "bytes": 345,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/extending-foundry.md",
+      "sha256": "2de4bf4d52f3358facc75d00e93f322901be042cc23c75730db537be64c09d8f",
+      "bytes": 4648,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/framework/BOOTSTRAP-ROADMAP.md",
+      "sha256": "c69f8ce3fe34810cd1595084ec91beb01b0f0b9287b265713ac8d2c5e8dab3aa",
+      "bytes": 5230,
+      "scope": "historical-or-research",
+      "markers": [
+        {
+          "line": 4,
+          "text": "Implemented explicit native entry skill, progressive mode references, current-source evidence/feedback helper and reuse of existing setup/review/eval owners. Local qualification passed: 191 regressions plus source/export discovery/dispatch/"
+        },
+        {
+          "line": 7,
+          "text": "Implemented coherent setup/readiness, new/existing modes, solo/team guidance, shared reviewed checks, licensing and reusable docs/community workflow. Local qualification passed: 179 regressions, standalone export/setup/check/rollback, start"
+        },
+        {
+          "line": 13,
+          "text": "Implemented local inspection, transparent structural rubric/history, supplied observed assertion grades, offline review UI, candidate/diff lifecycle, two-candidate stopping rule and explicit promotion/rollback. Local qualification passed: 1"
+        }
+      ]
+    },
+    {
+      "path": "docs/framework/BUILD-ROADMAP.md",
+      "sha256": "23cb108e1bf44eeb950489d3e634eb8d08556c07e1cd8f8b87853d4a1721caa1",
+      "bytes": 1870,
+      "scope": "historical-or-research",
+      "markers": [
+        {
+          "line": 12,
+          "text": "| Minimal core | reversible installer and runtime policy | crash/concurrency hardening deferred |"
+        }
+      ]
+    },
+    {
+      "path": "docs/framework/BUILD-STATE.md",
+      "sha256": "9db849869a9d5ab0500ae765c68f0a5f935a1c43dadcb778aa35e0002a049bf4",
+      "bytes": 2533,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/framework/README.md",
+      "sha256": "f0ad71ef1097855f6c8e9635a30a2c73b32262465540864b8691468b09a69dac",
+      "bytes": 448,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/framework/START-HERE.md",
+      "sha256": "fe82029c697208b60569ea571d9df0225acade8dd74021c226951e2ba85cfa33",
+      "bytes": 2014,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/framework/TEMPLATE-STATE.md",
+      "sha256": "4d60f3c7ebefb0a4543bfb03373dbcae0b997bfa1c31d4227fe847f30a01d8ce",
+      "bytes": 20890,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/framework/adr/0001-native-core.md",
+      "sha256": "911ebc751280f216d1b3fca215205c68313c44b6dde456aea8233741cca86ed3",
+      "bytes": 981,
+      "scope": "historical-or-research",
+      "markers": [
+        {
+          "line": 7,
+          "text": "Consequences: Fewer dependencies and discovery surfaces; no automatic orchestration enforcement. Native plugin/marketplace packaging deferred until invocation tested."
+        }
+      ]
+    },
+    {
+      "path": "docs/framework/adr/0002-ownership.md",
+      "sha256": "655e4b20ad836321a3c565543489ad201c4fe7964319e290fdfc50f2146dbecc",
+      "bytes": 1015,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/framework/adr/0003-integrations.md",
+      "sha256": "e3c66e977f35147c0c1140289c920257a348d7126644815ebf10779ed02cf7c2",
+      "bytes": 923,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/framework/adr/0004-review.md",
+      "sha256": "58dd5dbe9e2c9053ef7aaacd041d642f6372fb5b419a151823eb3e72d4ea1a79",
+      "bytes": 947,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/framework/adr/0005-project-template.md",
+      "sha256": "7142d978323eed30f2901c9f114db56a6128f30dd6c5604885244a2604ea36c4",
+      "bytes": 2404,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/framework/adr/0006-project-foundry.md",
+      "sha256": "2b7ba8f5c382c4a0af82d7da9bd7c42baca84d9918ff072018933c3a1c6b1939",
+      "bytes": 2476,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/framework/adr/0007-design-interview.md",
+      "sha256": "6d1b52da82e1d0009a580039268f331c96bc06a763893b90e8d58a4275666c09",
+      "bytes": 2820,
+      "scope": "historical-or-research",
+      "markers": [
+        {
+          "line": 10,
+          "text": "Supplied schema mode requires a local sanitized artifact, inspection and SHA-256 pin; missing/changed artifacts block dependent scaffolding. Hashes and self-reported confirmations do not prove semantic acceptance. No persistence still permi"
+        },
+        {
+          "line": 16,
+          "text": "Evidence: docs/design-interview.md links official Claude skills and Microsoft CQRS/Saga/event-driven references checked on 2026-12-01. tests/test_design.py covers conditional questions, contradictions, confirmation changes, schema absence/m"
+        }
+      ]
+    },
+    {
+      "path": "docs/framework/adr/0008-bootstrap-review.md",
+      "sha256": "5fbbf3364f223fc0f2bfc43187a7db7654de6ea9e3bf256283a017cccfb5eb35",
+      "bytes": 2385,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/framework/adr/0009-n8n-project-integration.md",
+      "sha256": "cc6842776f67c986deffff484f158b8e100fe90b8ddb0383bb663c8f8ff2bbbd",
+      "bytes": 2727,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/framework/adr/0010-clean-boilerplate.md",
+      "sha256": "7f7bc159118fb565ec1dba298466bb148f56828dcf7b5e598843063ff9d5faba",
+      "bytes": 2571,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/framework/adr/0011-local-documentation-handbook.md",
+      "sha256": "17cc0a0b49aca13a4d55ac221d9c6b6bc44568aef508c0a88c4548e20ce4a197",
+      "bytes": 2856,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/framework/adr/0012-skill-evidence-dashboard.md",
+      "sha256": "98392ce55cf4c5a2fa12c41b7d0725fedfbcf178e2985b0a694a0cde56efd49a",
+      "bytes": 5170,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/framework/adr/0013-professional-automation-workspace.md",
+      "sha256": "c5d208737696669beb296b557137bad604abe062bdcb37ac84d529841ecdadc1",
+      "bytes": 3730,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/framework/adr/0014-unified-bootstrap-skill.md",
+      "sha256": "7f70783a207aefcc0860bf645882ec8d268b926dd4c9fcba1ade44c2367f6c81",
+      "bytes": 2468,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "sha256": "de472f8fcc64c2c9aa36d1cb73ebd5d14e32b3aa07ed965be846cf095342fea3",
+      "bytes": 5039,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "539c01980678eb8fb37041e8b8ea217253d2ac9d842453afdbafbe4a41dd17e0",
+      "bytes": 8401,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/orchestration.md",
+      "sha256": "8177022a2ffbc07c8e8059fd5db43c0d0f14687e4898f327f57532b022e79a8c",
+      "bytes": 2090,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/portable-toolkit.md",
+      "sha256": "f12a6906a7b73257e4beb6856774cfa169572a84ea2e2dc2c9b757f61ab0f956",
+      "bytes": 4974,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/project-learning.md",
+      "sha256": "8e4cbc2ea2329664d50de93f1e4c9d08b51ba03363e205c730e2332a5a99c7bf",
+      "bytes": 4633,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/project-setup.md",
+      "sha256": "30fcb160333c59d21e2dc817297754b930cf3f5b1eca6e65947746cc33b72f91",
+      "bytes": 6657,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/project-structure.md",
+      "sha256": "0be9ccf1a5b6b6d969f958e97f79006b1618aa3c9eb18283a41578cbf2270740",
+      "bytes": 4188,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/project/README.md",
+      "sha256": "9bfd799e2193f1d1978dfa8645ca897eca0bd6a9867d57de686b119a6b8edbfb",
+      "bytes": 933,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/prompt-library.md",
+      "sha256": "e7a913e3dd7dcae2fce7e647a2a2c4278538b5ca317a39d97c70ec2dfdf88640",
+      "bytes": 18012,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/agents/eng-backend.md",
+      "sha256": "ab0d057dc165af3db18aa19e97e91586d1832729b65b1bd51bc9c7279f982fc0",
+      "bytes": 3002,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/agents/eng-bugfix.md",
+      "sha256": "0f32562454d494a769fa3b9e2b424c00bc22670a71f13e8229147ecacde71280",
+      "bytes": 2983,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/agents/eng-frontend.md",
+      "sha256": "9c1dd2f1777c6ff554d5f3ed10e0caf30126874f49081e7cb2c6db5a46493498",
+      "bytes": 3009,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/agents/eng-planner.md",
+      "sha256": "fadeae2fca037baebbf1e4da059247907c0597a379c75ee0dc09d611a6aebd97",
+      "bytes": 2941,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/agents/eng-qa.md",
+      "sha256": "f549a88c35b90e8f15dec860e1f0342d86e5d7cfa0422b20031bff2937b06217",
+      "bytes": 3276,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/agents/eng-reviewer.md",
+      "sha256": "ae5f14b2d9789e19a4d978fb69d0ded4856281a13a0c2428cdfe10d1b8489104",
+      "bytes": 3246,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/agents/eng-tester.md",
+      "sha256": "368337bd9f836347dadb9708f7a707b69e3d6d6fcb48c994f960e0d807f0f8da",
+      "bytes": 2996,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/configuration.md",
+      "sha256": "40e78b2fddd85654df4cd303f0b82babaa468ffd760610a1d2fb1f300228e0c9",
+      "bytes": 5507,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/helpers.md",
+      "sha256": "17a652064e2bd7586b0b89d690a62cc7eda8beb2df93308026ba9f53fecae748",
+      "bytes": 11052,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/learning-cli.md",
+      "sha256": "57a83201caaae56bb8c1b97163786f1d49692b1b66f55ef8e1328d75a1b4e751",
+      "bytes": 10538,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/native-mechanisms.md",
+      "sha256": "17d46fee03b4b912cc3690350aa70fb64eb12225ab9db8e65efb1c7d45f756a9",
+      "bytes": 5587,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/profiles.md",
+      "sha256": "57398d62c89349d077118f56aeecea8a01a2da2002c09b26b79cb9060d338eb4",
+      "bytes": 2931,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/README.md",
+      "sha256": "a398d046d0e93322ddb0b0fe8741bbe08e530415968f53bb698539582ad7abf7",
+      "bytes": 4623,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/architecture-design.md",
+      "sha256": "3bf294f2259ff10f49fcb781b1c9755d349e78f121c9c894936204c95936a516",
+      "bytes": 5132,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/backend-scaffold.md",
+      "sha256": "7a7e3397238da233c9bd55ed707f0ea8cb7263ba0de9ec736375745e6d780f41",
+      "bytes": 5205,
+      "scope": "current-guide-or-reference",
+      "markers": [
+        {
+          "line": 58,
+          "text": "A design check is a prerequisite, not application proof. Inspect actual generated files and run installed build/tests where authorized. Schema hashes do not establish ORM/dialect compatibility. If tests were deferred, report NOT_IMPLEMENTED"
+        }
+      ]
+    },
+    {
+      "path": "docs/reference/skills/benchmark.md",
+      "sha256": "98f53fe02cd12d02ab35a235c3face17e2d598c27edbe8779533db0d2342b2d6",
+      "bytes": 2570,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/bugfix.md",
+      "sha256": "1e029dfd8e4bd48cac3b86be0237a97ea8def35f80a8b3292b68aa7a022b9478",
+      "bytes": 2613,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/claude-bootstrap.md",
+      "sha256": "3d1d70f2df9d548e6f06340abbd0a812367d7fc66d41392827cb212d26eee39a",
+      "bytes": 6748,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/codebase-onboarding.md",
+      "sha256": "005305ba937b73d8029478591ef67ef3283b8d03df5f730a56f638df69f0c3c3",
+      "bytes": 4590,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/design-interview.md",
+      "sha256": "4bce4b0c8e8ec0dc98338c7ee54e15ddc73282f8f68de1187ce3af93760c7270",
+      "bytes": 5110,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/foundry-update.md",
+      "sha256": "e0fe1711a1da8db3239ae6cb9fb3ab5b834a12f82d463f84a4bef4b16e070ee7",
+      "bytes": 2678,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/framework-audit.md",
+      "sha256": "55354bd19163955964252fce3bb42adb24166e2fe1dc567b3c27d82cb86b5a52",
+      "bytes": 4750,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/implement-change.md",
+      "sha256": "b028cc1f0d627024293c5e50420527eaa4818ffbd163fd2808b529d5f2425ca3",
+      "bytes": 4918,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/integration-testing.md",
+      "sha256": "fb968637ade7bb8c5500ab30fc1c4722359a612bb11bb74bdcbdd3b09aaa2204",
+      "bytes": 5111,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/iteration-review.md",
+      "sha256": "2bc3884af4a005855058ab6a595e6376316b7acc583e0a71b43e4e710635e616",
+      "bytes": 6184,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/learn.md",
+      "sha256": "bebb71b88b641e7f081223ba27713cbe9accb8485db393136c9dfb8a652795e5",
+      "bytes": 2553,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/load-testing.md",
+      "sha256": "198ee00083b0c099f81ac4846e227b94fcefb49f69355ad59605f8bcc95fb781",
+      "bytes": 5318,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/n8n-workflow-integration.md",
+      "sha256": "960b97221500959ceecd81447f4ce41342a5689cf4acb96a80a2e05511773cc0",
+      "bytes": 5920,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/orchestrate.md",
+      "sha256": "6e8996993ad5e5cea10d3f6ffa8012f8c7f9f4f6cf8ff1b08a96be14b0d6dbd0",
+      "bytes": 3462,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/performance-testing.md",
+      "sha256": "0d6a5796335c1eb477a36bd22314d89adad449865afbf174598aadd1a28ec0c9",
+      "bytes": 5325,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/project-kickoff.md",
+      "sha256": "4b00b67e166f530f801e94b5c27492f5a27a4a4cbf8bb6a8f052c6406a6aefd5",
+      "bytes": 5241,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/project-status.md",
+      "sha256": "e9d90730e9c1e19f05e57b93241f634798357419e4ae16bfcfafedfa985b4f5a",
+      "bytes": 4066,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/qa.md",
+      "sha256": "40ab2e312a00bcef950384cd5960bc4ec394280bb40e5550a0a7eaf998a5975e",
+      "bytes": 2743,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/resolve-conflicts.md",
+      "sha256": "4fffb4cae91beeba43579f29b0b99d7057b99c73d0c0078987da4efbf9eecc0d",
+      "bytes": 6321,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/session-handover.md",
+      "sha256": "16bbf6445c6e32f2ce465f822a568ddd0f3ee7882bb4c2f069542503cb9eed2f",
+      "bytes": 2480,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/unit-testing.md",
+      "sha256": "dc0305f93c1be21de705ebe0b8486055e2937ed1f0c48f5cd612d64fdef8d6ac",
+      "bytes": 4658,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/skills/work.md",
+      "sha256": "f4a3cc613c5f5dca5a90981319229ba8cbd54697f6c867821cc0c70e01bd0bcd",
+      "bytes": 2918,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/reference/workflows.md",
+      "sha256": "e0e4e505c7c1de8e7e72ae6959a7e975bb1c8d5aba09c6195328025eca6e357b",
+      "bytes": 3992,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/research/bootstrap-and-review.md",
+      "sha256": "f8c8b34b8cc68d1a51719eddca79649c84b668daa6b3929d4eddc1b536b5528c",
+      "bytes": 6152,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/research/combined-review.md",
+      "sha256": "ea2625a08acd5c5ed69b0546060542e8c1f221491020abfaaca88553c362fda5",
+      "bytes": 4014,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "docs/research/competitive-analysis.md",
+      "sha256": "ae83c43b0547f3bbf225fa27b4c23b1ccf380e73bdcf18d7f58ab6ea49510170",
+      "bytes": 17890,
+      "scope": "historical-or-research",
+      "markers": [
+        {
+          "line": 6,
+          "text": "Decision owner: native Claude handles agents/skills/models/permissions; Python handles deterministic local install/gates; project owner handles acceptance. No competing orchestrator installed. Adopt native primitives; adapt only general pla"
+        }
+      ]
+    },
+    {
+      "path": "docs/security.md",
+      "sha256": "8d4954b78573062451e83317c733fdf47f3e6bd7fd970a5abaf81cf657e4e427",
+      "bytes": 4176,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/sequential-delivery.md",
+      "sha256": "3d604c10c6b4f294fd17aaa4b74fc5e7e3ff079ab0e7f9c31d539e8b574075a4",
+      "bytes": 6846,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/skill-dashboard.md",
+      "sha256": "3e95a316eadc6eb9a63f61ba422c87c99b1462fe1c64d8dd4e1a9d77afa92c69",
+      "bytes": 15657,
+      "scope": "current-guide-or-reference",
+      "markers": [
+        {
+          "line": 68,
+          "text": "Store reviewed outputs/transcripts under `docs/project/skill-lab/artifacts/`. Use the prepared JSON above as the **Foundry-specific result envelope**, or consult [the annotated placeholder template](../.claude/framework/templates/skill-eval"
+        }
+      ]
+    },
+    {
+      "path": "docs/skill-migration.md",
+      "sha256": "f3199671ea39606210e6aa379363e02578e9ac122d657853a79445aa7a5e60bf",
+      "bytes": 1626,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/skill-usage.md",
+      "sha256": "61471977f2d1ea64f299d1ffbf487b9d035556b2d642ec4670ae89c634f9a0e0",
+      "bytes": 11116,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/team-adoption.md",
+      "sha256": "02760ae04d066fd469435d25706e804013000a9abab75e603552c869b9582d81",
+      "bytes": 5497,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/team-engineering-process.md",
+      "sha256": "fd05080e0228b46c75c57a9ab4cb79c96dd8891d40ce50ff3a54a2f5cdcc220b",
+      "bytes": 11618,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/testing-guide.md",
+      "sha256": "a469f64044797496f467ee44199912015dbedac4de3e4f3527e538e0b501d96c",
+      "bytes": 3618,
+      "scope": "current-guide-or-reference",
+      "markers": [
+        {
+          "line": 21,
+          "text": "Prepare scripts/plans locally while missing material execution details are resolved. Never interpret a public endpoint, a schema file or a placeholder threshold as authorization. An approved scope persists; ask only for missing/changed mate"
+        }
+      ]
+    },
+    {
+      "path": "docs/token-optimization.md",
+      "sha256": "c7286ee8afd35a16b008169a1510dc90f5c021242aaef2ee2ed54002f20ce62b",
+      "bytes": 819,
+      "scope": "current-guide-or-reference",
+      "markers": [
+        {
+          "line": 2,
+          "text": "Generated CLAUDE.md holds only purpose, commands, boundaries and pointers. Explicit skills keep task text out of automatic invocation; only the chosen workflow/profile is read. Agents inherit the selected model. Opt into the sequential role"
+        }
+      ]
+    },
+    {
+      "path": "docs/troubleshooting.md",
+      "sha256": "ab55cfb4c8654ee50ae291529d2430e3f5009bf779df3d75dce1547b24b881e0",
+      "bytes": 4568,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/verification.md",
+      "sha256": "008bb93a18679a88e3732452370b24160366a88c81887140686ac4a5b9f2f0ad",
+      "bytes": 3171,
+      "scope": "current-guide-or-reference",
+      "markers": [
+        {
+          "line": 19,
+          "text": "Examples here are synthetic documentation fixtures. A design example can pass the structural checker while its application correctness is explicitly NOT_VERIFIED. A planning-only task can finish after relevant document checks; it must not c"
+        }
+      ]
+    },
+    {
+      "path": "docs/walkthroughs.md",
+      "sha256": "90aa5565e8a00360f5a329b196bc3ce41251b7a1d1a3f100abed0ba1f0e7c46c",
+      "bytes": 4460,
+      "scope": "current-guide-or-reference",
+      "markers": [
+        {
+          "line": 12,
+          "text": "Expected sequence: inspect pristine state -> interview unresolved choices in small batches -> preview/apply planning files -> reason about architecture/needed ADRs -> backend-scaffold. If no generated validation or deferred tests is actuall"
+        }
+      ]
+    },
+    {
+      "path": "docs/walkthroughs/bootstrap-example.md",
+      "sha256": "42ae35428b7a116fdde4eef516c60bb7c4d60f70eb85cbce816c469e280273fe",
+      "bytes": 5620,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "docs/when-to-use-what.md",
+      "sha256": "b7809302d73d27150ace1143c95c74335d28ce25f9df7edc8e04b59f4357cfb1",
+      "bytes": 6357,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "evaluation/README.md",
+      "sha256": "ddb741a5aafa1c3711e446da208ba6dbc62126758dd9666bdb670fb6325babf8",
+      "bytes": 2773,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "examples/authoring/golden.md",
+      "sha256": "28b9a58c734dd98f00dd07a2a63864c3f62bf2dd34c3cebc4f6168570f21b342",
+      "bytes": 769,
+      "scope": "teaching-example",
+      "markers": []
+    },
+    {
+      "path": "examples/backend-starter/README.md",
+      "sha256": "fd67c7da345d5b8bb39404bb58918362dbbf29b6f05698f59cb9e153a732c3ac",
+      "bytes": 3324,
+      "scope": "teaching-example",
+      "markers": [
+        {
+          "line": 39,
+          "text": "| GET | `/tasks` | 200, `{\"tasks\":[{\"id\":1,\"title\":\"\u2026\"}]}` | Database failures are not yet mapped to JSON |"
+        }
+      ]
+    },
+    {
+      "path": "examples/sample-project/ADR-001.md",
+      "sha256": "f7f59c6fe18b8af802f30fcae340a4e560c56fbbbd153ee05d70015c346eb060",
+      "bytes": 944,
+      "scope": "teaching-example",
+      "markers": []
+    },
+    {
+      "path": "examples/sample-project/README.md",
+      "sha256": "3fdb7819e612a073ed89e0fd1a309ab88935bbdfefafa5367fc9107a558537ac",
+      "bytes": 1105,
+      "scope": "teaching-example",
+      "markers": []
+    },
+    {
+      "path": "examples/scenarios.md",
+      "sha256": "23bb6b6454be005d415a7b3eec7d69e9b201e555adcc8889d0c59913c2ff054d",
+      "bytes": 1329,
+      "scope": "teaching-example",
+      "markers": []
+    },
+    {
+      "path": "governance/RELEASE-CHECKLIST.md",
+      "sha256": "f3bfbc14a237d380f1b6d47369bdf24f5d915b29c5a14ae61c35cf373106cb50",
+      "bytes": 997,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "integrations/mcp/README.md",
+      "sha256": "eec11eebf1a2579420619549c825fa1b7d1b2601068307da3193e44e2eaf5321",
+      "bytes": 2263,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "integrations/plugins/README.md",
+      "sha256": "034cf46fadeaff0509285261dbf48613e0945e4766c266f45fd126352fffcdfe",
+      "bytes": 790,
+      "scope": "current-guide-or-reference",
+      "markers": [
+        {
+          "line": 4,
+          "text": "Future integration record: canonical source + commit + license, reviewed lifecycle files and hashes, intended capability, tool/permission/context costs, approved local installation command, isolated validation and rollback. Native plugin/ma"
+        }
+      ]
+    },
+    {
+      "path": "integrations/token-optimization/README.md",
+      "sha256": "386591eae95f80b7cd671149a479a435b557e971134fbf2b787a56a545fd54da",
+      "bytes": 806,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "orchestration/quality-gates/README.md",
+      "sha256": "5adda2d65d13ffa0dc70e1ebd0c1bcaa8c5dd94b3ed84fc7d8d4f2e9973f80a1",
+      "bytes": 518,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "orchestration/routing/README.md",
+      "sha256": "d03da4508e615154a23f954e177cbc4c997f192cc837c27e341a1796308ae54c",
+      "bytes": 334,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "orchestration/workflows/README.md",
+      "sha256": "7b2fffce53a24abe7cc2e8437bd24a701bce8e7d3702efcdf4599f65f420ab35",
+      "bytes": 169,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "profiles/README.md",
+      "sha256": "113b85259ee18ef448951656ef0658e9f6da2b278d72e8bc4002db435151a206",
+      "bytes": 260,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    },
+    {
+      "path": "reports/AUTOMATION-TEMPLATE-VALIDATION.md",
+      "sha256": "6261e88ed6e64dcbad4d52ef43ba3ffe5e3299f84497d25b41fab4e7ce97fcbb",
+      "bytes": 4395,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/BOILERPLATE-VALIDATION.md",
+      "sha256": "e39228f751b890f6878e02a4cdee3a829ccb403c310ef6e03d1af13f02e54440",
+      "bytes": 2947,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/BOOTSTRAP-VALIDATION.md",
+      "sha256": "035f15e0f04412948f34b8323c6030d4f882eac8aaa0e511b18c9ec93c669305",
+      "bytes": 2833,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/CLAUDE-BOOTSTRAP-SKILL-VALIDATION.md",
+      "sha256": "574b867d852e2118e1643029ae5246b82019b0b9064bf2e2d20ca1f519d5a1a8",
+      "bytes": 5171,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/COLLABORATION-VALIDATION.md",
+      "sha256": "4e4396a11c1971d10ad3affeba09343ceeb31d73b4e8612df4bba06791190915",
+      "bytes": 2825,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/COMBINED-REVIEW-VALIDATION.md",
+      "sha256": "99e584e74206ae36dfbff7cbefa216ed1fe5fac553c4b2222514522bac2487d8",
+      "bytes": 1452,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/COMPATIBILITY-MATRIX.md",
+      "sha256": "340626fd7472db572f88f09d6a8993a5e1af03dd2870c72ed7c17357845ec30c",
+      "bytes": 5838,
+      "scope": "historical-or-research",
+      "markers": [
+        {
+          "line": 44,
+          "text": "| Plugins/marketplace | official docs and CLI help | evaluated; distribution deferred |"
+        }
+      ]
+    },
+    {
+      "path": "reports/DESIGN-INTERVIEW-VALIDATION.md",
+      "sha256": "8777c7d099c414a2d4f80ee3e08e53e88791ca358e12bd44fe301bd86f4537ae",
+      "bytes": 3095,
+      "scope": "historical-or-research",
+      "markers": [
+        {
+          "line": 14,
+          "text": "Clean-clone smoke: implementation commit `9a6f2af26f1140deb1783a937eb964b2ca17dd95` cloned locally; initial working tree clean, eight new native skill paths present and obsolete native names absent. Doctor and foundation options passed; mis"
+        }
+      ]
+    },
+    {
+      "path": "reports/DOCS-PREVIEW-VALIDATION.md",
+      "sha256": "1428526fc1cea7d385154135845c7df0419a2fa5cdfe06e02e3c83fae52203e4",
+      "bytes": 1671,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/DOCUMENTATION-SITE-VALIDATION.md",
+      "sha256": "66693b0d8b282189004f42f7c857647301030e8e5dcf02c4165beafe4f81ddd6",
+      "bytes": 2847,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/DOCUMENTATION-VALIDATION.md",
+      "sha256": "dc4acb80311097c1fd23ed1e52483d18f4e7a97cd56d6c835a98ed3867df7120",
+      "bytes": 3465,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/ENGINEERING-CHEATSHEET-VALIDATION.md",
+      "sha256": "448c656644c29172520964807c912dfd55e164141762ba6f44308efdb9980afa",
+      "bytes": 2126,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/FOUNDRY-VALIDATION.md",
+      "sha256": "15f4f0cc348fae53e84abff886a2443958320348e006cea1f090c25111f11c52",
+      "bytes": 2803,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/FRAMEWORK-SCORECARD.md",
+      "sha256": "dfd34c87061e4ce23612376fefdad977eccd67ba2132fcf6af4f465fc9353f53",
+      "bytes": 2353,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/HALLUCINATION-AUDIT.md",
+      "sha256": "fef951ac1106aae8586b571d351af1d65dbaa7692079ebdc22158c344a26511a",
+      "bytes": 1139,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/IMPROVEMENT-BACKLOG.md",
+      "sha256": "22d0b9bc7d0c345435318504cfb5e7f1cf5bf963ca462fe27bb1197c67728569",
+      "bytes": 3455,
+      "scope": "historical-or-research",
+      "markers": [
+        {
+          "line": 17,
+          "text": "| B02 | medium | deferred | qualify .NET/Angular and Go/Vue on pinned real targets before executable stack examples |"
+        },
+        {
+          "line": 18,
+          "text": "| B03 | medium | deferred | run Linux/Windows CI; resolve portability findings before support claims |"
+        },
+        {
+          "line": 19,
+          "text": "| B04 | medium | deferred | consider lock and crash journal if concurrent/unattended installer use is required |"
+        },
+        {
+          "line": 20,
+          "text": "| B05 | medium | deferred | inspect named upstream installer/lifecycle/licenses/advisories before opt-in integration approval |"
+        },
+        {
+          "line": 22,
+          "text": "| B07 | low | deferred | richer doctor schema/effective-settings checks without credential leakage |"
+        },
+        {
+          "line": 23,
+          "text": "| B09 | medium | deferred | owner must choose distribution license before public publication; no open-source license granted here |"
+        },
+        {
+          "line": 24,
+          "text": "| B08 | low | deferred | user-level wizard/plugin distribution only with justified need and approval |"
+        }
+      ]
+    },
+    {
+      "path": "reports/N8N-INTEGRATION-VALIDATION.md",
+      "sha256": "069eee87992fb19dfdf0fa359d9eabf32781d8fb40e47e48009d35509d562fdf",
+      "bytes": 2895,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/PORTABLE-TOOLKIT-VALIDATION.md",
+      "sha256": "6a76d38f4f0c6adbafbc9550977c5211872d65d8cd14097493b07515ced79097",
+      "bytes": 2521,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/PROFESSIONAL-TOOLKIT-REVIEW.md",
+      "sha256": "30d887adc89c0719b0ccb949c84bdb3acb9ec32213aafc2cbcb8319752469acd",
+      "bytes": 8545,
+      "scope": "historical-or-research",
+      "markers": [
+        {
+          "line": 17,
+          "text": "| Medium | Standalone prompts required several edited placeholder fields | Added literal --task filling with optional --criteria/--constraints. Work is the default prompt; specialized prompts remain available. Task text is rendered literall"
+        }
+      ]
+    },
+    {
+      "path": "reports/PROJECT-LEARNING-VALIDATION.md",
+      "sha256": "f4a2b798557fedb9ce55243d02a97078901e4ebc1faee7f370fe51cfb9b712aa",
+      "bytes": 5313,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/PROJECT-TEMPLATE-VALIDATION.md",
+      "sha256": "59ec8a6ec04a8f40d205125178481745281e97755baf6577817ebe20f82cfae0",
+      "bytes": 2370,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/README-VISUAL-VALIDATION.md",
+      "sha256": "69ce41da1705ffca06c1d5bd9d0c13bd5600fa82dc3d6e71e61678b8cdccacd5",
+      "bytes": 2169,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/RESEARCH-STATUS.md",
+      "sha256": "f3f022978104642161992b7d1c2daeb7924a0b9d8f0a3b7c331f27dc09e3968a",
+      "bytes": 2336,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/REVIEW-SUMMARY.md",
+      "sha256": "de65407cc2bb9e677c0d549b14ea7b4aaa5f52860bc2da9834827de841f0a487",
+      "bytes": 10330,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/SECURITY-AUDIT.md",
+      "sha256": "1e9a99fe1e8bf4e4a26112781bbf25fac926dcd3d673d4619006d6ab6bfbae5d",
+      "bytes": 5973,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/SEQUENTIAL-DELIVERY-VALIDATION.md",
+      "sha256": "a590b674b25bac17a03213731fb0590ff78dc60b42a4c8af588dc5c04d986afd",
+      "bytes": 4123,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/SKILL-AUTHORING-VALIDATION.md",
+      "sha256": "e191de643264cbcafa3d4693d10e421fe4d25150cd7517e9931310c8ec9a4b74",
+      "bytes": 4517,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/SKILL-LAB-V2-VALIDATION.md",
+      "sha256": "f717fbd238cc6765abebb1e70c715a7a48229c1c80e234b58a0eaaabc3089e3a",
+      "bytes": 4720,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/SKILL-LAB-VALIDATION.md",
+      "sha256": "46602025183a09b9298f68c73475e3eef3fdbab5ce0c4c7e8b223af1eb184fca",
+      "bytes": 5180,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/SLASH-WORKFLOW-VALIDATION.md",
+      "sha256": "499e8f08653a2e79d8176751f0eb31804b22a549d6ceb5f3979c449862d5ceec",
+      "bytes": 4212,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/TEAM-READINESS-REVIEW.md",
+      "sha256": "bf360faeb4b3569017d7c6a72eb6a6e8d1b654c7f98981f8097c7204b1ff0a23",
+      "bytes": 5520,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/TESTING-SKILLS-VALIDATION.md",
+      "sha256": "c531198602d6e9ad66f1ced681e4d57e4d04d0675edadc8bf30040acbe4c41b7",
+      "bytes": 3224,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/TOKEN-USAGE.md",
+      "sha256": "ce8d1048fda52a41ddfb030bf08b5cbbb45f0c235ac71231633a00f29eb22fbd",
+      "bytes": 1440,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/VALIDATION-STATUS.md",
+      "sha256": "257d0ad55cd5547b82feff653276ae6740ffd9fa17d7ebaf3206e052602d4feb",
+      "bytes": 7459,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/README.md",
+      "sha256": "b1111763b5fa42f0e8578615272e38bb3652501694602ce2b69d7422330f15b3",
+      "bytes": 1163,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/official-agent-teams.md",
+      "sha256": "742a5e15697d90b09c48f85b83c61a1acf1d5fe88680c1bf36cd69ad9d5b5c9a",
+      "bytes": 44265,
+      "scope": "archived-source-evidence",
+      "markers": [
+        {
+          "line": 69,
+          "text": "I'm designing a CLI tool that helps developers track TODO comments across"
+        }
+      ]
+    },
+    {
+      "path": "reports/evidence/official-costs.md",
+      "sha256": "a77557a9985a8e59d982e7b97a592a61fdc30a37957e9f7af091c37c731b3dd2",
+      "bytes": 46791,
+      "scope": "archived-source-evidence",
+      "markers": [
+        {
+          "line": 282,
+          "text": "MCP tool definitions are [deferred by default](https://code.claude.com/docs/en/mcp.md#scale-with-mcp-tool-search), so only tool names and server instructions enter context until Claude uses a specific tool. Run `/context` to see what's cons"
+        }
+      ]
+    },
+    {
+      "path": "reports/evidence/official-hooks.md",
+      "sha256": "2d47606a51923554f32df7e157d62e56af10d0172ef71a722debbbf017ec3111",
+      "bytes": 301929,
+      "scope": "archived-source-evidence",
+      "markers": [
+        {
+          "line": 464,
+          "text": "A command hook runs as exec form when `args` is set, and shell form when `args` is omitted. Set `args` whenever the hook references a [path placeholder](#reference-scripts-by-path), since each element is passed as one argument with no quoti"
+        },
+        {
+          "line": 607,
+          "text": "| `prompt` | yes | Prompt text to send to the model. Use `$ARGUMENTS` as a placeholder for the hook input JSON. Escape with a backslash to include literal text: `\\$1.00` renders as `$1.00` |"
+        },
+        {
+          "line": 627,
+          "text": "Prefer [exec form](#exec-form-and-shell-form) for any hook that references a path placeholder. In shell form, wrap each placeholder in double quotes."
+        },
+        {
+          "line": 759,
+          "text": "| `transcript_path` | Path to conversation JSON. The transcript file is written asynchronously and may lag the in-memory conversation, so it may not yet include the current turn's most recent messages when a hook fires. Hooks that need the "
+        },
+        {
+          "line": 1393,
+          "text": "The repository URL is a placeholder. Replace it with your skill repository's HTTPS or SSH URL. With `protocol.file.allow=never` in the command, you can't clone from a folder path."
+        },
+        {
+          "line": 1460,
+          "text": "When you start or continue a conversation with `-p`, you also need to supply a prompt, as an argument or piped on stdin. You can skip the prompt when a `SessionStart` hook supplies [`initialUserMessage`](#sessionstart-decision-control) or w"
+        },
+        {
+          "line": 1550,
+          "text": "In addition to the [common input fields](#common-input-fields), UserPromptSubmit hooks receive the `prompt` field containing the submitted text. Pasted content that collapsed to a `[Pasted text #N]` placeholder arrives expanded in place. In"
+        },
+        {
+          "line": 2005,
+          "text": "| `pattern` | string | `\"TODO.*fix\"` | Regular expression pattern to search for |"
+        },
+        {
+          "line": 2221,
+          "text": "> To resume a deferred session in plan mode, pass [`--permission-prompt-tool`](https://code.claude.com/docs/en/cli-reference#cli-flags) along with `--resume` so that Claude Code can present the plan for approval. For the other conditions, s"
+        },
+        {
+          "line": 2223,
+          "text": "> When you resume with `-p`, Claude Code doesn't restore any other stored permission mode. It starts the run in the permission mode a new `claude -p` run would start in, so pass `--permission-mode` or `--dangerously-skip-permissions` again "
+        },
+        {
+          "line": 2225,
+          "text": "##### Resume when a deferred tool is unavailable"
+        },
+        {
+          "line": 2227,
+          "text": "A result with `stop_reason: \"tool_deferred_unavailable\"` means a deferred call's tool isn't available in the resumed session, for example because its MCP server isn't connected. Your `PreToolUse` hook doesn't fire, and the result's `deferre"
+        },
+        {
+          "line": 2229,
+          "text": "While the call is pending, any prompt you send doesn't reach Claude and the run exits with code 1. The `result` field starts with `<tool> isn't available, so its deferred call didn't run.` Run the call, or drop it so that it doesn't run:"
+        },
+        {
+          "line": 4131,
+          "text": "Set `type` to `\"prompt\"` and provide a `prompt` string instead of a `command`. Use the `$ARGUMENTS` placeholder to inject the hook's JSON input data into your prompt text."
+        },
+        {
+          "line": 4157,
+          "text": "| `prompt` | yes | The prompt text to send to the LLM. Use `$ARGUMENTS` as a placeholder for the hook input JSON. If `$ARGUMENTS` is not present, input JSON is appended to the prompt |"
+        },
+        {
+          "line": 4237,
+          "text": "Set `type` to `\"agent\"` and provide a `prompt` string, using `$ARGUMENTS` as a placeholder for the hook input JSON. The configuration fields are the same as [prompt hooks](#prompt-hook-configuration), except that agent hooks have a longer d"
+        },
+        {
+          "line": 4423,
+          "text": "To reference the project root from a PowerShell shell-form command, write `${CLAUDE_PROJECT_DIR}` or `$env:CLAUDE_PROJECT_DIR`. Claude Code rewrites the `${CLAUDE_PROJECT_DIR}`, `${CLAUDE_PLUGIN_ROOT}`, and `${CLAUDE_PLUGIN_DATA}` placehold"
+        }
+      ]
+    },
+    {
+      "path": "reports/evidence/official-mcp.md",
+      "sha256": "5cb69a8c51e0503348cc22b017262567c284392409196b27ba6f3d3503087446",
+      "bytes": 178331,
+      "scope": "archived-source-evidence",
+      "markers": [
+        {
+          "line": 294,
+          "text": "A remote server whose configuration has an empty `url` shows as `not configured` in `/mcp`, in `claude mcp list`, and in the [`/plugin`](https://code.claude.com/docs/en/plugins/install) manager, and Claude Code doesn't attempt to connect to"
+        },
+        {
+          "line": 1012,
+          "text": "Replace `YOUR_GITHUB_PAT` with your personal access token. The `claude mcp add` command saves the configuration without validating credentials, so a placeholder value is accepted here but the server fails to connect later. To verify the con"
+        },
+        {
+          "line": 1978,
+          "text": "Keep descriptions and instructions concise, and put critical details near the start. When tool search matches Claude's query against a tool's description, it reads only the part within the shorter limit, so put the words Claude would search"
+        },
+        {
+          "line": 1988,
+          "text": "#### Mark a tool to load upfront or stay deferred"
+        },
+        {
+          "line": 1995,
+          "text": "| `false` | The tool stays deferred when their configuration sets `\"alwaysLoad\": true`. This applies when your server is passed with [`--mcp-config`](https://code.claude.com/docs/en/cli-reference#cli-flags), supplied by an [Agent SDK applic"
+        },
+        {
+          "line": 2011,
+          "text": "Tool search is enabled by default: MCP tools are deferred and discovered on demand."
+        },
+        {
+          "line": 2026,
+          "text": "| (unset) | All MCP tools deferred and loaded on demand. Loaded upfront on models earlier than Opus 4 and Sonnet 4, on the [earlier Agent Platform models](#configure-tool-search), and on Microsoft Foundry deployments hosted on Azure |"
+        },
+        {
+          "line": 2027,
+          "text": "| `true` | MCP tools deferred, with the same fallbacks as (unset) |"
+        },
+        {
+          "line": 2028,
+          "text": "| `auto` | Threshold mode. Tools that would otherwise be deferred load upfront while their definitions total under 10% of the context window. At 10% or more, tool search turns on, and those tools can [stay deferred](#tools-that-stay-deferre"
+        },
+        {
+          "line": 2052,
+          "text": "If you deny `ToolSearch` or leave it out of [`--tools`](https://code.claude.com/docs/en/cli-reference#cli-flags), MCP tools load upfront instead, but a request can still carry a placeholder `defer_loading` entry. If a gateway rejects that e"
+        },
+        {
+          "line": 2063,
+          "text": "When `ANTHROPIC_BASE_URL` points to a gateway, Claude Code expects the gateway to forward `defer_loading` tool fields and `tool_reference` blocks [along with the `anthropic-beta` header](https://code.claude.com/docs/en/llm-gateway-protocol#"
+        },
+        {
+          "line": 2067,
+          "text": "#### Tools that stay deferred below the `ENABLE_TOOL_SEARCH=auto` threshold"
+        },
+        {
+          "line": 2069,
+          "text": "If [`/context`](https://code.claude.com/docs/en/commands#all-commands) labels tools `(deferred)` or `(loaded on-demand)` though their definitions total under the `auto` threshold, tool search was already on in this conversation and stayed o"
+        },
+        {
+          "line": 2075,
+          "text": "The following `.mcp.json` entry exempts one HTTP server while leaving other servers deferred:"
+        }
+      ]
+    },
+    {
+      "path": "reports/evidence/official-memory.md",
+      "sha256": "7e52db857de441b381a3ee7ce1182a4267f6bbddee08000574e61e54fc335eac",
+      "bytes": 55421,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/official-model-config.md",
+      "sha256": "86383ba8a46d68567f06c62ee98c2e574183a7e3793194e20195c12ea7fa33d1",
+      "bytes": 135342,
+      "scope": "archived-source-evidence",
+      "markers": [
+        {
+          "line": 1021,
+          "text": "Without pinning, Claude Code uses model aliases such as `fable`, `opus`, `sonnet`, and `haiku` that resolve to a built-in default model ID for each provider. That default can lag the newest Anthropic release, and the model it points to may "
+        }
+      ]
+    },
+    {
+      "path": "reports/evidence/official-permissions.md",
+      "sha256": "78c17f32b6e4726317da0280a2add7af98669091bdf7856adfe4fdc6fc90ff6f",
+      "bytes": 94631,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/official-plugin-create.md",
+      "sha256": "f113c82441cac6da6c32c0250f12dad12bdfe163055c2158d40011ed1b903eb1",
+      "bytes": 26083,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/official-plugin-manifest-reference.md",
+      "sha256": "bcd6278cef41259de55b509ae9d9f91c9d2fba1c369798ec1a6667738ae32986",
+      "bytes": 43583,
+      "scope": "archived-source-evidence",
+      "markers": [
+        {
+          "line": 494,
+          "text": "* **`${user_config.KEY}`**: substituted in MCP server config, LSP server config, [exec-form](https://code.claude.com/docs/en/hooks.md#exec-form-and-shell-form) hook `args`, and skill and agent content. In skill and agent content, only non-s"
+        },
+        {
+          "line": 672,
+          "text": "* **No `plugin.json`**: the entry is the manifest, regardless of `strict`. Entry `hooks` loads only in the inline object form. For a file path or array there, the `/plugin` **Errors** tab shows a `not yet supported in a marketplace entry` e"
+        }
+      ]
+    },
+    {
+      "path": "reports/evidence/official-plugin-marketplaces.md",
+      "sha256": "b7f322230ff0e37149df27b9d4f0bea17b7c80eb1fb2b4a1c23ebc78d224e2b7",
+      "bytes": 15998,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/official-plugins.md",
+      "sha256": "36825b056a315733a83b41da39b12c331cfe23f2f0bcd91ed1457ec5b0f8f9b1",
+      "bytes": 14453,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/official-settings-reference.md",
+      "sha256": "90ec0a5f3dace442cf9b718c529c0fbd7d7c732343683e87ba4f16ef189a82e7",
+      "bytes": 464104,
+      "scope": "archived-source-evidence",
+      "markers": [
+        {
+          "line": 1824,
+          "text": "Declare the credential files and environment variables to [protect from sandboxed commands](https://code.claude.com/docs/en/sandboxing.md#protect-credentials). Each entry names a file `path` or a variable `name` and a `mode`: `deny` hides t"
+        },
+        {
+          "line": 2034,
+          "text": "Choose what the sandbox proxy does with AWS request forms it [can't re-sign](https://code.claude.com/docs/en/sandboxing.md#re-sign-aws-requests): `streaming` for aws-chunked streaming uploads, `presigned` for presigned URLs, and `sigv4a` fo"
+        },
+        {
+          "line": 2039,
+          "text": "* `\"passthrough\"`: the proxy forwards the request signed with the masked placeholder, so the tool receives AWS's own rejection"
+        },
+        {
+          "line": 2056,
+          "text": "With `deny`, the proxy fails the request. With `passthrough`, the proxy forwards the request with its signature computed from the masked placeholder, so AWS rejects it and the calling tool receives AWS's own response instead of a proxy erro"
+        }
+      ]
+    },
+    {
+      "path": "reports/evidence/official-settings.md",
+      "sha256": "7587a3251756cd151948718b70fff20fd26e3a4b545858d172d0941d57ab8f10",
+      "bytes": 46708,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/official-skills.md",
+      "sha256": "b6517de87fc9dfe8fbc0a8d43985adc2a5b6517a9f79207791da941740986643",
+      "bytes": 121436,
+      "scope": "archived-source-evidence",
+      "markers": [
+        {
+          "line": 320,
+          "text": "* In a Cowork session on your desktop, the body keeps the behavior a local skill has, except that Claude Code replaces every `!` command line with the [`disableSkillShellExecution` placeholder](#inject-dynamic-context), as it does for every"
+        },
+        {
+          "line": 321,
+          "text": "* In a terminal or VS Code session, Claude Code doesn't run [`!` commands](#inject-dynamic-context), doesn't attach the files that `@` references name, and doesn't substitute the `${CLAUDE_PROJECT_DIR}` and `${CLAUDE_SESSION_ID}` placeholde"
+        },
+        {
+          "line": 505,
+          "text": "| `$ARGUMENTS` | All arguments passed when invoking the skill. When no placeholder receives an argument, Claude Code appends them as `ARGUMENTS: <value>`. See [Pass arguments to skills](#pass-arguments-to-skills). |"
+        },
+        {
+          "line": 508,
+          "text": "| `$name` | Named argument declared in the [`arguments`](#frontmatter-reference) frontmatter list. Names map to positions in order, so with `arguments: [issue, branch]` the placeholder `$issue` expands to the first argument and `$branch` to"
+        },
+        {
+          "line": 530,
+          "text": "Indexed arguments use shell-style quoting, so wrap multi-word values in quotes to pass them as a single argument. For example, `/my-skill \"hello world\" second` makes `$0` expand to `hello world` and `$1` to `second`. The `$ARGUMENTS` placeh"
+        },
+        {
+          "line": 532,
+          "text": "An indexed placeholder with no corresponding argument, such as `$2` when only one argument was passed, stays in the content unchanged. A named placeholder from the [`arguments`](#frontmatter-reference) frontmatter with no matching argument "
+        },
+        {
+          "line": 671,
+          "text": "Both you and Claude can pass arguments when invoking a skill. Arguments are available via the `$ARGUMENTS` placeholder."
+        },
+        {
+          "line": 673,
+          "text": "This skill fixes a GitHub issue by number. The `$ARGUMENTS` placeholder gets replaced with whatever follows the skill name:"
+        },
+        {
+          "line": 693,
+          "text": "If you invoke a skill with arguments but no placeholder in the skill's content receives one, Claude Code appends `ARGUMENTS: <your input>` to the end of the skill content so Claude still sees what you typed. A placeholder is `$ARGUMENTS`, a"
+        },
+        {
+          "line": 695,
+          "text": "With no argument at its position, a placeholder counts as receiving one only if it's named:"
+        },
+        {
+          "line": 697,
+          "text": "* **Indexed placeholder, such as `$1`**: stays as literal text"
+        },
+        {
+          "line": 698,
+          "text": "* **Named placeholder, such as `$issue`**: expands to an empty string"
+        },
+        {
+          "line": 734,
+          "text": "The `` !`<command>` `` syntax runs shell commands before the skill content is sent to Claude. The command output replaces the placeholder, so Claude receives actual data, not the command itself. For a skill synced from your claude.ai accoun"
+        },
+        {
+          "line": 756,
+          "text": "Substitution runs once over the original file. Command output is inserted as plain text and is not re-scanned for further `` !`<command>` `` placeholders, so a command cannot emit a placeholder for a later pass to expand."
+        },
+        {
+          "line": 758,
+          "text": "The inline form is only recognized when `!` appears at the start of a line or immediately after whitespace. If `!` follows another character, as in `` KEY=!`cmd` ``, the placeholder is left as literal text and the command does not run."
+        },
+        {
+          "line": 797,
+          "text": "A failed command aborts the entire skill invocation, not just its own placeholder. Claude never sees the skill content for that invocation. The abort shows `Shell command failed for pattern \"...\"`. The error message includes the command's o"
+        },
+        {
+          "line": 1271,
+          "text": "Claude Code displays `<` and `>` in the `description` and `when_to_use` fields as `&lt;` and `&gt;`. To show a placeholder such as `<branch>`, use square brackets or [`argument-hint`](#frontmatter-reference):"
+        },
+        {
+          "line": 1274,
+          "text": "* **`argument-hint`**: move the placeholder to a new `argument-hint: <branch>` line. It shows after the command name. If you also upload the skill to claude.ai or the Skills API, [check whether `argument-hint` is accepted there](#using-skil"
+        }
+      ]
+    },
+    {
+      "path": "reports/evidence/official-sub-agents.md",
+      "sha256": "ea4073e89b1cc4dca489ef6dec2d24b9e4c88a7c63e8978a62cd5080abc68621",
+      "bytes": 114211,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/upstream/Fission-AI--OpenSpec/README.md",
+      "sha256": "1e4c0d47672763b6cb3f9e99cb423985783003f56bf62105a49b92fa29e736a7",
+      "bytes": 11088,
+      "scope": "archived-source-evidence",
+      "markers": [
+        {
+          "line": 40,
+          "text": "<!-- TODO: Add GIF demo of /openspec-propose \u2192 /openspec-archive-change workflow -->"
+        }
+      ]
+    },
+    {
+      "path": "reports/evidence/upstream/JuliusBrussee--caveman/README.md",
+      "sha256": "5afb84fa3a5c05a2756bfa85126ee7c861abc44f996418ec3a5352d193a8e399",
+      "bytes": 28458,
+      "scope": "archived-source-evidence",
+      "markers": [
+        {
+          "line": 144,
+          "text": "\"Be concise\" is the real baseline; new models already know it. On top of it, `/caveman` cuts 3% more at the median and `/ultracave` 35% more. Measured on the 3.1.0 rules, not yet re-run. The rules cost about 1,160 tokens of input, and if yo"
+        },
+        {
+          "line": 281,
+          "text": "| `caveman learn` | Ranks where your tokens go, from agent history already on disk. `caveman learn implement` applies fixes one diff at a time, only on your yes | Not yet |"
+        },
+        {
+          "line": 282,
+          "text": "| Warm cache \u00b7 new | Step away and the provider forgets your session, so the next ask pays full price. Caveman keeps Anthropic's prompt cache warm while you pause, only when your own history says you come back in time. Every warm is listed "
+        },
+        {
+          "line": 285,
+          "text": "| Middleware | Same shrinking inside the Vercel AI SDK, LangChain, OpenAI, or Anthropic call you already make. [TypeScript](./packages/middleware/typescript/README.md) \u00b7 [Python](./packages/middleware/python/README.md) \u00b7 [Every framework](h"
+        }
+      ]
+    },
+    {
+      "path": "reports/evidence/upstream/affaan-m--everything-claude-code/README.md",
+      "sha256": "aa8f45525b56829b56491585611806dcfd6aae0c414ae7da36f851260012b5a6",
+      "bytes": 118458,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/upstream/bmad-code-org--BMAD-METHOD/README.md",
+      "sha256": "ae6637dad6636cbad57849de94a436ff90a61eb7d33d798de520a1a9359c6c8c",
+      "bytes": 14458,
+      "scope": "archived-source-evidence",
+      "markers": [
+        {
+          "line": 67,
+          "text": "| **[Game Dev Studio (GDS)](https://game-dev-studio-docs.bmad-method.org/)** | Game design documents, narrative design, and game-aware planning for Unity, Unreal, Godot, Roblox, and custom engines *(currently v6.12 \u2014 v7 coming soon; see its"
+        }
+      ]
+    },
+    {
+      "path": "reports/evidence/upstream/github--github-mcp-server/README.md",
+      "sha256": "3e7c66e0cb74980608a86b879e031c103722f05ffab530ac8e0b96c1e28361d8",
+      "bytes": 131076,
+      "scope": "archived-source-evidence",
+      "markers": [
+        {
+          "line": 1582,
+          "text": "- `query`: Search query (GitHub code search REST). Implicit AND between terms; supports `OR`, `NOT`, and `\"quoted phrase\"` for exact match. Qualifiers: `repo:owner/repo`, `org:`, `user:`, `language:`, `path:dir` (prefix match), `filename:ex"
+        }
+      ]
+    },
+    {
+      "path": "reports/evidence/upstream/github--spec-kit/README.md",
+      "sha256": "076c7ae6d7f58798a0c063ad398356bf64f1ce1002202b5f215a83d893c6fa29",
+      "bytes": 14337,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/upstream/gsd-build--get-shit-done/README.md",
+      "sha256": "6530ef6aad23383980a7c405d32c40e73c798ee4263a883f804aef31548569b6",
+      "bytes": 329,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/upstream/microsoft--playwright-mcp/README.md",
+      "sha256": "b97fcd6be1bd6747d6cfd2fcd51b9fdc0d73d4f914fae9e3a25d777c2f3ec26b",
+      "bytes": 70759,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/upstream/modelcontextprotocol--servers/README.md",
+      "sha256": "aa92dbfc1ca3a809be3e4b19f7a0d3314c8d499ebd86893ce074d0bec2dbc6c2",
+      "bytes": 10844,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/upstream/obra--superpowers/README.md",
+      "sha256": "79f29f50c735862d2e304ea547b4c9aa67d9db6909ff6fb7b5ea922d7bcbc3e7",
+      "bytes": 14847,
+      "scope": "archived-source-evidence",
+      "markers": [
+        {
+          "line": 306,
+          "text": "Restart any active Muse sessions after installing so the `SessionStart` hook takes effect \u2014 skills are active immediately, hooks require approval on first install. To verify, start a fresh session and send `Let's make a react todo list` \u2014 a"
+        }
+      ]
+    },
+    {
+      "path": "reports/evidence/upstream/open-gsd--gsd-core/README.md",
+      "sha256": "66fe062ee3705af835b09ffa8da112fd14bc8a6025f0d4fb22b4291d353268a9",
+      "bytes": 5922,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/upstream/oraios--serena/README.md",
+      "sha256": "47f4105dd3c6a9eb84896bb50fb0d51189c27e2c3cb6e0ea0ff2e3c1916a3c00",
+      "bytes": 15472,
+      "scope": "archived-source-evidence",
+      "markers": [
+        {
+          "line": 34,
+          "text": "<a href=\"https://www.youtube.com/watch?v=5QN7gN1KYLA\"><img src=\"resources/serena-video-placeholder.png\" style=\"width:500px\"></a>"
+        }
+      ]
+    },
+    {
+      "path": "reports/evidence/upstream/rtk-ai--rtk/README.md",
+      "sha256": "86aa108c88f04b3c3028fb0db5de3d8f208decb1c395dc2dca21ca7003a61c92",
+      "bytes": 23300,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/upstream/ruvnet--claude-flow/README.md",
+      "sha256": "b154f99b7df743b2f639a74499d2b1b6b993cbc10a0fc2c06f9bd687a8e473db",
+      "bytes": 35743,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/upstream/tohmsc--caveman-mode/README.md",
+      "sha256": "8c8fb21bb02e6b042283ce5dd54daceb5d43e726216f5c7beb2c53cc343a3d1c",
+      "bytes": 1088,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/evidence/upstream/upstash--context7/README.md",
+      "sha256": "a23306f5d9a04eb8588b619071a418d901f27549ace077ecbb28f21161a46912",
+      "bytes": 13039,
+      "scope": "archived-source-evidence",
+      "markers": []
+    },
+    {
+      "path": "reports/reviews/2026-11-30.md",
+      "sha256": "0d9d9004cd6aad5418f283a221cff799324bf94a1b944cb7569f1d58ecafad3d",
+      "bytes": 941,
+      "scope": "historical-or-research",
+      "markers": []
+    },
+    {
+      "path": "templates/CLAUDE.md",
+      "sha256": "d7586dfef98fa3d4fb0ea4de96b8d837864c370b819f06883cc3387b767240e3",
+      "bytes": 1686,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": "templates/task.md",
+      "sha256": "16c7c2b320a8173c6eee4888c2aabfa61c791bb022ae5aa1bf10412120d382f8",
+      "bytes": 230,
+      "scope": "intentional-template",
+      "markers": []
+    },
+    {
+      "path": "validation/README.md",
+      "sha256": "13fc2dbdbb82cc93e5abfa0d9704cdfb2daf2d57f9b11cb89a4499d129c64837",
+      "bytes": 949,
+      "scope": "current-guide-or-reference",
+      "markers": []
+    }
+  ],
+  "limits": "Inventory and marker scan are structural; historical evidence is not current qualification and model behavior was not evaluated."
+}

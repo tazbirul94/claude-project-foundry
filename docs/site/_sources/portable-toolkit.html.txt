@@ -1,12 +1,14 @@
 # Install once, use Foundry through Claude
 
-Keep one reviewed Foundry source checkout outside your applications. Install the local toolkit into any existing repository or new empty project directory:
+Install the tool without a manual source clone, then initialize the target application:
 
 ```sh
-bash install.sh --target /absolute/path/to/application --apply
+uv tool install git+https://github.com/tazbirul94/claude-project-foundry.git
+cd /absolute/path/to/application
+claude-foundry init --here --apply
 ```
 
-Omit --apply for a preview. [PowerShell and setup details](installation.md)
+For a new directory use `claude-foundry init my-project --apply`. Omit --apply for a preview. [Prerequisites, updates and source-checkout alternative](installation.md)
 
 Then open Claude in the application and use slash commands. Helper files remain implementation details; you do not need to invoke them manually.
 
@@ -28,7 +30,7 @@ Use `/learn status`, `/benchmark status`, `/project-status` or `/claude-bootstra
 
 | Path | Best use | Ownership and updates |
 |---|---|---|
-| One-time project-local installer | Add skills to any new/existing project without copying the full source repo | Managed update from remembered reviewed source through /foundry-update |
+| CLI or source project-local installer | Add skills to any new/existing project without copying the full source repo | Managed update from remembered reviewed source through /foundry-update, or claude-foundry update |
 | Copy a prompt | Work immediately without installing Foundry in the target | Copy a reviewed [standalone prompt](prompt-library.md) |
 | Clean application export | Start with application state, handbook and selected assets | Application-owned Git changes; no fabricated managed ownership |
 | Full source clone | Explore or develop Foundry | Normal reviewed source Git workflow |

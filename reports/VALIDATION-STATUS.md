@@ -1,3 +1,5 @@
+> Historical qualification record. For current implementation and remaining limits, see [implementation status](../docs/implementation-status.md) and the [2026-12-09 audit](DOCUMENTATION-IMPLEMENTATION-AUDIT.md). Original results below retain their original scope.
+
 # claude-bootstrap update — 2026-12-03
 [Qualification and scope](CLAUDE-BOOTSTRAP-SKILL-VALIDATION.md): explicit staged entry skill, progressive mode dispatch, bounded discovery and source-bound findings/pending feedback. Sixteen native skills/two agents; no new hook/permission, global install, third-party execution or model job. Structure checks do not verify defects; live/global/historical/metrics/scheduling gaps are explicit. Prior evidence retains its original scope.
 

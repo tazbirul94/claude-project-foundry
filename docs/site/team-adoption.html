@@ -7,19 +7,17 @@
 <p>Open the <a href="https://claude-project-foundry.pages.dev/">engineering dashboard</a> and demonstrate the complete workflow with one small, real ticket. In a 30-minute session, cover requirements, implementation, testing, review, and handover.</p>
 <p>Start with a two-week pilot on a single service. Agree in advance which AI tools and data may be used, and keep the team&#x27;s existing code-review, CI, and release controls.</p>
 <h2 id="2-prepare-one-application-repository">2. Prepare one application repository</h2>
-<p>Before starting, confirm access to an approved Claude Code installation, Python 3.10+, Git, and the application&#x27;s existing development tools. The dashboard only requires a browser. Copyable prompts work without a Foundry installation; native slash skills require Foundry&#x27;s assets in the application repository.</p>
-<p>Create an adoption branch in the existing application repository and clone Foundry separately:</p>
-<div class="code-block"><div class="code-head"><span>sh</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>git clone https://github.com/tazbirul94/claude-project-foundry.git
-cd claude-project-foundry</code></pre></div>
-<p>Replace <code>/absolute/path/to/team-service</code> below with the existing application checkout. Preview and inspect the installation before applying it:</p>
-<div class="code-block"><div class="code-head"><span>sh</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>python3 scripts/framework.py install --target /absolute/path/to/team-service --no-hooks --dry-run
-python3 scripts/framework.py install --target /absolute/path/to/team-service --no-hooks</code></pre></div>
-<p>If existing files conflict, inspect ownership before proceeding. Do not overwrite established team configuration. Select relevant stack profiles in the <a href="installation.html">installation guide</a> as needed. Hooks and external plugins are optional and should be evaluated separately.</p>
-<p>From the application checkout:</p>
-<div class="code-block"><div class="code-head"><span>sh</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>cd /absolute/path/to/team-service
-python3 .claude/framework/workspace.py configure --mode existing --preset team
-python3 .claude/framework/workspace.py configure --mode existing --preset team --apply
+<p>Before starting, confirm access to an approved Claude Code installation, Python 3.10+, Git, uv, and the application&#x27;s existing development tools. The dashboard only requires a browser. Copyable prompts work without a Foundry installation; native slash skills require Foundry&#x27;s assets in the application repository.</p>
+<p>Create an adoption branch in the application repository. Install the CLI from a reviewed Git revision (append <code>@&lt;commit&gt;</code> to pin it), then preview and inspect the project installation:</p>
+<div class="code-block"><div class="code-head"><span>sh</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>uv tool install git+https://github.com/tazbirul94/claude-project-foundry.git
+cd /absolute/path/to/team-service
+claude-foundry init --here
+claude-foundry init --here --apply
 claude</code></pre></div>
+<p>Install uv first if needed; see the <a href="installation.html">installation guide</a>. Existing file conflicts require ownership review. Hooks remain off by default. Select only relevant stack profiles with <code>--profiles</code>, or use the source-checkout alternative when developing the toolkit.</p>
+<p>In Claude, configure the existing team workflow:</p>
+<div class="code-block"><div class="code-head"><span>text</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>/claude-bootstrap setup Configure this existing repository for team use.
+Preserve its conventions, keep hooks off and propose the actual shared build/test checks.</code></pre></div>
 <p>Review and merge the setup through the normal pull-request process. Keep local manifests, credentials, and personal settings out of Git. Configure real build and test commands using the <a href="automation-template.html#define-shared-checks-once">shared checks guide</a>; template checks do not verify application behavior.</p>
 <p>For ticket and design retrieval, use the optional <a href="atlassian-mcp.html">Jira/Confluence connection guide</a>. Each developer should authenticate independently.</p>
 <h2 id="3-understand-the-service">3. Understand the service</h2>
@@ -30,7 +28,7 @@ application decisions. Report missing setup information before changing code.</c
 <p>Confirm the findings against the repository before implementation. Escalate missing setup details rather than guessing.</p>
 <h2 id="4-work-on-one-ticket">4. Work on one ticket</h2>
 <p>Supply the ticket, acceptance criteria, constraints and relevant design references:</p>
-<div class="code-block"><div class="code-head"><span>text</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>/implement-change Implement ticket &lt;ID&gt;: &lt;objective&gt;.
+<div class="code-block"><div class="code-head"><span>text</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code>/work Implement ticket &lt;ID&gt;: &lt;objective&gt;.
 Acceptance criteria: &lt;observable outcomes&gt;.
 Constraints and design references: &lt;links or local paths&gt;.
 Keep the change scoped. Read relevant files, cover failure paths, run focused

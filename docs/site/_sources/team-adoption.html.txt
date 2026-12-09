@@ -20,39 +20,28 @@ controls.
 ## 2. Prepare one application repository
 
 Before starting, confirm access to an approved Claude Code installation,
-Python 3.10+, Git, and the application's existing development tools. The
+Python 3.10+, Git, uv, and the application's existing development tools. The
 dashboard only requires a browser. Copyable prompts work without a Foundry
 installation; native slash skills require Foundry's assets in the application
 repository.
 
-Create an adoption branch in the existing application repository and clone
-Foundry separately:
+Create an adoption branch in the application repository. Install the CLI from a reviewed Git revision (append `@<commit>` to pin it), then preview and inspect the project installation:
 
 ```sh
-git clone https://github.com/tazbirul94/claude-project-foundry.git
-cd claude-project-foundry
-```
-
-Replace `/absolute/path/to/team-service` below with the existing application
-checkout. Preview and inspect the installation before applying it:
-
-```sh
-python3 scripts/framework.py install --target /absolute/path/to/team-service --no-hooks --dry-run
-python3 scripts/framework.py install --target /absolute/path/to/team-service --no-hooks
-```
-
-If existing files conflict, inspect ownership before proceeding. Do not
-overwrite established team configuration. Select relevant stack profiles in the
-[installation guide](installation.md) as needed. Hooks and external plugins are
-optional and should be evaluated separately.
-
-From the application checkout:
-
-```sh
+uv tool install git+https://github.com/tazbirul94/claude-project-foundry.git
 cd /absolute/path/to/team-service
-python3 .claude/framework/workspace.py configure --mode existing --preset team
-python3 .claude/framework/workspace.py configure --mode existing --preset team --apply
+claude-foundry init --here
+claude-foundry init --here --apply
 claude
+```
+
+Install uv first if needed; see the [installation guide](installation.md). Existing file conflicts require ownership review. Hooks remain off by default. Select only relevant stack profiles with `--profiles`, or use the source-checkout alternative when developing the toolkit.
+
+In Claude, configure the existing team workflow:
+
+```text
+/claude-bootstrap setup Configure this existing repository for team use.
+Preserve its conventions, keep hooks off and propose the actual shared build/test checks.
 ```
 
 Review and merge the setup through the normal pull-request process. Keep local
@@ -83,7 +72,7 @@ missing setup details rather than guessing.
 Supply the ticket, acceptance criteria, constraints and relevant design references:
 
 ```text
-/implement-change Implement ticket <ID>: <objective>.
+/work Implement ticket <ID>: <objective>.
 Acceptance criteria: <observable outcomes>.
 Constraints and design references: <links or local paths>.
 Keep the change scoped. Read relevant files, cover failure paths, run focused

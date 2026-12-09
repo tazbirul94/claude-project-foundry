@@ -15,6 +15,15 @@ Start with `/claude-bootstrap status` for local readiness. Use `/learn status` o
 - NOT_STARTED state: supply the actual product description; framework construction history is deliberately not treated as application work.
 - No application tests yet: mark them NOT_CONFIGURED and validate the design milestone honestly; framework self-tests do not establish application correctness.
 
+## CLI installation and update
+
+- Command not found after uv installation: inspect uv's executable-path message and shell configuration; tool installation is separate from Claude's slash commands.
+- Invalid profile: choose a shipped profile; init rejects it before creating the target directory.
+- New directory not created: initialization without --apply is a read-only preview.
+- Changed profile/hook selection: use claude-foundry update with explicit --profiles/--hooks/--no-hooks; omitted options retain the installed choices.
+- Missing remembered source: the old CLI environment or checkout may have moved. Run the trusted current CLI updater against the project to record its bundled source, preserving ownership checks.
+- Package upgraded but project unchanged: preview and apply claude-foundry update in that project. A tool upgrade does not write application assets.
+
 ## Handbook and examples
 | Symptom | Inspect | Recovery |
 |---|---|---|

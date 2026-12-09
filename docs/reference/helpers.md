@@ -5,6 +5,21 @@ Daily use is through /work, /bugfix, /qa, /orchestrate, /learn, /benchmark and /
 
 These are Python CLI commands, not slash skills. Run from the project root; commands operating on project files accept --target. Stateless route and source-maintenance scripts do not share that target flag. Helpers require Python 3.10+; local execution is qualified only on the documented platform. Template entry points forward to scripts/; optional installation ships standalone helper files. Use `--help` on the actual command before scripting it.
 
+## Installed tool
+
+```sh
+claude-foundry init --here
+claude-foundry init my-project --profiles python-fastapi --apply
+claude-foundry update --profiles go-echo --no-hooks
+claude-foundry update --apply
+claude-foundry status
+claude-foundry doctor
+claude-foundry source
+claude-foundry remove
+```
+
+Init accepts a path or --here, exclusively, and can create a new directory only with --apply. Profiles are checked before creation. Init and update accept --profiles, --hooks and --no-hooks; omitted update selections are preserved. Update/remove preview unless --apply is given; all commands except init accept --target. Doctor may return failure when Claude or expected configuration is unavailable. The package bundles the source runtime; no manually cloned checkout is needed. See [installation](../installation.md).
+
 ## Everyday local entry point
 
 ```sh
@@ -13,7 +28,7 @@ python3 .claude/framework/foundry.py prompt --task "Fix expired sessions"
 python3 .claude/framework/foundry.py prompt review --task "Review current changes"
 ```
 
-Status delegates to local workspace readiness and runs no application commands. Prompt defaults to work, prints text only, and accepts optional --criteria/--constraints with --task. Use prompt list for names. Setup/update/remove run from the separate source checkout and preview unless --apply is supplied.
+Status delegates to local workspace readiness and runs no application commands. Prompt defaults to work, prints text only, and accepts optional --criteria/--constraints with --task. Use prompt list for names. These Python setup/update/remove entry points require source assets, either a reviewed source checkout or the CLI bundle; they preview unless --apply is supplied.
 
 ## Project preparation
 ```sh

@@ -46,7 +46,7 @@ Claude returns the outcome in plain language and a local human-review report whe
 /foundry-update
 ```
 
-`/learn` improves this project's skills from its evidence. `/foundry-update` updates toolkit infrastructure from the reviewed source checkout. Local skill edits remain protected: the updater reports conflicts instead of overwriting learning or fabricating ownership.
+`/learn` improves this project's skills from its evidence. `/foundry-update` updates toolkit infrastructure from a reviewed source checkout or the trusted installed CLI bundle. Local skill edits remain protected: the updater reports conflicts instead of overwriting learning or fabricating ownership.
 
 Observations and raw artifacts stay private/ignored by default and are excluded from the generated handbook. There is no automatic global skill rewrite, cross-project data collection or background schedule. Share general corrections only through a reviewed source/fork change with sanitized evidence.
 

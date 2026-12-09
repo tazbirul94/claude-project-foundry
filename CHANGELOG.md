@@ -1,5 +1,11 @@
 # Changelog
 
+## Documentation and implementation audit — 2026-12-09
+
+- Reconciled current user guides with tool-based installation, complete role inventory, shared gates and hook defaults.
+- Completed CLI profile/hook update options and profile preflight before new directory creation.
+- Added isolated wheel lifecycle checks to CI and a capability/deferred-work map with a hashed Markdown audit inventory.
+
 ## Practical usage guidance — 2026-12-09
 
 - Added best practices and concrete anti-patterns for team installation, requests, agent selection, engineering, human review and skill learning.

@@ -16,6 +16,12 @@ jobs:
       - name: Unit checks
         shell: bash
         run: python3 -m unittest discover -s tests -v
+      - name: Build CLI package
+        shell: bash
+        run: python3 -m pip wheel --no-deps --wheel-dir dist .
+      - name: Installed CLI lifecycle
+        shell: bash
+        run: python3 scripts/check_package.py --wheel-dir dist
       - name: Static checks
         shell: bash
         run: python3 scripts/validate.py

@@ -1,3 +1,5 @@
+> Historical construction roadmap. See [current implementation status](../implementation-status.md) for delivered features and remaining limits. Milestone results below are dated snapshots.
+
 # Unified bootstrap skill milestone — 2026-12-03
 Implemented explicit native entry skill, progressive mode references, current-source evidence/feedback helper and reuse of existing setup/review/eval owners. Local qualification passed: 191 regressions plus source/export discovery/dispatch/doctor/docs/dashboard/browser checks. Deferred global standalone deployer, native/model/upstream qualification, historical replay, automatic metrics/holdouts and recurring jobs are listed in reports/CLAUDE-BOOTSTRAP-SKILL-VALIDATION.md.
 

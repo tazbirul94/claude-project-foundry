@@ -1,3 +1,5 @@
+> Historical qualification record. For current implementation and remaining limits, see [implementation status](../docs/implementation-status.md) and the [2026-12-09 audit](DOCUMENTATION-IMPLEMENTATION-AUDIT.md). Original results below retain their original scope.
+
 # Automation template update — 2026-12-03
 [Qualification](AUTOMATION-TEMPLATE-VALIDATION.md): workspace setup/readiness, shared explicit checks, mode-aware startup, user-selected MIT distribution and reusable runbook. No additional native role/hook, permission grant, global/service/model installation or publication. Readiness/configuration is not application success. Historical evidence below retains its original scope.
 
