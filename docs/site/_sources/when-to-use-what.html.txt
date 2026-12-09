@@ -16,6 +16,7 @@ Start with `/work <task>` when you want Foundry to recover context and choose th
 | Explicit review of the engineering template itself | [framework-audit](reference/skills/framework-audit.md) | Findings/evidence; not automatic package updates or paid benchmarks. |
 | Significant planning alternative | [eng-planner](reference/agents/eng-planner.md) | Bounded read-only inspection; implementation stays in the main conversation. |
 | Significant diff or proposed design needs another inspection | [eng-reviewer](reference/agents/eng-reviewer.md) | Read-only findings; actual tests are run by the main conversation. |
+| Isolated task checkout or parallel sessions | [worktree](reference/skills/worktree.md) | Create/select a distinct branch and path; verify real session targeting. |
 | Concrete defect with expected behavior | [bugfix](reference/skills/bugfix.md) | Diagnose, repair and verify a focused regression. |
 | Acceptance criteria and user journeys | [qa](reference/skills/qa.md) | Independent validation; missing execution stays unverified. |
 | Separate backend/frontend/test/QA handoffs | [orchestrate](reference/skills/orchestrate.md) | Sequential agents with bounded repairs, not concurrent editing. |

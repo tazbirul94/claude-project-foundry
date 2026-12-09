@@ -30,6 +30,18 @@ python3 .claude/framework/foundry.py prompt review --task "Review current change
 
 Status delegates to local workspace readiness and runs no application commands. Prompt defaults to work, prints text only, and accepts optional --criteria/--constraints with --task. Use prompt list for names. These Python setup/update/remove entry points require source assets, either a reviewed source checkout or the CLI bundle; they preview unless --apply is supplied.
 
+## Worktree isolation
+
+```sh
+python3 .claude/framework/worktrees.py list
+python3 .claude/framework/worktrees.py create --branch feature/invoice-export --base main
+python3 .claude/framework/worktrees.py create --branch feature/invoice-export --base main --apply
+python3 .claude/framework/worktrees.py create --branch bugfix/auth --existing --apply
+python3 .claude/framework/worktrees.py enter --path /absolute/path/to/checkout
+```
+
+Global --target precedes the subcommand. Create previews unless --apply is given; --path overrides the sibling default. --existing requires an existing local branch not checked out elsewhere and cannot combine with --base. List/enter are read-only; enter verifies membership/branch/HEAD but cannot switch a conversation's cwd. Exit 0 means helper success, 1 means refusal/error. No fetch, stash, secret copy, install, cleanup, commit or push. See [parallel sessions](../worktrees.md).
+
 ## Project preparation
 ```sh
 python3 .claude/framework/project.py init --spec docs/project-request.json

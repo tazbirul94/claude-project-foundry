@@ -1,5 +1,11 @@
 # Changelog
 
+## Worktree sessions — 2026-12-09
+
+- Added /worktree to create/select linked task checkouts and verify session context for parallel feature, bugfix and modernization sessions.
+- Added a preview-first standalone helper with branch/path collision checks and dirty-source preservation; no forced checkout, private-file copying or session spawning.
+- Included the skill/helper in managed, packaged and clean-export distributions with real Git regressions and explicit native-switch/handoff limits.
+
 ## Documentation and implementation audit — 2026-12-09
 
 - Reconciled current user guides with tool-based installation, complete role inventory, shared gates and hook defaults.

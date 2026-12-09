@@ -53,6 +53,19 @@ def check(wheel):
         (existing/'keep.txt').write_text('keep', encoding='utf-8')
         (existing/'CLAUDE.md').write_bytes(b'# Existing instructions\n')
         run('init', '--here', '--apply', cwd=existing)
+        # Commit the shared toolkit: ignored ownership/local files must not cross checkouts.
+        for args in (['init', '-b', 'main'], ['add', '.'],
+                     ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+                      '-c', 'commit.gpgsign=false', 'commit', '-m', 'fixture']):
+            subprocess.run(['git', *args], cwd=existing, check=True, capture_output=True)
+        helper = existing/'.claude/framework/worktrees.py'
+        created = subprocess.run([str(python), str(helper), 'create', '--branch', 'feature/isolated', '--apply'],
+                                 cwd=existing, capture_output=True, text=True, check=True)
+        checkout = Path(json.loads(created.stdout)['path'])
+        assert (checkout/'.claude/skills/worktree/SKILL.md').is_file()
+        assert not (checkout/'.claude/framework-manifest.json').exists()
+        subprocess.run([str(python), str(checkout/'.claude/framework/worktrees.py'), 'list'],
+                       cwd=checkout, capture_output=True, check=True)
         run('remove', '--apply', cwd=existing)
         assert (existing/'keep.txt').read_text() == 'keep'
         assert (existing/'CLAUDE.md').read_bytes() == b'# Existing instructions\n'
@@ -60,7 +73,8 @@ def check(wheel):
     return {'status': 'PASS', 'wheel': wheel.name,
             'checks': ['console entry point', 'preview is read-only', 'profile preflight',
                        'new and existing project installation', 'profile update', 'hooks default off',
-                       'modified-file protection', 'removal and original-byte restoration'],
+                       'modified-file protection', 'standalone worktree helper and private-file exclusion',
+                       'removal and original-byte restoration'],
             'limits': 'Local built-package behavior only; no remote Git install, native agents or model calls.'}
 
 

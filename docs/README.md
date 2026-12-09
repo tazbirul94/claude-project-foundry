@@ -16,6 +16,8 @@ Use `/work <task>` after setup. It recovers existing context, selects the approp
 
 Use `/bugfix` for concrete defects, `/qa` for acceptance checks and `/orchestrate` for explicitly requested separate-agent delivery. [Sequential role guide](sequential-delivery.md)
 
+Use `/worktree <task>` for [separate branches and checkouts across parallel sessions](worktrees.md).
+
 ## Build an application
 
 | Need | Guide |

@@ -10,6 +10,7 @@ This is the current capability map. Historical reports and ADRs retain the scope
 | New/existing project setup | CLI init and ownership-aware `scripts/framework.py` | Preview is read-only; profiles validated before target creation; collisions refused. |
 | Profile/hook selection and updates | CLI init/update with `--profiles`, `--hooks`, `--no-hooks` | Omitted update options preserve selections; explicit options change them. Tool upgrades and application updates are separate. |
 | Removal/restoration | Managed installer manifest and original-byte restoration | Modified managed paths block removal; private data and unrelated files are preserved. No force recovery. |
+| Parallel-session worktrees | `/worktree`, standalone worktrees helper, linked Git checkout verification | Tested real Git creation/reuse/collision behavior. Session switching uses host tools when available; the helper cannot change caller context. |
 | Everyday task routing | `/work` and specialist skill procedures | Definitions and helper tests exist. Model selection and successful application delivery require actual task evidence. |
 | Sequential agents | `/orchestrate`, role definitions and bounded handoff procedure | Separate native roles are defined; no custom scheduler or proof of a live end-to-end agent run. |
 | Engineering and review standards | Runtime policy, profiles, test/review skills and source-bound review helper | Instructions guide behavior; actual checks and humans establish whether a change meets its requirements. |

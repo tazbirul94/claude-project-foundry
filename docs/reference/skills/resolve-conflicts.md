@@ -38,7 +38,7 @@ Optional inputs are discovered where reliable; recommendations do not become con
 
 ## What it does
 1. Inventory local branch/head, active operation and unmerged stages with a read-only helper.
-2. For planned work, recommend one clone/worktree and task branch per person/session, explicit shared-interface ownership and one state-file integrator.
+2. Use [worktree](worktree.md) for checkout creation and verified session targeting. For planned work, recommend one clone/worktree and task branch per person/session, explicit shared-interface ownership and one state-file integrator.
 3. For an existing conflict, inspect ancestor and both sides in operation context; resolve behavior, including rename/delete/add cases.
 4. Apply file-specific rules for code/tests, generated assets, lockfiles, migrations, ADRs, design answers, shared state and native configuration.
 5. Inspect and stage explicit resolution paths, preserve unrelated edits, run actual checks and use iteration-review for substantial semantic changes.

@@ -77,6 +77,7 @@ Foundry follows existing project decisions and clarifies consequential gaps befo
 | You want to… | Use |
 |---|---|
 | Implement, refactor or understand code | `/work <task>` |
+| Isolate a task in another branch and checkout | `/worktree <task>` |
 | Diagnose and repair a concrete defect | `/bugfix <broken behavior>` |
 | Validate acceptance criteria and user journeys | `/qa <scope>` |
 | Deliver through separate sequential agents | `/orchestrate <delivery goal>` |
@@ -88,6 +89,16 @@ Foundry follows existing project decisions and clarifies consequential gaps befo
 | Inspect toolkit health or update its installation | `/claude-bootstrap doctor` or `/foundry-update` |
 
 Architecture and testing specialists are also available. [All skills and inputs](docs/skill-usage.md) · [Daily workflow](docs/everyday-work.md)
+
+## Work on separate tasks simultaneously
+
+```text
+/worktree Add invoice export in a feature branch and continue there.
+```
+
+Use a separate session for each task. `/worktree` creates or selects a linked Git checkout, then uses native session switching when available or provides an explicit path/handoff. Each active session gets a different branch and checkout; current uncommitted edits stay in the original one.
+
+[Parallel-session worktree guide](docs/worktrees.md)
 
 ## Deliver with sequential agents
 

@@ -46,5 +46,8 @@ Record inspected revision, both intents, resolution/rationale, explicit paths st
 
 Abort is not a guaranteed backup: Git may not recover pre-existing uncommitted edits, especially after further edits. Preserve later work and request/confirm abort intent before using the appropriate active-operation abort command. Never use reset --hard, clean or force-push as a recovery shortcut. If intent or recovery is unclear, stop mutations and report the evidence and smallest required decision.
 
+## Worktree creation
+Use the worktree skill to create/select a linked checkout before starting an isolated task. Each active session uses a different branch/path; session targeting must be verified, not inferred from a shell cd. Creation does not integrate branches or copy ignored local state.
+
 ## Sources and qualification
 Verified reference sources on 2026-12-01: [Git merge](https://git-scm.com/docs/git-merge), [Git rebase](https://git-scm.com/docs/git-rebase), [Git worktree](https://git-scm.com/docs/git-worktree). Local Git: 2.54.0 (Apple Git-157). Git operation/stage semantics are native; file ownership, evidence and ADR reconciliation are Foundry procedure. The helper is locally tested; live model resolution quality and remote branch-policy enforcement are unverified.

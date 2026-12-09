@@ -646,6 +646,34 @@
       "no_arguments": "Checkpoint the current session and repository without starting new implementation.",
       "minimal_example": "/session-handover",
       "full_example": "/session-handover Prepare a new session to continue the backend dashboard. Preserve the latest user preferences, uncommitted changes, test results and exact next steps before compaction."
+    },
+    {
+      "name": "worktree",
+      "source": ".claude/skills/worktree/SKILL.md",
+      "guide": "docs/reference/skills/worktree.md",
+      "invocation": "/worktree",
+      "model_invocation": true,
+      "argument_hint": "[task | list | enter branch/path] [base or existing branch]",
+      "inputs": [
+        {
+          "name": "task or mode",
+          "required": "Required before creation",
+          "when_omitted": "Recover the active task; otherwise list worktrees and ask which task to isolate."
+        },
+        {
+          "name": "branch, base and path",
+          "required": "Optional",
+          "when_omitted": "Follow repository naming, use committed HEAD and an unused sibling path; honor explicit existing-branch requests."
+        },
+        {
+          "name": "session ownership",
+          "required": "Required before reuse",
+          "when_omitted": "Confirm the selected checkout is not owned by another active session; do not silently attach."
+        }
+      ],
+      "no_arguments": "Inspect current branch and worktrees. Create for a clear active task; otherwise remain read-only and ask the intended task.",
+      "minimal_example": "/worktree Add invoice export.",
+      "full_example": "/worktree Create bugfix/expired-session from main in a separate worktree, switch this session there and fix the 500 response. Keep my current edits untouched."
     }
   ],
   "agents": [
