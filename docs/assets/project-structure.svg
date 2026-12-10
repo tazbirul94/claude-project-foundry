@@ -35,8 +35,8 @@
 <rect x="600" y="378" width="5" height="126" rx="2" fill="#147A60"/>
 <text x="624" y="410" font-size="23" font-weight="700">Task-specific skills</text>
 <text x="1272" y="407" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.7" fill="#147A60">NATIVE</text>
-<text x="624" y="437" font-size="16" fill="#425671">28 skill definitions for everyday work and specialist tasks.</text>
-<text x="624" y="460" font-size="16" fill="#425671">26 model-selectable; two framework entry points are explicit-only.</text>
+<text x="624" y="437" font-size="16" fill="#425671">30 skill definitions for everyday work and specialist tasks.</text>
+<text x="624" y="460" font-size="16" fill="#425671">28 model-selectable; two framework entry points are explicit-only.</text>
 <text x="624" y="483" font-size="16" fill="#425671">Metadata discovery is not proof of live invocation.</text>
 <line x1="76" y1="589" x2="100" y2="589" stroke="#BBC9DA" stroke-width="2"/>
 <circle cx="76" cy="589" r="7" fill="#147A60"/>

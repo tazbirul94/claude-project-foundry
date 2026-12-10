@@ -13,6 +13,7 @@ import sys
 
 BASE='docs/project/skill-lab'
 SITE='docs/skill-dashboard'
+VISUAL_ASSETS=('assets/overview.svg','assets/delivery.svg','assets/learning.svg','assets/project-structure.svg','assets/git-branch-merges.png','assets/git-delivery-flow.png')
 DIGEST=re.compile(r'[0-9a-f]{64}')
 NAME=re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 SPEC=importlib.util.spec_from_file_location('lab_engine',Path(__file__).with_name('framework.py'))
@@ -224,14 +225,14 @@ def collect(root):
 
 def bundle(files,data=None):
     if data is None:raise ValueError('dashboard bundle requires inspected data')
-    assets={f'{SITE}/{name}':files[f'.claude/framework/dashboard-assets/{name}'] for name in ('dashboard.css','dashboard.js')}
+    assets={f'{SITE}/{name}':files[f'.claude/framework/dashboard-assets/{name}'] for name in ('dashboard.css','dashboard.js',*VISUAL_ASSETS)}
     # JSON is a standalone local JS assignment; escape script-breaking characters even when loaded externally.
     assets[f'{SITE}/data.js']=('window.SKILL_LAB='+json.dumps(data,ensure_ascii=True).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')+';\n').encode()
     assets[f'{SITE}/index.html']=b'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Engineering guide | Claude Project Foundry</title><link rel="stylesheet" href="dashboard.css"><script defer src="data.js"></script><script defer src="dashboard.js"></script></head><body><a class="skip" href="#guide">Skip to usage guide</a><aside class="rail"><a class="wordmark" href="index.html">Foundry<span>Engineering guide</span></a><p class="rail-note">Choose your next task.<br>Find the right tool.<br>Copy a useful prompt.</p><nav aria-label="Dashboard"><a href="#guide">How to use the framework</a><a href="#maintenance">Evaluation tools</a><a href="../site/index.html">Engineering handbook</a></nav><section class="refresh"><h2>Use slash commands</h2><code>/learn status</code><p>Inspect local learning evidence. Use /learn for reviewed improvements and /benchmark for measurements. No background runs.</p></section></aside><main><section id="guide" aria-labelledby="guide-title"><header class="guide-header"><h1 id="guide-title">What do you want to build?</h1><p>Find the right skill, understand what runs automatically, and take a useful prompt into Claude Code.</p></header><div class="guide-controls"><label for="guide-search">Search tasks, tools and prompts</label><input id="guide-search" type="search" placeholder="Try scaffold, review, hook or agent" autocomplete="off"><div id="guide-categories" aria-label="Filter by tool type"></div></div><div class="guide-workbench"><nav id="guide-list" aria-label="Usage recipes"></nav><article id="guide-detail" aria-label="Selected usage guide"></article></div><p id="guide-status" role="status" aria-live="polite"></p></section><details id="maintenance"><summary>Advanced: inspect skill evaluations and improvement evidence</summary><header><div><p class="context">Claude Project Foundry / Evaluation workspace</p><h1>Know what your skills can do.</h1><p class="intro">An evidence desk for your project's skills. Find gaps, compare revisions and prepare the next improvement.</p></div><div class="snapshot"><span>Snapshot</span><time id="snapshot"></time><button id="export">Export inventory</button></div></header><section class="summary" aria-label="Inventory summary" id="summary"></section><section id="workspace"><div class="toolbar"><div><label for="search">Find a skill</label><input id="search" type="search" placeholder="Name, purpose or finding" autocomplete="off"></div><div><label for="filter">Show</label><select id="filter"><option value="all">All skills</option><option value="unmeasured">Needs behavior evaluation</option><option value="findings">Structural findings</option><option value="candidates">Has candidates</option></select></div><div><label for="sort">Sort by</label><select id="sort"><option value="name">Skill name</option><option value="score">Structural score, lowest first</option><option value="behavior">Behavior result, lowest first</option></select></div><span id="count" role="status" aria-live="polite"></span></div><div class="workbench"><div class="inventory"><table><caption class="sr-only">Skill inventory: structural scores and measured behavior</caption><thead><tr><th>Skill / purpose</th><th>Structure</th><th>Behavior</th><th>Next step</th></tr></thead><tbody id="skills"></tbody></table><p id="empty" hidden>No matching skills. Clear the search or choose a different filter.</p></div><aside class="detail" id="detail" aria-label="Selected skill"></aside></div></section><section class="method" id="method"><h2>A score needs a definition.</h2><div class="method-grid"><section><h3>Structure / 100</h3><p>Metadata 20, input contract 15, procedure and output 15, evidence boundaries 15, context and references 15, evaluation definition 20. These are inspectable heuristics, not execution quality.</p></section><section><h3>Behavior / assertion pass rate</h3><p>Only complete, revision-bound observed suites with matching local evidence count. Imported grades require review. Missing, synthetic and stale results do not become a current score.</p></section><section><h3>Improve with a stopping rule</h3><p>Collect failures, draft a candidate, compare the same suite, review the diff. Stop after two candidates. Promotion needs an explicit reviewer and improved results with no assertion regression.</p></section></div></section><footer>Local files. No telemetry. No inferred success. <span id="limits"></span></footer></details></main><span class="sr-only" role="status" id="notice" aria-live="polite"></span><noscript>This interactive inventory needs local JavaScript. Use the CLI scan JSON for an accessible text inventory.</noscript></body></html>'''
     return assets
 
 def render(root,data):
-    assets={f'.claude/framework/dashboard-assets/{name}':read(root,f'.claude/framework/dashboard-assets/{name}') for name in ('dashboard.css','dashboard.js')}
+    assets={f'.claude/framework/dashboard-assets/{name}':read(root,f'.claude/framework/dashboard-assets/{name}') for name in ('dashboard.css','dashboard.js',*VISUAL_ASSETS)}
     files=bundle(assets,data);manifest_rel=SITE+'/manifest.json';path=engine.safe(root,manifest_rel)
     old=load(root,manifest_rel) if path.exists() else {'generator':'foundry-skill-lab','files':{}}
     require(old.get('generator')=='foundry-skill-lab' and isinstance(old.get('files'),dict),'unrecognized dashboard ownership')
@@ -245,7 +246,7 @@ def render(root,data):
 def check_dashboard(root):
     manifest=load(root,SITE+'/manifest.json')
     require(manifest.get('generator')=='foundry-skill-lab','unrecognized dashboard ownership')
-    expected={f'{SITE}/{n}' for n in ('index.html','dashboard.css','dashboard.js','data.js')}
+    expected={f'{SITE}/{n}' for n in ('index.html','dashboard.css','dashboard.js','data.js',*VISUAL_ASSETS)}
     require(set(manifest.get('files',{}))==expected,'unexpected dashboard manifest paths')
     for rel,digest in manifest['files'].items():require(sha(read(root,rel))==digest,'modified dashboard output: '+rel)
     raw=read(root,SITE+'/data.js').decode();prefix='window.SKILL_LAB='
@@ -253,7 +254,7 @@ def check_dashboard(root):
     stored=json.loads(raw[len(prefix):-2]);current=collect(root)
     def comparable(obj):return [{k:v for k,v in row.items() if k!='history'} for row in obj['skills']]
     require(stored.get('rubric')==current['rubric'] and comparable(stored)==comparable(current),'dashboard inventory/evidence is stale; run scan --apply')
-    for name in ('dashboard.css','dashboard.js'):
+    for name in ('dashboard.css','dashboard.js',*VISUAL_ASSETS):
         require(read(root,f'{SITE}/{name}')==read(root,f'.claude/framework/dashboard-assets/{name}'),'dashboard assets are stale; run scan --apply')
     return {'status':'CURRENT','skills':len(current['skills']),'behavior_evaluated':sum(r['behavior'] is not None for r in current['skills']),'limits':current['limits']}
 

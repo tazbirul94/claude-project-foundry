@@ -242,7 +242,21 @@ let category='All', selected=recipes[0]?.id;
 const categories=['All','Workflows','Skills','Hooks','Agents','Orchestration','Token savings','Integrations'];
 const categoryBox=document.getElementById('guide-categories'),list=document.getElementById('guide-list'),detail=document.getElementById('guide-detail'),search=document.getElementById('guide-search'),status=document.getElementById('guide-status');
 const referenceLinks=new Set(['https://code.claude.com/docs/en/hooks','https://code.claude.com/docs/en/statusline','https://code.claude.com/docs/en/costs','https://github.com/rtk-ai/rtk','https://github.com/upstash/context7/blob/master/docs/clients/claude-code.mdx']);
-const guideLinks=key=>referenceLinks.has(key)?key:key==='doc:atlassian-mcp'?'../site/atlassian-mcp.html':key.startsWith('agent:')?'../site/reference/agents/'+key.slice(6)+'.html':key.startsWith('hook:')?'../site/reference/native-mechanisms.html':'../site/runtime/skills/'+key+'/SKILL.html';
+const skillVisuals={
+ 'work':['overview.svg','Overview of a scoped task becoming a reviewable change.','A high-level view of task scope, repository guidance, skills, agents and verification.'],
+ 'implement-change':['overview.svg','Overview of a scoped task becoming a reviewable change.','A high-level view of task scope, repository guidance, skills, agents and verification.'],
+ 'git-strategy':['git-branch-merges.png','Illustrated branch strategy for feature and hotfix work.','Branch strategy examples; the skill does not choose a strategy without the team policy.'],
+ 'ticket-branch':['git-delivery-flow.png','Illustrated ticket to branch and optional publication workflow.','Ticket, policy, isolated worktree and optional publication; local and remote actions remain separate.'],
+ 'codebase-onboarding':['project-structure.svg','Map of project files to their responsibilities.','A project-structure overview to support evidence-based onboarding.'],
+ 'project-kickoff':['project-structure.svg','Map of project files to their responsibilities.','A project-structure overview; product decisions still come from the project owner.'],
+ 'framework-audit':['project-structure.svg','Map of project files to their responsibilities.','A project-structure overview for auditing framework paths and ownership.'],
+ 'orchestrate':['delivery.svg','Sequential specialist delivery with bounded repair and human review.','Specialists work in sequence; supported repairs return through verification before human review.'],
+ 'bugfix':['delivery.svg','Sequential specialist delivery with bounded repair and human review.','The diagram shows the bounded repair and re-verification loop.'],
+ 'iteration-review':['delivery.svg','Sequential specialist delivery with bounded repair and human review.','Review and repair are bounded; human approval remains explicit.'],
+ 'learn':['learning.svg','Project-driven skill learning and sequential benchmarks.','Use observed project evidence and matched measurements; no improvement is assumed.'],
+ 'benchmark':['learning.svg','Project-driven skill learning and sequential benchmarks.','Compare one skill at a time under matched conditions; no improvement is assumed.']
+};
+const guideLinks=key=>referenceLinks.has(key)?key:key==='doc:atlassian-mcp'?'../site/atlassian-mcp.html':key.startsWith('agent:')?'../site/reference/agents/'+key.slice(6)+'.html':key.startsWith('hook:')?'../site/reference/native-mechanisms.html':'../site/reference/skills/'+key+'.html';
 function show(recipe){
  selected=recipe.id;detail.replaceChildren();detail.append(make('p',recipe.type,'guide-kind'),make('h2',recipe.title),make('p',recipe.when,'guide-lead'),make('h3','How to use it'));
  const skill=window.SKILL_LAB.skills.find(r=>r.name===recipe.id);if(skill){detail.append(make('h3','Invocation and inputs'),make('p','/'+skill.name+' '+skill.argument_hint),make('p','Arguments are ordinary task text. Replace example values; do not type angle brackets. Required details may come from existing project context.'));}
@@ -261,6 +275,13 @@ function show(recipe){
  detail.append(make('h3','Prompt to use in Claude Code'),make('p','Edit the example to match your task, then copy it into your conversation.'));
  const label=make('label','Your prompt');label.htmlFor='guide-prompt';const prompt=make('textarea');prompt.id='guide-prompt';prompt.value=recipe.prompt;prompt.rows=8;detail.append(label,prompt);
  const copy=make('button','Copy prompt','guide-copy');copy.type='button';copy.onclick=async()=>{try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(prompt.value);status.textContent='Prompt copied. Paste it into Claude Code.';}catch{prompt.focus();prompt.select();status.textContent='Select and copy the prompt with Ctrl+C or Command+C.';}};detail.append(copy);
+ const visualData=skillVisuals[recipe.id];
+ if(visualData){
+  const visual=make('figure',undefined,'guide-skill-visual');
+  const image=make('img');image.src='assets/'+visualData[0];image.alt=visualData[1];
+  visual.append(make('h3','Related workflow'),image,make('figcaption',visualData[2]));
+  detail.append(visual);
+ }
  detail.append(make('h3','What to expect'),make('p',recipe.result));const link=make('a','Read the full guide');link.href=guideLinks(recipe.link);detail.append(link);
  for(const b of list.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.recipe===selected));
 }

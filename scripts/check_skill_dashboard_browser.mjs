@@ -66,6 +66,10 @@ try{
  await evaluate("document.querySelector('#guide-search').value='session-handover';document.querySelector('#guide-search').dispatchEvent(new Event('input'))");
  assert(await evaluate("document.querySelector('#guide-prompt').value.startsWith('/session-handover') && document.querySelector('#guide-detail').textContent.includes('[focus or next task]')"),'Session handover guide and invocation');
  checks.push('Session handover is searchable and exposes its scoped prompt and invocation hint');
+ const visualSkills=['work','implement-change','git-strategy','ticket-branch','codebase-onboarding','project-kickoff','framework-audit','orchestrate','bugfix','iteration-review','learn','benchmark'];
+ const visualsLoaded=await evaluate("(async()=>{for(const name of "+JSON.stringify(visualSkills)+"){const search=document.querySelector('#guide-search');search.value=name;search.dispatchEvent(new Event('input'));const visual=document.querySelector('#guide-detail .guide-skill-visual'),image=visual?.querySelector('img'),prompt=document.querySelector('#guide-prompt');if(!image||!prompt)return false;await image.decode();if(!image.naturalWidth||!image.src.includes('/docs/skill-dashboard/assets/')||!(prompt.compareDocumentPosition(visual)&Node.DOCUMENT_POSITION_FOLLOWING))return false;}return true})()");
+ assert(visualsLoaded,'Skill diagrams load after their prompts');
+ checks.push('Related diagrams load after the prompts for Git delivery, project structure, task delivery and skill learning workflows');
  await evaluate("document.querySelector('#guide-search').value='statusline';document.querySelector('#guide-search').dispatchEvent(new Event('input'))");
  assert(await evaluate("document.querySelector('#guide-prompt').value.startsWith('/statusline') && document.querySelector('#guide-prompt').value.includes('worktree') && document.querySelector('#guide-detail a').href==='https://code.claude.com/docs/en/statusline'"),'Status line setup prompt and official reference');
  checks.push('Status line setup prompt is searchable, copyable and links to official field documentation');

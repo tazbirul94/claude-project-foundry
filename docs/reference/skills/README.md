@@ -40,3 +40,5 @@ Use [/iteration-review](iteration-review.md) after significant slices or for loc
 Every command now has native argument-hint guidance and an explicit input table. Use the [argument reference](../../skill-usage.md) to distinguish required/optional information, conditional execution prerequisites and helper CLI flags.
 
 Use [/jira-product-owner](jira-product-owner.md) for company-neutral Jira drafting and approved publication in English or German.
+
+Use [/git-strategy](git-strategy.md) to agree branching/release policy and [/ticket-branch](ticket-branch.md) to plan/create assigned-ticket worktrees with optional provider publication.

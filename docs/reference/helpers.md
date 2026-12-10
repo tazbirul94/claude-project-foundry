@@ -151,3 +151,9 @@ Record/begin/close preview unless --apply is supplied. Queue/report inspect loca
 ## Jira drafts and language preferences
 
 `python3 .claude/framework/jira_tickets.py check --input <draft.json>` validates the [example schema](../../.claude/framework/templates/jira-draft.example.json); `render --input <draft.json>` writes localized Markdown to stdout. Neither connects to Jira. `preferences` reads the per-user default; `preferences --remember en` or `de` persists an explicit always choice, and `preferences --forget` resets it. No credentials are accepted or stored. See the [Jira guide](../jira-product-owner.md).
+
+## Git strategy and ticket branches
+
+`python3 .claude/framework/git_delivery.py --root <repo> inspect` is read-only. `policy --input <policy.json>` previews; add `--apply` only for an agreed local policy. `plan --ticket <ticket.json>` resolves assignment, kind, branch and base; `create --ticket <ticket.json> --expected-base <reviewed-base-commit> --expected-policy <reviewed-policy-sha256> --apply` creates an isolated worktree. `create --ticket <ticket.json> --resume` verifies its receipt.
+
+`python3 .claude/framework/git_providers.py inspect --root <repo>` inspects metadata without network. `publish --root <repo> --plan <plan.json> --commit <reviewed-tip>` previews; `--check-remote` reads the server, `--apply` is an explicitly scoped create-only remote write. Both helpers use stdlib and Git, with no credential store. See the [visual guide](../git-delivery.md) and [policy schema](../../.claude/framework/templates/git-policy.example.json).

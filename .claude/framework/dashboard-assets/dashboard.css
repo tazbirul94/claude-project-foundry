@@ -28,6 +28,9 @@
 #guide textarea{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88rem;line-height:1.65;resize:vertical;min-height:180px;background:#f7f9ff}
 #guide .guide-copy{background:#254cc0;border-color:#254cc0;color:white;margin-top:.7rem;border-radius:5px;padding:.7rem 1rem}
 #guide a{color:#254cc0;text-decoration:underline;text-underline-offset:3px}
+#guide .guide-skill-visual{margin:1.25rem 0;max-width:720px;border:1px solid #c5cee0;border-radius:6px;overflow:hidden;background:#f2f5fa}
+#guide .guide-skill-visual img{display:block;width:100%;height:auto;background:#fff}
+#guide .guide-skill-visual figcaption{padding:.65rem .8rem;color:#52637d;font-size:.78rem;line-height:1.5}
 #guide-status{color:#52637d;font-size:.85rem}
 #maintenance{border-top:1px solid #c5cee0;padding-top:1.5rem}
 #maintenance>summary{cursor:pointer;color:#435774;font-size:1rem;font-weight:600;padding:.5rem 0 1rem}

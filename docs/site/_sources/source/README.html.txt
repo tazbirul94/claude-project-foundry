@@ -188,3 +188,11 @@ Copyright © 2026 [Md Tazbirul Haque](https://github.com/tazbirul94). Distribute
 Use `/jira-product-owner` in Claude Code or `$jira-product-owner` in Codex to draft epics, stories, bugs, tasks and subtasks through your company’s Jira MCP connection. Example: “Draft a story for invoice export under our billing epic, in German.” The skill asks for missing details and measurable acceptance criteria, then previews tickets before publication.
 
 It asks English/German and remembers only an explicit “always” choice per OS user. Credentials stay in your personal MCP client. See the [Jira guide](docs/jira-product-owner.md) for connection, scope and validation details.
+
+### Git strategy and ticket-driven branches
+
+Use `/git-strategy` to establish your team’s branching and versioning policy. Use `/ticket-branch Create an isolated worktree for DEMO-123; keep it local` to start assigned work using that policy. Codex entry points are `$git-strategy` and `$ticket-branch`. Optional publication supports GitHub, GitLab and Bitbucket through your existing Git connection; live provider access must be verified.
+
+![Parallel features, bugfixes and production hotfixes](docs/assets/git-branch-merges.png)
+
+See the [Git delivery guide](docs/git-delivery.md) for workflow diagrams, policy choices, safe resumption and publication boundaries.

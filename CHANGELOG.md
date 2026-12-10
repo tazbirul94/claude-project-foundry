@@ -178,3 +178,7 @@ Initial local framework candidate: transactional installer, ownership manifest, 
 ## 2026-12-10 — Jira product owner
 
 Added a company-neutral Claude Code/Codex skill for bilingual professional Jira drafts and approved MCP publication, a shared procedure, local draft/hierarchy checks, explicit per-user language preferences, installation support and scenario fixtures. No company credentials, hooks or live tickets are installed.
+
+## 2026-12-10 — Ticket-driven Git delivery
+
+Added Claude Code/Codex Git strategy and ticket-branch skills, shared procedures, a preserved local policy, pinned branch/worktree creation, receipt-based resume and optional create-only publication through GitHub/GitLab/Bitbucket Git remotes. Added disposable fixtures, packaged helper checks and editable workflow/merge diagrams. Live provider and model qualification remains separate from deterministic checks.

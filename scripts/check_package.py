@@ -90,8 +90,42 @@ def check(wheel):
         ready = subprocess.run([str(python), str(checkout/'.claude/framework/worktrees.py'), 'ready'],
                                cwd=checkout, capture_output=True, text=True, check=True)
         assert json.loads(ready.stdout)['status'] == 'READY'
+        # Exercise the shipped ticket-to-worktree-to-remote path, entirely locally.
+        for name in ('git-strategy', 'ticket-branch'):
+            assert (existing/f'.claude/skills/{name}/SKILL.md').is_file()
+            assert (existing/f'.agents/skills/{name}/SKILL.md').is_file()
+        delivery = existing/'.claude/framework/git_delivery.py'
+        providers = existing/'.claude/framework/git_providers.py'
+        def helper(script, *args):
+            value = subprocess.run([str(python), str(script), *args], cwd=existing,
+                                   check=True, capture_output=True, text=True)
+            return json.loads(value.stdout)
+        example = existing/'.claude/framework/templates/git-policy.example.json'
+        before = helper(delivery, '--root', str(existing), 'policy', '--input', str(example))
+        assert before['status'] == 'PREVIEW'
+        helper(delivery, '--root', str(existing), 'policy', '--input', str(example), '--apply')
+        assert helper(delivery, '--root', str(existing), 'policy', '--input', str(example), '--apply')['status'] == 'CURRENT'
+        ticket = root/'ticket.json'
+        ticket.write_text(json.dumps({'schema_version':1, 'key':'DEMO-123', 'issue_type':'story',
+                                      'assignee':'fixture-user', 'current_user':'fixture-user'}))
+        plan = helper(delivery, '--root', str(existing), 'plan', '--ticket', str(ticket))
+        created = helper(delivery, '--root', str(existing), 'create', '--ticket', str(ticket),
+                         '--expected-base', plan['base_commit'], '--expected-policy', plan['policy_sha256'], '--apply')
+        assert created['status'] == 'CREATED'
+        resumed = helper(delivery, '--root', str(existing), 'create', '--ticket', str(ticket), '--resume')
+        assert resumed['status'] == 'RESUMED' and resumed['head_commit'] == plan['base_commit']
+        bare = root/'remote.git'
+        subprocess.run(['git', 'init', '--bare', str(bare)], check=True, capture_output=True)
+        subprocess.run(['git', 'remote', 'add', 'origin', str(bare)], cwd=existing, check=True, capture_output=True)
+        saved_plan = root/'plan.json';saved_plan.write_text(json.dumps(plan))
+        selection = ['--root', str(existing), '--remote', 'origin', '--plan', str(saved_plan),
+                     '--commit', created['head_commit'], '--allow-local-fixture']
+        assert helper(providers, 'publish', *selection)['status'] == 'PREVIEW'
+        assert helper(providers, 'publish', *selection, '--apply')['status'] == 'PUBLISHED_VERIFIED'
+        assert helper(providers, 'publish', *selection, '--apply')['status'] == 'ALREADY_PUBLISHED'
         run('remove', '--apply', cwd=existing)
         assert readiness.exists(), 'user-owned readiness configuration removed'
+        assert (existing/'.claude/framework/git-policy.json').exists(), 'user-owned Git policy removed'
         assert (existing/'keep.txt').read_text() == 'keep'
         assert (existing/'CLAUDE.md').read_bytes() == b'# Existing instructions\n'
         assert not (existing/'.claude/skills/work/SKILL.md').exists()
@@ -101,6 +135,7 @@ def check(wheel):
                        'profile update', 'hooks default off',
                        'modified-file protection', 'standalone worktree helper and private-file exclusion',
                        'configured readiness and user-owned config retention', 'fast/full CLI gate execution',
+                       'ticket policy/plan/create/resume and create-only bare-remote publication',
                        'removal and original-byte restoration'],
             'limits': 'Local built-package behavior only; no remote Git install, native agents or model calls.'}
 

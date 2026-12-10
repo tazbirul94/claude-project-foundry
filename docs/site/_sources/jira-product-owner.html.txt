@@ -57,3 +57,7 @@ The [example](../.claude/framework/templates/jira-draft.example.json) is fiction
 Only schema version and language are saved in the OS user's application configuration directory, outside Git, atomically with restrictive file permissions. No token, account, project or ticket content is stored there. Read-only preference checks create no files. Drafts are not automatically exported; choose a private location if saving company content.
 
 See the [skill contract](reference/skills/jira-product-owner.md) and [validation report](../reports/JIRA-PRODUCT-OWNER-VALIDATION.md).
+
+## Ticket-driven Git delivery
+
+Use the [Git delivery skills](git-delivery.md) to agree a team policy and plan/create an isolated branch from assigned-ticket metadata. The current Jira skill remains focused on tickets; it does not push code or change release policy. See the [delivery backlog and status](framework/FUTURE-WORK.md) for scope and remaining live qualification.

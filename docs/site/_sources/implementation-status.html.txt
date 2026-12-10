@@ -23,6 +23,10 @@ This is the current capability map. Historical reports and ADRs retain the scope
 | Team checks | Shared gates plus private additions, reviewed argv execution and receipts | Commands must be configured for the actual application. Empty gates block rather than pass. |
 | Clean application export | Tracked-source exporter with separate application ownership | Requires a Git source checkout; it is not the package init/update lifecycle. |
 
+## Ticket-driven Git delivery
+
+`/git-strategy` and `/ticket-branch` (Codex `$git-strategy` and `$ticket-branch`) provide policy discovery, preview/preserved policy saving, ticket classification, pinned isolated worktrees and receipt verification. The optional Git provider helper supports create-only publication for selected GitHub, GitLab and Bitbucket remotes using existing authentication. PR/MR and ticket linkage remain skill steps requiring actual available native tools; they are not provider API automation in the helper. See the [visual guide](git-delivery.md) and [delivery status](framework/FUTURE-WORK.md). Live authentication, hosted protections and model outcomes require separate evidence.
+
 ## Deliberately outside the current implementation
 
 | Item | Current behavior | What would qualify an extension |

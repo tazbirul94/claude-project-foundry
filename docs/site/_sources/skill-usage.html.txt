@@ -94,3 +94,5 @@ See [authoring guidance](best-practices/skills.md), [official Claude Code skills
 Use [/claude-bootstrap](reference/skills/claude-bootstrap.md) for unified explicit infrastructure discovery/init/plan/review/feedback/improve/evaluate/maintain/upgrade/rollback/doctor/status. plan is read-only; the helper CLI is separate from natural-language modes.
 
 `/jira-product-owner [draft | create | update] [goal or key] [English or German]` — [input and permission contract](reference/skills/jira-product-owner.md).
+
+`/git-strategy [inspect | policy] [team choices]` and `/ticket-branch [plan | create | publish | resume] [ticket key]` — [Git delivery guide](git-delivery.md). Codex supports `$git-strategy` and `$ticket-branch`.

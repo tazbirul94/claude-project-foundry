@@ -39,6 +39,7 @@ class BoilerplateTests(unittest.TestCase):
         self.assertTrue((self.root/'docs/site/index.html').is_file())
         self.assertTrue((self.root/'.claude/framework/skill_lab.py').is_file())
         self.assertTrue((self.root/'.claude/framework/dashboard-assets/dashboard.js').is_file())
+        self.assertTrue((self.root/'.claude/framework/dashboard-assets/assets/learning.svg').is_file())
         self.assertEqual((self.root/'.claude/framework/LICENSE.md').read_bytes(),(ROOT/'LICENSE.md').read_bytes())
         self.assertTrue((self.root/'.claude/framework/workspace.py').is_file())
         catalog=json.loads((ROOT/'docs/reference/catalog.json').read_text())

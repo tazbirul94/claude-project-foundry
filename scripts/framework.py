@@ -60,14 +60,14 @@ def payload(profiles, hooks, tracked=None):
  for folder in ('agents','skills','framework'):
   for p in (SOURCE/'.claude'/folder).rglob('*'):
    rel=p.relative_to(SOURCE).as_posix()
-   if p.is_file() and '__pycache__' not in p.parts and not rel.startswith('.claude/framework/profiles/') and p.name not in ('template.json','config.json','automation.json','gates.json','readiness.json','setup-manifest.json'):
+   if p.is_file() and '__pycache__' not in p.parts and not rel.startswith('.claude/framework/profiles/') and p.name not in ('template.json','config.json','automation.json','gates.json','readiness.json','setup-manifest.json','git-policy.json'):
     if tracked is None or rel in tracked:result[rel]=source_bytes(rel)
  for p in (SOURCE/'.agents/skills').rglob('*'):
   rel=p.relative_to(SOURCE).as_posix()
   if p.is_file() and '__pycache__' not in p.parts and (tracked is None or rel in tracked):result[rel]=source_bytes(rel)
  result['.claude/framework/LICENSE.md']=source_bytes('LICENSE.md')
  result['.claude/framework/framework.py']=source_bytes('scripts/framework.py')
- for helper in ('jira_tickets','project','design','review','collaboration','worktrees','docs','skill_lab','workspace','bootstrap','serve_docs','foundry','learning'):
+ for helper in ('git_delivery','git_providers','jira_tickets','project','design','review','collaboration','worktrees','docs','skill_lab','workspace','bootstrap','serve_docs','foundry','learning'):
   helper_source=SOURCE/f'scripts/{helper}.py'
   if not helper_source.is_file():raise ValueError(helper+' helper missing from source distribution')
   result[f'.claude/framework/{helper}.py']=source_bytes(f'scripts/{helper}.py')
@@ -167,11 +167,12 @@ def doctor(args):
   mode=metadata.get('mode')
   if mode not in ('project-template','project-boilerplate') or metadata.get('version')!=VERSION:issues.append('invalid template metadata')
   required=['scripts/bootstrap.py','.claude/framework/bootstrap.py','scripts/workspace.py','.claude/framework/workspace.py','scripts/skill_lab.py','.claude/framework/skill_lab.py','.claude/framework/skill-improvement.md','.claude/framework/dashboard-assets/dashboard.css','.claude/framework/dashboard-assets/dashboard.js','scripts/docs.py','.claude/framework/docs.py','.claude/framework/docs-assets/book.css','.claude/framework/docs-assets/book.js','.claude/framework/testing.md','scripts/collaboration.py','.claude/framework/collaboration.py','.claude/framework/collaboration.md','scripts/review.py','.claude/framework/review.py','.claude/framework/review-pattern.md','.claude/framework/hooks/session_start.py','scripts/design.py','.claude/framework/design.py','.claude/framework/design-options.json','.claude/framework/design-interview.md','.claude/framework/templates/project/design.example.json','scripts/project.py','.claude/framework/project.py','scripts/framework.py','.claude/framework/framework.py','.claude/framework/config.json','.claude/framework/policy.md','.claude/framework/templates/project/adr.md']
+  required += [f'.claude/framework/dashboard-assets/{name}' for name in ('assets/overview.svg','assets/delivery.svg','assets/learning.svg','assets/project-structure.svg','assets/git-branch-merges.png','assets/git-delivery-flow.png')]
   required += ['scripts/worktrees.py', '.claude/framework/worktrees.py']
-  required += ['scripts/jira_tickets.py','.claude/framework/jira_tickets.py']
-  required += [f'.claude/skills/{name}/SKILL.md' for name in ('jira-product-owner','verify','ci-fix','worktree','learn','benchmark','foundry-update','bugfix','qa','orchestrate','work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit')]
+  required += ['scripts/jira_tickets.py','.claude/framework/jira_tickets.py', 'scripts/git_delivery.py', '.claude/framework/git_delivery.py', 'scripts/git_providers.py', '.claude/framework/git_providers.py', '.agents/skills/git-strategy/SKILL.md', '.agents/skills/ticket-branch/SKILL.md']
+  required += [f'.claude/skills/{name}/SKILL.md' for name in ('git-strategy','ticket-branch','jira-product-owner','verify','ci-fix','worktree','learn','benchmark','foundry-update','bugfix','qa','orchestrate','work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit')]
   required += [f'.claude/framework/templates/{name}-test-plan.md' for name in ('unit','integration','load','performance')]
-  required += [f'.claude/skills/{name}/references/workflow.md' for name in ('jira-product-owner','verify','ci-fix','worktree','learn','benchmark','foundry-update','bugfix','qa','orchestrate','work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit')]
+  required += [f'.claude/skills/{name}/references/workflow.md' for name in ('git-strategy','ticket-branch','jira-product-owner','verify','ci-fix','worktree','learn','benchmark','foundry-update','bugfix','qa','orchestrate','work','claude-bootstrap','project-kickoff','design-interview','architecture-design','backend-scaffold','implement-change','codebase-onboarding','project-status','session-handover','iteration-review','resolve-conflicts','unit-testing','integration-testing','load-testing','performance-testing','n8n-workflow-integration','framework-audit')]
   required += ['.claude/framework/templates/sequential-handoff.json']
   required += ['scripts/learning.py','.claude/framework/learning.py']
   required += ['scripts/foundry.py','.claude/framework/foundry.py','.claude/framework/prompts.json']

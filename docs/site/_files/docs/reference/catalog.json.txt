@@ -763,6 +763,67 @@
       "no_arguments": "Start the personal-connection check, then ask English/German and what ticket or hierarchy the user wants; do not create an invented backlog.",
       "minimal_example": "/jira-product-owner",
       "full_example": "/jira-product-owner draft a story under the existing billing epic. Ask for the missing project and use German; include measurable acceptance criteria and failure cases."
+    },
+    {
+      "name": "git-strategy",
+      "source": ".claude/skills/git-strategy/SKILL.md",
+      "guide": "docs/reference/skills/git-strategy.md",
+      "invocation": "/git-strategy",
+      "model_invocation": true,
+      "argument_hint": "[inspect | policy] [existing policy or team choices]",
+      "inputs": [
+        {
+          "name": "repository",
+          "required": "Required before inspection",
+          "when_omitted": "Use the current Git root; ask for the target if it is not a Git repository."
+        },
+        {
+          "name": "branching and release policy",
+          "required": "Required before saving",
+          "when_omitted": "Recover repository conventions; ask unresolved strategy, base branches, prefixes, merge policy and version/tag choices."
+        },
+        {
+          "name": "scope",
+          "required": "Optional",
+          "when_omitted": "Inspect and preview only until the requested repository-local policy change is concrete."
+        }
+      ],
+      "no_arguments": "Inspect the repository and existing policy, then show verified conventions and ask only unresolved policy choices; do not install a guessed default.",
+      "minimal_example": "/git-strategy",
+      "full_example": "/git-strategy Keep our trunk-based workflow on main. Use feature, bugfix, hotfix and task prefixes; preview a policy and ask about release versioning."
+    },
+    {
+      "name": "ticket-branch",
+      "source": ".claude/skills/ticket-branch/SKILL.md",
+      "guide": "docs/reference/skills/ticket-branch.md",
+      "invocation": "/ticket-branch",
+      "model_invocation": true,
+      "argument_hint": "[plan | create | publish | resume] [ticket key] [kind or base when needed]",
+      "inputs": [
+        {
+          "name": "ticket and assignment",
+          "required": "Required before ticket-backed creation",
+          "when_omitted": "Read the selected ticket and authenticated identity when available; ask the ticket key or required assignment decision rather than inventing evidence."
+        },
+        {
+          "name": "Git policy and classification",
+          "required": "Required before creation",
+          "when_omitted": "Read the repository policy; use git-strategy if missing, and ask about unmapped types, urgent production fixes or ambiguous base branches."
+        },
+        {
+          "name": "repository and worktree",
+          "required": "Required before creation",
+          "when_omitted": "Inspect the Git root, branch, dirty state and worktrees; choose an unused isolated path without switching the current checkout."
+        },
+        {
+          "name": "publication scope",
+          "required": "Required before remote writes",
+          "when_omitted": "Keep work local unless a concrete remote publication or ticket/PR change is authorized."
+        }
+      ],
+      "no_arguments": "Inspect policy and local worktrees; recover an active ticket or ask which ticket to use, then preview only until creation scope is known.",
+      "minimal_example": "/ticket-branch",
+      "full_example": "/ticket-branch Create an isolated worktree for DEMO-123 using our bugfix policy. Verify assignment, preserve my current edits and keep the branch local."
     }
   ],
   "agents": [
@@ -895,7 +956,11 @@
     "docs/cheatsheets/engineering-workflow.svg",
     "docs/cheatsheets/engineering-workflow.png",
     "docs/cheatsheets/engineering-setup.svg",
-    "docs/cheatsheets/engineering-setup.png"
+    "docs/cheatsheets/engineering-setup.png",
+    "docs/assets/git-delivery-flow.svg",
+    "docs/assets/git-delivery-flow.png",
+    "docs/assets/git-branch-merges.svg",
+    "docs/assets/git-branch-merges.png"
   ],
   "schema_version": 1,
   "examples": [

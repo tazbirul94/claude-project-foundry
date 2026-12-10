@@ -61,6 +61,15 @@ class SkillLabTests(unittest.TestCase):
             self.assertEqual(version.read_bytes(), (self.root / '.claude/skills/claude-bootstrap/VERSION').read_bytes())
             self.assertEqual(lab.check_dashboard(checkout)['status'], 'CURRENT')
 
+    def test_dashboard_owns_and_checks_visual_assets(self):
+        lab.render(self.root,lab.collect(self.root))
+        manifest=json.loads((self.root/lab.SITE/'manifest.json').read_text())
+        for name in lab.VISUAL_ASSETS:
+            relative=f'{lab.SITE}/{name}'
+            self.assertIn(relative,manifest['files'])
+            self.assertEqual((self.root/relative).read_bytes(),(self.root/'.claude/framework/dashboard-assets'/name).read_bytes())
+        self.assertEqual(lab.check_dashboard(self.root)['status'],'CURRENT')
+
     def test_fingerprint_covers_procedure_resources(self):
         before=lab.inspect(self.root,self.name)['skill_sha256'];p=self.root/'.claude/skills/unit-testing/references/workflow.md';p.write_text(p.read_text()+'\nChanged\n');self.assertNotEqual(before,lab.inspect(self.root,self.name)['skill_sha256'])
     def test_seed_does_not_overwrite_existing_suite(self):
@@ -157,8 +166,8 @@ class SkillLabTests(unittest.TestCase):
         self.assertEqual((self.root/rel).read_bytes(),b'user file')
 
     def test_dashboard_check_detects_stale_skills_and_assets_without_writes(self):
-        lab.render(self.root,lab.collect(self.root));before={p:p.read_bytes() for p in (self.root/lab.SITE).glob('*')}
-        self.assertEqual(lab.check_dashboard(self.root)['status'],'CURRENT');self.assertEqual(before,{p:p.read_bytes() for p in (self.root/lab.SITE).glob('*')})
+        lab.render(self.root,lab.collect(self.root));before={p:p.read_bytes() for p in (self.root/lab.SITE).rglob('*') if p.is_file()}
+        self.assertEqual(lab.check_dashboard(self.root)['status'],'CURRENT');self.assertEqual(before,{p:p.read_bytes() for p in (self.root/lab.SITE).rglob('*') if p.is_file()})
         self.put(self.rel,self.original+b'\nChanged\n')
         with self.assertRaises(ValueError):lab.check_dashboard(self.root)
         self.put(self.rel,self.original);p=self.root/'.claude/framework/dashboard-assets/dashboard.js';p.write_text(p.read_text()+'\n// changed\n')

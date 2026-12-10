@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "strategy": "github-flow",
+  "bases": {
+    "feature": "main",
+    "bugfix": "main",
+    "hotfix": "main",
+    "task": "main",
+    "release": "main"
+  },
+  "prefixes": {
+    "feature": "feature",
+    "bugfix": "bugfix",
+    "hotfix": "hotfix",
+    "task": "task",
+    "release": "release"
+  },
+  "merge_policy": "squash",
+  "version_scheme": "semver",
+  "tag_format": "v{version}"
+}

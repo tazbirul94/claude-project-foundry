@@ -51,3 +51,7 @@ Connect team knowledge with the [Jira and Confluence MCP guide](atlassian-mcp.md
 These maintenance tools are optional for application development. They are documented here so the quickstart stays focused.
 
 [Jira product owner](jira-product-owner.md): personal MCP authentication, bilingual professional tickets and explicit language preferences.
+
+Maintainers: see the [future-work backlog](framework/FUTURE-WORK.md) for planned Git strategy and ticket-driven GitHub, GitLab and Bitbucket branch workflows.
+
+[Git strategy and ticket delivery](git-delivery.md): team policy, isolated feature/bugfix/hotfix worktrees and optional GitHub, GitLab or Bitbucket publication.

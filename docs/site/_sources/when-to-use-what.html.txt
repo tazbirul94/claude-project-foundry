@@ -57,3 +57,5 @@ Choose among unit-testing, integration-testing, load-testing and performance-tes
 Use [n8n-workflow-integration](reference/skills/n8n-workflow-integration.md) to add automation to an existing application. The [meaningful ADR guide](adr-guide.md) covers idempotency, concurrency/races, delivery/recovery, contract evolution and trust boundaries.
 
 For Jira epics, stories, bugs, tasks or subtasks, use `/jira-product-owner`; see the [guide](jira-product-owner.md).
+
+Use `/git-strategy` for branching/release conventions and `/ticket-branch` for assigned-ticket branch planning, creation or resumption. See the [visual guide](git-delivery.md).
