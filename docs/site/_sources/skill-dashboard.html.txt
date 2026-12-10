@@ -149,3 +149,13 @@ The supplied video identifies dynamic Claude workflows; a full transcript/screen
 Design rationale: [ADR-0012](framework/adr/0012-skill-evidence-dashboard.md). Local evidence and qualification: [skill lab validation](../reports/SKILL-LAB-VALIDATION.md).
 
 Follow-up qualification: [usability, comparison and result-integrity checks](../reports/SKILL-LAB-V2-VALIDATION.md).
+
+## One workspace for tools and guidance
+
+The dashboard includes a collapsible **Work**, **Review & improve**, and **Guides & reference** navigation. Open any guide to read it in the same detail pane used by skills, with related pages on the left. Search switches to guide content while reading and returns to tools when selecting a skill. Code examples remain copyable, and page sections remain linkable.
+
+Existing handbook bookmarks enter this workspace automatically with their page/section preserved. There is no separate reader to navigate between during normal use. On narrow screens the Menu button reveals the same grouped navigation; Escape closes it. Group expansion preferences are stored only in this browser when local storage is available.
+
+For maintainers, regenerate the dashboard and documentation together after content or shell changes. The documentation builder publishes the shared public-page bundle; the dashboard renders one selected guide at a time without fetching source files or embedding a second application.
+
+Implementation and actual checks are recorded in the [unified workspace validation report](../reports/UNIFIED-WORKSPACE-VALIDATION.md).

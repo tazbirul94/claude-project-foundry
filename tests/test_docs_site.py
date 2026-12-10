@@ -28,6 +28,21 @@ class DocumentationSiteTests(unittest.TestCase):
             (root / 'README.md').write_text('# Public guide')
             self.assertNotIn(secret.relative_to(root).as_posix(), docs.read_tree(root))
 
+    def test_workspace_data_uses_rendered_public_pages_and_same_routes(self):
+        files=self.fixture(b'# Public guide\n\n[Next](docs/next.md)\n\n<script>unsafe()</script>')
+        files['docs/next.md']=b'# Next guide\n\n## Acceptance criteria\n\nA concrete result.'
+        files['.claude/framework/dashboard-assets/workspace.js']=b'/* workspace available */'
+        files['docs/project/skill-lab/learning/private.md']=b'PRIVATE_TRANSCRIPT'
+        output=docs.bundle(files)
+        raw=output['docs/site/assets/handbook.js'].decode()
+        data=json.loads(raw.removeprefix('window.FOUNDRY_HANDBOOK = ').removesuffix(';\n'))
+        self.assertEqual({page['route'] for page in data['pages']},{'index.html','next.html'})
+        self.assertNotIn('PRIVATE_TRANSCRIPT',raw)
+        self.assertNotIn('<script>',raw)
+        self.assertIn('data-workspace="./../skill-dashboard/index.html"',output['docs/site/next.html'].decode())
+        self.assertIn('data-page-route="next.html"',output['docs/site/next.html'].decode())
+        self.assertEqual(next(p for p in data['pages'] if p['route']=='next.html')['toc'],[['acceptance-criteria','Acceptance criteria']])
+
     def test_raw_html_and_dangerous_urls_are_not_executable(self):
         rendered,_=docs.markdown('# Example\n\n<script>alert(1)</script> [bad](javascript:alert)\n\n![remote](https://example.invalid/a.png)',lambda u,image=False: None if image or u.startswith('javascript:') else u)
         self.assertIn('&lt;script&gt;',rendered)

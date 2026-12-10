@@ -74,8 +74,9 @@ class SkillLabTests(unittest.TestCase):
             def handle_starttag(self, tag, attrs):
                 if tag == 'a': links.append(dict(attrs).get('href'))
         links=[];Navigation().feed((self.root/lab.SITE/'index.html').read_text())
-        self.assertIn('../site/development-workflow.html',links)
-        self.assertIn('../site/git-delivery.html',links)
+        self.assertIn('#development-workflow',links)
+        self.assertIn('#git-delivery',links)
+        self.assertFalse(any(href and '../site/' in href for href in links))
 
     def test_fingerprint_covers_procedure_resources(self):
         before=lab.inspect(self.root,self.name)['skill_sha256'];p=self.root/'.claude/skills/unit-testing/references/workflow.md';p.write_text(p.read_text()+'\nChanged\n');self.assertNotEqual(before,lab.inspect(self.root,self.name)['skill_sha256'])

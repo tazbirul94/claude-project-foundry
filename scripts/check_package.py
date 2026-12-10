@@ -64,6 +64,16 @@ def check(wheel):
         (existing/'keep.txt').write_text('keep', encoding='utf-8')
         (existing/'CLAUDE.md').write_bytes(b'# Existing instructions\n')
         run('init', '--here', '--apply', cwd=existing)
+        # A managed installation can generate the same integrated workspace.
+        assert (existing/'.claude/framework/dashboard-assets/workspace.js').is_file()
+        (existing/'README.md').write_text('# Fixture project\n\n## Acceptance criteria\n\nPreserve company instructions.\n')
+        for script, args in (('skill_lab.py', ['--root', str(existing), 'scan', '--apply']),
+                             ('docs.py', ['--root', str(existing)])):
+            subprocess.run([str(python), str(existing/'.claude/framework'/script), *args],
+                           cwd=existing, check=True, capture_output=True, text=True)
+        public = (existing/'docs/site/assets/handbook.js').read_text()
+        assert 'Fixture project' in public and 'schema_version' in public
+        assert 'workspace.js' in (existing/'docs/skill-dashboard/index.html').read_text()
         gates = existing/'.claude/framework/gates.json'
         gates.write_text(json.dumps({'gates':[
             {'name':'unit','argv':[str(python),'-c','pass']},
@@ -136,6 +146,7 @@ def check(wheel):
                        'modified-file protection', 'standalone worktree helper and private-file exclusion',
                        'configured readiness and user-owned config retention', 'fast/full CLI gate execution',
                        'ticket policy/plan/create/resume and create-only bare-remote publication',
+                       'installed unified dashboard and public guide generation',
                        'removal and original-byte restoration'],
             'limits': 'Local built-package behavior only; no remote Git install, native agents or model calls.'}
 

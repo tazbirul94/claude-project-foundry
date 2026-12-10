@@ -1,8 +1,9 @@
 {
   "generator": "foundry-skill-lab",
   "files": {
-    "docs/skill-dashboard/dashboard.css": "62e963c7a6ff403447cf70928e992df87abd710a5d453c97dfe703099526612c",
-    "docs/skill-dashboard/dashboard.js": "0639195bb6e7bcc64e170d27a8bc4038aac6436dbc313adfa3b68ec39847a62a",
+    "docs/skill-dashboard/dashboard.css": "d4b355a2292e438e9c92601ac21589638fd75aeb1a52fe8e0f10517b8420ebd9",
+    "docs/skill-dashboard/dashboard.js": "81c386d275436c335b80b51535cdd53a6e69eab6ec8b0db6a72eaabb813d818a",
+    "docs/skill-dashboard/workspace.js": "2719f695b81c3c678f481c95608c1729044c168d4a07fc8aa5be8ea244cabd6d",
     "docs/skill-dashboard/assets/overview.svg": "31ebd7f4f6e8f56a3e1355f188c5ee819015dad4d6c7f6f48c44c6c9506440e9",
     "docs/skill-dashboard/assets/delivery.svg": "e177302e6ce32946f84bb4ec7ec55497aceb21ba2f048470e7d1a463e902ae19",
     "docs/skill-dashboard/assets/learning.svg": "de260799eea2c691258af70ce0178840aeb354eb8fb4f2f72a99cdb4386b9f78",
@@ -10,7 +11,7 @@
     "docs/skill-dashboard/assets/git-branch-merges.png": "da066a61cdca285168de7845e57d7882198ef2405681018c02e8c81036d53fa1",
     "docs/skill-dashboard/assets/git-delivery-flow.png": "ef4bb8ad042ac15ee25c5b895e78fdaa900b84f232fbda9c9dc2e070a7eb19a5",
     "docs/skill-dashboard/assets/development-learning-cycle.png": "012af4618fdf3d176ce2bd61510260455548ad26888632b8cfd5ab969f2d98c3",
-    "docs/skill-dashboard/data.js": "73ee0f022dfca80de7ff4c8c2a674b190f1fa20f8c7c2cd14ce2bebcd507918e",
-    "docs/skill-dashboard/index.html": "e091598e12d33c0f0907ba24c4b91510619c620439fa4868ec9cd0102d2713c1"
+    "docs/skill-dashboard/data.js": "171fc940fc93ad4cf190de603dbb5223915e82c437a3d472dd8c12a56768c39f",
+    "docs/skill-dashboard/index.html": "e09df59b8b048d68eb1ea7c1433494446e085a325adf73b427d1d64277c6fa60"
   }
 }

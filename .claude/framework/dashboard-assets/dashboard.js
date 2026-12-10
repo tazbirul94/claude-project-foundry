@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-const data=window.SKILL_LAB, rows=data.skills;const deepLink=new URLSearchParams(location.hash.slice(1));let selected=rows.find(r=>r.name===deepLink.get('skill'))?.name||rows[0]?.name,tab=['criteria','evidence','improve'].includes(deepLink.get('tab'))?deepLink.get('tab'):'criteria';
+let initializing=true;const data=window.SKILL_LAB, rows=data.skills;const deepLink=new URLSearchParams(location.hash.slice(1));let selected=rows.find(r=>r.name===deepLink.get('skill'))?.name||rows[0]?.name,tab=['criteria','evidence','improve'].includes(deepLink.get('tab'))?deepLink.get('tab'):'criteria';
 const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=String(text);if(cls)x.className=cls;return x;};
 const byId=id=>document.getElementById(id);
 const badge=(text,cls='')=>el('span',text,'badge '+cls);
@@ -48,7 +48,7 @@ function brief(row){
 function detail(){const row=rows.find(r=>r.name===selected),host=byId('detail');host.replaceChildren();if(!row){host.append(el('p','Choose a skill to inspect.'));return;}
  const heading=el('div',undefined,'detail-heading');heading.append(el('h2','/'+row.name),el('p',row.description));host.append(heading);
  if(row.next_action){const next=el('section',undefined,'next-action');next.id='next-action';next.append(el('h3',row.next_action.title),el('p',row.next_action.detail));command(next,row.next_action.command);host.append(next);}
- const link=new URLSearchParams({skill:row.name,tab});history.replaceState(null,'','#'+link.toString());
+ const link=new URLSearchParams({skill:row.name,tab});if(!initializing)history.replaceState(null,'','#'+link.toString());
  const tabs=el('div',undefined,'tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Skill details');
  for(const [id,title] of [['criteria','Structure'],['evidence','Evidence'],['improve','Improve']]){const b=el('button',title);b.id='tab-'+id;b.tabIndex=tab===id?0:-1;b.setAttribute('role','tab');b.setAttribute('aria-selected',String(tab===id));b.setAttribute('aria-controls','detail-panel');b.onclick=()=>{tab=id;detail();byId('tab-'+id).focus();};b.onkeydown=e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();const ids=['criteria','evidence','improve'];tab=e.key==='Home'?ids[0]:e.key==='End'?ids[2]:ids[(ids.indexOf(id)+(e.key==='ArrowRight'?1:2))%3];detail();byId('tab-'+tab).focus();}};tabs.append(b);}
  const panel=el('div',undefined,'panel');panel.id='detail-panel';panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby','tab-'+tab);host.append(tabs,panel);({criteria,evidence,improve})[tab](panel,row);
@@ -59,7 +59,7 @@ function render(){const q=byId('search').value.toLowerCase(),filter=byId('filter
  if(!visible.some(r=>r.name===selected))selected=visible[0]?.name;byId('skills').replaceChildren();byId('count').textContent=visible.length+(visible.length===1?' skill':' skills');byId('empty').hidden=visible.length>0;
  for(const row of visible){const tr=el('tr',undefined,row.name===selected?'selected':''),name=el('td'),button=el('button',row.name,'skill-button');button.setAttribute('aria-pressed',String(row.name===selected));button.onclick=()=>{selected=row.name;render();byId('tab-'+tab).focus();};name.append(button,el('p',row.description));const structure=el('td'),meter=el('div',undefined,'meter'),fill=el('span');fill.style.width=row.structural_score+'%';meter.setAttribute('aria-hidden','true');meter.append(fill);structure.append(el('span',row.structural_score+'/100','score'),meter);const behavior=el('td');behavior.append(badge(scoreText(row),row.behavior?'good':''));const action=el('td');const next=el('button',row.next_action?.title||'Inspect skill','next-step');next.onclick=()=>{selected=row.name;tab=['review_candidate','evaluate_candidate','draft_candidate','stop_for_review'].includes(row.next_action?.stage)?'improve':'evidence';render();byId('next-action')?.scrollIntoView({block:'nearest'});byId('tab-'+tab).focus();};action.append(next);tr.append(name,structure,behavior,action);byId('skills').append(tr);}detail();
 }
-for(const id of ['search','filter','sort'])byId(id).addEventListener(id==='search'?'input':'change',render);render();document.body.classList.add('lab-ready');
+for(const id of ['search','filter','sort'])byId(id).addEventListener(id==='search'?'input':'change',render);render();initializing=false;document.body.classList.add('lab-ready');
 })();
 
 // Task-first usage guide. Local data and DOM text nodes only.
@@ -281,7 +281,7 @@ const skillVisuals={
  'learn':['learning.svg','Project-driven skill learning and sequential benchmarks.','Use observed project evidence and matched measurements; no improvement is assumed.'],
  'benchmark':['learning.svg','Project-driven skill learning and sequential benchmarks.','Compare one skill at a time under matched conditions; no improvement is assumed.']
 };
-const guideLinks=key=>referenceLinks.has(key)?key:key.startsWith('doc:')&&['atlassian-mcp','development-workflow','git-delivery'].includes(key.slice(4))?'../site/'+key.slice(4)+'.html':key.startsWith('agent:')?'../site/reference/agents/'+key.slice(6)+'.html':key.startsWith('hook:')?'../site/reference/native-mechanisms.html':'../site/reference/skills/'+key+'.html';
+const guideLinks=key=>referenceLinks.has(key)?key:'#handbook/'+encodeURIComponent(key.startsWith('doc:')?key.slice(4)+'.html':key.startsWith('agent:')?'reference/agents/'+key.slice(6)+'.html':key.startsWith('hook:')?'reference/native-mechanisms.html':'reference/skills/'+key+'.html');
 function show(recipe){
  selected=recipe.id;detail.replaceChildren();detail.append(make('p',recipe.type,'guide-kind'),make('h2',recipe.title),make('p',recipe.when,'guide-lead'),make('h3','How to use it'));
  const skill=window.SKILL_LAB.skills.find(r=>r.name===recipe.id);if(skill){detail.append(make('h3','Invocation and inputs'),make('p','/'+skill.name+' '+skill.argument_hint),make('p','Arguments are ordinary task text. Replace example values; do not type angle brackets. Required details may come from existing project context.'));}
@@ -307,8 +307,9 @@ function show(recipe){
   visual.append(make('h3','Related workflow'),image,make('figcaption',visualData[2]));
   detail.append(visual);
  }
- detail.append(make('h3','What to expect'),make('p',recipe.result));const link=make('a','Read the full guide');link.href=guideLinks(recipe.link);detail.append(link);
+ detail.append(make('h3','What to expect'),make('p',recipe.result));const link=make('a','Detailed instructions');link.href=guideLinks(recipe.link);detail.append(link);
  for(const b of list.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.recipe===selected));
+ document.body.classList.remove('reading-guide');document.dispatchEvent(new CustomEvent('foundry:guide',{detail:recipe.id}));
 }
 function render(){
  const query=search.value.toLowerCase().trim();const matches=recipes.filter(r=>(category==='All'||r.type===category)&&[r.title,r.when,r.id,r.type,r.prompt].join(' ').toLowerCase().includes(query));
@@ -318,6 +319,6 @@ function render(){
  status.textContent=matches.length+' guides found';
 }
 for(const name of categories){const button=make('button',name);button.type='button';button.setAttribute('aria-pressed',String(name===category));button.onclick=()=>{category=name;for(const b of categoryBox.children)b.setAttribute('aria-pressed',String(b===button));render();};categoryBox.append(button);}
-document.querySelector('.rail a[href="#maintenance"]').addEventListener('click',()=>{document.getElementById('maintenance').open=true;});
+window.addEventListener('foundry:navigate',event=>{category=event.detail.category||'All';search.value='';selected=recipes.some(r=>r.id===event.detail.id)?event.detail.id:recipes[0]?.id;for(const b of categoryBox.children)b.setAttribute('aria-pressed',String(b.textContent===category));render();});
 search.addEventListener('input',render);render();document.body.classList.add('guide-ready');
 })();

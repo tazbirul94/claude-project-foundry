@@ -1,5 +1,13 @@
 (() => {
   'use strict';
+  // Existing reader bookmarks enter the same workspace and preserve anchors.
+  const workspace=document.body.dataset.workspace;
+  if(workspace&&!new URLSearchParams(location.search).has('standalone')){
+    const target=new URL(workspace,location.href);
+    target.hash='handbook/'+encodeURIComponent(document.body.dataset.pageRoute)+(location.hash?'?section='+encodeURIComponent(location.hash.slice(1)):'');
+    location.replace(target.href);return;
+  }
+
   document.body.classList.add('js-ready');
   const menu = document.getElementById('menu');
   const sidebar = document.getElementById('sidebar');
