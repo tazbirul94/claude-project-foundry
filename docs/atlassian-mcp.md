@@ -74,3 +74,7 @@ claude mcp remove --scope project atlassian
 ```
 
 Removing the entry does not revoke account grants; manage those separately in your account or organization settings. Restore an existing shared configuration through normal Git review when needed.
+
+## Product-owner workflow
+
+Use the optional [Jira product-owner skill](jira-product-owner.md) to draft tickets and publish a concrete approved scope. It discovers real metadata and checks identity before writes. Each company uses its own personal MCP connection; no shared API key is installed by Foundry.

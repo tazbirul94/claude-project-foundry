@@ -174,3 +174,7 @@ User-aligned project template: canonical root .claude skills/agents, requirement
 
 ## 0.1.0 — 2026-11-30
 Initial local framework candidate: transactional installer, ownership manifest, selective profiles, native skills/agents, optional path guard, deterministic routing and project gates, tests and evaluation protocol. No external integrations enabled. Live model invocation and cross-platform qualification remain open.
+
+## 2026-12-10 — Jira product owner
+
+Added a company-neutral Claude Code/Codex skill for bilingual professional Jira drafts and approved MCP publication, a shared procedure, local draft/hierarchy checks, explicit per-user language preferences, installation support and scenario fixtures. No company credentials, hooks or live tickets are installed.

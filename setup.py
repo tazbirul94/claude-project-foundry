@@ -13,7 +13,7 @@ class BuildRuntime(build_py):
         dest = Path(self.build_lib) / 'claude_foundry' / '_payload'
         if dest.exists():
             shutil.rmtree(dest)
-        for folder in ('.claude/agents', '.claude/skills', '.claude/framework', 'templates'):
+        for folder in ('.agents/skills', '.claude/agents', '.claude/skills', '.claude/framework', 'templates'):
             for source in (ROOT / folder).rglob('*'):
                 if source.is_file() and '__pycache__' not in source.parts and source.suffix != '.pyc':
                     target = dest / source.relative_to(ROOT)

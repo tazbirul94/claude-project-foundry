@@ -92,3 +92,5 @@ The [catalog](reference/catalog.json) is a documentation/QA index. Its input fie
 See [authoring guidance](best-practices/skills.md), [official Claude Code skills](https://code.claude.com/docs/en/skills) and [Anthropic authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices). Sources were checked against installed CLI 2.1.332 on 2026-12-01. Documentation/inventory checks do not prove native autocomplete rendering or model behavior. Forty-six prepared semantic scenarios remain NOT_RUN until an authorized live evaluation; no multi-model qualification or performance claim is made.
 
 Use [/claude-bootstrap](reference/skills/claude-bootstrap.md) for unified explicit infrastructure discovery/init/plan/review/feedback/improve/evaluate/maintain/upgrade/rollback/doctor/status. plan is read-only; the helper CLI is separate from natural-language modes.
+
+`/jira-product-owner [draft | create | update] [goal or key] [English or German]` — [input and permission contract](reference/skills/jira-product-owner.md).

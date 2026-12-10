@@ -147,3 +147,7 @@ Record/begin/close preview unless --apply is supplied. Queue/report inspect loca
 ## Internal source hint for /foundry-update
 
 `foundry.py source --target PATH` returns only distribution/version/source-checkout/update-mode metadata. It does not expose original-file backups. Source hints live in the ignored installer manifest; legacy installs may have no hint until a reviewed update records it. The slash workflow validates the checkout rather than treating a path as execution authority.
+
+## Jira drafts and language preferences
+
+`python3 .claude/framework/jira_tickets.py check --input <draft.json>` validates the [example schema](../../.claude/framework/templates/jira-draft.example.json); `render --input <draft.json>` writes localized Markdown to stdout. Neither connects to Jira. `preferences` reads the per-user default; `preferences --remember en` or `de` persists an explicit always choice, and `preferences --forget` resets it. No credentials are accepted or stored. See the [Jira guide](../jira-product-owner.md).

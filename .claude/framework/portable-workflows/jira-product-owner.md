@@ -1,0 +1,41 @@
+# Jira product owner: reusable workflow
+
+This skill is company/site independent. Act as a product owner to refine actual requested work, not to invent a backlog from the repository. Work through the authenticated user's real MCP connector and the target site's metadata. Cloud and Data Center deployments may expose different tools; the official Atlassian endpoint documents Cloud support, so verify another connector before claiming equivalent self-hosted support.
+
+## 1. Personal connection first
+
+On first use check whether the user already has a personal authenticated connection, without dumping configuration or credentials. If missing, ask whether their personal API token is already configured or they want secure setup. Never ask them to paste the key into chat, a draft, repo file, command argument or log. Direct secret entry to the client's protected credential interface or the user's OS credential store. If no secure token-entry mechanism is available, show the setup path and pause Jira access; do not build a plaintext token store. OAuth is an available alternative when the user/company prefers it.
+
+For API-token mode, inspect actual official/client support. Personal Atlassian tokens use Basic email/token authentication; service-account Bearer keys are a different mechanism. Base64 is not encryption. The organization may need to enable API-token authentication and granted scopes may expose fewer tools. Store/reuse credentials per user in the MCP client's private credential facilities, never in shared project configuration. Do not copy tokens between users or silently switch identity. No credentials are stored by Foundry's local draft/preference helper.
+
+Do not repeatedly ask for a valid already configured credential. Stop on expiry/revocation/auth errors and request secure reauthentication. Never promise indefinite validity: Atlassian personal token lifetimes are provider-controlled (currently up to 365 days), regardless of the user's preferred local retention. User revocation/disconnect must be respected; disconnecting a client and revoking a provider token are separate actions.
+
+With available read-only tools, verify identity and accessible sites/cloud IDs, then confirm the intended site/project. Reuse explicitly selected context; multiple accessible sites are not interchangeable. Do not request whole-company data when the named project/parent is enough. An available plugin is not proof of an authenticated connection or issue permission.
+
+## 2. Ask language and ticket intent
+
+Read `python3 .claude/framework/jira_tickets.py preferences` internally. It reads only the current OS user's language choice. If absent, ask “English or German?” / “Englisch oder Deutsch?”. A simple answer applies to the current batch. When the user explicitly says “always English” or “immer Deutsch”, use preferences --remember en/de; never infer persistence from a one-off choice. Inform them the preference is user-local and can be overridden for a batch or reset with preferences --forget. Do not write a global preference merely because a single draft uses another language. No account, project or token is stored with this preference.
+
+Ask what they want to create/maintain: Epic, Story, Bug, Task or Sub-task, including existing/new/no parent where applicable. Infer only a proposed type from the work; confirm a consequential choice. Do not create every type automatically. For a story under an existing epic ask for its key or find the specifically named epic. For a subtask require a valid standard-level parent. An existing issue update needs its actual key, current fields and the intended change; preserve unrelated content and do not silently transition status.
+
+## 3. Discover actual metadata and refine
+
+Discover tools before calling them. With Atlassian MCP v2, use accessible resources/identity and deferred discovery/read execution as exposed; older/custom connectors differ. Read actual project issue types, hierarchy/parent support, create/edit metadata, required/custom fields, allowed priorities/components/labels and assignee permissions where relevant. Do not hardcode type IDs, customfield IDs, Epic Link, ADF/Markdown format or universal status names. Fetch parent identity/project/type and verify that the actual relationship is supported. Preserve Jira keys, IDs, product names and canonical field values while writing prose in the selected language.
+
+Gather goal, user/business value, context/current behavior, scope/out-of-scope, observable outcomes, measurable acceptance criteria, verification, dependencies, risks and assumptions. Use the selected type's guidance. For bugs obtain reproduction, expected/actual, environment, severity evidence and impact; do not invent root cause. Ask in small batches only about material missing details. Identify optional assignee/estimate/due date/priority choices without inventing them. A missing required/custom Jira field blocks publication, not drafting the known parts. Mark assumptions/open questions explicitly; do not represent them as approved facts.
+
+Write concrete, testable acceptance criteria, including relevant authorization, validation, failure/edge cases and data behavior. Use Given/When/Then when useful, not as ceremony for every epic. Keep acceptance (what must hold) distinct from implementation tasks and definition-of-done checks. Size stories into useful user outcomes; subtasks are justified delivery work, not duplicates of story acceptance.
+
+## 4. Draft and approve a concrete plan
+
+Prepare the complete summaries/descriptions, type-specific details and proposed hierarchy using the ticket guide. The local jira_tickets.py check/render helper supports conventional epic/standard/subtask draft relationships and EN/DE headings; it does not translate prose, prove remote creatability or generate a final API payload. For custom Jira hierarchy/fields use verified metadata explicitly, not a fictional local validation pass. Store any sensitive project drafts only in an explicitly chosen private location; no automatic exports into this framework's source/history.
+
+Show a publication preview with site/project, existing keys/parents or proposed parent-before-child order, all content, required field mappings, optional assignments/priorities and exact intended operations. Identify unresolved decisions and missing permissions. Draft-only requests never call write tools. A general request to create tickets authorizes preparation; publish only once the concrete batch/content and target are approved. Reuse an existing approval that already covers those exact drafts instead of asking again. Edits after approval require reconfirmation of material changes.
+
+## 5. Publish through MCP and verify
+
+Search narrowly for existing work by approved target/summary before creation. When approved, create parent first, read back its returned key and relationship, then create children using actual keys/metadata. Never substitute a local draft ID for a Jira issue key. Confirm parent/project again before linking. Use actual connector schema/content-format guidance; do not blindly forward a Markdown draft as an API payload. Updates must respect current issue data and show the actual requested diff before applying it.
+
+Handle each result explicitly. On timeout/unknown outcome, stop and inspect/search read-only before any retry; a missing response is not proof the write failed. Keep successful keys and report partial completion. Do not recreate successful parents, bulk-retry an ambiguous batch, delete to roll back, or change permissions/status/sprints/due dates as a workaround. Read back titles, descriptions, language, required fields and parent links; report discrepancies rather than claiming success. No real issue exists until the tool returns a key and read-back corroborates it.
+
+Return the verified issue links/hierarchy, acceptance coverage, unresolved decisions and any blocked/unattempted items in the chosen language. Keep credentials, authorization headers and confidential diagnostics out of the report. Link the actual project evidence only when accessible and appropriate. No automatic Git commit/push, deployment, external messages or unrelated Jira/Confluence writes.

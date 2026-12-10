@@ -182,3 +182,9 @@ Foundry provides workflows and deterministic helpers; actual tool availability, 
 [Implementation status](docs/implementation-status.md) · [Security](SECURITY.md) · [MIT license](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Maintainer helper reference](docs/reference/helpers.md)
 
 Copyright © 2026 [Md Tazbirul Haque](https://github.com/tazbirul94). Distributed under the [MIT license](LICENSE.md).
+
+### Jira product owner
+
+Use `/jira-product-owner` in Claude Code or `$jira-product-owner` in Codex to draft epics, stories, bugs, tasks and subtasks through your company’s Jira MCP connection. Example: “Draft a story for invoice export under our billing epic, in German.” The skill asks for missing details and measurable acceptance criteria, then previews tickets before publication.
+
+It asks English/German and remembers only an explicit “always” choice per OS user. Credentials stay in your personal MCP client. See the [Jira guide](docs/jira-product-owner.md) for connection, scope and validation details.

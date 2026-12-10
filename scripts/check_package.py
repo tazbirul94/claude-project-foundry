@@ -35,6 +35,17 @@ def check(wheel):
         assert not new.exists(), 'invalid selection created target'
         run('init', str(new), '--profiles', 'python-fastapi', '--apply')
         skill = new/'.claude/skills/work/SKILL.md'
+        for relative in ('.agents/skills/jira-product-owner/SKILL.md',
+                         '.claude/skills/jira-product-owner/SKILL.md',
+                         '.claude/framework/portable-workflows/jira-product-owner.md'):
+            assert (new/relative).is_file(), relative
+        jira = new/'.claude/framework/jira_tickets.py'
+        draft = new/'.claude/framework/templates/jira-draft.example.json'
+        checked = subprocess.run([str(python), str(jira), 'check', '--input', str(draft)],
+                                 cwd=new, check=True, capture_output=True, text=True)
+        assert json.loads(checked.stdout)['status'] == 'VALID_LOCAL_DRAFT'
+        subprocess.run([str(python), str(jira), 'render', '--input', str(draft)],
+                       cwd=new, check=True, capture_output=True, text=True)
         original = skill.read_bytes()
         assert not (new/'.claude/settings.json').exists(), 'hooks enabled by default'
         assert (new/'.claude/framework/profiles/python-fastapi.md').is_file()
@@ -86,7 +97,8 @@ def check(wheel):
         assert not (existing/'.claude/skills/work/SKILL.md').exists()
     return {'status': 'PASS', 'wheel': wheel.name,
             'checks': ['console entry point', 'preview is read-only', 'profile preflight',
-                       'new and existing project installation', 'profile update', 'hooks default off',
+                       'new and existing project installation', 'Jira Claude/Codex payload and standalone draft checks',
+                       'profile update', 'hooks default off',
                        'modified-file protection', 'standalone worktree helper and private-file exclusion',
                        'configured readiness and user-owned config retention', 'fast/full CLI gate execution',
                        'removal and original-byte restoration'],

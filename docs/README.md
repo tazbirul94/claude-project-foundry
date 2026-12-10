@@ -49,3 +49,5 @@ Connect team knowledge with the [Jira and Confluence MCP guide](atlassian-mcp.md
 [Contributing](../CONTRIBUTING.md) · [Extension guide](extending-foundry.md) · [Framework history](framework/README.md) · [Validation evidence](../reports/VALIDATION-STATUS.md) · [Skill dashboard](skill-dashboard.md)
 
 These maintenance tools are optional for application development. They are documented here so the quickstart stays focused.
+
+[Jira product owner](jira-product-owner.md): personal MCP authentication, bilingual professional tickets and explicit language preferences.

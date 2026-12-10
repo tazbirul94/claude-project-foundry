@@ -730,6 +730,39 @@
       "no_arguments": "Inspect an active supplied failure and relevant local CI configuration; otherwise ask which failing run to diagnose without starting unrelated work.",
       "minimal_example": "/ci-fix",
       "full_example": "/ci-fix Diagnose the failed Windows deterministic-check job from the supplied run URL. Reproduce the cause, fix minimally and report local versus hosted validation separately."
+    },
+    {
+      "name": "jira-product-owner",
+      "source": ".claude/skills/jira-product-owner/SKILL.md",
+      "guide": "docs/reference/skills/jira-product-owner.md",
+      "invocation": "/jira-product-owner",
+      "model_invocation": true,
+      "argument_hint": "[draft | create | update] [ticket goal or key] [English or German]",
+      "inputs": [
+        {
+          "name": "personal connection",
+          "required": "Required before Jira access",
+          "when_omitted": "Check existing authenticated identity; otherwise ask for secure personal credential setup, never a token pasted into chat."
+        },
+        {
+          "name": "language",
+          "required": "Required before drafting",
+          "when_omitted": "Read the user preference; otherwise ask English or German. Remember only an explicit always choice."
+        },
+        {
+          "name": "project, type and parent",
+          "required": "Required before publication",
+          "when_omitted": "Discover permitted Jira metadata and ask epic/story/bug/task/subtask and existing/new/no parent as appropriate."
+        },
+        {
+          "name": "outcome and acceptance",
+          "required": "Required before a ready draft",
+          "when_omitted": "Recover actual requirements; ask only missing material product questions and label unresolved decisions."
+        }
+      ],
+      "no_arguments": "Start the personal-connection check, then ask English/German and what ticket or hierarchy the user wants; do not create an invented backlog.",
+      "minimal_example": "/jira-product-owner",
+      "full_example": "/jira-product-owner draft a story under the existing billing epic. Ask for the missing project and use German; include measurable acceptance criteria and failure cases."
     }
   ],
   "agents": [

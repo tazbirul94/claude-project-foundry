@@ -5,3 +5,5 @@ recursive-include .claude/framework *
 recursive-include templates *
 recursive-include scripts *.py
 recursive-exclude * __pycache__ *.pyc
+
+recursive-include .agents/skills *

@@ -38,3 +38,5 @@ Fifteen skills are model-selection eligible; framework-audit and claude-bootstra
 Use [/iteration-review](iteration-review.md) after significant slices or for local security/MR review, source-bound evidence, ADR impact and bounded checklist lessons.
 
 Every command now has native argument-hint guidance and an explicit input table. Use the [argument reference](../../skill-usage.md) to distinguish required/optional information, conditional execution prerequisites and helper CLI flags.
+
+Use [/jira-product-owner](jira-product-owner.md) for company-neutral Jira drafting and approved publication in English or German.

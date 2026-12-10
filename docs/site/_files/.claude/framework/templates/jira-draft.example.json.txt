@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "language": "en",
+  "site": "https://example.atlassian.net",
+  "project_key": "DEMO",
+  "items": [
+    {
+      "context": "Illustrative billing export workflow; not a real company request.",
+      "outcome": "Export authorized invoice data reliably.",
+      "in_scope": [
+        "Invoice export behavior"
+      ],
+      "out_of_scope": [
+        "Payment processing"
+      ],
+      "acceptance_criteria": [
+        "Only invoices authorized for the current tenant are included."
+      ],
+      "verification": [
+        "Exercise two tenants and inspect the exported rows."
+      ],
+      "id": "export-story",
+      "kind": "story",
+      "summary": "Export filtered invoices",
+      "parent": "billing-epic",
+      "user_story": {
+        "role": "billing clerk",
+        "need": "export filtered invoices",
+        "benefit": "reconcile billing accurately"
+      }
+    },
+    {
+      "context": "Illustrative billing export workflow; not a real company request.",
+      "outcome": "Export authorized invoice data reliably.",
+      "in_scope": [
+        "Invoice export behavior"
+      ],
+      "out_of_scope": [
+        "Payment processing"
+      ],
+      "acceptance_criteria": [
+        "Only invoices authorized for the current tenant are included."
+      ],
+      "verification": [
+        "Exercise two tenants and inspect the exported rows."
+      ],
+      "id": "billing-epic",
+      "kind": "epic",
+      "summary": "Reliable invoice exports",
+      "business_value": "Reduce manual billing reconciliation.",
+      "success_metrics": [
+        "All agreed export journeys pass tenant-isolation and filter checks."
+      ]
+    },
+    {
+      "context": "Illustrative billing export workflow; not a real company request.",
+      "outcome": "Export authorized invoice data reliably.",
+      "in_scope": [
+        "Invoice export behavior"
+      ],
+      "out_of_scope": [
+        "Payment processing"
+      ],
+      "acceptance_criteria": [
+        "Only invoices authorized for the current tenant are included."
+      ],
+      "verification": [
+        "Exercise two tenants and inspect the exported rows."
+      ],
+      "id": "expired-session",
+      "kind": "bug",
+      "summary": "Return 401 for expired sessions",
+      "parent": "billing-epic",
+      "reproduction_steps": [
+        "Use the sanitized expired-session test fixture.",
+        "Request the invoice export endpoint."
+      ],
+      "expected": "Return 401 without invoice data.",
+      "actual": "The fixture currently returns 500.",
+      "environment": "Local example fixture only.",
+      "severity": "Medium; example severity requiring project review."
+    },
+    {
+      "context": "Illustrative billing export workflow; not a real company request.",
+      "outcome": "Export authorized invoice data reliably.",
+      "in_scope": [
+        "Invoice export behavior"
+      ],
+      "out_of_scope": [
+        "Payment processing"
+      ],
+      "acceptance_criteria": [
+        "Only invoices authorized for the current tenant are included."
+      ],
+      "verification": [
+        "Exercise two tenants and inspect the exported rows."
+      ],
+      "id": "export-task",
+      "kind": "task",
+      "summary": "Implement export contract checks",
+      "parent": "billing-epic",
+      "deliverables": [
+        "Contract test coverage for filters and tenant scope."
+      ]
+    },
+    {
+      "context": "Illustrative billing export workflow; not a real company request.",
+      "outcome": "Export authorized invoice data reliably.",
+      "in_scope": [
+        "Invoice export behavior"
+      ],
+      "out_of_scope": [
+        "Payment processing"
+      ],
+      "acceptance_criteria": [
+        "Only invoices authorized for the current tenant are included."
+      ],
+      "verification": [
+        "Exercise two tenants and inspect the exported rows."
+      ],
+      "id": "filter-subtask",
+      "kind": "subtask",
+      "summary": "Cover date-filter boundary",
+      "parent": "export-task",
+      "deliverables": [
+        "Boundary test for the last included invoice date."
+      ]
+    }
+  ]
+}
