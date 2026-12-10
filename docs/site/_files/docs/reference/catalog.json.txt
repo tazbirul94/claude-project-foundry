@@ -948,7 +948,9 @@
     "docs/portable-toolkit.md",
     "docs/sequential-delivery.md",
     "docs/project-learning.md",
-    "docs/reference/learning-cli.md"
+    "docs/reference/learning-cli.md",
+    "docs/development-workflow.md",
+    "docs/git-delivery.md"
   ],
   "assets": [
     "docs/assets/project-structure.svg",
@@ -960,7 +962,9 @@
     "docs/assets/git-delivery-flow.svg",
     "docs/assets/git-delivery-flow.png",
     "docs/assets/git-branch-merges.svg",
-    "docs/assets/git-branch-merges.png"
+    "docs/assets/git-branch-merges.png",
+    "docs/assets/development-learning-cycle.svg",
+    "docs/assets/development-learning-cycle.png"
   ],
   "schema_version": 1,
   "examples": [

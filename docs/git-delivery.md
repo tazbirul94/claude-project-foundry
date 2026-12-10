@@ -41,7 +41,7 @@ A receipt in Git's shared metadata records ticket key, policy/base, branch and w
 
 ## Optional publication and ticket linkage
 
-Local creation does not push. After implementation and review, identify the exact remote, branch and full reviewed tip before authorizing publication. The provider helper previews without network access; a read-only remote check is explicit, and applying is an external write. It creates an absent remote branch only, reuses an identical existing tip and refuses a different existing tip. An atomic absence guard prevents a race from turning creation into overwrite. After an ambiguous write it reads the remote tip rather than blindly retrying.
+Local creation does not push. After implementation and review, identify the exact remote, branch and full reviewed tip before authorizing publication. The provider helper previews without network access; a read-only remote check is explicit, and applying is an external write. It creates an absent remote branch only, reuses an identical existing tip and refuses a different existing tip. An atomic absence guard prevents a race from turning creation into overwrite. Internally this is Git’s empty expected-ref lease (`--force-with-lease=refs/heads/<branch>:`): it requires the remote ref to be absent and cannot replace an existing branch. Nonempty leases and ordinary force pushes are not used. After an ambiguous write it reads the remote tip rather than blindly retrying.
 
 Recognized GitHub/GitLab/Bitbucket hosts are detected from safe remote metadata. A custom company host needs an explicit provider selection. Git uses the user's existing credential mechanism; Foundry adds no token flags/store. A remote read does not prove a user's identity or hosted protection settings. Git hooks, transports and credential helpers can execute during authorized network/checkout commands; use trusted configuration.
 
@@ -96,6 +96,46 @@ Local tests must cover read-only planning, policy idempotence, classification/ba
 
 The shared [Git strategy procedure](../.claude/framework/portable-workflows/git-strategy.md) and [ticket branch procedure](../.claude/framework/portable-workflows/ticket-branch.md) are the runtime source. See [Jira product owner](jira-product-owner.md) for professional ticket drafting and personal authentication.
 
+## Precise prompts with short results
+
+A brief request is enough when repository policy and ticket context provide the specification. The skills recover those details and ask only consequential unknowns. Their default result is the goal/scope, proposed or verified policy/branch, acceptance criteria with actual evidence, blockers and one exact next command. Pending checks remain pending. A branch setup is not proof that the ticket's feature or bugfix acceptance criteria have passed.
+
+Use stable IDs for supplied criteria; Given/When/Then scenarios help make expected behavior testable. Missing criteria are proposed for confirmation, not fabricated as approved ticket content. The helper ticket schema remains minimal; acceptance criteria live in the human-readable brief and review.
+
+These are copyable starting points; replace fictional keys and angle-bracket values with your actual context. Codex uses `$git-strategy` and `$ticket-branch` in place of the slash names.
+
+**Minimal policy setup**
+
+```text
+/git-strategy Inspect this repository and help us agree a Git strategy. Preserve existing conventions, ask only material unknowns, and return a concise policy specification, acceptance criteria and next command. Preview before saving.
+```
+
+**Ticket work with an explicit specification**
+
+```text
+/ticket-branch Prepare an isolated local worktree for DEMO-124.
+Goal: start the assigned bugfix from our agreed repository policy.
+Scope: verify the ticket, assignment, classification, base and worktree; keep publication separate.
+Acceptance criteria:
+BR-AC1: Given dirty source work, when creation succeeds, then the original checkout and file bytes remain unchanged.
+BR-AC2: Given a changed base or policy after preview, when apply runs, then creation stops for a new reviewed plan.
+BR-AC3: Given no publication request, when setup completes, then no push, PR/MR or ticket update occurs.
+Use a key-only branch name. Ask about blocking unknowns. Report actual checks, pending evidence and the exact resume command. Keep the ticket's own acceptance criteria available for later implementation; do not claim they passed from branch setup.
+```
+
+**Resume with expected state**
+
+```text
+/ticket-branch Resume DEMO-124.
+Expected branch: bugfix/DEMO-124.
+Expected worktree: <absolute-worktree-path>.
+Expected original base: <full-base-commit>.
+Expected current tip: <full-reviewed-tip>.
+Check the saved receipt and actual branch, HEAD, ancestry and dirty state before continuing. Preserve edits and stop on a mismatch or another session's ownership. Return the verified state, unresolved decisions and exact next command; keep all remote writes out of scope.
+```
+
+Creation uses the reviewed preview's exact `base_commit` and `policy_sha256` through `--expected-base` and `--expected-policy`; the natural-language prompts do not weaken that gate. Unknown classification/base, policy or assignment blocks creation. Missing remote authentication or approval blocks publication; explicitly unverified local planning can still proceed. No prompt supplies or stores credentials.
+
 ## Visual workflow
 
 ![From assigned ticket through policy, local worktree, optional publication, review and handoff](assets/git-delivery-flow.png)
@@ -109,3 +149,5 @@ Both features start from a common inspected base in separate worktrees. Merge on
 Git operations follow the official [push](https://git-scm.com/docs/git-push) and [branch-name validation](https://git-scm.com/docs/git-check-ref-format) semantics. Team workflow references: [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow), [GitLab branches](https://docs.gitlab.com/user/project/repository/branches/) and [Bitbucket branches](https://support.atlassian.com/bitbucket-cloud/docs/branch-a-repository/). These links describe provider workflows; local fixture checks do not prove hosted permissions or authentication.
 
 New local creation with `--apply` requires the exact `base_commit` and `policy_sha256` from the reviewed preview via `--expected-base` and `--expected-policy`. A moved base or edited policy blocks creation; inspect and preview again. Resume stays read-only and does not need these creation pins.
+
+See the [start-to-finish skill walkthrough](development-workflow.md) for what to invoke at each stage and the [validation report](../reports/GIT-DELIVERY-VALIDATION.md) for execution evidence and limits.

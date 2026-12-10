@@ -55,3 +55,5 @@ These maintenance tools are optional for application development. They are docum
 Maintainers: see the [future-work backlog](framework/FUTURE-WORK.md) for planned Git strategy and ticket-driven GitHub, GitLab and Bitbucket branch workflows.
 
 [Git strategy and ticket delivery](git-delivery.md): team policy, isolated feature/bugfix/hotfix worktrees and optional GitHub, GitLab or Bitbucket publication.
+
+[Development workflow: specification to learning](development-workflow.md) walks through acceptance criteria, implementation, tests, independent review, handoff and evidence-based skill improvements. Find it under **Workflow walkthrough** in the handbook menu.

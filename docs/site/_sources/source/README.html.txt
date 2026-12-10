@@ -196,3 +196,5 @@ Use `/git-strategy` to establish your team’s branching and versioning policy. 
 ![Parallel features, bugfixes and production hotfixes](docs/assets/git-branch-merges.png)
 
 See the [Git delivery guide](docs/git-delivery.md) for workflow diagrams, policy choices, safe resumption and publication boundaries.
+
+Learn the complete process in the [development workflow](docs/development-workflow.md), available under **Workflow walkthrough** in the handbook navigation. It includes a specification template, acceptance criteria, test/review gates and the skill-learning cycle. The [copy-and-paste prompt library](docs/prompt-library.md) also supports structured outcomes when using another compatible assistant.

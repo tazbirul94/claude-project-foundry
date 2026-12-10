@@ -182,3 +182,5 @@ Added a company-neutral Claude Code/Codex skill for bilingual professional Jira 
 ## 2026-12-10 — Ticket-driven Git delivery
 
 Added Claude Code/Codex Git strategy and ticket-branch skills, shared procedures, a preserved local policy, pinned branch/worktree creation, receipt-based resume and optional create-only publication through GitHub/GitLab/Bitbucket Git remotes. Added disposable fixtures, packaged helper checks and editable workflow/merge diagrams. Live provider and model qualification remains separate from deterministic checks.
+
+Added a dedicated Workflow walkthrough navigation group and development-flow page with per-stage skill invocations, a specification/acceptance-criteria template, evidence gates and the sequential learning cycle. Enhanced reusable work/implementation/Git prompts and added a workflow learning diagram.

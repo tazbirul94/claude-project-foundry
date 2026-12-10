@@ -35,3 +35,9 @@ No local policy operation fetches, pushes, tags, releases, rewrites history or c
 ## Verify and hand off
 
 Read the stored policy and rerun inspection. Report its path, inspected conventions, explicit choices, current base evidence and unverified hosted settings. Use the existing review/handoff workflow when available for substantial policy changes. Continue with the ticket-branch workflow only when a specific ticket/task requires it; policy setup alone does not create branches or a backlog.
+
+## Compact specification and result
+
+Keep ordinary use short: recover repository evidence, ask material unknowns and produce a reviewable specification rather than requiring the user to fill a long template. State the goal/scope, policy choices, and acceptance criteria with stable IDs. Preserve supplied criteria; propose missing criteria as a draft rather than presenting them as user-approved requirements. For example, `GS-AC1: Given an identical installed policy, when setup reruns, then its bytes remain unchanged`; `GS-AC2: Given a conflicting policy, when setup is requested, then existing decisions are preserved and the conflict is reported`.
+
+Return the proposed/saved policy path, a short criteria/evidence table (`criterion | actual check | passed/pending/blocked`), unresolved decisions and one exact next command. Use Given/When/Then where it makes the expected behavior precise, not as invented test evidence. Inspection-only requests need only findings, material decisions and the next step. Unknown strategy/base/version choices block saving a guessed policy; unavailable hosted protection evidence can remain explicitly unknown during local inspection. A local policy check never proves remote settings or application acceptance.

@@ -2,14 +2,15 @@
   "generator": "foundry-skill-lab",
   "files": {
     "docs/skill-dashboard/dashboard.css": "62e963c7a6ff403447cf70928e992df87abd710a5d453c97dfe703099526612c",
-    "docs/skill-dashboard/dashboard.js": "d3cfb514c9822eda437413fe73cae587c024c105af43c0dfde98b69cb9021dc3",
+    "docs/skill-dashboard/dashboard.js": "0639195bb6e7bcc64e170d27a8bc4038aac6436dbc313adfa3b68ec39847a62a",
     "docs/skill-dashboard/assets/overview.svg": "31ebd7f4f6e8f56a3e1355f188c5ee819015dad4d6c7f6f48c44c6c9506440e9",
     "docs/skill-dashboard/assets/delivery.svg": "e177302e6ce32946f84bb4ec7ec55497aceb21ba2f048470e7d1a463e902ae19",
     "docs/skill-dashboard/assets/learning.svg": "de260799eea2c691258af70ce0178840aeb354eb8fb4f2f72a99cdb4386b9f78",
     "docs/skill-dashboard/assets/project-structure.svg": "01ebe8dd30a137621f50c5e2c69c21a21e9cafcebc4897febb03fc9b7422d757",
     "docs/skill-dashboard/assets/git-branch-merges.png": "da066a61cdca285168de7845e57d7882198ef2405681018c02e8c81036d53fa1",
     "docs/skill-dashboard/assets/git-delivery-flow.png": "ef4bb8ad042ac15ee25c5b895e78fdaa900b84f232fbda9c9dc2e070a7eb19a5",
-    "docs/skill-dashboard/data.js": "b72ea8e721145f735bf902f86e6d7bbfca835b35bc899d0cf3829f7ae3095eac",
-    "docs/skill-dashboard/index.html": "5dc40e5a9acce620c7835ced9405e7a1b9b0c902047e2ea3120c9f22fdbbf316"
+    "docs/skill-dashboard/assets/development-learning-cycle.png": "012af4618fdf3d176ce2bd61510260455548ad26888632b8cfd5ab969f2d98c3",
+    "docs/skill-dashboard/data.js": "73ee0f022dfca80de7ff4c8c2a674b190f1fa20f8c7c2cd14ce2bebcd507918e",
+    "docs/skill-dashboard/index.html": "e091598e12d33c0f0907ba24c4b91510619c620439fa4868ec9cd0102d2713c1"
   }
 }

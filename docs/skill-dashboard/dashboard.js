@@ -67,6 +67,25 @@ for(const id of ['search','filter','sort'])byId(id).addEventListener(id==='searc
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const recipes=[];
 const add=(id,type,title,when,steps,prompt,result,link)=>recipes.push({id,type,title,when,steps,prompt,result,link});
+add('development-workflow','Workflows','Implementation to testing, review and learning',
+ 'Follow the complete development workflow with the right skill at each stage.',
+ ['Specify: /work establishes scope, constraints and observable AC1…ACn; keep inferred criteria visible.',
+  'Prepare: /git-strategy and /ticket-branch for assigned work, or /worktree for a task without a ticket.',
+  'Implement: /implement-change for a feature or /bugfix for a reproduced defect.',
+  'Test: /unit-testing and applicable /integration-testing; /qa checks acceptance and user journeys.',
+  'Verify: /verify fast with actual selected gates, then /verify full for completion evidence.',
+  'Review: /iteration-review corroborates findings; repair with /bugfix and rerun affected checks within two rounds.',
+  'Handoff: /session-handover records current source, criteria, evidence and the exact resume step.',
+  'Learn when justified: /learn status, then a reviewed one-skill cycle; /benchmark compares real matched runs.'],
+ '/work Implement the agreed task. Inspect repository conventions and preserve local edits. Build a compact specification: goal, scope, non-goals, constraints and numbered observable acceptance criteria. Implement the smallest useful slice, run targeted and applicable full checks, corroborate independent review findings and hand off criterion-to-evidence results plus exact next steps. Keep external writes separate. Record learning opportunities only from actual reviewed skill failures; do not rewrite skills or invent benchmark results.',
+ 'A source-bound delivery report and optional evidence-based learning cycle. The full guide has copyable skill invocations, outputs and gates. Claude slash commands are shown; Codex currently has native Git strategy, ticket branch and Jira skills only.', 'doc:development-workflow');
+add('task-specification','Workflows','Write a specification and acceptance criteria',
+ 'Turn a short request into a precise bounded implementation prompt.',
+ ['Describe the observable outcome, scope and non-goals.',
+  'Number criteria AC1…ACn, using Given/When/Then for relevant normal, invalid and permission cases.',
+  'Keep unknown decisions explicit, map each criterion to actual verification and request a source-bound handoff.'],
+ '/work Task: <outcome>. Scope: <included behavior>. Non-goals: <excluded work>. Acceptance criteria: AC1 Given <state>, when <action>, then <observable result>; AC2 Given <invalid or unauthorized state>, when <action>, then <safe result>. Constraints: <existing contracts>. Inspect actual commands, implement a small slice and report each criterion with real evidence, review findings and next action. Ask only blocking questions; keep changes local.',
+ 'A compact specification, reviewable implementation plan and acceptance-to-evidence matrix; inferred requirements stay proposed.', 'doc:development-workflow');
 add('everyday-work','Workflows','Start with one task',
  'Use a short request and let Foundry choose the relevant specialist.',
  ['Describe the outcome and any constraints the repository cannot reveal.','Recover relevant instructions and source context; clarify consequential ambiguity only.','Complete scoped work and report actual checks or read-only findings.'],
@@ -211,6 +230,10 @@ add('path-hook','Hooks','Understand the credential-path guard',
  'Inspect the registered PreToolUse path guard and explain its protected paths, allowed example files and failure behavior. Identify its scope limitations from the code. Do not read credentials or change permissions.',
  'A narrow credential-path check. It is not a sandbox and does not intercept shell commands or every tool.', 'hook:protect');
 const usage={
+ 'git-strategy':['Agree Git branching and versioning','Inspect existing conventions before choosing bases, prefixes and release rules.','Inspect our Git and release conventions. Recover existing policy, ask unresolved bases/prefixes/merge/version choices and preview an idempotent repository-local policy. Do not change refs, protections, tags or releases.'],
+ 'ticket-branch':['Create a ticket-driven feature or bugfix branch','Verify assignment and policy, then create an isolated local worktree; publish only when separately requested.','Create an isolated worktree for DEMO-123. Verify assignment, use our configured feature/bugfix policy, require explicit urgency for hotfix, preview and pin the base/policy, preserve my edits and keep the branch local. Report the exact resume command.'],
+ 'jira-product-owner':['Draft professional Jira tickets','Choose English/German, refine the requested issue type and acceptance criteria before any publication.','Draft a story for the agreed outcome under the selected epic. Ask English or German unless my explicit always preference exists. Verify actual project metadata, include scope, measurable acceptance criteria, verification and unresolved decisions. Keep it a draft until the concrete publication scope is authorized.'],
+
  'learn':['Learn from reviewed project use','Claude manages learning records and sequential cycles internally.','Improve applicable skills from reviewed project evidence, one at a time; keep benchmark and promotion gates.'],
  'benchmark':['Measure a skill through Claude','Claude handles actual conditions, isolated runs and result records.','Evaluate bugfix under the active cycle and approved model/tool scope; report real results and missing evidence.'],
  'foundry-update':['Update the local toolkit','Claude uses the remembered reviewed source and protects local customizations.','Use the reviewed local Foundry checkout to update this toolkit, preserving local skills and ownership.'],
@@ -243,6 +266,8 @@ const categories=['All','Workflows','Skills','Hooks','Agents','Orchestration','T
 const categoryBox=document.getElementById('guide-categories'),list=document.getElementById('guide-list'),detail=document.getElementById('guide-detail'),search=document.getElementById('guide-search'),status=document.getElementById('guide-status');
 const referenceLinks=new Set(['https://code.claude.com/docs/en/hooks','https://code.claude.com/docs/en/statusline','https://code.claude.com/docs/en/costs','https://github.com/rtk-ai/rtk','https://github.com/upstash/context7/blob/master/docs/clients/claude-code.mdx']);
 const skillVisuals={
+ 'development-workflow':['development-learning-cycle.png','Specification through implementation, tests, review, handoff and evidence-based skill learning.','Follow the skill-call menu; learning is optional and requires real reviewed evidence.'],
+ 'task-specification':['development-learning-cycle.png','Specification and acceptance criteria lead to verification and human review.','Use numbered criteria and map them to observed results.'],
  'work':['overview.svg','Overview of a scoped task becoming a reviewable change.','A high-level view of task scope, repository guidance, skills, agents and verification.'],
  'implement-change':['overview.svg','Overview of a scoped task becoming a reviewable change.','A high-level view of task scope, repository guidance, skills, agents and verification.'],
  'git-strategy':['git-branch-merges.png','Illustrated branch strategy for feature and hotfix work.','Branch strategy examples; the skill does not choose a strategy without the team policy.'],
@@ -256,7 +281,7 @@ const skillVisuals={
  'learn':['learning.svg','Project-driven skill learning and sequential benchmarks.','Use observed project evidence and matched measurements; no improvement is assumed.'],
  'benchmark':['learning.svg','Project-driven skill learning and sequential benchmarks.','Compare one skill at a time under matched conditions; no improvement is assumed.']
 };
-const guideLinks=key=>referenceLinks.has(key)?key:key==='doc:atlassian-mcp'?'../site/atlassian-mcp.html':key.startsWith('agent:')?'../site/reference/agents/'+key.slice(6)+'.html':key.startsWith('hook:')?'../site/reference/native-mechanisms.html':'../site/reference/skills/'+key+'.html';
+const guideLinks=key=>referenceLinks.has(key)?key:key.startsWith('doc:')&&['atlassian-mcp','development-workflow','git-delivery'].includes(key.slice(4))?'../site/'+key.slice(4)+'.html':key.startsWith('agent:')?'../site/reference/agents/'+key.slice(6)+'.html':key.startsWith('hook:')?'../site/reference/native-mechanisms.html':'../site/reference/skills/'+key+'.html';
 function show(recipe){
  selected=recipe.id;detail.replaceChildren();detail.append(make('p',recipe.type,'guide-kind'),make('h2',recipe.title),make('p',recipe.when,'guide-lead'),make('h3','How to use it'));
  const skill=window.SKILL_LAB.skills.find(r=>r.name===recipe.id);if(skill){detail.append(make('h3','Invocation and inputs'),make('p','/'+skill.name+' '+skill.argument_hint),make('p','Arguments are ordinary task text. Replace example values; do not type angle brackets. Required details may come from existing project context.'));}

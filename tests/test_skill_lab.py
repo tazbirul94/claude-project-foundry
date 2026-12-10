@@ -69,6 +69,13 @@ class SkillLabTests(unittest.TestCase):
             self.assertIn(relative,manifest['files'])
             self.assertEqual((self.root/relative).read_bytes(),(self.root/'.claude/framework/dashboard-assets'/name).read_bytes())
         self.assertEqual(lab.check_dashboard(self.root)['status'],'CURRENT')
+        from html.parser import HTMLParser
+        class Navigation(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                if tag == 'a': links.append(dict(attrs).get('href'))
+        links=[];Navigation().feed((self.root/lab.SITE/'index.html').read_text())
+        self.assertIn('../site/development-workflow.html',links)
+        self.assertIn('../site/git-delivery.html',links)
 
     def test_fingerprint_covers_procedure_resources(self):
         before=lab.inspect(self.root,self.name)['skill_sha256'];p=self.root/'.claude/skills/unit-testing/references/workflow.md';p.write_text(p.read_text()+'\nChanged\n');self.assertNotEqual(before,lab.inspect(self.root,self.name)['skill_sha256'])

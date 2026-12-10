@@ -23,6 +23,7 @@ class FrameworkTests(unittest.TestCase):
   self.install();self.assertFalse((self.root/'.claude/settings.json').exists());self.assertFalse((self.root/'.mcp.json').exists());self.assertFalse(json.loads((self.root/'.claude/framework/config.json').read_text())['hooks'])
  def copy_template(self):
   shutil.copytree(ROOT/'.claude',self.root/'.claude',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+  shutil.copytree(ROOT/'.agents',self.root/'.agents',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
   shutil.copytree(ROOT/'scripts',self.root/'scripts',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
  def test_template_doctor_and_helper(self):
   self.copy_template();self.cli('doctor')
