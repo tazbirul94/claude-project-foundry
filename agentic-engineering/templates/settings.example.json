@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": []
+  },
+  "notes": "Inactive example. Review target-tool schema before adoption; no automatic escalation."
+}
