@@ -141,6 +141,21 @@ add('coordinate','Orchestration','Coordinate planning, implementation and review
  ['Keep implementation in the main conversation. Ask eng-planner for a read-only plan only when design trade-offs warrant it.','Give each handoff an objective, scoped files, acceptance criteria, inspected revision and available evidence.','Ask eng-reviewer to inspect the actual diff; the main conversation verifies findings and integrates fixes. Avoid overlapping writers.'],
  'Implement the agreed backend slice in the main conversation. For material architecture trade-offs, ask eng-planner for a read-only plan first. After implementation, ask eng-reviewer to independently inspect the scoped diff against acceptance criteria and available test evidence. Include objective, relevant files and inspected revision in handoffs. No further delegation or overlapping writers. Bound retries to one and review rounds to two; report unresolved blockers.',
  'A bounded plan, implementation and independent review. This is a prompt-driven workflow; the dashboard does not launch agents.', 'resolve-conflicts');
+add('tip-context','Tips','Keep working context focused',
+ 'Reduce context growth before it becomes a reliability problem.',
+ ['Load only the instructions, source files and checks needed for the current task.','Use targeted searches with bounded output instead of repository-wide dumps.','Save decisions, evidence and the exact next action in /session-handover before a fresh context.'],
+ 'Inspect the current task for avoidable context use. Keep only relevant files and bounded command output in context. Preserve failure diagnostics, decisions and verification evidence. Identify the smallest safe reduction and report what must remain available for the next step.',
+ 'A focused context plan. The dashboard does not measure reliability or claim a universal context limit.', 'doc:agentic-engineering');
+add('tip-evidence','Tips','Make performance claims measurable',
+ 'Avoid calling an optimization successful without a comparable baseline.',
+ ['Define one observable target such as p95 latency, throughput, memory or command-output size.','Record workload, environment, tool version and exact command before changing the system.','Repeat the same experiment after the change and report limitations or NOT_RUN status.'],
+ 'Design a small before-and-after performance experiment for <operation>. Define the workload, environment, target metric, baseline command and acceptance threshold. Preserve correctness diagnostics. Compare the same conditions after the change and report actual measurements separately from expected benefits. Do not optimize or claim savings before the baseline exists.',
+ 'A reproducible measurement plan rather than an unsupported performance claim.', 'doc:agentic-engineering');
+add('tip-smallest','Tips','Choose the lightest workflow',
+ 'Keep coordination proportional to task risk and uncertainty.',
+ ['Use direct /work for a small, well-understood change.','Use discovery when business rules or ownership are unclear.','Use /orchestrate only when separate role handoffs materially reduce risk.'],
+ 'Classify this task as lightweight, discovery-first or multi-role. Explain the risk and uncertainty supporting the choice. Use the smallest workflow that protects correctness, keep scope explicit and report any unverified assumptions.',
+ 'Less coordination overhead for small work while retaining escalation for consequential uncertainty.', 'doc:agentic-engineering');
 add('statusline','Workflows','Create a detailed terminal status line',
  'Configure a readable Claude Code status line for tokens, context, repository, worktree, branch and model.',
  ['Open Claude Code and paste the setup prompt below. This is the built-in /statusline command, not a Foundry skill.','Have it inspect the installed version, existing statusLine configuration and official field documentation before choosing supported metrics.','Review the configuration scope and preview. Preserve other settings; test missing data and narrow terminals.'],
@@ -262,7 +277,7 @@ for(const row of window.SKILL_LAB.skills){const u=usage[row.name]||[row.name,row
  add(row.name,'Skills',u[0],u[1],['Open Claude Code in the application repository.','Provide the objective and relevant acceptance criteria. Reuse recorded choices; resolve missing material inputs.','Paste the prompt below, replacing its example task with your own. Inspect outputs and actual verification.'], '/'+row.name+' '+u[2], row.description, row.name);
 }
 let category='All', selected=recipes[0]?.id;
-const categories=['All','Workflows','Skills','Hooks','Agents','Orchestration','Token savings','Integrations'];
+const categories=['All','Workflows','Skills','Hooks','Agents','Orchestration','Tips','Token savings','Integrations'];
 const categoryBox=document.getElementById('guide-categories'),list=document.getElementById('guide-list'),detail=document.getElementById('guide-detail'),search=document.getElementById('guide-search'),status=document.getElementById('guide-status');
 const referenceLinks=new Set(['https://code.claude.com/docs/en/hooks','https://code.claude.com/docs/en/statusline','https://code.claude.com/docs/en/costs','https://github.com/rtk-ai/rtk','https://github.com/upstash/context7/blob/master/docs/clients/claude-code.mdx']);
 const skillVisuals={
@@ -320,5 +335,6 @@ function render(){
 }
 for(const name of categories){const button=make('button',name);button.type='button';button.setAttribute('aria-pressed',String(name===category));button.onclick=()=>{category=name;for(const b of categoryBox.children)b.setAttribute('aria-pressed',String(b===button));render();};categoryBox.append(button);}
 window.addEventListener('foundry:navigate',event=>{category=event.detail.category||'All';search.value='';selected=recipes.some(r=>r.id===event.detail.id)?event.detail.id:recipes[0]?.id;for(const b of categoryBox.children)b.setAttribute('aria-pressed',String(b.textContent===category));render();});
-search.addEventListener('input',render);render();document.body.classList.add('guide-ready');
+let searchTimer;
+search.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,120);});render();document.body.classList.add('guide-ready');
 })();
